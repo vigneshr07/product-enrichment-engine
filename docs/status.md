@@ -8,11 +8,14 @@
 - Repo created locally (not on GitHub yet)
 - Notes files created: decisions, status (plus local-only personal notes)
 
-## Next
-1. Phase 0 fundamentals block
-2. Golden set explanation (what it is, why it matters)
-3. Set Phase 0 done criteria
-4. Pick dataset (Icecat or Open Food Facts), category, and 5 to 10 fields
+## Phase 0 progress
+- [x] Golden set explanation (explained back correctly)
+- [x] Dataset: Open Icecat
+- [ ] Fundamentals: read "Your AI Product Needs Evals" (Hamel Husain)
+- [ ] Toy golden set: 10 monitors by hand in a spreadsheet
+- [ ] Create free Open Icecat account (VR does this)
+- [ ] Pick category and 5 to 10 fields
+- [ ] Spec and done criteria
 
 ## Not started
 - Ollama is installed but not running. No models downloaded yet.
