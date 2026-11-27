@@ -1,0 +1,19 @@
+# Mac junk
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets (API keys go in .env, never in git)
+.env
+
+# Personal files, never public (Claude still reads them from disk)
+CLAUDE.md
+docs/learning-log.md
+
+# Big or generated data (downloaded datasets, databases, run outputs)
+data/raw/
+*.sqlite
+*.db
