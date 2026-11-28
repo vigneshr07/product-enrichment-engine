@@ -15,7 +15,7 @@
 - [x] Toy golden set: 10 monitors by hand in a spreadsheet (lessons in decisions: conflict rule)
 - [x] Create free Open Icecat account
 - [x] Pick category and fields: monitors, 8 fields (see decisions)
-- [ ] Fetch a few sample monitors from Icecat and confirm the 8 fields exist
+- [x] Fetch a few sample monitors from Icecat and confirm the 8 fields exist (4 of 5 found; all 8 fields present)
 - [ ] Spec and done criteria
 
 ## Not started

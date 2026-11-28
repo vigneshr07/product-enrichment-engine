@@ -17,7 +17,17 @@ Each entry: the decision, the options, what we picked and why.
 - **Dropped:** warranty (depends on country and seller, not the product); additional details (no single right answer; may return later as a generated description scored by an LLM judge).
 - **Changed:** "Display technology and type" became panel type only, because the original column mixed panel type, backlight and LCD.
 - **Why:** every field must be scorable as right or wrong against the answer key.
-- **Open check:** confirm Icecat actually has these fields for monitors before locking in.
+- **Icecat check (2026-11-28): passed.** 4 of 5 sample monitors found, all 8 fields present. Icecat names: Display diagonal; Maximum refresh rate; Display resolution; Product colour; Panel type; HDMI / DisplayPorts / USB ... ports quantity; Width / Height / Depth (without stand).
+- **Field definitions learned from the check:**
+  - Refresh rate means *maximum* refresh rate (Icecat also lists a "native" 60 Hz).
+  - Panel type needs a fixed list; brand names like "Rapid IPS" map to IPS.
+  - Brand needs normalizing ("DELL" vs "Dell").
+- **Identifier lessons:** a regional model code (Samsung ...XXL, India) was not found. Dell U2520D has no GTIN in Icecat, so GTIN-only matching would miss it. BenQ's part code is 9H.LMALE.EBL, not the model name GW2790Q.
+
+## 2026-11-28: Screen size is scored strictly, near misses tagged
+- **Question:** Icecat says the MSI MAG 245F X24 is 23.8", Amazon says 24" (marketing rounding). Is 24 right?
+- **Picked:** wrong. Exact match to the answer key (Icecat) only.
+- **Added:** each wrong value also gets an error type: `near miss` (within 0.5 inch) or `wrong`. The accuracy number stays strict; the report shows near misses separately, so rounding doesn't hide real errors.
 
 ## 2026-11-28: When sources disagree, pick the higher-trust source and log the conflict (provisional)
 - **Options:** (a) pick the higher-trust source automatically; (b) send every conflict to human review.
