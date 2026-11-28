@@ -16,7 +16,11 @@
 - [x] Create free Open Icecat account
 - [x] Pick category and fields: monitors, 8 fields (see decisions)
 - [x] Fetch a few sample monitors from Icecat and confirm the 8 fields exist (4 of 5 found; all 8 fields present)
-- [ ] Spec and done criteria
+- [x] Spec and done criteria (spec v2 agreed, `docs/spec.md`)
+- [ ] Build golden set: about 200 monitors, leakage-free input, dev/test split
+- [ ] Scorer code
+- [ ] About 10 code tests (normalization, evidence check)
+- [ ] Dummy baseline through the scorer
 
 ## Not started
 - Ollama is installed but not running. No models downloaded yet.

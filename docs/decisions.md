@@ -24,6 +24,17 @@ Each entry: the decision, the options, what we picked and why.
   - Brand needs normalizing ("DELL" vs "Dell").
 - **Identifier lessons:** a regional model code (Samsung ...XXL, India) was not found. Dell U2520D has no GTIN in Icecat, so GTIN-only matching would miss it. BenQ's part code is 9H.LMALE.EBL, not the model name GW2790Q.
 
+## 2026-11-28: Spec v2 agreed
+- **Options:** spec draft v1 as written, or v1 plus gaps found in two reviews.
+- **Picked:** v2 (see `docs/spec.md`). Key choices:
+  - **Leakage rule:** golden set input is Icecat's short name plus the brand's marketing description. Generated title, generated bullets and SEO text are excluded; brand column left empty.
+  - **Hallucination rate is the headline metric.** New `rejected` status counts inventions caught by the evidence check.
+  - Not found, not applicable and zero are different values.
+  - Golden set: about 200 monitors for Phase 0, grow to 500 later.
+  - Two human checks: about 100 products to check Icecat itself (Phase 1); pipeline review of all `needs_review` items plus a random 10%.
+  - Phase 0 ends with a working scorer and a dummy baseline (all `not_found` scores 0% coverage, 0% hallucination).
+- **Why:** both reviews independently flagged leakage and the need to separate inventions from real gaps.
+
 ## 2026-11-28: Screen size is scored strictly, near misses tagged
 - **Question:** Icecat says the MSI MAG 245F X24 is 23.8", Amazon says 24" (marketing rounding). Is 24 right?
 - **Picked:** wrong. Exact match to the answer key (Icecat) only.

@@ -1,6 +1,6 @@
 # Spec: Monitor enrichment pipeline
 
-Status: draft v1 (Phase 0)
+Status: v2, agreed 2026-11-28 (Phase 0)
 
 ## 1. Goal
 
@@ -9,6 +9,7 @@ Fill 8 product fields for a list of computer monitors, for a catalog team.
 **A wrong value is worse than a blank one.** The pipeline says "not found" rather than guess.
 
 Success is measured per field on the golden set:
+- **Hallucination rate (headline number):** of all fields scored, how many were filled with a wrong value. Lower is better.
 - **Accuracy:** of the values filled in, how many are right.
 - **Coverage:** of all fields, how many got filled in.
 
@@ -20,19 +21,45 @@ Success is measured per field on the golden set:
 | 2 | Input text plus a saved local library of web pages (RAG) | How much does outside data add, and how often do we match the wrong product? |
 | 6 and 7 | Live web search, possibly run by an agent | Does live search beat the fixed pipeline, and at what cost? |
 
+Most real input has no barcode, so matching relies on model numbers found in the text. Strict GTIN matching covers only the rows that have one.
+
 ## 2. Input
 
 One CSV file, one row per product:
 
 | Column | Required | Notes |
 |---|---|---|
-| product_id | yes | Our own ID, unique per row |
+| product_id | yes | Our own ID, unique per row. Stable across runs, so re-runs and resume work. |
 | name | yes | Product title |
 | description | no | Free text, may be empty |
 | model_number | no | e.g. U2720Q |
 | gtin | no | UPC/EAN barcode, often missing |
+| brand | no | If given, used as a source like any other text |
 
-For testing, input rows are built from Icecat: we keep the title, description, model number and GTIN, and **hide all structured spec fields**. The hidden fields are the answer key.
+### Bad rows
+
+Skip and log, never crash. Each skipped row gets a reason in the output.
+
+| Problem | What happens |
+|---|---|
+| Missing product_id or name | Skipped, error logged |
+| Duplicate product_id | Second row skipped, error logged |
+| Empty description | Processed with name only |
+| Non-English text | Skipped as out of scope, logged |
+
+### How the golden set input is built (avoid leakage)
+
+Input rows are built from Icecat, with **all structured spec fields hidden**. The hidden fields are the answer key.
+
+**Leakage rule:** Icecat text that is generated from the spec fields gives away the answers, so it is never used as input. Excluded: the generated title (e.g. "DELL P2425H computer monitor 61 cm (24") 1920 x 1080 pixels Full HD LCD Black"), generated bullet points, and SEO text.
+
+Used as input:
+- `name`: Icecat's short product name (e.g. "P2425H"), not the generated title
+- `description`: the marketing description written by the brand
+- `model_number`, `gtin`: as listed
+- `brand`: left empty, because brand is a scored field
+
+Later (optional): a tougher test set from real retailer listings, matched to Icecat by model number.
 
 **Icecat is never a source for the pipeline.** It is the answer key. Using it as a source would score Icecat against itself.
 
@@ -43,36 +70,91 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | Column | Meaning |
 |---|---|
 | `<field>_value` | Normalized value, or empty |
-| `<field>_status` | `found`, `not_found`, or `conflict` |
+| `<field>_raw` | The value exactly as written in the source, before normalization |
+| `<field>_status` | See status list below |
 | `<field>_evidence` | The exact text snippet the value came from |
-| `<field>_source` | Where the snippet came from: `name`, `description`, or a page URL (Phase 2+) |
+| `<field>_source` | Where the snippet came from: `name`, `description`, `brand`, or a page URL (Phase 2+) |
 | `<field>_conflict` | The losing value and its source, if sources disagreed |
-| `<field>_model_confidence` | The model's own confidence (0 to 1). Recorded, not trusted. Real confidence is built and calibrated in Phase 3. |
+| `<field>_model_confidence` | The model's own confidence (0 to 1). Recorded, not trusted. Real confidence is built and calibrated in Phase 3 from things we can check: evidence found word for word, source trust, sources agreeing, valid format. |
 
-Plus, per product: `product_id`, `run_id`, `model`, `timestamp`, `error` (empty if none).
+### Field status
+
+| Status | Meaning |
+|---|---|
+| `found` | Value found, evidence checked |
+| `not_found` | The source doesn't state it |
+| `conflict` | Sources disagree; higher-trust value kept, other stored |
+| `rejected` | The model gave a value, but its evidence quote is not in the source text. Value removed. Counts as a caught invention. |
+| `partial` | Some of the value is stated, some isn't (e.g. port type named, count not given) |
+| `not_applicable` | The field doesn't apply to this product |
+
+### Per product
+
+| Column | Meaning |
+|---|---|
+| `product_id` | From input |
+| `detected_model_number` | Model number the pipeline found in the text (or the input column) |
+| `overall_status` | `done`, `skipped` (bad row), or `error` |
+| `needs_review` | `true` if any field is `conflict`, `rejected` or `partial`. Rule refined in Phase 3. |
+| `error` | Error message, empty if none |
+| `run_id`, `model`, `prompt_version`, `timestamp` | Run info, so runs can be compared |
+
+### Run behavior
+
+- Progress shown in the terminal while it runs (e.g. "120 of 200 done, 3 errors").
+- One product failing doesn't stop the run.
+- Pause and resume come in Phase 5.
 
 ### The 8 fields
 
 | # | Field | Normalized format | Examples |
 |---|---|---|---|
-| 1 | brand | Standard brand name | "DELL", "Dell Inc." -> `Dell` |
-| 2 | screen_size | Number in inches, 1 decimal. Convert cm. | "27-inch" -> `27.0`; "68.6 cm" -> `27.0` |
+| 1 | brand | Name from a fixed brand list | "DELL", "Dell Inc." -> `Dell`; "LG Electronics" -> `LG` |
+| 2 | screen_size | Number in inches, 1 decimal. Convert cm. The actual size, not the marketed one. | "27-inch" -> `27.0`; "68.6 cm" -> `27.0`; "23.8 inch" -> `23.8` |
 | 3 | refresh_rate | **Maximum** refresh rate, whole number in Hz (not the "native" 60 Hz) | "144Hz" -> `144` |
-| 4 | resolution | `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
+| 4 | resolution | Native resolution as `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
 | 5 | color | One of: black, white, silver, grey, other | "Midnight Black" -> `black` |
-| 6 | panel_type | One of: IPS, VA, TN, OLED | "In-Plane Switching", "Rapid IPS" -> `IPS` |
+| 6 | panel_type | One of: IPS, VA, TN, OLED, other | "In-Plane Switching", "Rapid IPS" -> `IPS` |
 | 7 | ports | Count per type, fixed order, `TYPE:N` joined by `; ` | `HDMI:2; DP:1; USB-C:1` |
-| 8 | dimensions | Without stand, `W x H x D` in cm, 1 decimal. Convert mm. | `61.1 x 36.6 x 5.3` |
+| 8 | dimensions | Without stand, `W x H x D` in cm, 1 decimal. Convert mm and inches. | `61.1 x 36.6 x 5.3` |
 
-Allowed name-to-resolution mappings (only these):
+### Field details
+
+**Brand:** sub-brands are kept as their own brand (Alienware stays Alienware). The brand list is a small file in the repo; a name not on the list is kept as written and flagged.
+
+**Refresh rate:** overclock values (e.g. "144 Hz, 165 Hz OC") follow the answer key's definition of maximum. To check on an overclockable monitor in Icecat before Phase 1.
+
+**Resolution:**
+- Explicit pixel numbers always beat names. "Ultrawide WQHD 3440 x 1440" -> `3440x1440`.
+- Names are used only when no pixel numbers are given, and only these:
 
 | Term | Resolution |
 |---|---|
 | Full HD, FHD, 1080p | 1920x1080 |
-| QHD, WQHD, 1440p | 2560x1440 |
+| QHD, WQHD, 1440p (not ultrawide) | 2560x1440 |
+| UWQHD, Ultrawide WQHD | 3440x1440 |
 | 4K, UHD | 3840x2160 |
 
-Port type names: HDMI, DP (DisplayPort), USB-C, USB-A, VGA, DVI, Audio.
+**Color:** if the color name contains a base color word (black, white, silver, grey or gray), use that. Otherwise `other`. The raw name is kept in `color_raw`.
+
+**Panel type:**
+
+| Text | Maps to |
+|---|---|
+| IPS, Rapid IPS, Fast IPS, Nano IPS, In-Plane Switching, AHVA, PLS | IPS |
+| VA | VA |
+| TN | TN |
+| OLED, QD-OLED, WOLED | OLED |
+| Any other named panel type | other |
+
+LED, Mini-LED and LCD describe the backlight or display, not the panel. On their own they give `not_found`, not a panel type.
+
+**Ports:**
+- Types, in this order: HDMI, DP (DisplayPort), USB-C, USB-A, VGA, DVI, Audio.
+- USB-C that carries video still counts as USB-C, not DP.
+- A headphone or audio jack counts as Audio.
+
+**Dimensions:** only the without-stand size. If only the with-stand size is given, status is `not_found`. Never mix the two.
 
 ## 4. Rules
 
@@ -85,33 +167,46 @@ Icecat is excluded (answer key).
 3. Product description
 4. Other web pages, e.g. retailers (Phase 2+)
 
+The order of name vs description is provisional. Titles can be keyword-stuffed; descriptions can be vague. The conflict log in Phase 1 measures which is right more often.
+
 ### Rules for every value
 
-1. **Evidence required.** Every value comes with a quote from the source. Code checks the quote actually appears in the source text. No quote, or quote not found, means the value is rejected and set to `not_found`.
+1. **Evidence required.** Every value comes with a quote from the source. Code checks the quote actually appears in the source text. If the quote is missing or not found, the value is removed and status is `rejected`.
 2. **Not found is explicit.** If the source doesn't state it, status is `not_found` and value is empty.
-3. **No guessing from memory.** Don't fill a value the model "knows" but the text doesn't say.
-4. **No inferring.** Don't derive a field from other clues (price, model family, similar products).
-5. **No variant borrowing.** Don't use data from a different variant or model number.
-6. **Unit conversion is allowed** (cm to inches, mm to cm). It is not an assumption.
-7. **Mappings only from the spec.** e.g. "4K" to 3840x2160 is allowed because it is listed above.
-8. **Conflicts:** when sources disagree, pick the higher-trust source, set status to `conflict`, record the losing value and its source, and lower confidence. Provisional: checked in Phase 1 (see decisions).
-9. **Partial data:** if the text mentions a port type but not the count, record what is stated and mark it partial in the evidence. Don't assume a count.
+3. **Not found, not applicable and zero are different.** "No DisplayPort mentioned" is `not_found`. "DisplayPort: No" or "0 x DisplayPort" is a value of 0. A field that can't exist for the product is `not_applicable`. Never treat one as another.
+4. **No guessing from memory.** Don't fill a value the model "knows" but the text doesn't say.
+5. **No inferring.** Don't derive a field from other clues (price, model family, similar products).
+6. **No variant borrowing.** Don't use data from a different variant or model number. Suffixes matter (27GP850-B is not 27GP850-W).
+7. **Unit conversion is allowed** (cm to inches, mm or inches to cm). It is not an assumption.
+8. **Mappings only from the spec.** e.g. "4K" to 3840x2160 is allowed because it is listed above. Anything not listed is an assumption.
+9. **Conflicts:** when sources disagree, pick the higher-trust source, set status to `conflict`, record the losing value and its source, and lower confidence. Provisional: checked in Phase 1 (see decisions).
+10. **Partial data:** if the text mentions a port type but not the count, record what is stated and set status to `partial`. Don't assume a count.
 
 ## 5. Scoring
 
 ### Answer key
 
-Icecat's structured fields, hidden from the pipeline. About 100 products are also hand-checked to measure how often Icecat itself is wrong.
+Icecat's structured fields, hidden from the pipeline.
 
-### Three outcomes per field
+### Outcomes per field
 
 | Outcome | Meaning | Counts toward |
 |---|---|---|
 | Right | Matches the answer key (after normalization, within tolerance) | Accuracy, coverage |
-| Wrong | Filled in, doesn't match | Accuracy (bad), coverage |
+| Wrong | Filled in, doesn't match | Accuracy (bad), coverage, hallucination rate |
 | Not found | Left empty | Lowers coverage. Not a lie. |
+| Rejected | Model's value failed the evidence check and was removed | Reported separately as caught inventions |
 
 If the answer key itself has no value for a field, that field is skipped for that product.
+
+### Metrics
+
+- **Hallucination rate** = wrong / all fields scored
+- **Accuracy** = right / (right + wrong)
+- **Coverage** = (right + wrong) / all fields scored
+- **Rejected rate** = rejected / all fields scored (how often the evidence check caught an invention)
+
+Reported per field and overall.
 
 **Error type for wrong values:** each wrong value is tagged `near_miss` (screen size within 0.5 inch) or `wrong`. Accuracy stays strict; the report shows near misses separately, so rounding doesn't hide real errors.
 
@@ -123,34 +218,44 @@ If the answer key itself has no value for a field, that field is skipped for tha
 | refresh_rate | Exact (maximum refresh rate) |
 | screen_size | Exact to the answer key. Marketing rounding (24 for 23.8) is wrong. |
 | dimensions | Each of W, H, D within 1 cm |
-| ports | Scored per port type (each type's count right or wrong) |
+| ports | Scored per port type (each type's count right or wrong). An answer key "No" counts as 0. |
 
-### Golden set split
+### Golden set
 
+- **Size:** about 200 monitors to finish Phase 0. Grow to 500 or more later.
 - **Dev set:** we look at it while improving the pipeline.
 - **Test set:** scored only at the end of each phase. Never tuned on.
 
+### Human checks (two different jobs)
+
+1. **Checking the answer key:** about 100 products hand-checked against the brand's own page, to measure how often Icecat itself is wrong. Done in Phase 1, before trusting any score.
+2. **Reviewing pipeline output:** every product with `needs_review = true`, plus a random 10% of the rest. The random sample is what catches confident mistakes.
+
 ### Tests
 
-1. **Code tests:** small automatic checks that run on every change, e.g. "27-inch" normalizes to `27.0`, evidence check rejects a made-up quote.
-2. **Golden set run:** the full pipeline on the dev or test set, producing accuracy and coverage per field.
+1. **Code tests:** small automatic checks that run on every change, e.g. "27-inch" normalizes to `27.0`, "Fast IPS" to `IPS`, evidence check rejects a made-up quote.
+2. **Golden set run:** the full pipeline on the dev or test set, producing the metrics above per field.
 
 ## 6. Out of scope for v1
 
 - UI (parked; see Later)
 - Web search and fetching pages (Phase 2+)
 - Agents and an LLM judge (later phases)
-- More than one category
+- More than one category (monitors only)
+- English only
+- Reading data from images
+- Writing marketing copy or descriptions
 - Speed, parallel runs, cost tracking
 - Pause and resume, retries (Phase 5)
 
 ## 7. Phase 0 done criteria
 
-1. This spec is reviewed and agreed.
+1. ~~This spec is reviewed and agreed, including the normalization rules.~~ Done 2026-11-28 (v2).
 2. ~~Icecat check~~ Done 2026-11-28: 4 of 5 sample monitors found, all 8 fields present (see decisions).
-3. Golden set built: about 500 monitors fetched, input text separated from hidden answers, split into dev and test.
-4. Scoring rules written (section 5).
-5. About 10 code tests written for normalization and the evidence check.
+3. Golden set built: about 200 monitors fetched, input built by the leakage rule, answers hidden, split into dev and test.
+4. Scorer code works: takes an output file and the answer key, prints the metrics per field.
+5. About 10 code tests written and passing, for normalization and the evidence check.
+6. **Dummy baseline runs through the scorer:** a fake pipeline that answers `not_found` for everything scores 0% coverage and 0% hallucination. This proves the scorer works before any real pipeline exists.
 
 ## Later (parked ideas)
 
