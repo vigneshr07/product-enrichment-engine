@@ -57,10 +57,10 @@ Plus, per product: `product_id`, `run_id`, `model`, `timestamp`, `error` (empty 
 |---|---|---|---|
 | 1 | brand | Standard brand name | "DELL", "Dell Inc." -> `Dell` |
 | 2 | screen_size | Number in inches, 1 decimal. Convert cm. | "27-inch" -> `27.0`; "68.6 cm" -> `27.0` |
-| 3 | refresh_rate | Whole number in Hz | "144Hz" -> `144` |
+| 3 | refresh_rate | **Maximum** refresh rate, whole number in Hz (not the "native" 60 Hz) | "144Hz" -> `144` |
 | 4 | resolution | `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
 | 5 | color | One of: black, white, silver, grey, other | "Midnight Black" -> `black` |
-| 6 | panel_type | One of: IPS, VA, TN, OLED | "In-Plane Switching" -> `IPS` |
+| 6 | panel_type | One of: IPS, VA, TN, OLED | "In-Plane Switching", "Rapid IPS" -> `IPS` |
 | 7 | ports | Count per type, fixed order, `TYPE:N` joined by `; ` | `HDMI:2; DP:1; USB-C:1` |
 | 8 | dimensions | Without stand, `W x H x D` in cm, 1 decimal. Convert mm. | `61.1 x 36.6 x 5.3` |
 
@@ -113,13 +113,15 @@ Icecat's structured fields, hidden from the pipeline. About 100 products are als
 
 If the answer key itself has no value for a field, that field is skipped for that product.
 
+**Error type for wrong values:** each wrong value is tagged `near_miss` (screen size within 0.5 inch) or `wrong`. Accuracy stays strict; the report shows near misses separately, so rounding doesn't hide real errors.
+
 ### What counts as a match
 
 | Field | Match rule |
 |---|---|
 | brand, color, panel_type, resolution | Exact, after normalization |
-| refresh_rate | Exact |
-| screen_size | Within 0.1 inch |
+| refresh_rate | Exact (maximum refresh rate) |
+| screen_size | Exact to the answer key. Marketing rounding (24 for 23.8) is wrong. |
 | dimensions | Each of W, H, D within 1 cm |
 | ports | Scored per port type (each type's count right or wrong) |
 
@@ -145,7 +147,7 @@ If the answer key itself has no value for a field, that field is skipped for tha
 ## 7. Phase 0 done criteria
 
 1. This spec is reviewed and agreed.
-2. Icecat check: about 10 sample monitors fetched, and the 8 fields confirmed present.
+2. ~~Icecat check~~ Done 2026-11-28: 4 of 5 sample monitors found, all 8 fields present (see decisions).
 3. Golden set built: about 500 monitors fetched, input text separated from hidden answers, split into dev and test.
 4. Scoring rules written (section 5).
 5. About 10 code tests written for normalization and the evidence check.
