@@ -12,6 +12,13 @@ Each entry: the decision, the options, what we picked and why.
 - **Picked:** Open Icecat.
 - **Why:** answers come from manufacturers, so the golden set is a trustworthy answer key. Open Food Facts answers are often wrong or missing, which would blur whether a miss is the pipeline's fault. Cost: needs an account and per-product fetching.
 
+## 2026-11-28: Category is monitors, 8 scored fields (pending Icecat check)
+- **Fields:** brand, screen size (inches), refresh rate (Hz), resolution (width x height), color, panel type (IPS, VA, TN, OLED), ports (counts per type, for example HDMI: 2), dimensions (without stand, W x H x D cm).
+- **Dropped:** warranty (depends on country and seller, not the product); additional details (no single right answer; may return later as a generated description scored by an LLM judge).
+- **Changed:** "Display technology and type" became panel type only, because the original column mixed panel type, backlight and LCD.
+- **Why:** every field must be scorable as right or wrong against the answer key.
+- **Open check:** confirm Icecat actually has these fields for monitors before locking in.
+
 ## 2026-11-28: When sources disagree, pick the higher-trust source and log the conflict (provisional)
 - **Options:** (a) pick the higher-trust source automatically; (b) send every conflict to human review.
 - **Picked:** (a), plus: record that a conflict happened and the losing value, and lower confidence for that value. No human review by default.

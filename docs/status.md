@@ -13,8 +13,9 @@
 - [x] Dataset: Open Icecat
 - [x] Fundamentals: read "Your AI Product Needs Evals" (Hamel Husain)
 - [x] Toy golden set: 10 monitors by hand in a spreadsheet (lessons in decisions: conflict rule)
-- [ ] Create free Open Icecat account (VR does this)
-- [ ] Pick category and 5 to 10 fields
+- [x] Create free Open Icecat account
+- [x] Pick category and fields: monitors, 8 fields (see decisions)
+- [ ] Fetch a few sample monitors from Icecat and confirm the 8 fields exist
 - [ ] Spec and done criteria
 
 ## Not started
