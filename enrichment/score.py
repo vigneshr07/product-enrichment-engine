@@ -1,0 +1,201 @@
+"""Score a pipeline output file against the golden set (docs/spec.md, section 5).
+
+    uv run python -m enrichment.score data/runs/<run>.csv --split dev
+    uv run python -m enrichment.score data/runs/<run>.csv --split dev --details details.csv
+
+Each scored unit gets one outcome: right, wrong, not_found or rejected.
+Ports are scored per port type; every other field once per product.
+A field is skipped for a product when the answer key has no value.
+"""
+
+import argparse
+import csv
+from pathlib import Path
+
+from enrichment.normalize import FIELDS, normalize, ports
+
+PROJECT = Path(__file__).resolve().parent.parent
+GOLDEN_DIR = PROJECT / "data" / "golden"
+CORRECTIONS_FILE = GOLDEN_DIR / "corrections.csv"
+
+SCREEN_NEAR_MISS_INCHES = 0.5
+DIMENSION_TOLERANCE_CM = 1.0
+
+
+# ---------- loading ----------
+
+def load_answers(split, corrections_file=CORRECTIONS_FILE):
+    """Answer key for a split, with corrections applied, as normalized values."""
+    with open(GOLDEN_DIR / f"{split}_answers.csv") as f:
+        raw = {r["product_id"]: r for r in csv.DictReader(f)}
+    for c in load_corrections(corrections_file):
+        if c["product_id"] in raw:
+            raw[c["product_id"]][c["field"]] = c["correct_value"]
+    return {pid: {field: normalize(field, row[field]) for field in FIELDS}
+            for pid, row in raw.items()}
+
+
+def load_corrections(path):
+    if not Path(path).exists():
+        return []
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def parse_output(field, text):
+    """Pipeline values are already in spec format; numbers may have no unit."""
+    text = (text or "").strip()
+    if not text:
+        return None
+    if field == "screen_size":
+        try:
+            return round(float(text), 1)
+        except ValueError:
+            return normalize(field, text)
+    if field == "refresh_rate":
+        try:
+            return int(float(text))
+        except ValueError:
+            return normalize(field, text)
+    return normalize(field, text)
+
+
+# ---------- comparing ----------
+
+def compare(field, got, expected):
+    """Return (outcome, error_type) for a filled-in value."""
+    if got is None:
+        return "wrong", "bad_format"   # filled in, but not a readable value
+    if field == "screen_size":
+        if abs(got - expected) < 0.05:
+            return "right", ""
+        near = abs(got - expected) <= SCREEN_NEAR_MISS_INCHES
+        return "wrong", "near_miss" if near else "wrong"
+    if field == "dimensions":
+        ok = all(abs(g - e) <= DIMENSION_TOLERANCE_CM for g, e in zip(got, expected))
+        return ("right", "") if ok else ("wrong", "wrong")
+    return ("right", "") if got == expected else ("wrong", "wrong")
+
+
+def empty_outcome(status):
+    return "rejected" if status == "rejected" else "not_found"
+
+
+def score(output_rows, answers):
+    """One detail record per scored unit."""
+    outputs = {r["product_id"]: r for r in output_rows}
+    details = []
+    for pid, answer in answers.items():
+        row = outputs.get(pid)
+        for field in FIELDS:
+            expected = answer[field]
+            if expected is None:
+                continue  # answer key has no value: skip
+            status = (row or {}).get(f"{field}_status", "missing_row")
+            text = (row or {}).get(f"{field}_value", "")
+
+            if field == "ports":
+                got_ports = ports(text) if text.strip() else None
+                for port_type, count in expected.items():
+                    unit = f"ports:{port_type}"
+                    if got_ports is None:            # ports field left empty
+                        outcome, err = empty_outcome(status), ""
+                    elif port_type not in got_ports:  # ports given, but not this type
+                        outcome, err = "not_found", ""
+                    else:
+                        outcome, err = compare(unit, got_ports[port_type], count)
+                    details.append(_detail(pid, unit, count, got_ports and got_ports.get(port_type),
+                                           status, outcome, err))
+                continue
+
+            if not text.strip():
+                outcome, err, got = empty_outcome(status), "", None
+            else:
+                got = parse_output(field, text)
+                outcome, err = compare(field, got, expected)
+            details.append(_detail(pid, field, expected, got, status, outcome, err))
+    return details
+
+
+def _detail(pid, unit, expected, got, status, outcome, error_type):
+    return {"product_id": pid, "field": unit, "expected": expected, "got": got,
+            "status": status, "outcome": outcome, "error_type": error_type}
+
+
+# ---------- summarizing ----------
+
+def summarize(details):
+    """Metrics per field (ports grouped), plus an overall average of the fields."""
+    by_field = {}
+    for d in details:
+        key = d["field"].split(":")[0]
+        by_field.setdefault(key, []).append(d)
+    table = {f: _metrics(by_field[f]) for f in FIELDS if f in by_field}
+    if table:
+        names = ["hallucination", "accuracy", "coverage", "rejected_rate"]
+        overall = {}
+        for n in names:
+            values = [m[n] for m in table.values() if m[n] is not None]
+            overall[n] = sum(values) / len(values) if values else None
+        overall.update({k: sum(m[k] for m in table.values())
+                        for k in ["scored", "right", "wrong", "not_found", "rejected", "near_miss"]})
+        table["OVERALL"] = overall
+    return table
+
+
+def _metrics(rows):
+    n = len(rows)
+    count = lambda o: sum(1 for r in rows if r["outcome"] == o)
+    right, wrong = count("right"), count("wrong")
+    return {
+        "scored": n, "right": right, "wrong": wrong,
+        "not_found": count("not_found"), "rejected": count("rejected"),
+        "near_miss": sum(1 for r in rows if r["error_type"] == "near_miss"),
+        "hallucination": wrong / n if n else None,
+        "accuracy": right / (right + wrong) if (right + wrong) else None,
+        "coverage": (right + wrong) / n if n else None,
+        "rejected_rate": count("rejected") / n if n else None,
+    }
+
+
+def print_report(table, missing_rows):
+    pct = lambda v: "   -" if v is None else f"{v * 100:5.1f}%"
+    print(f"{'field':<14}{'scored':>7}{'halluc.':>9}{'accuracy':>10}{'coverage':>10}"
+          f"{'rejected':>10}{'near miss':>11}")
+    for field, m in table.items():
+        if field == "OVERALL":
+            print("-" * 71)
+        print(f"{field:<14}{m['scored']:>7}{pct(m['hallucination']):>9}{pct(m['accuracy']):>10}"
+              f"{pct(m['coverage']):>10}{pct(m['rejected_rate']):>10}{m['near_miss']:>11}")
+    print("\nOVERALL = average of the field rows (each field counts equally).")
+    if missing_rows:
+        print(f"WARNING: {missing_rows} products had no row in the output (counted as not found).")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Score a pipeline output file.")
+    parser.add_argument("output_file")
+    parser.add_argument("--split", choices=["dev", "test"], required=True)
+    parser.add_argument("--details", help="also write one row per scored unit to this CSV")
+    args = parser.parse_args()
+
+    if args.split == "test":
+        print("NOTE: scoring the TEST set. Only do this at the end of a phase.\n")
+
+    answers = load_answers(args.split)
+    with open(args.output_file) as f:
+        output_rows = list(csv.DictReader(f))
+    details = score(output_rows, answers)
+    missing = len(set(answers) - {r["product_id"] for r in output_rows})
+    print_report(summarize(details), missing)
+
+    if args.details:
+        with open(args.details, "w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=list(details[0]))
+            writer.writeheader()
+            writer.writerows(details)
+        print(f"details written to {args.details}")
+
+
+if __name__ == "__main__":
+    main()

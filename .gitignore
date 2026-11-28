@@ -21,5 +21,9 @@ data/raw/
 # Golden set content is Icecat text: keep local. Only the ID list is committed.
 data/golden/*
 !data/golden/ids.csv
+!data/golden/corrections.csv
+
+# Pipeline runs (contain quotes from Icecat text)
+data/runs/
 *.sqlite
 *.db

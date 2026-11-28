@@ -139,19 +139,19 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | UWQHD, Ultrawide WQHD | 3440x1440 |
 | 4K, UHD | 3840x2160 |
 
-**Color:** if the color name contains a base color word (black, white, silver, grey or gray), use that. Otherwise `other`. The raw name is kept in `color_raw`.
+**Color:** if the color name contains a base color word (black, white, silver, grey or gray), use that. Otherwise `other`. If several colors are listed ("Black, Silver"), the first base color wins. The raw name is kept in `color_raw`.
 
 **Panel type:**
 
 | Text | Maps to |
 |---|---|
-| IPS, Rapid IPS, Fast IPS, Nano IPS, In-Plane Switching, AHVA, PLS | IPS |
-| VA | VA |
-| TN | TN |
+| IPS, Rapid IPS, Fast IPS, Nano IPS, AH-IPS, IPS Black, In-Plane Switching, AHVA, PLS | IPS |
+| VA, MVA, PVA | VA |
+| TN, TN+Film | TN |
 | OLED, QD-OLED, WOLED | OLED |
-| Any other named panel type | other |
+| Any other named panel type (e.g. Acer's WVA) | other |
 
-LED, Mini-LED and LCD describe the backlight or display, not the panel. On their own they give `not_found`, not a panel type.
+LED, Mini-LED, LCD and TFT describe the backlight or display, not the panel. On their own they give `not_found`, not a panel type. In the answer key they count as "no answer" (field skipped).
 
 **Ports:**
 - Types, in this order: HDMI, DP (DisplayPort), USB-C, USB-A, VGA, DVI, Audio.
@@ -190,7 +190,14 @@ The order of name vs description is provisional. Titles can be keyword-stuffed; 
 
 ### Answer key
 
-Icecat's structured fields, hidden from the pipeline.
+Icecat's structured fields, hidden from the pipeline, normalized with the **same code** as the pipeline's output.
+
+- **Screen size** comes from Icecat's cm value converted to inches (cm ÷ 2.54, 1 decimal). Icecat's own inch value is rounded and is not used (e.g. 54.5 cm = 21.5, not Icecat's 21.4).
+- **Corrections file** (`data/golden/corrections.csv`): when the answer key is found to be wrong, the fix goes here (product, field, Icecat value, correct value, source checked), never as a silent edit. The scorer applies it on top of Icecat. First candidate: Dell S2719DGF refresh rate (Icecat says 60 Hz), pending a check on Dell's own page.
+
+### Evidence check
+
+A quote counts as found if it appears in the source text after collapsing spaces and line breaks, ignoring upper or lower case. Nothing else is loosened.
 
 ### Outcomes per field
 
