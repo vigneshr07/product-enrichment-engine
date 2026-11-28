@@ -11,8 +11,8 @@
 ## Phase 0 progress
 - [x] Golden set explanation (explained back correctly)
 - [x] Dataset: Open Icecat
-- [ ] Fundamentals: read "Your AI Product Needs Evals" (Hamel Husain)
-- [ ] Toy golden set: 10 monitors by hand in a spreadsheet
+- [x] Fundamentals: read "Your AI Product Needs Evals" (Hamel Husain)
+- [x] Toy golden set: 10 monitors by hand in a spreadsheet (lessons in decisions: conflict rule)
 - [ ] Create free Open Icecat account (VR does this)
 - [ ] Pick category and 5 to 10 fields
 - [ ] Spec and done criteria

@@ -1,6 +1,9 @@
 # Mac junk
 .DS_Store
 
+# Obsidian app settings (also lists open file names)
+.obsidian/
+
 # Python
 __pycache__/
 *.pyc
