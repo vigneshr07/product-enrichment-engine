@@ -24,6 +24,19 @@ Each entry: the decision, the options, what we picked and why.
   - Brand needs normalizing ("DELL" vs "Dell").
 - **Identifier lessons:** a regional model code (Samsung ...XXL, India) was not found. Dell U2520D has no GTIN in Icecat, so GTIN-only matching would miss it. BenQ's part code is 9H.LMALE.EBL, not the model name GW2790Q.
 
+## 2026-11-28: Golden set input is a plain seller-style feed, same for every phase
+- **Options:** (a) short model code only, brand empty; (b) brand-written spec name as the title (rich); (c) rich input in Phase 1, plain input in Phase 2; (d) plain input: brand + series + model name, description, model number, GTIN.
+- **Picked:** (d), for all phases.
+- **Why:** (a) is harder than any real feed. (b) has most answers in the title, so a high score would mislead; real seller data is often short or wrong. (c) changes input and method at the same time, so Phase 1 and Phase 2 scores couldn't be compared (confounding). With (d), Phase 1 is an honest low baseline, and Phase 2's gain is the measured value of outside lookup.
+- **Side effects:** brand scores near 100% (sellers always give it). Seller errors aren't simulated yet; inject them later (Phase 5).
+- **Origin:** VR's call at the golden set checkpoint.
+
+## 2026-11-28: Golden set is frozen by an ID list; content stays local
+- **Options:** commit the full golden set files; commit nothing; commit only the list of Icecat IDs and their split.
+- **Picked:** commit `data/golden/ids.csv` only. Content files (input text, answers) are gitignored.
+- **Why:** Icecat's index changes daily, so re-sampling later would quietly give different monitors and make scores across phases incomparable. The ID list freezes the set; the scripts rebuild from it. Content files are Icecat text, and republishing them in a public repo may not be allowed.
+- **Catch:** if the content is lost and re-fetched, Icecat may have corrected some answers. Keep a backup of `data/golden/` outside git to freeze the answers too.
+
 ## 2026-11-28: Spec v2 agreed
 - **Options:** spec draft v1 as written, or v1 plus gaps found in two reviews.
 - **Picked:** v2 (see `docs/spec.md`). Key choices:

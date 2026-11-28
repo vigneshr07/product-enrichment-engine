@@ -53,13 +53,17 @@ Input rows are built from Icecat, with **all structured spec fields hidden**. Th
 
 **Leakage rule:** Icecat text that is generated from the spec fields gives away the answers, so it is never used as input. Excluded: the generated title (e.g. "DELL P2425H computer monitor 61 cm (24") 1920 x 1080 pixels Full HD LCD Black"), generated bullet points, and SEO text.
 
-Used as input:
-- `name`: Icecat's short product name (e.g. "P2425H"), not the generated title
-- `description`: the marketing description written by the brand
-- `model_number`, `gtin`: as listed
-- `brand`: left empty, because brand is a scored field
+**Realism rule:** input should look like a typical seller feed, not like a brand's best-case data. So the brand-written spec name (e.g. "60.5cm (23.8''), FHD (1920x1080) IPS, ... Black") is also excluded. A few of those can be used as code test examples instead.
 
-Later (optional): a tougher test set from real retailer listings, matched to Icecat by model number.
+Used as input:
+- `name`: brand + series + model, like a plain seller title (e.g. "Acer B7 B247Y bmiprx"). No specs.
+- `description`: the marketing description written by the brand (empty for about 1 in 5 products)
+- `model_number`, `gtin`: as listed
+- `brand`: as listed. Brand will score close to 100%; that's realistic, since sellers always give it.
+
+**Same input for every phase.** Phase 1 scores what we can get from this input alone. Later phases add outside sources on the **same** input, so the difference in scores is the value of each new source. Changing the input between phases would mix two changes and make the scores incomparable.
+
+Later (optional): inject realistic seller errors (wrong size in the name, a sibling model's specs) to test bad feeds (Phase 5).
 
 **Icecat is never a source for the pipeline.** It is the answer key. Using it as a source would score Icecat against itself.
 

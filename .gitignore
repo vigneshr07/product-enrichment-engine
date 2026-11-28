@@ -18,5 +18,8 @@ docs/learning-log.md
 
 # Big or generated data (downloaded datasets, databases, run outputs)
 data/raw/
+# Golden set content is Icecat text: keep local. Only the ID list is committed.
+data/golden/*
+!data/golden/ids.csv
 *.sqlite
 *.db
