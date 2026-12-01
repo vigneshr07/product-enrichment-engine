@@ -7,14 +7,17 @@ Each entry: the decision, the options, what we picked and why.
 - **Picked:** public repo. Code, design decisions and status are public. Personal notes and working instructions are listed in `.gitignore` and stay on the local machine only.
 - **Why:** the build and its decisions are worth sharing. Personal details are not. Git history is permanent, so private files must never be committed, not just deleted later.
 
-## 2026-12-01: Phase 1 model is Qwen3 4B via Ollama
-- **Options:** family: Qwen (Alibaba), Llama (Meta), Granite (IBM), DeepSeek small reasoning models. Size: 4B or 8B.
-- **Picked:** Qwen3 4B, Ollama's default 4-bit version (`qwen3:4b`, about 2.5 GB). Qwen3 8B joins in Phase 4.
+## 2026-12-01: Phase 1 model is Qwen3 4B Instruct via Ollama
+- **Options:** family: Qwen (Alibaba), Llama (Meta), Granite (IBM), DeepSeek small reasoning models. Size: 4B or 8B. Variant: Thinking or Instruct. Precision: Q4_K_M (2.5 GB), Q8_0 (4.3 GB), FP16 (8.1 GB).
+- **Picked:** `qwen3:4b-instruct-2507-q4_K_M` (Ollama ID `0edcdef34593`). Qwen3 8B, the Thinking variant and Q8 join in Phase 4.
+- **Why Instruct, not Thinking:** the default `qwen3:4b` tag (ID `359d7dd4bcda`) is the Thinking-only model. Its template always opens a `<think>` block, so thinking can't be switched off (`/set nothink` only changes the display). Measured on the iiyama toy prompt: same 4 values, Instruct 10.5 s (353 tokens) vs Thinking 79.2 s (3,478 tokens), at about the same tokens per second. The time difference is all in how many tokens are generated.
+- **Why Q4_K_M:** matches the Thinking model's precision, so Thinking vs Instruct changes one thing only. Q8 and FP16 would also fit in memory.
+- **Tag lesson:** a tag like `qwen3:4b` can point to a different model later. Record the exact model ID in every run (spec `model` column).
 - **Why 4B first:** Phase 1 builds the measurement loop and runs the dev set many times while the prompt is tuned, and 4B is roughly twice as fast. The small model gives an honest floor; Phase 4 measures what 8B buys instead of assuming it. 8B at 4-bit (about 5 GB) also fits, so this is about speed, not memory.
 - **Why Qwen:** good reputation for following a strict output format at small sizes, which the spec depends on. Reputation, not measurement, so it is a starting choice only.
-- **Thinking:** Qwen3 is a thinking model (it writes reasoning before the answer), like DeepSeek's small models. For field extraction, turn thinking off by default; thinking on vs off is a measured test later, not assumed.
+- **Thinking:** no thinking in Phase 1 (Instruct variant). Thinking vs Instruct on the full dev set is a Phase 4 test, not assumed.
 - **Quantization:** 4-bit fits 16 GB RAM comfortably; full precision 8B (about 16 GB) does not. Q4 vs Q8 accuracy on the golden set is a Phase 4 test, since rounding could hurt exact values.
-- **Phase 4 plan (draft, final list set at the start of Phase 4):** Qwen3 4B vs 8B (what size buys, same family), then other families at about 8B (Llama, Granite), and one hosted free-tier model as planned in the project brief. Side test: Ollama vs MLX speed.
+- **Phase 4 plan (draft, final list set at the start of Phase 4):** Qwen3 4B vs 8B (what size buys, same family), Instruct vs Thinking, Q4 vs Q8, then other families at about 8B (Llama, Granite), and one hosted free-tier model as planned in the project brief. Side test: Ollama vs MLX speed.
 - **Changed:** first written (same day) as 8B for Phase 1; switched to 4B to match the Phase 1 plan in `status.md`.
 
 ## 2026-12-01: Run models with Ollama (not LM Studio or raw MLX)

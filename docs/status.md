@@ -35,5 +35,6 @@
 - Hand-check about 100 products against brand pages before trusting scores
 
 ## Not started
-- Ollama server runs (`ollama serve`, uses the M2 Pro GPU via Metal). `qwen3:4b` download in progress (2026-12-01); first pull attempt was typed into the server tab and never ran.
+- Ollama server runs (`ollama serve`, uses the M2 Pro GPU via Metal). Models downloaded: `qwen3:4b-instruct-2507-q4_K_M` (Phase 1 model) and `qwen3:4b` (Thinking, kept for Phase 4).
+- Toy version done (2026-12-01): 2 dev monitors by hand. Next: VR designs the extraction logic in plain English.
 - No GitHub repo yet. It will be public; personal files are gitignored.
