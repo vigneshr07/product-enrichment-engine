@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 0 (Setup, spec, scope, dataset, golden set)
+**Current phase:** 0 complete (2026-11-28). Next: Phase 1 (v1 extraction with a local Ollama model, baseline score on dev set)
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
@@ -23,10 +23,17 @@
 - [x] Code tests: 22 passing (`uv run python -m unittest discover tests`)
 - [x] Dummy baseline through the scorer: 0% coverage, 0% hallucination, accuracy undefined (dev set)
 
+## Phase 1: next session
+1. VR: watch 3Blue1Brown "LLMs explained briefly" + Transformers chapter, and one recent Ollama beginner video
+2. VR: start Ollama (`ollama serve`), `ollama pull qwen3:4b`, test with `ollama run` (model: Qwen3 4B, so the 8B comparison stays in the same family)
+3. Toy version: run the model by hand on 2 dev monitors, compare with the answer key
+4. VR designs the extraction logic in plain English; Claude builds it
+5. Draft Phase 1 done criteria agreed at the start of the session
+
 ## Phase 0 open items carried into Phase 1
 - Dell S2719DGF refresh rate (Icecat 60 Hz): check Dell's page, add to `data/golden/corrections.csv`
 - Hand-check about 100 products against brand pages before trusting scores
 
 ## Not started
-- Ollama is installed but not running. No models downloaded yet.
+- Ollama server runs (`ollama serve`, uses the M2 Pro GPU via Metal). `qwen3:4b` download in progress (2026-12-01); first pull attempt was typed into the server tab and never ran.
 - No GitHub repo yet. It will be public; personal files are gitignored.
