@@ -7,6 +7,18 @@ Each entry: the decision, the options, what we picked and why.
 - **Picked:** public repo. Code, design decisions and status are public. Personal notes and working instructions are listed in `.gitignore` and stay on the local machine only.
 - **Why:** the build and its decisions are worth sharing. Personal details are not. Git history is permanent, so private files must never be committed, not just deleted later.
 
+## 2026-12-01: Phase 1 model is Qwen (about 8B) via Ollama
+- **Options:** Qwen (Alibaba), Llama (Meta), Granite (IBM), DeepSeek small reasoning models.
+- **Picked:** Qwen for Phase 1, 8B, 4-bit quantized (Ollama's default, about 5 GB). Exact tag checked in Ollama's library when we download.
+- **Quantization:** 4-bit fits 16 GB RAM comfortably; full precision 8B (about 16 GB) does not. Q4 vs Q8 accuracy on the golden set is a Phase 4 test, since rounding could hurt exact values.
+- **Why:** good reputation for following a strict output format at small sizes, which the spec depends on. Reputation, not measurement, so it is a starting choice only. DeepSeek small models ruled out: they "think out loud", slow and wordy for field extraction.
+- **Phase 4 plan:** benchmark Qwen vs Llama vs Granite at about 8B, plus 3B vs 8B in one family. Also a side test: Ollama vs MLX speed.
+
+## 2026-12-01: Run models with Ollama (not LM Studio or raw MLX)
+- **Options:** Ollama (background service with an API), LM Studio (desktop app), MLX directly (Apple's library, from Python).
+- **Picked:** Ollama. It already installed MLX as a dependency.
+- **Why:** the pipeline is code calling models, Ollama is built for that, serves embeddings too (Phase 2), and is practice for model serving (Phase 6). One tool per category. Speed differences don't change accuracy, which is what we measure.
+
 ## 2026-11-27: Dataset is Open Icecat
 - **Options:** Open Icecat (brand-supplied electronics specs, free account, per-product XML) or Open Food Facts (crowd-entered food data, no account, one big download).
 - **Picked:** Open Icecat.
@@ -23,6 +35,11 @@ Each entry: the decision, the options, what we picked and why.
   - Panel type needs a fixed list; brand names like "Rapid IPS" map to IPS.
   - Brand needs normalizing ("DELL" vs "Dell").
 - **Identifier lessons:** a regional model code (Samsung ...XXL, India) was not found. Dell U2520D has no GTIN in Icecat, so GTIN-only matching would miss it. BenQ's part code is 9H.LMALE.EBL, not the model name GW2790Q.
+
+## 2026-11-28: Strict UPC/GTIN match moves from Phase 1 to Phase 2
+- **Options:** keep the UPC match tier in Phase 1 (original plan), or move it to Phase 2.
+- **Picked:** Phase 1 is extraction only (name and description). Phase 2 starts with a strict UPC/GTIN match tier, then adds embedding/RAG matching.
+- **Why:** a UPC match needs a reference catalog to look up. Icecat is the answer key, not a source, so Phase 1 has nothing to match against. In Phase 2, strict vs fuzzy matching becomes a measured comparison (coverage vs accuracy).
 
 ## 2026-11-28: Golden set input is a plain seller-style feed, same for every phase
 - **Options:** (a) short model code only, brand empty; (b) brand-written spec name as the title (rich); (c) rich input in Phase 1, plain input in Phase 2; (d) plain input: brand + series + model name, description, model number, GTIN.
