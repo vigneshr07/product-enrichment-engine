@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-01: GitHub repo starts private
+- **Options:** push to a public repo now (the 2026-11-27 plan), or private for now.
+- **Picked:** private (`github.com/vigneshr07/enrichment-rebuild`). Switch to public later, at the latest for the Phase 7 write-up.
+- **Before the first push:** git history was rewritten to drop two lines that hinted at personal plans and a past project. The checklist's ignore line moved to `.git/info/exclude` (local only, never pushed). History rewrites are only safe before pushing.
+- **Origin:** VR's call.
+
 ## 2026-11-27: Public repo, personal notes stay local
 - **Options:** private repo with everything in it; public repo with everything; public repo with personal files kept out of git.
 - **Picked:** public repo. Code, design decisions and status are public. Personal notes and working instructions are listed in `.gitignore` and stay on the local machine only.

@@ -1,11 +1,11 @@
 # Status
 
-**Current phase:** 0 complete (2026-11-28). Next: Phase 1 (v1 extraction with a local Ollama model, baseline score on dev set)
+**Current phase:** 1 in progress (started 2026-12-01): v1 extraction with a local Ollama model, baseline score on dev set
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
 - git identity set: name VR, GitHub noreply email
-- Repo created locally (not on GitHub yet)
+- Repo on GitHub, private for now: `github.com/vigneshr07/enrichment-rebuild` (2026-12-01)
 - Notes files created: decisions, status (plus local-only personal notes)
 
 ## Phase 0 progress
@@ -23,18 +23,16 @@
 - [x] Code tests: 22 passing (`uv run python -m unittest discover tests`)
 - [x] Dummy baseline through the scorer: 0% coverage, 0% hallucination, accuracy undefined (dev set)
 
-## Phase 1: next session
-1. VR: watch 3Blue1Brown "LLMs explained briefly" + Transformers chapter, and one recent Ollama beginner video
-2. VR: start Ollama (`ollama serve`), `ollama pull qwen3:4b`, test with `ollama run` (model: Qwen3 4B, so the 8B comparison stays in the same family)
-3. Toy version: run the model by hand on 2 dev monitors, compare with the answer key
-4. VR designs the extraction logic in plain English; Claude builds it
-5. Draft Phase 1 done criteria agreed at the start of the session
+## Phase 1 progress
+1. [x] VR: watched 3Blue1Brown LLMs + Transformers (high level) and an Ollama beginner video
+2. [x] VR: Ollama running, models pulled. Phase 1 model: `qwen3:4b-instruct-2507-q4_K_M` (see decisions)
+3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
+4. [ ] VR designs the extraction logic in plain English; Claude builds it. Gaps from the toy: field definitions, fixed output format, what confidence means, no hints in the prompt, model-code decoding (S2719 = 27")
+5. [ ] Agree Phase 1 done criteria
 
 ## Phase 0 open items carried into Phase 1
 - Dell S2719DGF refresh rate (Icecat 60 Hz): check Dell's page, add to `data/golden/corrections.csv`
 - Hand-check about 100 products against brand pages before trusting scores
 
-## Not started
+## Environment notes
 - Ollama server runs (`ollama serve`, uses the M2 Pro GPU via Metal). Models downloaded: `qwen3:4b-instruct-2507-q4_K_M` (Phase 1 model) and `qwen3:4b` (Thinking, kept for Phase 4).
-- Toy version done (2026-12-01): 2 dev monitors by hand. Next: VR designs the extraction logic in plain English.
-- No GitHub repo yet. It will be public; personal files are gitignored.
