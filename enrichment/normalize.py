@@ -71,8 +71,8 @@ def refresh_rate(raw):
 
 RESOLUTION_NAMES = [  # checked in this order; ultrawide before plain WQHD
     (r"\buwqhd\b|ultra\s*-?wide\s*wqhd", "3440x1440"),
-    (r"\b(full\s*hd|fhd|1080p)\b", "1920x1080"),
-    (r"\b(wqhd|qhd|1440p)\b", "2560x1440"),
+    (r"\b(full[\s-]*hd|fhd|1080p)\b", "1920x1080"),
+    (r"\b(wqhd|qhd|quad[\s-]*hd|1440p)\b", "2560x1440"),
     (r"\b(4k|uhd)\b", "3840x2160"),
 ]
 

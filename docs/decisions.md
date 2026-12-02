@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Fixes after the first dev run (dev-p1-a)
+Code bugs found by reading the rejected values, fixed before the next run. No prompt change (still p1).
+- **LED, LCD, Mini-LED as panel type:** were `rejected`; now `not_found`, as spec v2 already said.
+- **"Full-HD" (hyphen) and "Quad HD":** not recognized by the normalizer, so correct values were rejected. Added both. "Quad HD" is a new name in the spec's resolution list (same as QHD).
+- **Port count:** code accepted count 1 when the quote gave no number ("HDMI and DisplayPort connectivity"). That's inferring; now the count must be written in the quote, else the entry is rejected (spec rule 10: type without count is `partial`, and the model should leave count empty).
+- **Raw answer kept:** each output row now stores the model's full answer (`model_answer`), so later check fixes can be re-applied without rerunning the model.
+- **Origin:** Claude's calls while building.
+
 ## 2026-12-02: Evidence check ignores curly vs straight quotes and dash types
 - **Found in the first 3-product run:** the text said `23.8” diagonal` (curly quote), the model quoted `23.8" diagonal` (straight). The quote was rejected as "not in text", though it is.
 - **Picked:** treat typographic look-alikes as equal (” “ ″ as ", ’ ‘ as ', long dashes as -, non-breaking space as space). Words and numbers must still match exactly. Changes spec v2's evidence rule, which allowed only spaces and case.

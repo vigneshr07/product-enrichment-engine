@@ -7,16 +7,20 @@ that returns a canned answer, so this logic can be tested in seconds
 without Ollama.
 """
 
+import json
+import re
 from datetime import datetime, timezone
 
 from enrichment.checks import find_source, port_from_quote, value_from_quote
 from enrichment.decode import decode_screen_size
 from enrichment.llm import LLMError
-from enrichment.normalize import FIELDS, brand, brand_is_known, ports_to_text
+from enrichment.normalize import FIELDS, NOT_A_PANEL, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
 
 FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "model_confidence"]
-EXTRA_COLUMNS = ["review_reason", "seconds", "prompt_tokens", "answer_tokens"]
+# model_answer keeps the model's full raw answer, so checks can be fixed and
+# re-applied later without asking the model again.
+EXTRA_COLUMNS = ["review_reason", "seconds", "prompt_tokens", "answer_tokens", "model_answer"]
 
 
 def output_columns():
@@ -67,6 +71,9 @@ def _text_field(out, row, field, item):
         _set(out, field, status="not_found")
         return []
     _set(out, field, raw=value, evidence=quote)
+    if field == "panel_type" and re.match(NOT_A_PANEL, value.strip(), re.I):
+        _set(out, field, status="not_found")   # LED/LCD are not panel types (spec v2)
+        return []
     source = find_source(quote, row)
     if not quote.strip() or source is None:
         _set(out, field, status="rejected")
@@ -144,7 +151,8 @@ def process_row(row, ask, run_info):
     answer = result["answer"]
     out.update({"seconds": result.get("seconds", ""),
                 "prompt_tokens": result.get("prompt_tokens") or "",
-                "answer_tokens": result.get("answer_tokens") or ""})
+                "answer_tokens": result.get("answer_tokens") or "",
+                "model_answer": json.dumps(answer, ensure_ascii=False)})
     if not isinstance(answer, dict) or any(f not in answer for f in TEXT_FIELDS + ["ports"]):
         out.update({"overall_status": "error", "error": "answer not in the expected shape",
                     "needs_review": "true", "review_reason": "error"})

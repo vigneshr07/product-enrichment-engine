@@ -15,7 +15,7 @@ from enrichment.prompt import TEXT_FIELDS
 IIYAMA = {"product_id": "p1", "name": "iiyama G-MASTER G2445HSU-B2", "brand": "iiyama",
           "model_number": "G2445HSU-B2",
           "description": 'The 24" G2445HSU monitor has an IPS panel, a 100Hz refresh rate '
-                         "and 2x HDMI plus a DisplayPort input."}
+                         "and 2x HDMI plus one DisplayPort input."}
 DELL = {"product_id": "p2", "name": "DELL S2719DGF", "brand": "DELL",
         "model_number": "RY3VY", "description": ""}
 RUN_INFO = {"run_id": "t", "model": "fake", "prompt_version": "p1"}
@@ -47,7 +47,8 @@ class TestChecks(unittest.TestCase):
 
     def test_port_counts(self):
         self.assertTrue(port_from_quote("HDMI", 2, "2x HDMI"))
-        self.assertTrue(port_from_quote("DP", 1, "a DisplayPort input"))
+        self.assertTrue(port_from_quote("DP", 1, "one DisplayPort input"))
+        self.assertFalse(port_from_quote("DP", 1, "DisplayPort input"))   # no count stated
         self.assertFalse(port_from_quote("HDMI", 2, "HDMI 2.0 input"))   # version, not a count
         self.assertFalse(port_from_quote("VGA", 1, "2x HDMI"))           # wrong type
 
@@ -63,7 +64,7 @@ class TestProcessRow(unittest.TestCase):
             refresh_rate=("a 100Hz refresh rate", "100Hz"),
             panel_type=("an IPS panel", "IPS"),
             ports=[{"quote": "2x HDMI", "type": "HDMI", "count": 2},
-                   {"quote": "a DisplayPort input", "type": "DP", "count": 1},
+                   {"quote": "one DisplayPort input", "type": "DP", "count": 1},
                    {"quote": "", "type": "VGA", "count": None}])), RUN_INFO)
         self.assertEqual(out["overall_status"], "done")
         self.assertEqual(out["screen_size_value"], "24.0")
@@ -80,6 +81,11 @@ class TestProcessRow(unittest.TestCase):
         self.assertEqual(out["refresh_rate_value"], "")
         self.assertEqual(out["needs_review"], "true")
 
+    def test_led_is_not_a_panel_type(self):
+        row = dict(IIYAMA, description="A bright LED screen.")
+        out = process_row(row, fake(answer(panel_type=("LED screen", "LED"))), RUN_INFO)
+        self.assertEqual(out["panel_type_status"], "not_found")
+
     def test_zero_count_with_no_quote_is_rejected(self):
         out = process_row(IIYAMA, fake(answer(
             ports=[{"quote": "", "type": "DVI", "count": 0}])), RUN_INFO)
@@ -87,7 +93,7 @@ class TestProcessRow(unittest.TestCase):
 
     def test_type_without_count_is_partial(self):
         out = process_row(IIYAMA, fake(answer(
-            ports=[{"quote": "a DisplayPort input", "type": "DP", "count": None}])), RUN_INFO)
+            ports=[{"quote": "one DisplayPort input", "type": "DP", "count": None}])), RUN_INFO)
         self.assertEqual(out["ports_status"], "partial")
         self.assertEqual(out["needs_review"], "true")
 

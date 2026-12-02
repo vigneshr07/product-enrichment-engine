@@ -66,6 +66,4 @@ def port_from_quote(port_type, count, quote):
     # whole numbers only: skips version numbers like "HDMI 2.0"
     numbers = {int(n) for n in re.findall(r"(?<![\d.])(\d+)(?![\d.])", text)}
     numbers |= {n for word, n in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", text)}
-    if count == 1 and not numbers:
-        return True   # "an HDMI port" or "HDMI input" states one
-    return count in numbers
+    return count in numbers   # "HDMI and DP inputs" states no count: the model should say none

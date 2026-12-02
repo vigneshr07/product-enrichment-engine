@@ -81,6 +81,8 @@ class OtherFields(unittest.TestCase):
         self.assertEqual(n.dimensions("540 mm x 323 mm x 65 mm"), (54.0, 32.3, 6.5))
         self.assertEqual(n.dimensions("61.1 x 36.6 x 5.3"), (61.1, 36.6, 5.3))
         self.assertIsNone(n.dimensions("540 mm x 323 mm"))  # needs all three
+        self.assertEqual(n.resolution("Full-HD resolution"), "1920x1080")
+        self.assertEqual(n.resolution("Quad HD"), "2560x1440")
         self.assertEqual(n.dimensions("540 x 323 x 65 mm"), (54.0, 32.3, 6.5))  # unit once at the end
 
 
