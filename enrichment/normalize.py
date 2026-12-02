@@ -167,6 +167,10 @@ def dimensions(raw):
     parts = re.findall(r"(\d+(?:\.\d+)?)\s*(mm|cm|\"|inches|inch|in)?", text, re.I)
     if len(parts) != 3:
         return None
+    # "540 x 320 x 40 mm": a unit written only once at the end applies to all three
+    last_unit = parts[2][1]
+    if last_unit and not parts[0][1] and not parts[1][1]:
+        parts = [(n, last_unit) for n, _ in parts]
     return tuple(round(_length_cm(float(n), u), 1) for n, u in parts)
 
 
