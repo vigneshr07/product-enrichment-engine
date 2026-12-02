@@ -34,11 +34,11 @@ The model returns the value as written in the text. Code turns it into the forma
 |---|---|---|
 | Brand | Copied by code from the brand column, then normalized (DELL becomes Dell). Not extracted by the model. | Name from brand list |
 | Screen size | Actual diagonal screen size, not the marketed one | Inches, 1 decimal (cm converted) |
-| Refresh rate | Maximum refresh rate (not the "native" 60 Hz) | Hz, whole number |
+| Refresh rate | Highest refresh rate at the native resolution, without overclock (one number) | Hz, whole number |
 | Resolution | Native resolution | `WIDTHxHEIGHT`, e.g. `2560x1440` |
 | Color | Physical color of the frame and body, not display color technology | black, white, silver, grey or other |
 | Panel type | Display panel technology | IPS, VA, TN, OLED or other |
-| Ports | Count per port type: HDMI, DP, USB-C, USB-A, VGA, DVI, Audio | `HDMI:2; DP:1` |
+| Ports | Count per port type: HDMI, DP, USB-C, USB-A, VGA, DVI, Audio. Inputs and outputs both count. | `HDMI:2; DP:1` |
 | Dimensions | Physical size **without stand** | `W x H x D` in cm, 1 decimal |
 
 ## 5. What the model returns per field

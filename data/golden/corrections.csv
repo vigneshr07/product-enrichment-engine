@@ -1,1 +1,2 @@
 product_id,field,icecat_value,correct_value,source_checked
+ic-76514738,refresh_rate,60 Hz,144 Hz,"Dell spec page, checked by VR 2026-12-02: 144Hz on HDMI 2 and DP at 2560x1440; 155Hz is overclock (DP only); 60Hz on HDMI 1. Rule: highest at native resolution, no overclock"

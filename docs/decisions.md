@@ -2,6 +2,13 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Refresh rate definition, Dell correction, DP Out
+- **Refresh rate (VR):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors give the native-resolution value (AOC U32G4: 160, not 320 at Full HD). Other modes and overclock values stay in the raw text and evidence. Options considered: store both values in the field (not scorable, breaks the one-number format and filters); count overclock (Dell would be 155); a separate "other modes" field (parked, new schema).
+- **Dell S2719DGF correction (VR checked Dell's spec page):** Icecat says 60 Hz; correct is 144 Hz (HDMI 2 and DP at 2560x1440; 155 Hz is overclock on DP only; 60 Hz is HDMI 1). Added to `corrections.csv`.
+- **Ports (VR):** inputs and outputs both count ("1 x DP 1.4, DP Out" = DP: 2), matching Icecat.
+- **Prompt p3:** refresh rate and ports lines reworded to match. Needs a real dev run.
+- **Not changed: the strict port count rule.** Tested by replaying the p2 answers with a looser rule (a named port with no number counts as 1, repeated types added up): ports coverage 3.7% to 10.7%, but ports hallucination 0.7% to 2.6% and accuracy 80% to 76%. A plain "HDMI" mention is often 2 ports, not 1 (5 of the 7 new wrong values). So "DP Out" stays a known miss rather than loosening the rule for all ports.
+
 ## 2026-12-02: One-call vs seven-call experiment moves to Phase 4
 - **Options:** (a) move to Phase 4; (b) split only ports now, full test in Phase 4; (c) run the full seven-call test now. (Seven, not eight: brand is copied by code.)
 - **Picked:** (a). Phase 1 uses one call per product. Done criterion 4 is dropped from Phase 1.

@@ -115,7 +115,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 |---|---|---|---|
 | 1 | brand | Name from a fixed brand list | "DELL", "Dell Inc." -> `Dell`; "LG Electronics" -> `LG` |
 | 2 | screen_size | Number in inches, 1 decimal. Convert cm. The actual size, not the marketed one. | "27-inch" -> `27.0`; "68.6 cm" -> `27.0`; "23.8 inch" -> `23.8` |
-| 3 | refresh_rate | **Maximum** refresh rate, whole number in Hz (not the "native" 60 Hz) | "144Hz" -> `144` |
+| 3 | refresh_rate | Highest refresh rate **at native resolution, without overclock**, whole number in Hz | "144Hz, 155Hz OC" -> `144` |
 | 4 | resolution | Native resolution as `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
 | 5 | color | One of: black, white, silver, grey, other | "Midnight Black" -> `black` |
 | 6 | panel_type | One of: IPS, VA, TN, OLED, other | "In-Plane Switching", "Rapid IPS" -> `IPS` |
@@ -126,7 +126,9 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 
 **Brand:** sub-brands are kept as their own brand (Alienware stays Alienware). The brand list is a small file in the repo; a name not on the list is kept as written and flagged.
 
-**Refresh rate:** overclock values (e.g. "144 Hz, 165 Hz OC") follow the answer key's definition of maximum. To check on an overclockable monitor in Icecat before Phase 1.
+**Refresh rate (decided 2026-12-02):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors (e.g. 160Hz at 4K, 320Hz at Full HD) give the native-resolution value (160). Overclock values (e.g. 155Hz OC) are not used. Other modes and overclock values stay in the raw text and evidence, not in the value.
+
+**Ports (decided 2026-12-02):** inputs and outputs both count. "1 x DP 1.4, DP Out" is DP: 2, as Icecat counts it.
 
 **Resolution:**
 - Explicit pixel numbers always beat names. "Ultrawide WQHD 3440 x 1440" -> `3440x1440`.
@@ -226,7 +228,7 @@ Reported per field and overall.
 | Field | Match rule |
 |---|---|
 | brand, color, panel_type, resolution | Exact, after normalization |
-| refresh_rate | Exact (maximum refresh rate) |
+| refresh_rate | Exact (highest at native resolution, no overclock) |
 | screen_size | Exact to the answer key. Marketing rounding (24 for 23.8) is wrong. |
 | dimensions | Each of W, H, D within 1 cm |
 | ports | Scored per port type (each type's count right or wrong). An answer key "No" counts as 0. |
