@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Final Phase 1 prompt is p3
+- **Measured on dev (with hand-check corrections applied to the key):** p2 vs p3: hallucination 0.9% vs 0.9%, accuracy 95.8% vs 96.0%, coverage 31.1% vs 31.2%, flagged 47 vs 46. The same 7 wrong values in both.
+- **Picked:** p3, because its wording matches the agreed definitions (refresh rate at native resolution, ports in and out) at equal scores.
+- **Seen:** the new refresh-rate wording did not change the AOC U32G4 answer (still 320 Hz, Full HD). Ports rejections went up (29 to 39 products): with "inputs and outputs count", the model lists more ports but still without written counts. Both are prompt limits of the 4B model, noted for Phase 4.
+- **Then:** the test set was run once with p3 (test-p3-a). No further tuning after that.
+
 ## 2026-12-02: An Ollama outage stops the run instead of failing every product
 - **Found by VR's break-it test:** Ollama stopped (Ctrl+C) during the p3 dev run. The runner marked the remaining 76 products `error` in about 8 seconds, and resume skips error rows, so they could not be recovered.
 - **Picked:** "Ollama not reachable" now stops the whole run with a clear message and writes no error rows. Rerunning the same command resumes. Old outage error rows are redone on resume. Product-level failures (bad answer, context too small, timeout) are still `error` rows and the run continues.

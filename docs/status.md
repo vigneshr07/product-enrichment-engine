@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 1 in progress (started 2026-12-01): v1 extraction with a local Ollama model, baseline score on dev set
+**Current phase:** 1 complete pending VR's review (2026-12-02). Baseline report: `docs/phase1-baseline.md`. Test set: hallucination 1.2%, accuracy 90.4%, coverage 30.5%.
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
@@ -29,12 +29,13 @@
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
 4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
 5. [x] Agree Phase 1 done criteria (2026-12-02, see below)
-6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `decode.py`, `extract.py`, `run.py`. 46 tests passing. VR asked to finish the build first and do the explain-back for all files afterwards.
+6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `extract.py`, `run.py` (`decode.py` later dropped). 51 tests passing. VR asked to finish the build first and do the explain-back for all files afterwards.
 7. [x] First full dev runs: dev-p1-a (found check bugs), dev-p1-b (clean run, 13 min, about 8 s per product), dev-p1-c (dev-p1-b's answers replayed with the panel fixes). Outputs in `data/runs/` (local only).
-8. [ ] VR: predict the dev scores (done), explain-back on the files (prompt, llm, checks, decode done; extract, run left). Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
+8. [x] VR: predicted the dev scores, explain-back on all files. Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
 9. [x] Error analysis (12 wrong values sorted into model / text / definition) and prompt p2, with a color-word check. Current dev baseline: **dev-p2-a** (prompt p2): hallucination 1.1%, accuracy 93.8%, coverage 31.1%, flagged 47 of 100.
 9b. [-] One-call vs seven-call experiment: moved to Phase 4.
-10. [ ] Remaining done criteria: Dell answer-key fix, hand-check 30, test set once, write-up.
+10. [x] Dell answer-key fix (VR), hand-check of 30 dev products (`docs/hand-check.md`, 6 corrections), final prompt p3, test set scored once (`test-p3-a`), baseline write-up (`docs/phase1-baseline.md`).
+11. [ ] VR reviews the baseline report and signs off Phase 1; then Phase 2 fundamentals.
 
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
