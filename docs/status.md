@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 1 complete pending VR's review (2026-12-02). Baseline report: `docs/phase1-baseline.md`. Test set: hallucination 1.2%, accuracy 90.4%, coverage 30.5%.
+**Current phase:** 1 complete, signed off by VR (2026-12-02). Next: Phase 2 (outside sources: strict GTIN match, then embeddings and RAG), starting with the fundamentals block. Baseline report: `docs/phase1-baseline.md`. Test set: hallucination 1.2%, accuracy 90.4%, coverage 30.5%.
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
@@ -35,7 +35,12 @@
 9. [x] Error analysis (12 wrong values sorted into model / text / definition) and prompt p2, with a color-word check. Current dev baseline: **dev-p2-a** (prompt p2): hallucination 1.1%, accuracy 93.8%, coverage 31.1%, flagged 47 of 100.
 9b. [-] One-call vs seven-call experiment: moved to Phase 4.
 10. [x] Dell answer-key fix (VR), hand-check of 30 dev products (`docs/hand-check.md`, 6 corrections), final prompt p3, test set scored once (`test-p3-a`), baseline write-up (`docs/phase1-baseline.md`).
-11. [ ] VR reviews the baseline report and signs off Phase 1; then Phase 2 fundamentals.
+11. [x] VR reviewed the baseline report and signed off Phase 1 (2026-12-02).
+
+## Start of Phase 2 (to do)
+- Fundamentals block, then agree Phase 2 done criteria.
+- First: normalizer fix for "In-Plane-Switching" (found on test), re-scored by replay.
+- Parked definition questions for VR: multi-color products (first color vs main color); "Ultrawide 4K" mapping.
 
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
