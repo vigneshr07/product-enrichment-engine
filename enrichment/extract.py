@@ -12,7 +12,6 @@ import re
 from datetime import datetime, timezone
 
 from enrichment.checks import find_source, port_from_quote, value_from_quote
-from enrichment.decode import decode_screen_size
 from enrichment.llm import LLMError
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
@@ -120,24 +119,6 @@ def _ports(out, row, items):
     return reasons
 
 
-def _decode(out, row):
-    """Dell screen size from the model code. Text wins if both exist."""
-    decoded, code = decode_screen_size(row)
-    if decoded is None:
-        return []
-    if out["screen_size_status"] == "found":
-        if float(out["screen_size_value"]) != decoded:
-            _set(out, "screen_size", status="conflict",
-                 conflict=f"{decoded} (decoded from {code})")
-            return [f"screen_size: text vs decoded {code}"]
-        return []
-    if out["screen_size_status"] == "not_found":
-        _set(out, "screen_size", value=str(decoded), raw=code, status="found",
-             evidence=code, source="decoded")
-        return ["screen_size decoded"]
-    return []
-
-
 # ---------- one product ----------
 
 def process_row(row, ask, run_info):
@@ -163,7 +144,6 @@ def process_row(row, ask, run_info):
     for field in TEXT_FIELDS:
         reasons += _text_field(out, row, field, answer.get(field))
     reasons += _ports(out, row, answer.get("ports"))
-    reasons += _decode(out, row)
 
     out["overall_status"] = "done"
     flagging = [r for r in reasons if "brand not on list" not in r]

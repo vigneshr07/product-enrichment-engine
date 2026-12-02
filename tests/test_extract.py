@@ -7,7 +7,6 @@ from pathlib import Path
 
 from enrichment import run as runner
 from enrichment.checks import find_source, port_from_quote, value_from_quote
-from enrichment.decode import decode_screen_size
 from enrichment.extract import process_row
 from enrichment.llm import LLMError
 from enrichment.prompt import TEXT_FIELDS
@@ -52,10 +51,6 @@ class TestChecks(unittest.TestCase):
         self.assertFalse(port_from_quote("HDMI", 2, "HDMI 2.0 input"))   # version, not a count
         self.assertFalse(port_from_quote("VGA", 1, "2x HDMI"))           # wrong type
 
-    def test_dell_decoding(self):
-        self.assertEqual(decode_screen_size(DELL), (27.0, "S2719DGF"))
-        self.assertEqual(decode_screen_size(IIYAMA), (None, None))      # Dell only
-
 
 class TestProcessRow(unittest.TestCase):
     def test_good_answer(self):
@@ -97,19 +92,11 @@ class TestProcessRow(unittest.TestCase):
         self.assertEqual(out["ports_status"], "partial")
         self.assertEqual(out["needs_review"], "true")
 
-    def test_decoded_when_text_is_silent(self):
+    def test_dell_code_is_not_decoded(self):
+        # Decoding was dropped (decisions 2026-12-02): silent text stays not_found
         out = process_row(DELL, fake(answer()), RUN_INFO)
-        self.assertEqual(out["screen_size_value"], "27.0")
-        self.assertEqual(out["screen_size_source"], "decoded")
+        self.assertEqual(out["screen_size_status"], "not_found")
         self.assertEqual(out["brand_value"], "Dell")
-        self.assertEqual(out["needs_review"], "true")
-
-    def test_text_beats_decoded_and_logs_conflict(self):
-        row = dict(DELL, description="A 25 inch screen.")
-        out = process_row(row, fake(answer(screen_size=("A 25 inch screen", "25 inch"))), RUN_INFO)
-        self.assertEqual(out["screen_size_value"], "25.0")
-        self.assertEqual(out["screen_size_status"], "conflict")
-        self.assertIn("27.0", out["screen_size_conflict"])
 
     def test_model_failure_is_an_error_row(self):
         def broken(prompt):

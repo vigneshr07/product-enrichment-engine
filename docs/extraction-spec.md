@@ -57,18 +57,14 @@ The model returns the value as written in the text. Code turns it into the forma
 6. Evidence check: the quote exists in the input text, and code records which column it came from (code).
 7. Value check: the value can be read from the quote. Code normalizes the quote and the value, and they must match (code).
 8. Normalize values (code).
-9. Model-code decoding, if a rule applies (code, section 8).
-10. Assign status and review flag (code).
-11. Write the output row with run ID, exact model ID and prompt version (code).
+9. Assign status and review flag (code).
+10. Write the output row with run ID, exact model ID and prompt version (code).
 
 ## 7. Confidence
 Not computed in Phase 1. Every value that survives steps 6 and 7 has the same checkable facts, so a score would barely vary. Phase 3 designs confidence using measured right and wrong answers from Phase 1. The `model_confidence` column from `spec.md` is left empty.
 
-## 8. Model-code decoding
-- Allowed in Phase 1 as a test. A deliberate exception to "no inferring" (spec rule 5).
-- Done by code using a rule table, not by the model. Starts with Dell only (e.g. S2719 means 27").
-- A decoded value has status `found` and source `decoded`, so it can be scored separately.
-- If the text also gives a value for that field, the text wins (higher trust). If they disagree, status is `conflict` and the decoded value is stored as the losing value.
+## 8. Model-code decoding: dropped (2026-12-02)
+Tried as a test (Dell only, screen size from codes like S2719DGF = 27") and removed. It gives the marketed size class, not the actual size (24 vs 23.8), so it turns honest gaps into wrong values; it is inferring (spec rule 5); and rule tables per brand and category don't scale. Phase 2's outside sources solve missing sizes for every brand at once. See decisions.
 
 ## 9. Failure handling
 
@@ -85,13 +81,12 @@ Not computed in Phase 1. Every value that survives steps 6 and 7 has the same ch
 One failed product never stops the run.
 
 ## 10. Field statuses
-`found`, `not_found`, `rejected`, `conflict`, `partial`, `not_applicable` (as in `spec.md`). Decoded is a source, not a status.
+`found`, `not_found`, `rejected`, `conflict`, `partial`, `not_applicable` (as in `spec.md`). In Phase 1 nothing produces `conflict` (it needs two sources; returns in Phase 2).
 
 ## 11. Human review
 Flag a product when any of these apply:
 - Product error.
 - Any `rejected`, `conflict` or `partial` field.
-- Any decoded value (Phase 1 only, while decoding is being tested).
 - Plus a random 10% of the unflagged products, to catch confident mistakes.
 
 `not_found` alone never flags: the reviewer would see the same text and couldn't fill it either. During Phase 1 learning, all output may be reviewed anyway.

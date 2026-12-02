@@ -2,6 +2,18 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Model-code decoding dropped
+- **Options:** (a) keep as a test, judge at end of Phase 1; (b) drop; (c) only sizes where Dell's class equals the actual size (27, 25); (d) record the decoded value as a reviewer hint only.
+- **Picked:** (b), drop. `decode.py` removed (recoverable from git history).
+- **Why:**
+  - It gives the marketed size class, not the actual size (24 for 23.8). Under strict scoring that turns an honest `not_found` into a wrong value, against "a wrong value is worse than a missing one".
+  - It is inferring from a model-family pattern (spec rule 5).
+  - VR's point: custom rule tables per brand and category don't scale to a large catalog, and they break silently (S2240T already broke the Dell rule). Phase 2's outside sources fix missing sizes for every brand at once.
+  - (c) would be tuning to the 4 dev Dells. (d) still needs the rule tables, and only helps if reviewers read the hint.
+- **Measured before dropping:** 4 Dells in dev. 3 decoded values were used (text silent), all right (27"). For S2240T the text gave the size, so text won and the decoded 22 was only logged as a conflict; on its own it would have been wrong (Icecat 21.5). Replay without decoding (dev-p1-d): screen size coverage 32.3% to 29.3%, hallucination unchanged at 2.0%; overall coverage 32.4% to 32.0%.
+- **Side effect:** nothing produces `conflict` in Phase 1 now. Conflicts return in Phase 2 with two real sources.
+- **Origin:** VR's call, after weighing the options.
+
 ## 2026-12-02: VR approved the build-time calls
 - VR reviewed and approved all five calls Claude made alone during the build: typographic look-alikes in the evidence check, "Quad HD" as a resolution name, port counts must be written in the quote, LED/LCD give `not_found`, and the brand-list rule below.
 - **Brand not on the brand list:** noted in `review_reason` but not flagged for review. Changes spec v2 ("kept as written and flagged"). **Why:** brand is copied from the seller column, so a reviewer has nothing to check it against in Phase 1. Revisit in Phase 2, when brand is verified from outside sources.
