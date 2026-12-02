@@ -8,7 +8,7 @@ from pathlib import Path
 from enrichment import run as runner
 from enrichment.checks import find_source, port_from_quote, value_from_quote
 from enrichment.extract import process_row
-from enrichment.llm import LLMError
+from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.prompt import TEXT_FIELDS
 
 IIYAMA = {"product_id": "p1", "name": "iiyama G-MASTER G2445HSU-B2", "brand": "iiyama",
@@ -187,6 +187,30 @@ class TestRun(unittest.TestCase):
                                    out_dir=self.dir, quiet=True))
         self.assertEqual(self.calls, 0)                   # model never asked
         self.assertEqual(len(out), 6)
+
+    def test_ollama_outage_stops_the_run_and_resume_finishes_it(self):
+        # VR's break-it: Ollama stopped (Ctrl+C) in the middle of a run
+        def down_after_two(prompt):
+            self.calls += 1
+            if self.calls > 2:
+                raise LLMUnavailable("Ollama not reachable: connection refused")
+            return {"answer": answer(), "seconds": 0.1}
+        with self.assertRaises(LLMUnavailable):
+            runner.run(self.input, "r", down_after_two, "fake", out_dir=self.dir, quiet=True)
+        self.assertEqual(len(self.rows(self.dir / "r.csv")), 2)   # no error rows written
+        self.calls = 0
+        out = self.rows(self.go())                                 # Ollama back: resume
+        self.assertEqual(self.calls, 3)
+        self.assertEqual(sum(r["overall_status"] == "error" for r in out), 0)
+
+    def test_old_outage_error_rows_are_retried_on_resume(self):
+        def outage(prompt):
+            raise LLMError("Ollama not reachable: connection refused")   # old behaviour
+        runner.run(self.input, "r", outage, "fake", out_dir=self.dir, quiet=True)
+        self.calls = 0
+        out = self.rows(self.go())
+        self.assertEqual(self.calls, 5)
+        self.assertEqual(sum(r["overall_status"] == "error" for r in out), 0)
 
     def test_random_review_is_repeatable(self):
         picks = [runner.random_review(f"ic-{i}") for i in range(1000)]

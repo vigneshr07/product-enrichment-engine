@@ -49,13 +49,16 @@ def read_done(out_path, run_info):
     with open(out_path, newline="") as f:
         rows = list(csv.DictReader(f))
     complete = [r for r in rows if r.get("timestamp")]   # last column filled = row complete
+    # Rows that failed only because Ollama was down are redone, not kept as errors.
+    complete = [r for r in complete if not (r["overall_status"] == "error"
+                and r["error"].startswith(llm.UNAVAILABLE_PREFIX))]
     for r in complete:
         for key in ("model", "prompt_version"):
             if r[key] != run_info[key]:
                 raise ResumeError(
                     f"{out_path.name} was made with {key} {r[key]!r}, now {run_info[key]!r}. "
                     f"Use a new --run-id instead of mixing two setups in one file.")
-    if len(complete) != len(rows):   # rewrite without the broken line
+    if len(complete) != len(rows):   # rewrite without broken or outage rows
         write_rows(out_path, complete, mode="w")
     return complete
 
@@ -110,7 +113,13 @@ def run(input_path, run_id, ask, model_id, limit=None, out_dir=RUNS_DIR, quiet=F
         else:
             t = time.monotonic()
             row_ask = ask.for_row(row) if hasattr(ask, "for_row") else ask
-            out = process_row(row, row_ask, run_info)
+            try:
+                out = process_row(row, row_ask, run_info)
+            except llm.LLMUnavailable as error:
+                say(f"\nSTOPPED at {len(done_ids) + i - 1} of {len(inputs)}: {error}\n"
+                    f"Nothing is lost. Start Ollama (`ollama serve`) and run the same "
+                    f"command again to resume.")
+                raise
             if out["overall_status"] == "done" and out["needs_review"] == "false" \
                     and random_review(row["product_id"]):
                 out["needs_review"] = "true"

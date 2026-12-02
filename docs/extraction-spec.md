@@ -76,7 +76,8 @@ Tried as a test (Dell only, screen size from codes like S2719DGF = 27") and remo
 | Value with no quote | Status `rejected`, value removed, flag for review |
 | Text doesn't state the field | Status `not_found`. **Not** flagged. |
 | Port type named, count not given | Status `partial`, flag for review |
-| Model slow (past timeout) or crashes | Log it, mark the product `error`, continue |
+| Model slow (past timeout) | Log it, mark the product `error`, continue |
+| Ollama down or unreachable | **Stop the whole run** with a message; no error rows. Start Ollama and rerun the same command to resume. Old "not reachable" error rows are redone on resume. |
 
 One failed product never stops the run.
 

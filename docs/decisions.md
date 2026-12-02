@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: An Ollama outage stops the run instead of failing every product
+- **Found by VR's break-it test:** Ollama stopped (Ctrl+C) during the p3 dev run. The runner marked the remaining 76 products `error` in about 8 seconds, and resume skips error rows, so they could not be recovered.
+- **Picked:** "Ollama not reachable" now stops the whole run with a clear message and writes no error rows. Rerunning the same command resumes. Old outage error rows are redone on resume. Product-level failures (bad answer, context too small, timeout) are still `error` rows and the run continues.
+- **Why:** an outage is a problem with the world, not with a product (same rule as retries). One outage must not look like 76 bad products.
+- **Tests:** two automated tests replay the break (outage mid-run, then resume; old outage rows retried).
+
 ## 2026-12-02: Refresh rate definition, Dell correction, DP Out
 - **Refresh rate (VR):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors give the native-resolution value (AOC U32G4: 160, not 320 at Full HD). Other modes and overclock values stay in the raw text and evidence. Options considered: store both values in the field (not scorable, breaks the one-number format and filters); count overclock (Dell would be 155); a separate "other modes" field (parked, new schema).
 - **Dell S2719DGF correction (VR checked Dell's spec page):** Icecat says 60 Hz; correct is 144 Hz (HDMI 2 and DP at 2560x1440; 155 Hz is overclock on DP only; 60 Hz is HDMI 1). Added to `corrections.csv`.

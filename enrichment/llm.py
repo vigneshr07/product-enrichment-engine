@@ -23,7 +23,18 @@ CONTEXT_TOKENS = 8192   # longest dev prompt is about 1,900 tokens; Ollama's def
 
 
 class LLMError(Exception):
-    """The model call failed. The message says why, in plain words."""
+    """The model call failed for THIS product. The message says why, in plain words."""
+
+
+class LLMUnavailable(LLMError):
+    """Ollama itself is down or unreachable: a problem with the world, not the product.
+
+    The runner stops the whole run on this instead of marking every remaining
+    product as failed (found by VR stopping Ollama mid-run, 2026-12-02).
+    """
+
+
+UNAVAILABLE_PREFIX = "Ollama not reachable"
 
 
 def _post(path, payload, timeout):
@@ -39,7 +50,7 @@ def model_id(model=MODEL):
     try:
         tags = _post_get("/api/tags")
     except OSError as error:
-        raise LLMError(f"Ollama not reachable: {error}") from error
+        raise LLMUnavailable(f"{UNAVAILABLE_PREFIX}: {error}") from error
     for entry in tags.get("models", []):
         if entry["name"] == model:
             return entry["digest"][:12]
@@ -67,7 +78,7 @@ def ask(prompt, model=MODEL, timeout=TIMEOUT_SECONDS):
     except urllib.error.HTTPError as error:
         raise LLMError(f"Ollama error {error.code}: {error.read()[:200]!r}") from error
     except (urllib.error.URLError, OSError) as error:
-        raise LLMError(f"Ollama not reachable: {error}") from error
+        raise LLMUnavailable(f"{UNAVAILABLE_PREFIX}: {error}") from error
 
     # Guard: Ollama silently drops text when prompt + answer outgrow the context
     # window (no error; only its server log says "truncated"). Make it loud.

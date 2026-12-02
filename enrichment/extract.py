@@ -12,7 +12,7 @@ import re
 from datetime import datetime, timezone
 
 from enrichment.checks import find_source, names_a_color, port_from_quote, value_from_quote
-from enrichment.llm import LLMError
+from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
 
@@ -128,6 +128,8 @@ def process_row(row, ask, run_info):
     out = empty_row(row, run_info)
     try:
         result = ask(build_prompt(row))
+    except LLMUnavailable:
+        raise   # Ollama is down: the runner stops the run, no error row
     except LLMError as error:
         out.update({"overall_status": "error", "error": str(error),
                     "needs_review": "true", "review_reason": "error"})
