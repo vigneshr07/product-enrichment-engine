@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: One-call vs seven-call experiment moves to Phase 4
+- **Options:** (a) move to Phase 4; (b) split only ports now, full test in Phase 4; (c) run the full seven-call test now. (Seven, not eight: brand is copied by code.)
+- **Picked:** (a). Phase 1 uses one call per product. Done criterion 4 is dropped from Phase 1.
+- **Why:** most remaining wrong values are the text's fault or our definitions, which splitting can't fix (p2 fixed none of them). With 9 wrong values out of 884, a gain of 2 or 3 on 100 products would be within noise. It costs about 7 times the model time. In Phase 4 it sits with the other model comparisons, possibly on a larger golden set where a difference can mean something.
+- **Origin:** VR's call.
+
 ## 2026-12-02: Color-word check and prompt p2 (measured separately)
 - **From the error analysis of 12 wrong dev values:** about 4 were the model's fault (3 invented colors, 1 dual-mode resolution), about 5 the text's (marketing rounding, text written for another variant, text vs Icecat disagreement), about 3 our definitions (DP Out, WVA, dual-mode refresh rate). Only the model's share can be fixed by a prompt.
 - **Step 1, code only (replay of p1 answers, dev-p1-e):** a color value must name a color, else `rejected`. Color hallucination 3.1% to 0%, overall 1.5% to 1.1%.

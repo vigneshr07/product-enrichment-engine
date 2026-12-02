@@ -33,14 +33,14 @@
 7. [x] First full dev runs: dev-p1-a (found check bugs), dev-p1-b (clean run, 13 min, about 8 s per product), dev-p1-c (dev-p1-b's answers replayed with the panel fixes). Outputs in `data/runs/` (local only).
 8. [ ] VR: predict the dev scores (done), explain-back on the files (prompt, llm, checks, decode done; extract, run left). Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
 9. [x] Error analysis (12 wrong values sorted into model / text / definition) and prompt p2, with a color-word check. Current dev baseline: **dev-p2-a** (prompt p2): hallucination 1.1%, accuracy 93.8%, coverage 31.1%, flagged 47 of 100.
-9b. [ ] One-call vs eight-call experiment (done criterion 4).
+9b. [-] One-call vs seven-call experiment: moved to Phase 4.
 10. [ ] Remaining done criteria: Dell answer-key fix, hand-check 30, test set once, write-up.
 
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
 2. Follows `docs/extraction-spec.md`, with code tests for the new parts (value-vs-quote check, decoding, review flags).
 3. Dev run scored: hallucination rate, accuracy, coverage, per field and overall.
-4. One-call vs eight-call experiment run once (after one-call works) and a choice made.
+4. ~~One-call vs eight-call experiment~~ Moved to Phase 4 (2026-12-02, see decisions). Phase 1 uses one call per product.
 5. Answer key checked: Dell S2719DGF refresh rate fixed in `corrections.csv`; hand-check of 30 products (the other 70 later).
 6. Test set scored once, at the end, after all tuning.
 7. Short baseline write-up in docs: scores, worst fields, error types, what Phase 2 should fix.
