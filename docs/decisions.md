@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Save as you go and resume in Phase 1; network pause in Phase 2
+- **Request (VR):** the network is unreliable; a run should pause on a network drop and resume, never losing finished work.
+- **Finding:** Phase 1 uses no network. Ollama runs on the Mac (localhost), and input and output are local files.
+- **Picked:** Phase 1 writes each product's row as soon as it's done and resumes a stopped run by skipping finished products (spec section 13). The run is kept awake with `caffeinate`. Network pause and wait moves to Phase 2, when hosted models and web pages need the network. Full retries and backoff stay in Phase 5.
+- **Why:** the real risk in Phase 1 is a stop (Mac sleeps, crash, Ctrl+C), not the network. Save-as-you-go is cheap and is a first, small taste of idempotency (Phase 5).
+
 ## 2026-12-02: Phase 1 done criteria, no target score
 - **Picked:** 7 criteria (see `status.md`). No accuracy or coverage target.
 - **Why no target:** Phase 1 is a baseline. A target would invite tuning the prompt to the dev set until the number looks good.

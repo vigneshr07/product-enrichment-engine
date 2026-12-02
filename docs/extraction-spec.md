@@ -104,8 +104,18 @@ After every run, code prints a short report and saves it next to the output file
 - **Per field:** how many found, not found, rejected, conflict, partial. Coverage = found / processed.
 - **Lists:** product IDs that were skipped, errored, or had a rejected field, so they can be looked up.
 
-## 13. Experiment
+## 13. Save as you go, and resume
+A run can stop halfway (Mac sleeps, Ollama crashes, Ctrl+C). Finished work must not be lost.
+- Each product's output row is written to the file as soon as that product is done, not at the end.
+- Rerunning with the same run ID resumes: products already in the output file are skipped, the rest are processed. Nothing is duplicated.
+- Resume refuses to continue if the model ID or prompt version differs from the original run, so one output file never mixes two setups.
+- A broken last line (stopped mid-write) is ignored and that product is redone.
+- Products that ended in `error` stay as they are on resume. To retry them, start a new run.
+- The run is started with macOS `caffeinate`, which keeps the Mac awake while it runs.
+- Phase 1 needs no network (Ollama is local), so there is no network wait. Pause and wait for the network comes in Phase 2, with hosted models and web pages.
+
+## 14. Experiment
 Build one call for all fields first. Then run one call per field on the same products and compare. Choose on measured accuracy, hallucination rate and speed.
 
-## 14. Out of scope for Phase 1
-GUI. Web search and outside sources. Agents and judge models. Products other than monitors. Non-English text (skipped and logged). Reading data from images. Confidence scoring. Retries.
+## 15. Out of scope for Phase 1
+GUI. Web search and outside sources. Agents and judge models. Products other than monitors. Non-English text (skipped and logged). Reading data from images. Confidence scoring. Retries. Network pause and wait (Phase 2).
