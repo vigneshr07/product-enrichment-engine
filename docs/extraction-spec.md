@@ -96,8 +96,16 @@ Flag a product when any of these apply:
 
 `not_found` alone never flags: the reviewer would see the same text and couldn't fill it either. During Phase 1 learning, all output may be reviewed anyway.
 
-## 12. Experiment
+## 12. Run report
+After every run, code prints a short report and saves it next to the output file. It uses only the run's own output, no answer key, so it works on real data too. (The scorer's report is separate: it needs the answer key and measures right vs wrong.)
+
+- **Run info:** run ID, model ID, prompt version, start and end time, total time and average seconds per product.
+- **Products:** total rows, processed, skipped (with reasons), errors (with reasons), flagged for review.
+- **Per field:** how many found, not found, rejected, conflict, partial. Coverage = found / processed.
+- **Lists:** product IDs that were skipped, errored, or had a rejected field, so they can be looked up.
+
+## 13. Experiment
 Build one call for all fields first. Then run one call per field on the same products and compare. Choose on measured accuracy, hallucination rate and speed.
 
-## 13. Out of scope for Phase 1
+## 14. Out of scope for Phase 1
 GUI. Web search and outside sources. Agents and judge models. Products other than monitors. Non-English text (skipped and logged). Reading data from images. Confidence scoring. Retries.
