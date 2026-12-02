@@ -2,6 +2,15 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Color-word check and prompt p2 (measured separately)
+- **From the error analysis of 12 wrong dev values:** about 4 were the model's fault (3 invented colors, 1 dual-mode resolution), about 5 the text's (marketing rounding, text written for another variant, text vs Icecat disagreement), about 3 our definitions (DP Out, WVA, dual-mode refresh rate). Only the model's share can be fixed by a prompt.
+- **Step 1, code only (replay of p1 answers, dev-p1-e):** a color value must name a color, else `rejected`. Color hallucination 3.1% to 0%, overall 1.5% to 1.1%.
+- **Step 2, prompt only (real run, dev-p2-a, same code):** p2 tightens color (named colors only), ports (leave out unmentioned types, never 0) and resolution (native, ignore "up to" and other modes).
+- **p2 vs dev-p1-e:** overall hallucination 1.1% (same), accuracy 94.4% to 93.8%, coverage 31.6% to 31.1%, rejected 9.4% to 5.6%, ports rejected 66% to 25%, **flagged for review 74 to 47**. The same 9 wrong values in both: the prompt fixed none of them, as the error analysis predicted ("ignore up to" did not work).
+- **New p2 side effects:** the model sometimes cuts its quotes short ("2560 x 14"), so a few correct resolutions are rejected; it still gives port count 1 when no number is written.
+- **Picked:** keep p2. Same hallucination, slightly lower coverage, but 36% fewer products to review, which is the real cost for a content team.
+- **Why two steps:** changing code and prompt together would confound the result (no way to tell which change did what).
+
 ## 2026-12-02: Model-code decoding dropped
 - **Options:** (a) keep as a test, judge at end of Phase 1; (b) drop; (c) only sizes where Dell's class equals the actual size (27, 25); (d) record the decoded value as a reviewer hint only.
 - **Picked:** (b), drop. `decode.py` removed (recoverable from git history).
