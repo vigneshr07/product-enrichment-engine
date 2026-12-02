@@ -30,6 +30,17 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
                 "single": 1, "dual": 2, "twin": 2}
 
 
+# A color value must name a color. "Glossy finish" or "Metal" are not colors,
+# even though the normalizer would map them to "other".
+COLOR_WORDS = (r"\b(black|white|silver|grey|gray|red|blue|green|gold|pink|purple|beige|"
+               r"brown|yellow|orange|bronze|cream|ivory|titanium|graphite|charcoal|"
+               r"champagne|rose)\b")
+
+
+def names_a_color(value):
+    return bool(re.search(COLOR_WORDS, value or "", re.I))
+
+
 def find_source(quote, row):
     """The first input column that contains the quote, or None (= not in the text)."""
     for column in SOURCE_COLUMNS:

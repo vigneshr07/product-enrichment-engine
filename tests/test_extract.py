@@ -81,6 +81,13 @@ class TestProcessRow(unittest.TestCase):
         out = process_row(row, fake(answer(panel_type=("LED screen", "LED"))), RUN_INFO)
         self.assertEqual(out["panel_type_status"], "not_found")
 
+    def test_non_color_words_are_rejected_as_color(self):
+        row = dict(IIYAMA, description="Slim Metal Design in a black finish.")
+        out = process_row(row, fake(answer(color=("Slim Metal Design", "Metal"))), RUN_INFO)
+        self.assertEqual(out["color_status"], "rejected")
+        out = process_row(row, fake(answer(color=("a black finish", "black"))), RUN_INFO)
+        self.assertEqual(out["color_value"], "black")
+
     def test_zero_count_with_no_quote_is_rejected(self):
         out = process_row(IIYAMA, fake(answer(
             ports=[{"quote": "", "type": "DVI", "count": 0}])), RUN_INFO)
@@ -165,7 +172,7 @@ class TestRun(unittest.TestCase):
     def test_resume_refuses_a_different_prompt_version(self):
         self.go(limit=2)
         original = runner.PROMPT_VERSION
-        runner.PROMPT_VERSION = "p2"
+        runner.PROMPT_VERSION = original + "-changed"
         try:
             with self.assertRaises(runner.ResumeError):
                 self.go()
