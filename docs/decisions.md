@@ -2,6 +2,10 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: VR approved the build-time calls
+- VR reviewed and approved all five calls Claude made alone during the build: typographic look-alikes in the evidence check, "Quad HD" as a resolution name, port counts must be written in the quote, LED/LCD give `not_found`, and the brand-list rule below.
+- **Brand not on the brand list:** noted in `review_reason` but not flagged for review. Changes spec v2 ("kept as written and flagged"). **Why:** brand is copied from the seller column, so a reviewer has nothing to check it against in Phase 1. Revisit in Phase 2, when brand is verified from outside sources.
+
 ## 2026-12-02: Context guard: a cut prompt is an error, not a quiet answer
 - **Found by breaking it on purpose (VR):** with the context limit set to 300, the iiyama call returned a normal-looking answer with no error. Screen size was lost and all 7 ports came back as invented zeros. Only the Ollama server log said `truncated = 1`. The reported prompt token count stayed at the full 475, so it doesn't reveal a cut by itself.
 - **Picked:** after every call, if prompt tokens plus answer tokens reach the context limit, raise an error. The product becomes an `error` row and is flagged. Context stays at 8,192 (longest dev prompt about 1,900 tokens).
