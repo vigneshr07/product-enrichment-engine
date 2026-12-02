@@ -95,6 +95,7 @@ class Evidence(unittest.TestCase):
 
     def test_made_up_quote_rejected(self):
         self.assertFalse(evidence_found("144 Hz refresh rate", self.source))
+        self.assertTrue(evidence_found('23.8" diagonal', "the 23.8” diagonal screen"))   # curly vs straight
 
     def test_empty_quote_rejected(self):
         self.assertFalse(evidence_found("", self.source))

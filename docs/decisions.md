@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Evidence check ignores curly vs straight quotes and dash types
+- **Found in the first 3-product run:** the text said `23.8” diagonal` (curly quote), the model quoted `23.8" diagonal` (straight). The quote was rejected as "not in text", though it is.
+- **Picked:** treat typographic look-alikes as equal (” “ ″ as ", ’ ‘ as ', long dashes as -, non-breaking space as space). Words and numbers must still match exactly. Changes spec v2's evidence rule, which allowed only spaces and case.
+- **Why:** these are the same character to a reader, and models swap them all the time. Keeping them strict would count real quotes as inventions and inflate the rejected rate.
+- **Origin:** Claude's call while building (VR asked for the build to be finished first, Q&A after).
+
 ## 2026-12-02: Save as you go and resume in Phase 1; network pause in Phase 2
 - **Request (VR):** the network is unreliable; a run should pause on a network drop and resume, never losing finished work.
 - **Finding:** Phase 1 uses no network. Ollama runs on the Mac (localhost), and input and output are local files.
