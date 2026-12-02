@@ -28,7 +28,19 @@
 2. [x] VR: Ollama running, models pulled. Phase 1 model: `qwen3:4b-instruct-2507-q4_K_M` (see decisions)
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
 4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
-5. [ ] Agree Phase 1 done criteria
+5. [x] Agree Phase 1 done criteria (2026-12-02, see below)
+6. [ ] Build the one-call pipeline per `docs/extraction-spec.md`
+
+## Phase 1 done criteria (agreed 2026-12-02)
+1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
+2. Follows `docs/extraction-spec.md`, with code tests for the new parts (value-vs-quote check, decoding, review flags).
+3. Dev run scored: hallucination rate, accuracy, coverage, per field and overall.
+4. One-call vs eight-call experiment run once (after one-call works) and a choice made.
+5. Answer key checked: Dell S2719DGF refresh rate fixed in `corrections.csv`; hand-check of 30 products (the other 70 later).
+6. Test set scored once, at the end, after all tuning.
+7. Short baseline write-up in docs: scores, worst fields, error types, what Phase 2 should fix.
+
+No target score. Success means low hallucination; low coverage is expected from text-only input.
 
 ## Phase 0 open items carried into Phase 1
 - Dell S2719DGF refresh rate (Icecat 60 Hz): check Dell's page, add to `data/golden/corrections.csv`

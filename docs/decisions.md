@@ -2,6 +2,13 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Phase 1 done criteria, no target score
+- **Picked:** 7 criteria (see `status.md`). No accuracy or coverage target.
+- **Why no target:** Phase 1 is a baseline. A target would invite tuning the prompt to the dev set until the number looks good.
+- **What success means (VR):** low hallucination matters most. Low coverage is expected, since text-only input states only some fields. Example: 2% hallucination with 30% coverage counts as a success.
+- **Hand-check:** 30 products in Phase 1, the other 70 later (about 100 brand pages was too much for one phase).
+- **One call vs eight:** build one call per product first; run eight calls (one per field) once as an experiment, since it's about 8 times slower. Pick on measured results.
+
 ## 2026-12-02: Extraction logic spec v1 agreed (`docs/extraction-spec.md`)
 - **Origin:** VR designed it; Claude reviewed it against spec v2 and found 4 holes. VR agreed with all 4 and asked Claude to decide them.
 - **Review flag:** `not_found` alone does not flag a product. **Why:** most products have at least one unstated field (21% have no description), so the flag would be on for nearly everything and mean nothing. A reviewer can't fill what the text doesn't say.
