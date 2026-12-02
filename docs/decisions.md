@@ -2,6 +2,11 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Context guard: a cut prompt is an error, not a quiet answer
+- **Found by breaking it on purpose (VR):** with the context limit set to 300, the iiyama call returned a normal-looking answer with no error. Screen size was lost and all 7 ports came back as invented zeros. Only the Ollama server log said `truncated = 1`. The reported prompt token count stayed at the full 475, so it doesn't reveal a cut by itself.
+- **Picked:** after every call, if prompt tokens plus answer tokens reach the context limit, raise an error. The product becomes an `error` row and is flagged. Context stays at 8,192 (longest dev prompt about 1,900 tokens).
+- **Why:** silent failures are the dangerous kind. Every limit should either be checked or made to fail loudly.
+
 ## 2026-12-02: Fixes after the first dev run (dev-p1-a)
 Code bugs found by reading the rejected values, fixed before the next run. No prompt change (still p1).
 - **LED, LCD, Mini-LED as panel type:** were `rejected`; now `not_found`, as spec v2 already said.

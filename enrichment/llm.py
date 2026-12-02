@@ -69,6 +69,13 @@ def ask(prompt, model=MODEL, timeout=TIMEOUT_SECONDS):
     except (urllib.error.URLError, OSError) as error:
         raise LLMError(f"Ollama not reachable: {error}") from error
 
+    # Guard: Ollama silently drops text when prompt + answer outgrow the context
+    # window (no error; only its server log says "truncated"). Make it loud.
+    used = (reply.get("prompt_eval_count") or 0) + (reply.get("eval_count") or 0)
+    if used >= CONTEXT_TOKENS:
+        raise LLMError(f"context too small: used {used} tokens, limit {CONTEXT_TOKENS}; "
+                       f"text was silently cut")
+
     text = reply.get("message", {}).get("content", "")
     try:
         answer = json.loads(text)
