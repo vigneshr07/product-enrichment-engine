@@ -38,6 +38,8 @@
 11. [x] VR reviewed the baseline report and signed off Phase 1 (2026-12-02).
 
 ## Start of Phase 2 (to do)
+- VR first: finish the transformer deep dive and the Phase 2 videos (embeddings, RAG). Phase 2 explained on 2026-12-02: strict tier, fuzzy tier, reference library (leakage rule, distractors), wrong-product match rate.
+- Open design questions: reference source (manufacturer only or retailers too), when a fuzzy match is good enough, more fields vs never the wrong product.
 - Fundamentals block, then agree Phase 2 done criteria.
 - First: normalizer fix for "In-Plane-Switching" (found on test), re-scored by replay.
 - Parked definition questions for VR: multi-color products (first color vs main color); "Ultrawide 4K" mapping.
