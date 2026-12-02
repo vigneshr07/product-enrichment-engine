@@ -1,0 +1,98 @@
+"""Ask the local model (Ollama) for one product's answer (extraction spec step 4).
+
+Talks to Ollama over HTTP on this Mac (localhost), using only Python's
+built-in tools. No network beyond the machine itself.
+
+ask(prompt) returns the parsed answer plus timing and token counts,
+or raises LLMError with a plain reason (timeout, Ollama not running,
+answer not valid JSON). It never retries: at temperature 0 the same
+prompt gives the same answer, and retries belong to Phase 5.
+"""
+
+import json
+import time
+import urllib.error
+import urllib.request
+
+from enrichment.prompt import SCHEMA
+
+OLLAMA_URL = "http://localhost:11434"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"   # Phase 1 model (see decisions)
+TIMEOUT_SECONDS = 120   # VR: safe to change. Longer than any normal answer.
+CONTEXT_TOKENS = 8192   # longest dev prompt is about 1,900 tokens; Ollama's default is 4,096
+
+
+class LLMError(Exception):
+    """The model call failed. The message says why, in plain words."""
+
+
+def _post(path, payload, timeout):
+    request = urllib.request.Request(
+        OLLAMA_URL + path, data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return json.loads(response.read())
+
+
+def model_id(model=MODEL):
+    """The exact model ID (first 12 characters of its digest), like `ollama list` shows."""
+    try:
+        tags = _post_get("/api/tags")
+    except OSError as error:
+        raise LLMError(f"Ollama not reachable: {error}") from error
+    for entry in tags.get("models", []):
+        if entry["name"] == model:
+            return entry["digest"][:12]
+    raise LLMError(f"model {model} is not downloaded")
+
+
+def _post_get(path):
+    with urllib.request.urlopen(OLLAMA_URL + path, timeout=10) as response:
+        return json.loads(response.read())
+
+
+def ask(prompt, model=MODEL, timeout=TIMEOUT_SECONDS):
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "format": SCHEMA,          # structured output: force the answer shape
+        "stream": False,           # wait for the whole answer
+        "options": {"temperature": 0, "num_ctx": CONTEXT_TOKENS},
+    }
+    started = time.monotonic()
+    try:
+        reply = _post("/api/chat", payload, timeout)
+    except TimeoutError as error:
+        raise LLMError(f"timed out after {timeout} s") from error
+    except urllib.error.HTTPError as error:
+        raise LLMError(f"Ollama error {error.code}: {error.read()[:200]!r}") from error
+    except (urllib.error.URLError, OSError) as error:
+        raise LLMError(f"Ollama not reachable: {error}") from error
+
+    text = reply.get("message", {}).get("content", "")
+    try:
+        answer = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise LLMError(f"answer is not valid JSON: {text[:200]!r}") from error
+
+    return {
+        "answer": answer,
+        "seconds": round(time.monotonic() - started, 2),
+        "prompt_tokens": reply.get("prompt_eval_count"),
+        "answer_tokens": reply.get("eval_count"),
+    }
+
+
+if __name__ == "__main__":
+    # One real call on one dev product, to see the raw answer.
+    # Usage: uv run python -m enrichment.llm ic-122733615
+    import csv
+    import sys
+
+    from enrichment.prompt import build_prompt
+
+    product_id = sys.argv[1] if len(sys.argv) > 1 else "ic-122733615"
+    rows = {r["product_id"]: r for r in csv.DictReader(open("data/golden/dev_input.csv"))}
+    print("model ID:", model_id())
+    result = ask(build_prompt(rows[product_id]))
+    print(json.dumps(result, indent=2))
