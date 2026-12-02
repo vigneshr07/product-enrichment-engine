@@ -7,7 +7,9 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 - **LED, LCD, Mini-LED as panel type:** were `rejected`; now `not_found`, as spec v2 already said.
 - **"Full-HD" (hyphen) and "Quad HD":** not recognized by the normalizer, so correct values were rejected. Added both. "Quad HD" is a new name in the spec's resolution list (same as QHD).
 - **Port count:** code accepted count 1 when the quote gave no number ("HDMI and DisplayPort connectivity"). That's inferring; now the count must be written in the quote, else the entry is rejected (spec rule 10: type without count is `partial`, and the model should leave count empty).
-- **Raw answer kept:** each output row now stores the model's full answer (`model_answer`), so later check fixes can be re-applied without rerunning the model.
+- **Raw answer kept:** each output row now stores the model's full answer (`model_answer`), so later check fixes can be re-applied without rerunning the model (`--answers-from <run-id>`).
+- **After dev-p1-b:** panel names "FastIPS" and "In-Plane Switch" were read as `other`; "LED technology" was read as `other` instead of no panel type. Fixed in the normalizer, which also normalizes the answer key. Re-applied to the saved answers as run dev-p1-c.
+- **Caution:** these fixes were found by looking at dev set errors, so the dev score is now a bit optimistic. The test set, scored once at the end, is the honest number.
 - **Origin:** Claude's calls while building.
 
 ## 2026-12-02: Evidence check ignores curly vs straight quotes and dash types

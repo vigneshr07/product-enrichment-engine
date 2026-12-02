@@ -29,7 +29,11 @@
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
 4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
 5. [x] Agree Phase 1 done criteria (2026-12-02, see below)
-6. [ ] Build the one-call pipeline per `docs/extraction-spec.md`
+6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `decode.py`, `extract.py`, `run.py`. 46 tests passing. VR asked to finish the build first and do the explain-back for all files afterwards.
+7. [x] First full dev runs: dev-p1-a (found check bugs), dev-p1-b (clean run, 13 min, about 8 s per product), dev-p1-c (dev-p1-b's answers replayed with the panel fixes). Outputs in `data/runs/` (local only).
+8. [ ] VR: predict the dev scores, then see them. Explain-back on all 6 files.
+9. [ ] Error analysis and a p2 prompt (ports and color look weakest), then the one-call vs eight-call experiment.
+10. [ ] Remaining done criteria: Dell answer-key fix, hand-check 30, test set once, write-up.
 
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.

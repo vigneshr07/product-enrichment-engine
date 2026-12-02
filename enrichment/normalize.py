@@ -109,20 +109,23 @@ def color(raw):
 
 PANEL_TOKENS = [  # checked in this order
     ("OLED", r"\b(qd-?oled|woled|oled)\b"),
-    ("IPS", r"\b(ips|ah-ips|ahva|pls)\b|in-plane switching"),
+    ("IPS", r"(\b|fast|rapid|nano)(ips|ah-ips|ahva|pls)\b|in-plane switch"),
     ("VA", r"\b(va|mva|pva)\b"),
     ("TN", r"\btn\b"),
 ]
-NOT_A_PANEL = r"^(lcd|led|tft|mini-?led|tft lcd|led lcd)$"
+BACKLIGHT_WORDS = r"\b(lcd|led|tft|mini-?led)\b"
 
 
 def panel_type(raw):
+    """A panel name maps to its type. Backlight/display words alone are not a panel type."""
     text = _text(raw)
-    if not text or re.match(NOT_A_PANEL, text, re.I):
-        return None   # backlight/display words are not a panel type
+    if not text:
+        return None
     for value, pattern in PANEL_TOKENS:
         if re.search(pattern, text, re.I):
             return value
+    if re.search(BACKLIGHT_WORDS, text, re.I):
+        return None   # "LED technology", "LCD": no panel type stated
     return "other"
 
 

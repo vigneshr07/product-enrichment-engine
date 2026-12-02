@@ -15,6 +15,7 @@ Output: data/runs/<run-id>.csv and data/runs/<run-id>-report.txt (gitignored).
 import argparse
 import csv
 import hashlib
+import json
 import os
 import time
 from collections import Counter
@@ -108,7 +109,8 @@ def run(input_path, run_id, ask, model_id, limit=None, out_dir=RUNS_DIR, quiet=F
             out = skipped_row(row, run_info, "no name")
         else:
             t = time.monotonic()
-            out = process_row(row, ask, run_info)
+            row_ask = ask.for_row(row) if hasattr(ask, "for_row") else ask
+            out = process_row(row, row_ask, run_info)
             if out["overall_status"] == "done" and out["needs_review"] == "false" \
                     and random_review(row["product_id"]):
                 out["needs_review"] = "true"
@@ -166,14 +168,42 @@ def make_report(out_path, run_info, skip_log, started, ended):
     return "\n".join(lines) + "\n"
 
 
+class SavedAnswers:
+    """Replays the model answers stored in an earlier run, instead of asking the model.
+
+    Used after fixing checks or normalization: same model answers, new code,
+    seconds instead of minutes. Answers are matched by product ID.
+    """
+
+    def __init__(self, run_id, out_dir=RUNS_DIR):
+        with open(out_dir / f"{run_id}.csv", newline="") as f:
+            self.stored = {r["product_id"]: r for r in csv.DictReader(f)}
+        self.run_id = run_id
+        self.model = next(iter(self.stored.values()))["model"]
+
+    def for_row(self, row):
+        saved = self.stored.get(row["product_id"], {}).get("model_answer")
+
+        def ask(prompt):
+            if not saved:
+                raise llm.LLMError(f"no saved answer for {row['product_id']} in {self.run_id}")
+            return {"answer": json.loads(saved), "seconds": 0.0}
+        return ask
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the extraction pipeline.")
     parser.add_argument("input_file")
     parser.add_argument("--run-id", required=True, help="same id again = resume")
     parser.add_argument("--limit", type=int, help="only the first N products (quick checks)")
+    parser.add_argument("--answers-from", help="replay saved model answers from this run id")
     args = parser.parse_args()
     try:
-        run(args.input_file, args.run_id, llm.ask, llm.model_id(), args.limit)
+        if args.answers_from:
+            saved = SavedAnswers(args.answers_from)
+            run(args.input_file, args.run_id, saved, saved.model, args.limit)
+        else:
+            run(args.input_file, args.run_id, llm.ask, llm.model_id(), args.limit)
     except (ResumeError, llm.LLMError) as error:
         raise SystemExit(f"stopped: {error}")
 

@@ -185,6 +185,15 @@ class TestRun(unittest.TestCase):
         finally:
             runner.PROMPT_VERSION = original
 
+    def test_replay_saved_answers_without_the_model(self):
+        self.go("first")
+        self.calls = 0
+        saved = runner.SavedAnswers("first", out_dir=self.dir)
+        out = self.rows(runner.run(self.input, "replay", saved, saved.model,
+                                   out_dir=self.dir, quiet=True))
+        self.assertEqual(self.calls, 0)                   # model never asked
+        self.assertEqual(len(out), 6)
+
     def test_random_review_is_repeatable(self):
         picks = [runner.random_review(f"ic-{i}") for i in range(1000)]
         self.assertEqual(picks, [runner.random_review(f"ic-{i}") for i in range(1000)])

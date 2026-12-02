@@ -49,6 +49,12 @@ class PanelType(unittest.TestCase):
         for raw, expected in cases.items():
             self.assertEqual(n.panel_type(raw), expected, raw)
 
+    def test_panel_name_variants(self):
+        self.assertEqual(n.panel_type("ASUS FastIPS Display"), "IPS")
+        self.assertEqual(n.panel_type("In-Plane Switch panel"), "IPS")
+        self.assertIsNone(n.panel_type("LED technology"))
+        self.assertEqual(n.panel_type("WVA"), "other")
+
     def test_backlight_words_are_not_panel_types(self):
         for raw in ["LCD", "LED", "TFT", "Mini-LED"]:
             self.assertIsNone(n.panel_type(raw), raw)

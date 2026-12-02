@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from enrichment.checks import find_source, port_from_quote, value_from_quote
 from enrichment.decode import decode_screen_size
 from enrichment.llm import LLMError
-from enrichment.normalize import FIELDS, NOT_A_PANEL, brand, brand_is_known, ports_to_text
+from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
 
 FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "model_confidence"]
@@ -71,7 +71,8 @@ def _text_field(out, row, field, item):
         _set(out, field, status="not_found")
         return []
     _set(out, field, raw=value, evidence=quote)
-    if field == "panel_type" and re.match(NOT_A_PANEL, value.strip(), re.I):
+    if field == "panel_type" and re.search(BACKLIGHT_WORDS, value, re.I) \
+            and normalize("panel_type", value) is None:
         _set(out, field, status="not_found")   # LED/LCD are not panel types (spec v2)
         return []
     source = find_source(quote, row)
