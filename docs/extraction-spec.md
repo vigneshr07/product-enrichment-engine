@@ -1,0 +1,103 @@
+# Extraction logic spec, Phase 1
+
+Status: v1, agreed 2026-12-02. Designed by VR, reviewed against `docs/spec.md` (v2). Where this file is more specific, it wins for Phase 1. Field formats, normalization and scoring stay as in `spec.md`.
+
+**Scope:** the recipe for one product, from one input row to one output row. It runs the same way for every product, with no human in the loop during the run.
+
+**Core principle:** a wrong value is worse than a missing one. The model is one step. Everything else is plain code.
+
+## 1. Context
+- Users: content and business teams in an ecommerce company. Not technical.
+- All products are monitors. The prompt states this.
+- Phase 1 uses only the text in the input file. Outside sources come in Phase 2.
+
+## 2. Input
+- CSV with columns: product_id, name (title), description, model_number, gtin, brand.
+- Required: product_id and name. Everything else is optional.
+- A row missing a required field, or with a duplicate product_id, is skipped and logged with the reason. It never stops the run.
+- product_id is stable, so runs can be repeated and compared.
+
+## 3. What the model sees
+- Name, description and model number, whichever are present. Brand too, as context.
+- GTIN is not shown (a barcode tells the model nothing it can quote).
+- A statement that the product is a monitor.
+- The field definitions in section 4.
+- Instructions: use only the given text. No memory, no assumptions, no borrowing values from variant or sibling models.
+- If the description is empty, the model is still called with the other fields.
+- Temperature 0. Fixed prompt template with a version number.
+
+## 4. Fields
+
+The model returns the value as written in the text. Code turns it into the format below (see `spec.md` for the full mapping rules).
+
+| Field | Definition | Format (after code) |
+|---|---|---|
+| Brand | Copied by code from the brand column, then normalized (DELL becomes Dell). Not extracted by the model. | Name from brand list |
+| Screen size | Actual diagonal screen size, not the marketed one | Inches, 1 decimal (cm converted) |
+| Refresh rate | Maximum refresh rate (not the "native" 60 Hz) | Hz, whole number |
+| Resolution | Native resolution | `WIDTHxHEIGHT`, e.g. `2560x1440` |
+| Color | Physical color of the frame and body, not display color technology | black, white, silver, grey or other |
+| Panel type | Display panel technology | IPS, VA, TN, OLED or other |
+| Ports | Count per port type: HDMI, DP, USB-C, USB-A, VGA, DVI, Audio | `HDMI:2; DP:1` |
+| Dimensions | Physical size **without stand** | `W x H x D` in cm, 1 decimal |
+
+## 5. What the model returns per field
+- Value (or empty if the text doesn't say).
+- Exact quote from the input text that supports the value.
+- No source column: code finds which column the quote is in.
+- No confidence score: the model's self-rating is not reliable.
+- Output is forced into a fixed JSON schema (structured output).
+
+## 6. Processing steps
+1. Read the row (code).
+2. Check required fields. Skip and log if missing (code).
+3. Build the prompt from the fixed template (code).
+4. Call the model with the JSON schema, with a timeout (model).
+5. Check the answer matches the schema (code).
+6. Evidence check: the quote exists in the input text, and code records which column it came from (code).
+7. Value check: the value can be read from the quote. Code normalizes the quote and the value, and they must match (code).
+8. Normalize values (code).
+9. Model-code decoding, if a rule applies (code, section 8).
+10. Assign status and review flag (code).
+11. Write the output row with run ID, exact model ID and prompt version (code).
+
+## 7. Confidence
+Not computed in Phase 1. Every value that survives steps 6 and 7 has the same checkable facts, so a score would barely vary. Phase 3 designs confidence using measured right and wrong answers from Phase 1. The `model_confidence` column from `spec.md` is left empty.
+
+## 8. Model-code decoding
+- Allowed in Phase 1 as a test. A deliberate exception to "no inferring" (spec rule 5).
+- Done by code using a rule table, not by the model. Starts with Dell only (e.g. S2719 means 27").
+- A decoded value has status `found` and source `decoded`, so it can be scored separately.
+- If the text also gives a value for that field, the text wins (higher trust). If they disagree, status is `conflict` and the decoded value is stored as the losing value.
+
+## 9. Failure handling
+
+| Case | Action |
+|---|---|
+| Answer not in the right shape | Mark the product `error`, flag for review, continue. No retry (at temperature 0 the same answer comes back; retries are Phase 5). |
+| Quote not found in the text | Status `rejected`, value removed, flag for review |
+| Quote found, but value can't be read from it | Status `rejected`, value removed, flag for review |
+| Value with no quote | Status `rejected`, value removed, flag for review |
+| Text doesn't state the field | Status `not_found`. **Not** flagged. |
+| Port type named, count not given | Status `partial`, flag for review |
+| Model slow (past timeout) or crashes | Log it, mark the product `error`, continue |
+
+One failed product never stops the run.
+
+## 10. Field statuses
+`found`, `not_found`, `rejected`, `conflict`, `partial`, `not_applicable` (as in `spec.md`). Decoded is a source, not a status.
+
+## 11. Human review
+Flag a product when any of these apply:
+- Product error.
+- Any `rejected`, `conflict` or `partial` field.
+- Any decoded value (Phase 1 only, while decoding is being tested).
+- Plus a random 10% of the unflagged products, to catch confident mistakes.
+
+`not_found` alone never flags: the reviewer would see the same text and couldn't fill it either. During Phase 1 learning, all output may be reviewed anyway.
+
+## 12. Experiment
+Build one call for all fields first. Then run one call per field on the same products and compare. Choose on measured accuracy, hallucination rate and speed.
+
+## 13. Out of scope for Phase 1
+GUI. Web search and outside sources. Agents and judge models. Products other than monitors. Non-English text (skipped and logged). Reading data from images. Confidence scoring. Retries.

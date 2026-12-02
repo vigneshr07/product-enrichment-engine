@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-02: Extraction logic spec v1 agreed (`docs/extraction-spec.md`)
+- **Origin:** VR designed it; Claude reviewed it against spec v2 and found 4 holes. VR agreed with all 4 and asked Claude to decide them.
+- **Review flag:** `not_found` alone does not flag a product. **Why:** most products have at least one unstated field (21% have no description), so the flag would be on for nearly everything and mean nothing. A reviewer can't fill what the text doesn't say.
+- **Confidence:** not computed in Phase 1; the model is not asked for it either. **Options:** code score from quote found, source and format; or defer. **Why defer:** every value that survives the checks has the same facts, so the score would barely vary. Phase 3 designs it from measured right and wrong answers. The spec v2 `model_confidence` column stays empty (changed from v2, where the model's rating was recorded but not trusted).
+- **Conflicts:** in Phase 1 only between a decoded value and a text value. The text wins. **Options:** model returns every mention; code compares decoded vs text; no conflicts at all. **Why:** the simplest version that still exercises the conflict path. Title vs description conflicts would need the model to return every mention; revisit if the error analysis shows they matter.
+- **Value check:** besides the quote existing in the text, code checks the value can be read from the quote, or it is `rejected`. **Why:** a real quote with a wrong value ("24-inch" quoted, 27 returned) would otherwise pass.
+- **Also settled:** model number is optional (as in v2; VR's draft made it required, which would skip real feeds without one). Decoded is a source, not a status. No retry on a bad answer shape (same answer at temperature 0; retries are Phase 5). Code, not the model, records which column a quote came from. Model-code decoding (Dell only) is a deliberate test exception to the "no inferring" rule.
+
 ## 2026-12-01: GitHub repo starts private
 - **Options:** push to a public repo now (the 2026-11-27 plan), or private for now.
 - **Picked:** private (`github.com/vigneshr07/enrichment-rebuild`). Switch to public later, at the latest for the Phase 7 write-up.

@@ -27,7 +27,7 @@
 1. [x] VR: watched 3Blue1Brown LLMs + Transformers (high level) and an Ollama beginner video
 2. [x] VR: Ollama running, models pulled. Phase 1 model: `qwen3:4b-instruct-2507-q4_K_M` (see decisions)
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
-4. [ ] VR designs the extraction logic in plain English; Claude builds it. Gaps from the toy: field definitions, fixed output format, what confidence means, no hints in the prompt, model-code decoding (S2719 = 27")
+4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
 5. [ ] Agree Phase 1 done criteria
 
 ## Phase 0 open items carried into Phase 1
