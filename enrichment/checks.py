@@ -14,7 +14,7 @@ from enrichment.evidence import _squash, evidence_found
 from enrichment.normalize import normalize
 
 # Columns the quote may come from, in trust order (spec section 4: name before description).
-SOURCE_COLUMNS = ["name", "description", "model_number", "brand"]
+SOURCE_COLUMNS = ["name", "description", "model_number", "brand", "page"]  # page: manufacturer page (Phase 2)
 
 PORT_WORDS = {  # words that name each port type in text
     "HDMI": r"hdmi",

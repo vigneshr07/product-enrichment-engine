@@ -51,7 +51,9 @@
 4. [x] Design decisions: manufacturer pages only, exact model number first then embeddings, anything not exact goes to review (see decisions, 2026-12-06)
 5. [x] Done criteria agreed (below)
 6. [x] First task: "In-Plane-Switching" normalizer fix, re-scored by replay (test-p3-fix1: panel hallucination 1.3% to 0%, overall 1.2% to 1.1%, accuracy 90.4% to 90.9%; dev unchanged). Fix was found on test, so this is not a fresh test score.
-7. [ ] Build the reference library (needs network; ask VR first)
+7. [x] Library pilot on 10 dev products (`docs/library-pilot.md`): 4 exact matches; strict tier built end to end on those 4 (`library.py`, `page_tier.py`), coverage 32% to 78%, 2 wrong values (with-stand dimensions, upstream USB counted as USB-A)
+8. [ ] VR: decide guards for the 2 wrong values (with-stand quotes, upstream USB)
+9. [ ] Scale the library to all 200 golden products
 
 ## Phase 2 done criteria (agreed 2026-12-06)
 1. Reference library: manufacturer pages or spec sheets for the 200 golden monitors, fetched once and frozen locally (gitignored), plus sibling pages as distractors.

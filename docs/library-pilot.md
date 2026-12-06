@@ -47,3 +47,26 @@ Changes: Lenovo switched to its PDF spec sheet; PDF text read with `pypdf`; page
 | HP | certificate error | | | Not found (fixable on our side) |
 
 **Exact matches: 4 of 10.** The part code appeared on only 2 of the 4 matched pages, which confirms the model-name decision. Rough coverage ceiling for the strict tier: about 40% of products, before any fuzzy suggestions.
+
+## End to end on the 4 exact matches (dev-page-a)
+Built: `enrichment/library.py` (saved page text and the identity check), `enrichment/page_tier.py` (page-only model call through the Phase 1 checks, then merge with the Phase 1 text answers: page wins, disagreement = `conflict`). Prompt p3 unchanged except that the page is added as a "Manufacturer page" section (`p3-page`). 13 new code tests, 62 in total.
+
+Scored on the same 4 products (33 scored units), text only (dev-p3-fix1) vs text plus page:
+
+| | Text only | Text + page |
+|---|---|---|
+| Coverage | 32.3% | **77.8%** |
+| Hallucination | 0.0% | **4.5%** (2 wrong values) |
+| Accuracy | 100% | 85.0% |
+| Rejected | 5.6% | 10.8% |
+| Model time per product | | 13 to 24 s (pages are long) |
+
+Biggest gains: refresh rate, resolution, panel type all 100% covered; ports 0% to 56%; color 0% to 67%. No conflicts: where both sources answered, they agreed.
+
+**The 2 wrong values, both with a real quote:**
+1. **Philips dimensions:** the page lists both sizes; the model took "Product with stand (mm): 528 x 410 x 184". Checks can't see this: the value really is in the quote. Possible code guard: reject a dimensions quote that says "with stand" (and not "without").
+2. **Dell USB-A 5:** quote "5 x USB 3.0 ports (1 upstream, 4 downstream)". The upstream port is USB-B (to the computer), so USB-A is 4. A definition gap: USB-A should count downstream ports only.
+
+**Rejected, correctly or nearly:** Dell and Lenovo dimensions (the model quoted with-stand rows; the checks caught it), iiyama screen size ("Diagonal 21.5", unit only in the table heading, so the value check refused it), Philips color (two-tone: black front, white rear).
+
+**Caveat:** 4 products, 33 units. Each wrong value moves hallucination by 3 points. This shows the mechanics and the failure types, not reliable rates.

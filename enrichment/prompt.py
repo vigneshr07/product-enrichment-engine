@@ -78,7 +78,8 @@ def product_text(row):
     parts = [("Title", row.get("name")),
              ("Brand", row.get("brand")),
              ("Model number", row.get("model_number")),
-             ("Description", row.get("description"))]
+             ("Description", row.get("description")),
+             ("Manufacturer page", row.get("page"))]  # Phase 2 page tier only
     return "\n".join(f"{label}: {text.strip()}" for label, text in parts
                      if text and text.strip())
 

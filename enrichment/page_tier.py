@@ -1,0 +1,116 @@
+"""Phase 2 strict tier, first slice: manufacturer page + the Phase 1 text answers.
+
+For each product:
+  1. Take its Phase 1 output row (text-only answers, from a saved run).
+  2. Look up its manufacturer page in the library (identity check in library.py).
+     No exact match: the Phase 1 row stays as it is.
+  3. Exact match: ask the model again with only the page text (plus brand and
+     model number), through the same checks as Phase 1 (quote first, quote must
+     be in the text, value must be readable from the quote).
+  4. Merge per field (decisions 2026-12-06):
+       page found, text not found        -> page value
+       page found, text found, same      -> page value
+       page found, text found, different -> page value, status `conflict`,
+                                            text value kept in the conflict column
+       page not found                    -> text value as before
+       page rejected or partial, text not found -> page status (flagged for review)
+  5. Flag for review: error, rejected, partial or conflict (no random 10% in this slice).
+
+Run:  uv run python -m enrichment.page_tier --from dev-p3-fix1 --run-id dev-page-a
+"""
+
+import argparse
+import csv
+from pathlib import Path
+
+from enrichment import llm
+from enrichment.extract import FIELD_COLUMNS, process_row
+from enrichment.library import page_for
+from enrichment.normalize import FIELDS
+from enrichment.prompt import PROMPT_VERSION
+from enrichment.run import RUNS_DIR, write_rows
+
+PILOT_IDS = Path("data/library_pilot_urls.csv")
+INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
+FLAG_STATUSES = {"rejected", "partial", "conflict"}
+
+
+def _field(row, field):
+    return {c: row.get(f"{field}_{c}", "") for c in FIELD_COLUMNS}
+
+
+def merge(text_out, page_out):
+    """One output row: text answers, overridden field by field by the page answers."""
+    out = dict(text_out)
+    for field in FIELDS:
+        if field == "brand":
+            continue   # brand is copied from the input, same in both
+        page, text = _field(page_out, field), _field(text_out, field)
+        if page["status"] == "found":
+            chosen = dict(page)
+            if text["status"] == "found" and text["value"] != page["value"]:
+                chosen.update(status="conflict", conflict=f"text: {text['value']}")
+        elif text["status"] == "found":
+            chosen = text
+        elif page["status"] in ("rejected", "partial"):
+            chosen = page
+        else:
+            chosen = text
+        for c, v in chosen.items():
+            out[f"{field}_{c}"] = v
+    for c in ("seconds", "prompt_tokens", "answer_tokens", "model_answer", "timestamp"):
+        out[c] = page_out[c]
+    return out
+
+
+def flag(out, notes):
+    """Recompute the review flag from the merged field statuses."""
+    reasons = [f"{f}: {out[f + '_status']}" for f in FIELDS
+               if out.get(f"{f}_status") in FLAG_STATUSES]
+    if out.get("overall_status") == "error":
+        reasons.insert(0, "error")
+    out["needs_review"] = "true" if reasons else "false"
+    out["review_reason"] = "; ".join(reasons + notes)
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Strict page tier on top of a Phase 1 run.")
+    parser.add_argument("--from", dest="source_run", required=True, help="Phase 1 run id")
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--split", default="dev", choices=["dev", "test"])
+    args = parser.parse_args()
+
+    inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
+    with open(RUNS_DIR / f"{args.source_run}.csv", newline="") as f:
+        text_rows = {r["product_id"]: r for r in csv.DictReader(f)}
+    ids = [r["product_id"] for r in csv.DictReader(PILOT_IDS.open())]   # pilot: 10 products
+
+    run_info = {"run_id": args.run_id, "model": llm.model_id(),
+                "prompt_version": PROMPT_VERSION + "-page"}
+    out_path = RUNS_DIR / f"{args.run_id}.csv"
+    out_path.unlink(missing_ok=True)   # pilot slice: always a fresh file
+    for pid in ids:
+        row, text_out = inputs[pid], dict(text_rows[pid])
+        text_out.update(run_id=args.run_id, prompt_version=run_info["prompt_version"])
+        page_text, reason = page_for(row)
+        if page_text is None:
+            out = flag(text_out, [f"page: {reason}"])
+        else:
+            page_row = {"product_id": pid, "brand": row["brand"],
+                        "model_number": row["model_number"], "page": page_text}
+            page_out = process_row(page_row, llm.ask, run_info)
+            if page_out["overall_status"] == "error":
+                out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
+            else:
+                out = flag(merge(text_out, page_out), [f"page: {reason}"])
+        write_rows(out_path, [out])
+        changed = [f for f in FIELDS if out[f"{f}_value"] != text_out.get(f"{f}_value")
+                   or out[f"{f}_status"] != text_out.get(f"{f}_status")]
+        print(f"{row['brand']:8} {reason:45} changed: {', '.join(changed) or '-'}"
+              f"  {out['seconds'] or ''} s")
+    print(f"output: {out_path}")
+
+
+if __name__ == "__main__":
+    main()

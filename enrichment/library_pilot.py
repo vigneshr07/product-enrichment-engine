@@ -14,58 +14,19 @@ Run:  uv run python -m enrichment.library_pilot
 """
 
 import csv
-import html
-import io
 import re
 import time
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-from pypdf import PdfReader
+from enrichment.library import html_parts, model_candidates, pdf_parts, squash
 
 URLS = Path("data/library_pilot_urls.csv")
 INPUT = Path("data/golden/dev_input.csv")
 OUT = Path("data/library")
 CLIENT = "enrichment-rebuild-pilot/0.1 (learning project)"
 SPEC_HINTS = ["hz", "hdmi", "1920", "2560", "3840", "1366", "3440", "mm", "cd/m"]
-UNIT_LIKE = re.compile(r"^\d+(\.\d+)?(hz|in|cm|mm|k|w|ms|nits)?$|^\d+k$|^qd-?oled$", re.I)
-
-
-def squash(text):
-    """Lower case, letters and digits only: 'S27R652FDU' and 's27r-652 fdu' compare equal."""
-    return re.sub(r"[^a-z0-9]", "", text.lower())
-
-
-def model_candidates(title):
-    """Code-like words in the title: letters and digits mixed, at least 4 long, not a unit."""
-    words = re.split(r"[\s,()\"/]+", title)
-    found = []
-    for word in words:
-        word = word.strip(".-")
-        flat = squash(word)
-        if (len(flat) >= 4 and re.search(r"[a-z]", flat) and re.search(r"\d", flat)
-                and not UNIT_LIKE.match(word)):
-            found.append(word)
-    return found
-
-
-def html_parts(raw):
-    """(head, text): head = <title> and <h1> text; text = all visible text."""
-    def strip(fragment):
-        fragment = re.sub(r"(?s)<[^>]+>", " ", fragment)
-        return re.sub(r"\s+", " ", html.unescape(fragment))
-    head = strip(" ".join(a + " " + b for a, b in
-                          re.findall(r"(?is)<title[^>]*>(.*?)</title>|<h1[^>]*>(.*?)</h1>", raw)))
-    body = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
-    return head, strip(body)
-
-
-def pdf_parts(data):
-    """(head, text): head = first page text; text = all pages."""
-    pages = [page.extract_text() or "" for page in PdfReader(io.BytesIO(data)).pages]
-    return pages[0] if pages else "", " ".join(pages)
-
 
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": CLIENT})
