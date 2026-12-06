@@ -2,6 +2,15 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-06: Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review
+Decided by VR after the two embedding toys.
+- **Reference source.** Options: manufacturer pages only, or retailers too. **Picked:** manufacturer pages and spec sheets only (PDF text can be extracted). **Why:** retailer pages often copy Icecat, our answer key (leakage). **Known:** manufacturers are Icecat's own source, so agreement is expected; the interesting cases are where they differ. Some brands may have no usable page; then the result is "not found".
+- **Search order (hybrid search, in order, not in parallel).** 1) Exact model-number search. 2) Only if that finds nothing, embedding search. **Why:** Toy 2 showed embeddings don't treat model numbers as special (the exact query "Dell S2719DGF" scored lower than the vague "Dell 27 inch gaming monitor", and the 24-inch sibling was only 0.09 behind). In order is simpler than parallel and needs no tie-break rule.
+- **When a fuzzy match is good enough.** Options: (a) fuzzy finds, code confirms the identity, then fields are filled; (b) fuzzy suggests, a human decides. **Picked:** (b). Any match that is not exact never fills fields automatically; it goes to review as a "possible match". **Why:** a score can't separate the right product from a sibling (Toy 2: right about 0.76, sibling about 0.68).
+- **Model-number suffixes** (-W, -B2, -r, region codes). **Picked:** a different suffix is not an exact match; it goes to review. **Why:** suffixes don't always mean color (revisions, regions, part codes), and even color variants have different specs for the color field. Formatting differences that aren't characters of the model number (upper or lower case, spaces, hyphens inside the code) are normalized before comparing (Claude's call; "S2719 DGF" is the same code as "S2719DGF").
+- **Priority.** **Picked:** never the wrong product's specs, over more fields filled. **Why (VR):** a wrong spec shown to a customer is worse than a missing one. Same principle as Phase 1.
+- **Consequence:** automatic coverage gains come only from exact matches. The fuzzy tier's value is measured as **how often its review suggestion is the right product**, not as coverage.
+
 ## 2026-12-02: Final Phase 1 prompt is p3
 - **Measured on dev (with hand-check corrections applied to the key):** p2 vs p3: hallucination 0.9% vs 0.9%, accuracy 95.8% vs 96.0%, coverage 31.1% vs 31.2%, flagged 47 vs 46. The same 7 wrong values in both.
 - **Picked:** p3, because its wording matches the agreed definitions (refresh rate at native resolution, ports in and out) at equal scores.
