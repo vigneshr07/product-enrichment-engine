@@ -7,6 +7,14 @@ Each entry: the decision, the options, what we picked and why.
 - **Options:** require the part code on the page; accept the model name alone; require both.
 - **Picked (VR):** the model name is the primary key. A page that shows our model name exactly counts as an exact match, even without the part code.
 - **Guards (Claude's proposal, same rules as before):** the full model name must match, suffix included (XUB2292HSU-W6 is not XUB2292HSU-B6; Acer "X32 X" is not "X32 X5"). Case, spaces and hyphens are cleaned before comparing. The model name comes from the product title, or from model_number when that is the model name. If a page covers several variants, fields that differ by variant (color, some ports) are not filled from it.
+- **Added after VR asked for the downsides** (one name covering regional versions or revisions, short names colliding, pages that mention other models, picking the wrong word from the title): the page must be on the brand's own site, and the model name must appear in the page's title or main heading (for a PDF, its first page), not just anywhere in the text. A part code on the page as well is recorded as an extra-strong match. The wrong-product match rate on the golden set shows whether the risks bite.
+
+## 2026-12-06: Library pages: plain download plus PDF spec sheets; blocked pages are "not found"
+- **Found in the pilot:** 3 of 10 sites blocked or stalled plain code (LG, MSI, Acer), 2 were JavaScript shells (Lenovo, Samsung), 3 of 3 PDFs downloaded fine.
+- **Options:** (a) save blocked pages by hand; (b) add a headless browser; (c) plain download plus PDF spec sheets, accept "not found" for the rest.
+- **Picked (VR, on Claude's recommendation):** (c). Prefer a PDF spec sheet when the brand offers one (Lenovo PSREF has one). Never disguise the client to get past a block.
+- **Why:** a block is the site saying no, and headless browsers are often blocked too. VR's original pipeline (search built into the model) also hit many blocked sites, so the pipeline must handle "not found" well rather than fight it. Fewest moving parts first; add a headless browser later only if measured coverage is too low.
+- **Pages are fetched once and kept** (`data/library/`, local): reruns use the saved copy, so results are repeatable and sites are not hit again.
 
 ## 2026-12-06: Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review
 Decided by VR after the two embedding toys.
