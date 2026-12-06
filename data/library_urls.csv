@@ -1,0 +1,123 @@
+product_id,split,brand,role,url,kind,note
+ic-87140807,dev,DELL,product,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-s2721d-monitor_User's-Guide_en-us.pdf,user guide pdf,covers S2721D and S2721DS
+ic-37061844,dev,DELL,product,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2240t_user's%20guide_en-us.pdf,user guide pdf,
+ic-76514738,dev,DELL,product,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_en-us.pdf,user guide pdf,covers S2419HGF and S2719DGF
+ic-144585510,dev,HP,product,https://h20195.www2.hp.com/v2/GetPDF.aspx/c08423193.pdf,spec sheet pdf,QuickSpecs
+ic-37644455,dev,HP,product,https://support.hp.com/us-en/product/hp-elitedisplay-e233-23-inch-monitor/17210309/document/c05628287,support spec page,
+ic-30213948,dev,HP,product,http://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA6-2509EEE,data sheet pdf,
+ic-10632380,dev,HP,product,https://h10032.www1.hp.com/ctg/Manual/c03108263.pdf,user guide pdf,covers LE1902x LE2002x LE2002xm LE2202x
+ic-89217211,dev,HP,product,https://www.hp.com/emea_middle_east-en/products/monitors/product-details/product-specifications/2100693982,product spec page,
+ic-131557944,dev,HP,product,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-1861ENUC,data sheet pdf,QuickSpecs
+ic-1861658,dev,HP,product,https://h10032.www1.hp.com/ctg/Manual/c01668465.pdf,user guide pdf,covers v185w v185ws w185
+ic-50765797,dev,HP,product,https://store.hp.com/us/en/pdp/hp-eliteone-1000-238-in-fhd-touch-display,product page,title has no model code
+ic-5884207,dev,Philips,product,https://download.p4c.philips.com/files/1/192e1sb1_94/192e1sb1_94_dfu_aen.pdf,user manual pdf,only leaflets for 192E1SB (no 1) found
+ic-30634147,dev,Philips,product,https://www.documents.philips.com/assets/20230606/c68b8c54255b4840a502b0190115b6b6.pdf,spec sheet pdf,Chinese
+ic-132192945,dev,Philips,product,https://www.documents.philips.com/assets/20250514/080e8ed7ef3b4f9494dcb2dd01317a82.pdf,spec sheet pdf,leaflet for /00 variant
+ic-33266265,dev,Philips,product,https://www.documents.philips.com/assets/20230613/9c5851cf30f7418a9b42b02000c27b81.pdf,spec sheet pdf,Estonian (no English leaflet found)
+ic-37642722,dev,Philips,product,https://www.documents.philips.com/assets/20230601/16f4d0139af7455f914ab01400bc1ad3.pdf,spec sheet pdf,
+ic-37642759,dev,Philips,product,https://www.documents.philips.com/assets/20230612/9cfb3d93ac7d4923b9ffb01f00df8bbd.pdf,spec sheet pdf,
+ic-33266263,dev,Philips,product,https://www.documents.philips.com/assets/20230608/678d50f911d84fad96d2b01b00c54b92.pdf,spec sheet pdf,
+ic-11747456,dev,Philips,product,https://www.usa.philips.com/c-p/241B4LPCB_27/brilliance-b-line-24-inch-61-cm-full-hd-display/support,support page,no leaflet PDF found
+ic-66658872,dev,Philips,product,https://www.documents.philips.com/assets/20230608/bc4f42a47f7c4dcfb2cbb01b013cf4f4.pdf,spec sheet pdf,
+ic-16753258,dev,Philips,product,https://www.documents.philips.com/assets/20230608/abe0e57021944673b877b01b00fd649f.pdf,spec sheet pdf,leaflet for /00 variant
+ic-3544533,dev,Philips,product,https://www.documents.philips.com/assets/20230609/70a0fb886af5466a8bd6b01c00c2d2de.pdf,spec sheet pdf,Chinese
+ic-96520416,dev,Philips,product,https://www.documents.philips.com/assets/20230607/db5dbb84952b4e90af7cb01a013c33ed.pdf,spec sheet pdf,
+ic-79678870,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_C27_20/Lenovo_C27_20_Spec.PDF,spec sheet pdf,PSREF
+ic-111629513,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L25e_40_Monitor/Lenovo_L25e_40_Monitor_Spec.PDF,spec sheet pdf,PSREF
+ic-120235777,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P27pz_30/ThinkVision_P27pz_30_Spec.pdf,spec sheet pdf,PSREF
+ic-89571136,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_S24e_20/ThinkVision_S24e_20_Spec.PDF,spec sheet pdf,PSREF url built from pattern
+ic-26028947,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2224z/ThinkVision_T2224z_Spec.PDF,spec sheet pdf,PSREF url built from pattern
+ic-30380606,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2254p/ThinkVision_T2254p_Spec.PDF,spec sheet pdf,PSREF url built from pattern
+ic-144575779,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24i_30/ThinkVision_T24i_30_Spec.PDF,spec sheet pdf,PSREF url built from pattern
+ic-109199049,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24v_30/ThinkVision_T24v_30_Spec.PDF,spec sheet pdf,PSREF url built from pattern
+ic-69947766,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.PDF,spec sheet pdf,PSREF url built from pattern; title has no model code
+ic-26348155,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_Tiny_In_One_23/ThinkCentre_Tiny_In_One_23_Spec.PDF,spec sheet pdf,PSREF url built from pattern; title has no model code
+ic-122733615,dev,iiyama,product,https://iiyama.com/gl_en/products/g-master-g2445hsu-b2/,product page,url built from pattern
+ic-123145455,dev,iiyama,product,https://iiyama.com/gl_en/products/g-master-xub2797qsn-w2/,product page,url built from pattern
+ic-3413926,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-b2409hds-w1/,product page,url built from pattern
+ic-29900043,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-t1521msc-b1/,product page,url built from pattern
+ic-78801466,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-xub2493hsu-b1/,product page,url built from pattern
+ic-132428233,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-xub3493wqsu-b6/,product page,url built from pattern
+ic-99499301,dev,Samsung,product,https://www.samsung.com/ca/business/monitors/high-resolution/hd-monitor-with-smart-tv-experience-and-iconic-slim-design-ls32bm80gunxgo/,product page,exact SKU not found; regional variant LS32BM80GUNXGO
+ic-95784094,dev,Samsung,product,https://www.samsung.com/uk/support/model/LS27AG320NUXXU/,support page,title has no model code
+ic-135319800,dev,Samsung,product,https://www.samsung.com/us/monitors/gaming/34-inch-odyssey-oled-g8-g85sd-ultra-wqhd-175hz-03ms-g-sync-sku-ls34dg856snxza/,product page,
+ic-87320349,dev,Samsung,product,https://www.samsung.com/dk/monitors/high-resolution/smart-m7-32-inch-uhd-4k-ls32am704uuxen/,product page,Danish
+ic-88662366,dev,Samsung,product,https://www.samsung.com/ie/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhrxxu/,product page,
+ic-8940076,dev,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20091014_163440G2222HD(A)L_EN.pdf,user manual pdf,covers G2222HDL and G2222HDAL
+ic-19536508,dev,BenQ,product,https://www.benq.com/content/b2c/en-hk/support/downloads-faq/manuals/datasheet/monitor-datasheet-093.html,data sheet page,same model as ic-18288184
+ic-18288184,dev,BenQ,product,https://www.benq.com/content/b2c/en-hk/support/downloads-faq/manuals/datasheet/monitor-datasheet-093.html,data sheet page,same model as ic-19536508
+ic-39639614,dev,BenQ,product,https://www.benq.com/en-ap/monitor/stylish/gw2470hl/specifications.html,product spec page,
+ic-132353239,dev,AOC,product,https://au.aoc.com/product/27B36H3,product page,
+ic-120869749,dev,AOC,product,https://aoc.com/ca-en/products/monitors/u27b3af/specification,product spec page,
+ic-135239964,dev,AOC,product,https://www.aoc.com/us/gaming/monitors/u32g4,product page,
+ic-99954229,dev,ASUS,product,https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27aq-w-model/spec/,product spec page,
+ic-9593436,dev,ASUS,product,https://www.asus.com/me-en/Commercial-Monitors/VW226TL/ProductPrint/,product spec page,printable spec page
+ic-25021937,dev,ASUS,product,https://www.asus.com/Monitors/VX228H/ProductPrint,product spec page,printable spec page
+ic-16497204,dev,EIZO,product,https://www.eizo.com/products/flexscan/ev2736w/,product page,
+ic-2252163,dev,EIZO,product,https://www.eizoglobal.com/support/db/files/manuals/radiforce/um_eng_FlexScanMX240W.pdf,user manual pdf,
+ic-17380106,dev,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-b24t-7-led.pdf,data sheet pdf,url built from pattern
+ic-25072999,dev,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led.pdf,data sheet pdf,url built from pattern
+ic-3639419,dev,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-e19-9.pdf,data sheet pdf,url built from pattern
+ic-121039038,dev,GIGABYTE,product,https://www.gigabyte.com/Monitor/GS27FA/sp,product spec page,
+ic-112657201,dev,Dahua Technology,product,,,not found: no page for LM40-E331A on dahuasecurity.com (only the 27 inch LM27-E331A)
+ic-87633758,dev,Viewsonic,product,https://www.viewsonic.com/global/products/sheet/XG270QG,data sheet page,
+ic-118598281,dev,Viewsonic,product,https://www.viewsonic.com/media/wysiwyg/press-room/connect-collaborate-learn-mexico-24/Datasheet-VG2757V-2K.pdf,data sheet pdf,
+ic-120145005,dev,Ernitec,product,,,not found: only a multi-product catalog and the 32 inch sibling (0070-24132-PVMIP)
+ic-145474131,dev,Ernitec,product,https://ernitec.com/product/65-24-7-4k-uhd-surveillance-monitor-water-vandal-proof-3x-hdmi-2-0-1x-dp-2x-speakers/,product page,title has no model code
+ic-21504871,dev,LG,product,https://www.lg.com/uk/monitors/24m45hq-b/,product page,
+ic-109144955,dev,LG,product,https://www.lg.com/us/monitors/lg-27uq85r-w-4k-uhd-monitor,product page,
+ic-133017123,dev,LG,product,https://www.lg.com/uk/monitors/smart-monitors/32u850sa-w/,product page,
+ic-108987552,dev,LG,product,https://www.lg.com/uk/monitors/ultrawide/34wp65cp-b/,product page,title carries region suffix .AEU
+ic-13081150,dev,LG,product,https://lg.com/jp/monitor/lg-E2442V-BN-16-9-wide,product page,Japanese; English pages name only E2442V
+ic-3427004,dev,LG,product,https://www.lg.com/hk_en/monitors/w2486l-pf/,product page,
+ic-118544338,dev,MSI,product,https://www.msi.com/Monitor/MAG-321UPX-QD-OLED/Specification,product spec page,
+ic-99962262,dev,MSI,product,https://storage-asset.msi.com/specSheet/de/monitor/MPG%20ARTYMIS%20273CQRXDE%20QD.pdf,spec sheet pdf,German
+ic-77537317,dev,MSI,product,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG241C.pdf,data sheet pdf,
+ic-78706606,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.JX2EE.P04,product spec page,url built from part code
+ic-39203340,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.KX1EE.F01,product spec page,url built from part code
+ic-16483715,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HB3EE.001,product spec page,url built from part code
+ic-44507154,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.001,product spec page,url built from part code
+ic-26891866,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QG7EE.009,product spec page,url built from part code
+ic-131013464,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.CX0EE.013,product spec page,url built from part code
+ic-76707209,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.002,product spec page,url built from part code
+ic-21604260,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QG6EE.002,product spec page,url built from part code
+ic-145154275,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HP0EE.019,product spec page,url built from part code
+ic-3517391,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/ET.XV3HE.001,product spec page,url built from part code
+ic-21542729,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.VT2AA.A01,product spec page,url built from part code
+ic-29572497,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QB1EE.001,product spec page,url built from part code
+ic-94029864,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QC1EE.V01,product spec page,url built from part code
+ic-118387189,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QX2EE.020,product spec page,url built from part code
+ic-106122591,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QV7EE.A11,product spec page,url built from part code
+ic-70321813,dev,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.JE2EE.C01,product spec page,url built from part code
+ic-124447834,dev,Acer,product,https://www.acer.com/gb-en/predator/monitors/x32-qd-oled/pdp/UM.JXXEE.X02,product page,pilot
+ic-9721683,dev,Philips,product,https://www.documents.philips.com/assets/20230531/4488f18a8932459a98fab01300f80231.pdf,spec sheet pdf,pilot
+ic-93108058,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_E24q_20/ThinkVision_E24q_20_Spec.PDF,spec sheet pdf (PSREF page is a JavaScript shell),pilot
+ic-79566321,dev,HP,product,https://h20195.www2.hp.com/v2/GetPDF.aspx/c06631380.pdf,spec sheet pdf,pilot
+ic-118322442,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-xub2292hsu-w6/,product page,pilot
+ic-132366955,dev,LG,product,https://www.lg.com/uk/monitors/gaming/45gx900a-b/,product page,pilot
+ic-76544455,dev,Samsung,product,https://www.samsung.com/de/business/monitors/business/business-sr65-ls27r652fduxen/,product page (German),pilot
+ic-33417287,dev,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20160523_131643DL2020_EN.pdf,user manual pdf (no spec page found),pilot
+ic-60026098,dev,MSI,product,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG271C.pdf,data sheet pdf,"pilot; spec page was blocked (403), PDF url built from pattern"
+ic-35621003,dev,DELL,product,https://i.dell.com/sites/csdocuments/product_docs/en/dell_ultrasharp_27_infinityedge_monitor_-_u2717d_product_spec_sheet.pdf,spec sheet pdf,pilot
+sib-dell-s2721ds,dev,DELL,distractor,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-s2721ds-monitor_User's-Guide_en-us.pdf,user guide pdf,sibling of S2721D (ic-87140807)
+sib-hp-e24-g5,dev,HP,distractor,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08392793,spec sheet pdf,sibling of E24u G5 (ic-144585510)
+sib-philips-192e1sb,dev,Philips,distractor,https://www.documents.philips.com/assets/20230602/8ab5a3e153524e9c89ffb01500fac26d.pdf,spec sheet pdf,sibling of 192E1SB1 (ic-5884207)
+sib-philips-257e7qsw,dev,Philips,distractor,https://www.documents.philips.com/assets/20230602/915560ee4ca143fdb62db015011fd5dc.pdf,spec sheet pdf,sibling of 257E7QDSW (ic-30634147); Chinese
+sib-philips-221b7qpjkeb,dev,Philips,distractor,https://www.documents.philips.com/assets/20230614/3762994f15cd4b89a755b021012a8f9e.pdf,spec sheet pdf,sibling of 221B7QPJEB (ic-33266263)
+sib-philips-190el1sb,dev,Philips,distractor,https://www.documents.philips.com/assets/20230613/484abc40682d49279798b02000615ba3.pdf,spec sheet pdf,sibling of 190E1SB (ic-3544533)
+sib-samsung-ls32bm801uuxxu,dev,Samsung,distractor,https://www.samsung.com/ie/business/monitors/high-resolution/smart-m8-32-inch-uhd-4k-ls32bm801uuxxu/,product page,sibling of LS32BM80GUUXXU (ic-99499301)
+sib-lg-24m45h,dev,LG,distractor,https://www.lg.com/us/support/products/documents/24M45H%20Spec%20Sheet-.pdf,spec sheet pdf,sibling of 24M45HQ-B (ic-21504871)
+sib-lg-34wp65c-b,dev,LG,distractor,https://www.lg.com/hk_en/monitors/ultrawide/34wp65c-b/,product page,sibling of 34WP65CP-B (ic-108987552)
+sib-lg-27uq850-w,dev,LG,distractor,https://www.lg.com/hk_en/monitors/uhd-4k-5k/27uq850-w/,product page,sibling of 27UQ85R-W (ic-109144955)
+sib-msi-273cqrx-qd,dev,MSI,distractor,https://storage-asset.msi.com/datasheet/monitor/global/MPG-ARTYMIS-273CQRX-QD.pdf,data sheet pdf,sibling of 273CQRXDE-QD (ic-99962262)
+sib-msi-321upxw,dev,MSI,distractor,https://us.msi.com/Monitor/MAG-321UPXW-QD-OLED,product page,sibling of 321UPX (ic-118544338)
+sib-aoc-27b36h,dev,AOC,distractor,https://au.aoc.com/product/27B36H,product page,sibling of 27B36H3 (ic-132353239)
+sib-aoc-u27b3a,dev,AOC,distractor,https://www.aoc.com/us/monitors/u27b3a,product page,sibling of U27B3AF (ic-120869749)
+sib-asus-vw226t,dev,ASUS,distractor,https://www.asus.com/me-en/Commercial-Monitors/VW226T/specifications/,product spec page,sibling of VW226TL (ic-9593436)
+sib-gigabyte-gs27f,dev,GIGABYTE,distractor,https://www.gigabyte.com/Monitor/GS27F/sp,product spec page,sibling of GS27FA (ic-121039038)
+sib-dahua-lm27-e331a,dev,Dahua Technology,distractor,https://material.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/formal/Product/HQ/1.0.99.12.10287/Datasheet/LM27-E331A_Datasheet_20231227.pdf,data sheet pdf,sibling of LM40-E331A (ic-112657201)
+sib-ernitec-24132-pvmip,dev,Ernitec,distractor,https://ernitec.com/product/ernitec-0070-24132-pvmip-computer-monitor-81-3-cm-32-1920-x-1080-pixels-full-hd-led-black/,product page,sibling of 0070-24122-PVMIP (ic-120145005)
+sib-fujitsu-e24t-7,dev,Fujitsu,distractor,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-e24t-7-led.pdf,data sheet pdf,sibling of B24T-7 (ic-17380106)
+sib-viewsonic-xg270,dev,Viewsonic,distractor,https://www.viewsonic.com/us/xg270-27-elite-1080p-1ms-240hz-ips-g-sync-compatible-gaming-monitor.html,product page,sibling of XG270QG (ic-87633758)
+sib-iiyama-xub2292hsu-b6,dev,iiyama,distractor,https://iiyama.com/gl_en/products/prolite-xub2292hsu-b6/,product page,color sibling of XUB2292HSU-W6 (ic-118322442); url built from pattern
+sib-acer-cb241y,dev,Acer,distractor,https://www.acer.com/gb-en/monitors/business/vero-cb1/pdp/UM.QB1EE.020,product spec page,sibling of CB241HY (ic-29572497)
