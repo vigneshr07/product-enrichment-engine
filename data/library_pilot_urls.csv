@@ -1,7 +1,7 @@
 product_id,brand,url,kind
 ic-124447834,Acer,https://www.acer.com/gb-en/predator/monitors/x32-qd-oled/pdp/UM.JXXEE.X02,product page
 ic-9721683,Philips,https://www.documents.philips.com/assets/20230531/4488f18a8932459a98fab01300f80231.pdf,spec sheet pdf
-ic-93108058,Lenovo,https://psref.lenovo.com/Detail/ThinkVision/ThinkVision_E24q_20?M=62CFGAT1UK,spec page
+ic-93108058,Lenovo,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_E24q_20/ThinkVision_E24q_20_Spec.PDF,spec sheet pdf (PSREF page is a JavaScript shell)
 ic-79566321,HP,https://h20195.www2.hp.com/v2/GetPDF.aspx/c06631380.pdf,spec sheet pdf
 ic-118322442,iiyama,https://iiyama.com/gl_en/products/prolite-xub2292hsu-w6/,product page
 ic-132366955,LG,https://www.lg.com/uk/monitors/gaming/45gx900a-b/,product page

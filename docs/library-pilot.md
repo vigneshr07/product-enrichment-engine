@@ -31,3 +31,19 @@ Date: 2026-12-06. 10 dev monitors, one per top-10 brand (fixed seed 42). Goal: l
 ## Open questions for VR
 - Strict match identity: does a page count as an exact match if it shows the **model name** (U2717D) but not the input's **part code** (YVNNX)?
 - Blocked and JavaScript pages: (a) save them by hand in a browser for the 200 golden products (fine for learning, doesn't scale); (b) add a headless browser tool (more moving parts); (c) prefer PDF spec sheets and accept "not found" for the rest.
+
+## Pilot v2 (same day, after the decisions)
+Changes: Lenovo switched to its PDF spec sheet; PDF text read with `pypdf`; pages fetched once and reused; identity check per the new rule (model name from the title must be in the page's title or main heading, or a PDF's first page).
+
+| Brand | Fetch | Model name in head | Part code anywhere | Exact match? |
+|---|---|---|---|---|
+| Philips | saved PDF | yes (228C3LSB) | yes | **Yes** |
+| Lenovo | PDF, now OK | yes (E24q-20) | no | **Yes** |
+| iiyama | saved HTML | yes (XUB2292HSU-W6) | yes | **Yes** |
+| Dell | saved PDF | yes (U2717D) | no | **Yes** |
+| BenQ | saved PDF (user manual) | no, only in the body | no | No: a manual for a model family, correctly not matched |
+| Samsung | saved HTML | no | no | No: JavaScript shell |
+| Acer, LG, MSI | blocked or timed out | | | Not found |
+| HP | certificate error | | | Not found (fixable on our side) |
+
+**Exact matches: 4 of 10.** The part code appeared on only 2 of the 4 matched pages, which confirms the model-name decision. Rough coverage ceiling for the strict tier: about 40% of products, before any fuzzy suggestions.
