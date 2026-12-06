@@ -2,6 +2,15 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-06: Guards for with-stand dimensions and upstream USB (VR)
+- **Found in the page-tier pilot:** two wrong values with real quotes. Philips dimensions taken from the "Product with stand" row; Dell USB-A counted as 5 from "5 x USB 3.0 ports (1 upstream, 4 downstream)".
+- **Picked (VR):** dimensions are without stand only; USB-A counts downstream ports only. **Anything unclear is left blank and flagged for review**, like a conflict.
+- **How code applies it (Claude):**
+  - Dimensions are kept only if the quote clearly says without stand ("without stand", "w/o stand", "without base", "head only", "monitor only", "panel only"). A quote that says "with stand", says both, or says neither is rejected (value removed, flagged).
+  - USB-A: if the quote mentions an upstream port, the count must be the number stated for downstream. A plain count with no up/down wording ("USB HUB x4") is still accepted: in spec sheets that is the downstream count. Claude's call; switch to "plain counts are unclear" if a wrong value ever comes from one.
+- **Measured** (replay, same model answers): page tier on the 4 matched products, hallucination 4.5% to **0%**, coverage 77.8% to 73.3%. Phase 1 dev and test: no change.
+- **Not done yet:** the prompt still says "inputs and outputs count" for ports and doesn't steer the model to the without-stand row. A prompt change needs a new version and a real run; parked until the library is larger.
+
 ## 2026-12-06: Strict match key is the model name, part code optional
 - **Found in the library pilot:** the input's model_number is often a retailer or ordering part code (Dell YVNNX, HP 9TY83AA), while manufacturer pages often show only the model name (U2717D).
 - **Options:** require the part code on the page; accept the model name alone; require both.

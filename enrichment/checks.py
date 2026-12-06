@@ -67,6 +67,24 @@ def value_from_quote(field, value, quote):
     return None
 
 
+WITHOUT_STAND = r"without (the )?(stand|base)|w/o (stand|base)|no stand|head only|monitor only|panel only"
+WITH_STAND = r"\bwith (the )?(stand|base)\b"
+
+
+def says_without_stand(quote):
+    """True only if the quote clearly gives the size without stand (VR, 2026-12-06).
+
+    "with stand", both, or neither = unclear, so the value is not used.
+    """
+    text = _squash(quote)
+    return bool(re.search(WITHOUT_STAND, text)) and not re.search(WITH_STAND, text)
+
+
+def _downstream_numbers(text):
+    """Numbers written right before 'downstream': '4 downstream', '4 x usb 3.0 downstream'."""
+    return {int(n) for n in re.findall(r"(?<![\d.])(\d+)\s*(?:x\s*)?(?:[a-z0-9 .-]{0,20}?\s)?downstream", text)}
+
+
 def port_from_quote(port_type, count, quote):
     """True if the quote names this port type and, if a count is given, states it."""
     text = _squash(quote)
@@ -74,6 +92,10 @@ def port_from_quote(port_type, count, quote):
         return False
     if count is None:
         return True
+    if port_type == "USB-A" and "upstream" in text:
+        # USB-A counts downstream ports only (VR, 2026-12-06): the upstream port
+        # goes to the computer. The count must be the stated downstream number.
+        return count in _downstream_numbers(text)
     # whole numbers only: skips version numbers like "HDMI 2.0"
     numbers = {int(n) for n in re.findall(r"(?<![\d.])(\d+)(?![\d.])", text)}
     numbers |= {n for word, n in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", text)}

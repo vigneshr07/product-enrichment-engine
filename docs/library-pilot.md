@@ -70,3 +70,14 @@ Biggest gains: refresh rate, resolution, panel type all 100% covered; ports 0% t
 **Rejected, correctly or nearly:** Dell and Lenovo dimensions (the model quoted with-stand rows; the checks caught it), iiyama screen size ("Diagonal 21.5", unit only in the table heading, so the value check refused it), Philips color (two-tone: black front, white rear).
 
 **Caveat:** 4 products, 33 units. Each wrong value moves hallucination by 3 points. This shows the mechanics and the failure types, not reliable rates.
+
+## After the guards (dev-page-b, replay of the same page answers)
+VR's rules: dimensions without stand only, USB-A downstream only, unclear = blank and flagged (see decisions).
+
+| On the 4 matched products | dev-page-a | dev-page-b |
+|---|---|---|
+| Hallucination | 4.5% | **0%** |
+| Coverage | 77.8% | 73.3% |
+| Rejected (flagged) | 10.8% | 19.4% |
+
+Both wrong values are now rejected and flagged. Dimensions coverage is 0%: the model never picked a row that clearly says "without stand", even though Philips has one. A prompt change could steer it (later). Phase 1 dev and test replays: no change.

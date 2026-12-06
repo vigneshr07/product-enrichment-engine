@@ -11,7 +11,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from enrichment.checks import find_source, names_a_color, port_from_quote, value_from_quote
+from enrichment.checks import find_source, names_a_color, port_from_quote, says_without_stand, value_from_quote
 from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
@@ -86,6 +86,9 @@ def _text_field(out, row, field, item):
         _set(out, field, status="rejected", source=source)
         return [f"{field}: value not supported by quote"]
     if field == "dimensions":
+        if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
+            _set(out, field, status="rejected", source=source)
+            return ["dimensions: quote does not clearly say without stand"]
         normalized = " x ".join(f"{n:.1f}" for n in normalized)
     _set(out, field, value=str(normalized), status="found", source=source)
     return []

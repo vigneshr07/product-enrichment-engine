@@ -16,7 +16,8 @@ For each product:
        page rejected or partial, text not found -> page status (flagged for review)
   5. Flag for review: error, rejected, partial or conflict (no random 10% in this slice).
 
-Run:  uv run python -m enrichment.page_tier --from dev-p3-fix1 --run-id dev-page-a
+Run:     uv run python -m enrichment.page_tier --from dev-p3-fix1 --run-id dev-page-a
+Replay:  ... --run-id dev-page-b --answers-from dev-page-a   (same page answers, new checks)
 """
 
 import argparse
@@ -28,7 +29,7 @@ from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.library import page_for
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
-from enrichment.run import RUNS_DIR, write_rows
+from enrichment.run import RUNS_DIR, SavedAnswers, write_rows
 
 PILOT_IDS = Path("data/library_pilot_urls.csv")
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
@@ -79,6 +80,7 @@ def main():
     parser.add_argument("--from", dest="source_run", required=True, help="Phase 1 run id")
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--split", default="dev", choices=["dev", "test"])
+    parser.add_argument("--answers-from", help="replay saved page answers from this page-tier run")
     args = parser.parse_args()
 
     inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
@@ -86,7 +88,8 @@ def main():
         text_rows = {r["product_id"]: r for r in csv.DictReader(f)}
     ids = [r["product_id"] for r in csv.DictReader(PILOT_IDS.open())]   # pilot: 10 products
 
-    run_info = {"run_id": args.run_id, "model": llm.model_id(),
+    saved = SavedAnswers(args.answers_from) if args.answers_from else None
+    run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
     out_path.unlink(missing_ok=True)   # pilot slice: always a fresh file
@@ -99,7 +102,8 @@ def main():
         else:
             page_row = {"product_id": pid, "brand": row["brand"],
                         "model_number": row["model_number"], "page": page_text}
-            page_out = process_row(page_row, llm.ask, run_info)
+            ask = saved.for_row(page_row) if saved else llm.ask
+            page_out = process_row(page_row, ask, run_info)
             if page_out["overall_status"] == "error":
                 out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
             else:
