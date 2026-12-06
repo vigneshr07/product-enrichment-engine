@@ -44,6 +44,24 @@
 - First: normalizer fix for "In-Plane-Switching" (found on test), re-scored by replay.
 - Parked definition questions for VR: multi-color products (first color vs main color); "Ultrawide 4K" mapping.
 
+## Phase 2 progress
+1. [x] VR: videos (transformers, embeddings, attention, RAG failures) and explain-back (2026-12-06)
+2. [x] Toy 1: hand-made vectors (`toys/embedding_toy.py`), VR added a brand dimension
+3. [x] Toy 2: real embeddings with `nomic-embed-text` (`toys/embedding_real.py`)
+4. [x] Design decisions: manufacturer pages only, exact model number first then embeddings, anything not exact goes to review (see decisions, 2026-12-06)
+5. [x] Done criteria agreed (below)
+6. [ ] First task: "In-Plane-Switching" normalizer fix, re-scored by replay
+7. [ ] Build the reference library (needs network; ask VR first)
+
+## Phase 2 done criteria (agreed 2026-12-06)
+1. Reference library: manufacturer pages or spec sheets for the 200 golden monitors, fetched once and frozen locally (gitignored), plus sibling pages as distractors.
+2. Strict tier: exact model-number match after cleanup (case, spaces, hyphens); a different suffix is not exact. Code tests, including suffix cases.
+3. Fuzzy tier: embedding search (nomic-embed-text, numpy, no vector database). Matches go to review as "possible match", never fill fields.
+4. Extraction from a matched page with the Phase 1 checks (quote first, quote on the page, value readable from quote). Page vs product text disagreement gives `conflict`; manufacturer page wins.
+5. Dev scored against the Phase 1 baseline per field: wrong-product match rate for auto-filled values (target 0), hallucination, accuracy, coverage, fuzzy suggestion precision.
+6. Break-it: remove one product's page; result must be not found or review, never the sibling's specs.
+7. Test set scored once at the end, plus a short write-up.
+
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
 2. Follows `docs/extraction-spec.md`, with code tests for the new parts (value-vs-quote check, decoding, review flags).
