@@ -1,7 +1,7 @@
 """Toy 1: embedding search with hand-made vectors. Plain Python, no libraries.
 
 A real embedding model gives each text hundreds of numbers, and nobody can say
-what any one number means. Here each title gets just 3 numbers, picked by hand,
+what any one number means. Here each title gets just 4 numbers, picked by hand,
 so you can see the math:
 
     number 1 = how "gaming" it sounds      (0 to 1)
@@ -9,7 +9,7 @@ so you can see the math:
     number 3 = how "big screen" it sounds  (0 to 1)
     number 4 = is the monitor DELL  (0 or 1)
 
-Search = turn the query into 3 numbers the same way, then rank every title by
+Search = turn the query into 4 numbers the same way, then rank every title by
 how closely its arrow points in the same direction (cosine similarity:
 1.0 = same direction, 0 = unrelated).
 
