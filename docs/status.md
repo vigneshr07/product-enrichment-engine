@@ -50,7 +50,7 @@
 3. [x] Toy 2: real embeddings with `nomic-embed-text` (`toys/embedding_real.py`)
 4. [x] Design decisions: manufacturer pages only, exact model number first then embeddings, anything not exact goes to review (see decisions, 2026-12-06)
 5. [x] Done criteria agreed (below)
-6. [ ] First task: "In-Plane-Switching" normalizer fix, re-scored by replay
+6. [x] First task: "In-Plane-Switching" normalizer fix, re-scored by replay (test-p3-fix1: panel hallucination 1.3% to 0%, overall 1.2% to 1.1%, accuracy 90.4% to 90.9%; dev unchanged). Fix was found on test, so this is not a fresh test score.
 7. [ ] Build the reference library (needs network; ask VR first)
 
 ## Phase 2 done criteria (agreed 2026-12-06)

@@ -109,7 +109,7 @@ def color(raw):
 
 PANEL_TOKENS = [  # checked in this order
     ("OLED", r"\b(qd-?oled|woled|oled)\b"),
-    ("IPS", r"(\b|fast|rapid|nano)(ips|ah-ips|ahva|pls)\b|in-plane switch"),
+    ("IPS", r"(\b|fast|rapid|nano)(ips|ah-ips|ahva|pls)\b|in[\s-]*plane[\s-]*switch"),  # In-Plane Switching, In-Plane-Switching, in plane switching
     ("VA", r"\b(va|mva|pva)\b"),
     ("TN", r"\btn\b"),
 ]

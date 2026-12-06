@@ -83,7 +83,7 @@ Compare: the model's own error rate is about 1%. **Scores are only as good as th
 
 ## Open items carried forward
 - Hand-check the other 70 products (and some test products) before trusting Phase 7 numbers.
-- Normalizer gap: "In-Plane-Switching" (hyphens). Fix at the start of Phase 2, then re-score with replay.
+- Normalizer gap: "In-Plane-Switching" (hyphens). Fixed 2026-12-06; replayed test: hallucination 1.2% to 1.1%, accuracy 90.4% to 90.9% (fix found on test, so not a fresh score; the baseline above stays as measured).
 - Definition calls for VR: multi-color products (first color wins vs Icecat's main color); "Ultrawide 4K" marketing names.
 - Estimate the coverage ceiling: how many fields does the text actually state?
 

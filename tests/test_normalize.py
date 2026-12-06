@@ -52,6 +52,9 @@ class PanelType(unittest.TestCase):
     def test_panel_name_variants(self):
         self.assertEqual(n.panel_type("ASUS FastIPS Display"), "IPS")
         self.assertEqual(n.panel_type("In-Plane Switch panel"), "IPS")
+        # found on the Phase 1 test set: hyphens or spaces in any position
+        self.assertEqual(n.panel_type("In-Plane-Switching technology"), "IPS")
+        self.assertEqual(n.panel_type("in plane switching"), "IPS")
         self.assertIsNone(n.panel_type("LED technology"))
         self.assertEqual(n.panel_type("WVA"), "other")
 
