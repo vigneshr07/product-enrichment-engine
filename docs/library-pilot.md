@@ -28,7 +28,7 @@ Date: 2026-12-06. 10 dev monitors, one per top-10 brand (fixed seed 42). Goal: l
 4. **The input's model_number is often a part code, not the model name.** UM.JXXEE.X02 (Acer), 62CFGAT1UK (Lenovo), 9TY83AA (HP), 9H.LCGLB.QPL (BenQ), YVNNX (Dell). Manufacturer pages often show only the model name (U2717D). So the strict tier's "exact model number" must decide which identifier counts: part code, model name from the title, or either.
 5. **Regional pages differ** (language, part-code suffix such as LS27R652FDUXEN vs LS27R652FDUXXU, specs that vary by market).
 
-## Open questions for VR
+## Questions for VR (answered 2026-12-06, see decisions: model name is the key; option c)
 - Strict match identity: does a page count as an exact match if it shows the **model name** (U2717D) but not the input's **part code** (YVNNX)?
 - Blocked and JavaScript pages: (a) save them by hand in a browser for the 200 golden products (fine for learning, doesn't scale); (b) add a headless browser tool (more moving parts); (c) prefer PDF spec sheets and accept "not found" for the rest.
 
