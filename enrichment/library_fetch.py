@@ -8,6 +8,8 @@ Output: data/library/<id>.<html|pdf> (local only, gitignored), and
 Rules (decisions 2026-12-06):
   - Plain download, honest client name, no browser, 30 s timeout, 2 s between requests.
   - Fetched once: if data/library/<id>.* exists, the saved copy is used, never re-downloaded.
+    A row that already has a status (blocked, not-found) is not asked again either,
+    unless it is named with --retry (for a row whose URL was corrected by hand).
   - Never get around a block. A 401/403/429 or a timeout is recorded as "blocked".
   - Certificates are checked against the Mac's own list (/etc/ssl/cert.pem) when it
     exists. That fixes our side's certificate setup (the pilot's HP error); it does not
@@ -19,7 +21,8 @@ Status per row:
   not-found  no URL found by search, 404/410, or no specs in the downloaded text
              (likely a JavaScript page that draws its specs after loading)
 
-Run:  uv run python -m enrichment.library_fetch --split dev
+Run:    uv run python -m enrichment.library_fetch --split dev
+Retry:  uv run python -m enrichment.library_fetch --split dev --retry ic-123 ic-456
 """
 
 import argparse
@@ -106,6 +109,7 @@ def save_status(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], required=True)
+    parser.add_argument("--retry", nargs="*", default=[], help="ids whose URL was corrected")
     args = parser.parse_args()
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -116,6 +120,8 @@ def main():
         pid, url = row["product_id"], row["url"].strip()
         out = {k: row[k] for k in ("product_id", "split", "brand", "role")}
         saved = sorted(OUT.glob(f"{pid}.*"))
+        if not saved and pid in status and pid not in args.retry:
+            continue   # fetched once already; the earlier result stands
         if not url and not saved:
             out.update(http="", final_url="", type="", kb=0, text_chars=0, spec_hints=0,
                        status="not-found", reason=row["note"] or "no url")
@@ -136,7 +142,7 @@ def main():
                    text_chars=len(text), spec_hints=hints, status=result, reason=reason)
         status[pid] = out
         save_status(status)   # after every row, so a stopped run loses nothing
-        print(f"{n:3}/{len(rows)} {row['brand'][:10]:10} {pid:28} {str(http)[:30]:30} {result}")
+        print(f"{n:3}/{len(rows)} {row['brand'][:10]:10} {pid:28} {str(http)[:30]:30} {result}", flush=True)
     save_status(status)
 
     mine = [status[r["product_id"]] for r in rows]

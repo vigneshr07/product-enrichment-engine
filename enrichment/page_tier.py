@@ -14,9 +14,13 @@ For each product:
                                             text value kept in the conflict column
        page not found                    -> text value as before
        page rejected or partial, text not found -> page status (flagged for review)
-  5. Flag for review: error, rejected, partial or conflict (no random 10% in this slice).
+  5. Flag for review: error, rejected, partial or conflict, plus the same random 10%
+     of unflagged products as Phase 1 (picked by product ID, so reruns agree).
 
-Run:     uv run python -m enrichment.page_tier --from dev-p3-fix1 --run-id dev-page-a
+All products in the split are processed. Rows are written as they finish; rerunning
+with the same --run-id resumes (rows already in the output file are skipped).
+
+Run:     uv run python -m enrichment.page_tier --from dev-p3-fix2 --run-id dev-page-c
 Replay:  ... --run-id dev-page-b --answers-from dev-page-a   (same page answers, new checks)
 """
 
@@ -29,9 +33,8 @@ from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.library import page_for
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
-from enrichment.run import RUNS_DIR, SavedAnswers, write_rows
+from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, write_rows
 
-PILOT_IDS = Path("data/library_pilot_urls.csv")
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
 FLAG_STATUSES = {"rejected", "partial", "conflict"}
 
@@ -86,14 +89,16 @@ def main():
     inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
     with open(RUNS_DIR / f"{args.source_run}.csv", newline="") as f:
         text_rows = {r["product_id"]: r for r in csv.DictReader(f)}
-    ids = [r["product_id"] for r in csv.DictReader(PILOT_IDS.open())]   # pilot: 10 products
+    ids = list(inputs)
 
     saved = SavedAnswers(args.answers_from) if args.answers_from else None
     run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
-    out_path.unlink(missing_ok=True)   # pilot slice: always a fresh file
-    for pid in ids:
+    done = {r["product_id"] for r in read_done(out_path, run_info)}
+    todo = [pid for pid in ids if pid not in done]
+    print(f"run {args.run_id}: {len(ids)} products, {len(done)} already done, {len(todo)} to do")
+    for pid in todo:
         row, text_out = inputs[pid], dict(text_rows[pid])
         text_out.update(run_id=args.run_id, prompt_version=run_info["prompt_version"])
         page_text, reason = page_for(row)
@@ -108,6 +113,10 @@ def main():
                 out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
             else:
                 out = flag(merge(text_out, page_out), [f"page: {reason}"])
+        if out["overall_status"] == "done" and out["needs_review"] == "false" \
+                and random_review(pid):
+            out["needs_review"] = "true"
+            out["review_reason"] = "; ".join(filter(None, [out["review_reason"], "random 10%"]))
         write_rows(out_path, [out])
         changed = [f for f in FIELDS if out[f"{f}_value"] != text_out.get(f"{f}_value")
                    or out[f"{f}_status"] != text_out.get(f"{f}_status")]

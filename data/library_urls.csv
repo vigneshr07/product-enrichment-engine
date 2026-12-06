@@ -6,7 +6,7 @@ ic-144585510,dev,HP,product,https://h20195.www2.hp.com/v2/GetPDF.aspx/c08423193.
 ic-37644455,dev,HP,product,https://support.hp.com/us-en/product/hp-elitedisplay-e233-23-inch-monitor/17210309/document/c05628287,support spec page,
 ic-30213948,dev,HP,product,http://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA6-2509EEE,data sheet pdf,
 ic-10632380,dev,HP,product,https://h10032.www1.hp.com/ctg/Manual/c03108263.pdf,user guide pdf,covers LE1902x LE2002x LE2002xm LE2202x
-ic-89217211,dev,HP,product,https://www.hp.com/emea_middle_east-en/products/monitors/product-details/product-specifications/2100693982,product spec page,
+ic-89217211,dev,HP,product,https://support.hp.com/nz-en/document/c07019061,support spec page,first url gave 404; second search result
 ic-131557944,dev,HP,product,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-1861ENUC,data sheet pdf,QuickSpecs
 ic-1861658,dev,HP,product,https://h10032.www1.hp.com/ctg/Manual/c01668465.pdf,user guide pdf,covers v185w v185ws w185
 ic-50765797,dev,HP,product,https://store.hp.com/us/en/pdp/hp-eliteone-1000-238-in-fhd-touch-display,product page,title has no model code
@@ -33,8 +33,8 @@ ic-109199049,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVi
 ic-69947766,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.PDF,spec sheet pdf,PSREF url built from pattern; title has no model code
 ic-26348155,dev,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_Tiny_In_One_23/ThinkCentre_Tiny_In_One_23_Spec.PDF,spec sheet pdf,PSREF url built from pattern; title has no model code
 ic-122733615,dev,iiyama,product,https://iiyama.com/gl_en/products/g-master-g2445hsu-b2/,product page,url built from pattern
-ic-123145455,dev,iiyama,product,https://iiyama.com/gl_en/products/g-master-xub2797qsn-w2/,product page,url built from pattern
-ic-3413926,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-b2409hds-w1/,product page,url built from pattern
+ic-123145455,dev,iiyama,product,https://iiyama.com/gb_en/products/prolite-xub2797qsn-w2/,product page,first url (built from pattern) gave 404; this one found by search
+ic-3413926,dev,iiyama,product,https://iiyama.com/gb_en/products/prolite-b2409hds-1/,product page,"first url gave 404; page is for the B2409HDS family, names no -W1"
 ic-29900043,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-t1521msc-b1/,product page,url built from pattern
 ic-78801466,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-xub2493hsu-b1/,product page,url built from pattern
 ic-132428233,dev,iiyama,product,https://iiyama.com/gl_en/products/prolite-xub3493wqsu-b6/,product page,url built from pattern
@@ -44,11 +44,11 @@ ic-135319800,dev,Samsung,product,https://www.samsung.com/us/monitors/gaming/34-i
 ic-87320349,dev,Samsung,product,https://www.samsung.com/dk/monitors/high-resolution/smart-m7-32-inch-uhd-4k-ls32am704uuxen/,product page,Danish
 ic-88662366,dev,Samsung,product,https://www.samsung.com/ie/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhrxxu/,product page,
 ic-8940076,dev,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20091014_163440G2222HD(A)L_EN.pdf,user manual pdf,covers G2222HDL and G2222HDAL
-ic-19536508,dev,BenQ,product,https://www.benq.com/content/b2c/en-hk/support/downloads-faq/manuals/datasheet/monitor-datasheet-093.html,data sheet page,same model as ic-18288184
-ic-18288184,dev,BenQ,product,https://www.benq.com/content/b2c/en-hk/support/downloads-faq/manuals/datasheet/monitor-datasheet-093.html,data sheet page,same model as ic-19536508
+ic-19536508,dev,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/GL2023A/UM_EN.pdf,user manual pdf,data sheet page gave 404; G series user manual; same model as ic-18288184
+ic-18288184,dev,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/GL2023A/UM_EN.pdf,user manual pdf,data sheet page gave 404; G series user manual; same model as ic-19536508
 ic-39639614,dev,BenQ,product,https://www.benq.com/en-ap/monitor/stylish/gw2470hl/specifications.html,product spec page,
-ic-132353239,dev,AOC,product,https://au.aoc.com/product/27B36H3,product page,
-ic-120869749,dev,AOC,product,https://aoc.com/ca-en/products/monitors/u27b3af/specification,product spec page,
+ic-132353239,dev,AOC,product,https://www.aoc.com/nz/monitors/27b36h3,product page,first url gave 404; second search result
+ic-120869749,dev,AOC,product,https://www.aoc.com/mt/monitors/u27b3af,product page,first url gave 404; second search result
 ic-135239964,dev,AOC,product,https://www.aoc.com/us/gaming/monitors/u32g4,product page,
 ic-99954229,dev,ASUS,product,https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27aq-w-model/spec/,product spec page,
 ic-9593436,dev,ASUS,product,https://www.asus.com/me-en/Commercial-Monitors/VW226TL/ProductPrint/,product spec page,printable spec page
