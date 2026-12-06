@@ -27,3 +27,6 @@ data/golden/*
 data/runs/
 *.sqlite
 *.db
+
+# Reference library pages (manufacturer content, keep local)
+data/library/

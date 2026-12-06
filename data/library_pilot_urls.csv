@@ -1,0 +1,11 @@
+product_id,brand,url,kind
+ic-124447834,Acer,https://www.acer.com/gb-en/predator/monitors/x32-qd-oled/pdp/UM.JXXEE.X02,product page
+ic-9721683,Philips,https://www.documents.philips.com/assets/20230531/4488f18a8932459a98fab01300f80231.pdf,spec sheet pdf
+ic-93108058,Lenovo,https://psref.lenovo.com/Detail/ThinkVision/ThinkVision_E24q_20?M=62CFGAT1UK,spec page
+ic-79566321,HP,https://h20195.www2.hp.com/v2/GetPDF.aspx/c06631380.pdf,spec sheet pdf
+ic-118322442,iiyama,https://iiyama.com/gl_en/products/prolite-xub2292hsu-w6/,product page
+ic-132366955,LG,https://www.lg.com/uk/monitors/gaming/45gx900a-b/,product page
+ic-76544455,Samsung,https://www.samsung.com/de/business/monitors/business/business-sr65-ls27r652fduxen/,product page (German)
+ic-33417287,BenQ,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20160523_131643DL2020_EN.pdf,user manual pdf (no spec page found)
+ic-60026098,MSI,https://www.msi.com/Monitor/Optix-MAG271C/Specification,spec page
+ic-35621003,DELL,https://i.dell.com/sites/csdocuments/product_docs/en/dell_ultrasharp_27_infinityedge_monitor_-_u2717d_product_spec_sheet.pdf,spec sheet pdf
