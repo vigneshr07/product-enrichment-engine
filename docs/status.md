@@ -1,6 +1,47 @@
 # Status
 
-**Current phase:** 1 complete, signed off by VR (2026-12-02). Next: Phase 2 (outside sources: strict GTIN match, then embeddings and RAG), starting with the fundamentals block. Baseline report: `docs/phase1-baseline.md`. Test set: hallucination 1.2%, accuracy 90.4%, coverage 30.5%.
+**Current phase:** 2 in progress (started 2026-12-06). Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`; test: hallucination 1.2%, accuracy 90.4%, coverage 30.5%). Next: scale the reference library from the 10-product pilot to all 200 golden products. See the handoff note below.
+
+## Handoff note (end of session 2026-12-06): read this first in a new session
+
+**Read order:** `CLAUDE.md` (working rules), this file, `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), `docs/learning-log.md` (local only), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
+
+**Where Phase 2 stands**
+- Fundamentals done: VR watched transformers, attention, embeddings, RAG failures and explained them back. Two toys: `toys/embedding_toy.py` (hand-made vectors, VR added a "brand" number) and `toys/embedding_real.py` (nomic-embed-text). Lesson that drives the design: embeddings rank a sibling model almost as high as the right one and treat model numbers as nothing special.
+- Design decided by VR (all in decisions, 2026-12-06): manufacturer pages and spec sheets only (retailers leak Icecat); exact model-name match first, embedding search only when that finds nothing; anything not exact never fills fields, it goes to review as a "possible match" with pre-filled values, after the reviewer first confirms the product identity; never the wrong product over more fields; model name (from the title) is the match key, part code optional; full name incl. suffix must match; name must be in the page title or main heading (PDF: first page); pages are plain downloads plus PDF spec sheets, blocked or JavaScript pages are "not found", never disguise the client; dimensions only if the quote clearly says without stand; USB-A counts downstream ports only; unclear = blank and flagged; conflict = flagged, manufacturer page wins.
+- Done criteria for Phase 2 are agreed (list below).
+- Built: `enrichment/library.py` (saved page text, identity check), `enrichment/library_pilot.py` (fetch once, 2 s apart, honest client name), `enrichment/page_tier.py` (page-only model call through the Phase 1 checks, merge with Phase 1 text answers, `--answers-from` replay), guards in `checks.py`/`extract.py`. 69 tests pass (`uv run python -m unittest discover tests`).
+- Pilot result (10 dev products, one per top brand): page found by search 10/10, downloaded 6/10, exact match 4/10 (Philips, Lenovo PDF, iiyama, Dell PDF). On those 4: coverage 32% to 73%, hallucination 0% after the guards (`dev-page-b`).
+
+**Runs to know (all local in `data/runs/`)**
+- `dev-p3-a`, `test-p3-a`: final Phase 1 runs (real model answers). `*-p3-fix1`: replay with the In-Plane-Switching fix. `*-p3-fix2`: replay with the guards (no score change). Current Phase 1 baseline for comparisons: `dev-p3-fix2`.
+- `dev-page-a`: page tier, real model calls on the 4 matches. `dev-page-b`: replay of those answers with the guards. `dev-p3-fix1-pilot10`: the 10 pilot rows only (helper file).
+- The scorer's command line counts all 100 products (missing rows count as not found). To score a subset, filter both the output rows and the answer key, then call `load_answers`, `score`, `summarize`, `print_report` from `enrichment/score.py`. Worth turning into an `--ids` option.
+
+**Next task: scale the library to 200**
+1. Find a manufacturer page or PDF spec sheet for each of the 200 golden products (dev and test). Pilot method: web search restricted to the brand's own domain. Consider per-brand URL patterns to cut searches (iiyama `iiyama.com/gl_en/products/<model>/`, Lenovo PSREF PDF `psref.lenovo.com/syspool/Sys/PDF/ThinkVision/<name>/<name>_Spec.PDF`). Store URLs in a committed CSV like `data/library_pilot_urls.csv`; pages stay in `data/library/` (gitignored).
+2. Add sibling pages as distractors (done criterion 1), so wrong-product matches can actually happen.
+3. Test-set pages may be fetched, but test scores are looked at once, at the very end (done criterion 7).
+4. `page_tier.py` still has pilot shortcuts to remove: it reads only the pilot IDs (`PILOT_IDS`), deletes its output file on each run (no resume), and has no random 10% review sample.
+5. Expect: blocks (LG, MSI 403; Acer timeout), JavaScript shells (Samsung, Lenovo HTML), PDFs that work. HP failed on a certificate error in our Python (curl works); a fix likely needs the `certifi` package, which is an install: ask VR first.
+6. VR approved scaling to 200 on 2026-12-06. It uses the network (searches, downloads): tell VR before starting and report every command.
+
+**Open items and small details**
+- Prompt for pages is p3 plus a "Manufacturer page" section (`p3-page`). It still says ports "inputs and outputs count" and doesn't steer the model to the "without stand" row (Philips has one, the model took the with-stand row). A page prompt change = new version and a real run; parked until the library is larger.
+- Identity check gaps seen: Samsung titles carry an "L" prefix (LS27R652FDU) that the page may not show (S27R652FDU); BenQ only had a family user manual (correctly not matched).
+- Value check gaps seen: iiyama "Diagonal 21.5" (unit only in the table heading) is rejected; Philips two-tone cabinet (black front, white rear) is rejected as color.
+- Long pages: iiyama text about 16,000 characters, 24 s per call; the context guard (8,192 tokens) stops a page that is too long. Chunking is not built.
+- Not built yet: fuzzy tier (embedding search, possible matches for review), the review output, break-it test (remove one page, result must be not found or review), test set run, Phase 2 write-up.
+- Parked definitions: multi-color products (first color vs main color), "Ultrawide 4K" mapping.
+- Carry-overs: hand-check the other 70 dev products (and some test) before Phase 7; re-verify doubtful hand-checks (ViewSonic, iiyama G2445HSU, Philips 221S3UCB); coverage ceiling estimate.
+- Phase 4 list: 4B vs 8B, Instruct vs Thinking, Q4 vs Q8, Llama/Granite, a hosted model, 1 vs 7 calls, Ollama vs MLX, bigger golden set. Phase 6 list: a vector database (skipped in Phase 2: numpy is enough at this size).
+
+**Working agreements in force**
+- VR designs core logic in plain English, Claude builds and points out holes first; explain each file; predict before running (VR may say "just run it"); suggest break-it tests; small hands-on changes for VR.
+- Commit automatically and just inform VR; push to GitHub about every 2 hours (last push 2026-12-06 20:26, commit `841740b`; later commits are local until the next push). Private files (see `CLAUDE.md`) are never committed or pushed for any reason; no personal details in public files.
+- Ask before installs, network use, deletes, accounts. Report every command run, in plain words. Plain language, no em dashes, explain jargon once.
+- VR often talks through a voice call; transcripts can contain misheard words or background audio (ignore audio that isn't VR talking about the project).
+- Models: Ollama `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:4b` (Thinking, Phase 4), `nomic-embed-text` (embeddings). Start Ollama before runs. Libraries: numpy, pypdf.
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
