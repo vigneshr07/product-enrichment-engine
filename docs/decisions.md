@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-06: Strict match key is the model name, part code optional
+- **Found in the library pilot:** the input's model_number is often a retailer or ordering part code (Dell YVNNX, HP 9TY83AA), while manufacturer pages often show only the model name (U2717D).
+- **Options:** require the part code on the page; accept the model name alone; require both.
+- **Picked (VR):** the model name is the primary key. A page that shows our model name exactly counts as an exact match, even without the part code.
+- **Guards (Claude's proposal, same rules as before):** the full model name must match, suffix included (XUB2292HSU-W6 is not XUB2292HSU-B6; Acer "X32 X" is not "X32 X5"). Case, spaces and hyphens are cleaned before comparing. The model name comes from the product title, or from model_number when that is the model name. If a page covers several variants, fields that differ by variant (color, some ports) are not filled from it.
+
 ## 2026-12-06: Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review
 Decided by VR after the two embedding toys.
 - **Reference source.** Options: manufacturer pages only, or retailers too. **Picked:** manufacturer pages and spec sheets only (PDF text can be extracted). **Why:** retailer pages often copy Icecat, our answer key (leakage). **Known:** manufacturers are Icecat's own source, so agreement is expected; the interesting cases are where they differ. Some brands may have no usable page; then the result is "not found".
