@@ -38,7 +38,7 @@
 11. [x] VR reviewed the baseline report and signed off Phase 1 (2026-12-02).
 
 ## Start of Phase 2 (to do)
-- VR first: finish the transformer deep dive and the Phase 2 videos (embeddings, RAG). Phase 2 explained on 2026-12-02: strict tier, fuzzy tier, reference library (leakage rule, distractors), wrong-product match rate.
+- [x] VR: transformer deep dive and the Phase 2 videos (embeddings, attention, RAG and how it fails), done 2026-12-06. Phase 2 started 2026-12-06. Phase 2 explained on 2026-12-02: strict tier, fuzzy tier, reference library (leakage rule, distractors), wrong-product match rate.
 - Open design questions: reference source (manufacturer only or retailers too), when a fuzzy match is good enough, more fields vs never the wrong product.
 - Fundamentals block, then agree Phase 2 done criteria.
 - First: normalizer fix for "In-Plane-Switching" (found on test), re-scored by replay.
@@ -56,8 +56,8 @@
 No target score. Success means low hallucination; low coverage is expected from text-only input.
 
 ## Phase 0 open items carried into Phase 1
-- Dell S2719DGF refresh rate (Icecat 60 Hz): check Dell's page, add to `data/golden/corrections.csv`
-- Hand-check about 100 products against brand pages before trusting scores
+- [x] Dell S2719DGF refresh rate: fixed in `corrections.csv` (done in Phase 1)
+- [~] Hand-check: 30 of 100 dev done in Phase 1; the other 70 carried forward (see Start of Phase 2)
 
 ## Environment notes
 - Ollama server runs (`ollama serve`, uses the M2 Pro GPU via Metal). Models downloaded: `qwen3:4b-instruct-2507-q4_K_M` (Phase 1 model) and `qwen3:4b` (Thinking, kept for Phase 4).
