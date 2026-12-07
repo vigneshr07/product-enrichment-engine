@@ -45,17 +45,20 @@ class FuzzyIndex:
         heads = [" ".join(head.split())[:HEAD_CHARS] for _, head, _ in index]
         self.vectors = embed_fn(["search_document: " + h for h in heads])
 
-    def best(self, title):
+    def best(self, title, exclude=()):
         """(page_id, score) of the closest page head to this product title."""
         query = self.embed(["search_query: " + " ".join((title or "").split())])[0]
         scores = self.vectors @ query
+        for i, page_id in enumerate(self.page_ids):
+            if page_id in exclude:
+                scores[i] = -1.0   # break-it: this page is treated as removed
         i = int(np.argmax(scores))
         return self.page_ids[i], float(scores[i])
 
 
-def suggestion(fuzzy, title, threshold=THRESHOLD):
+def suggestion(fuzzy, title, threshold=THRESHOLD, exclude=()):
     """'possible match: <page_id> (0.83)' or '' when nothing reaches the threshold."""
-    page_id, score = fuzzy.best(title)
+    page_id, score = fuzzy.best(title, exclude)
     return f"possible match: {page_id} ({score:.2f})" if score >= threshold else ""
 
 
