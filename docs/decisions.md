@@ -2,6 +2,30 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Confidence levels, draft design (VR, from the walk-through of the 9 wrong dev values; written up by Claude)
+Every filled value gets one level. Empty values (not found, rejected, partial) get none. The first rule that matches wins, checked in this order.
+
+**Low**
+1. The exact page was found but says nothing about this field, so the value came from the seller text (AOC U32G4: page silent on resolution, text said "Full HD", real value 4K).
+2. The value came from seller text as a name or marketing phrase, not a number: a resolution name (Full HD, FHD, QHD, 4K, UHD) or an "up to" claim (both Acers: "FHD VA display", "up to 4K UHD").
+
+**Medium**
+3. The value came from seller text and states a real number or spec word ("2560 x 1440", "144Hz", "IPS"), with no page.
+4. Screen size from seller text, at best (marketing rounding: "45-inch" for 44.5, "24 inch" for 23.8).
+5. A port count where the page has more lines for that port type than the quote covers, so the count may need adding up (Lenovo T24v-30: quoted "3x USB 3.2", missed "1x USB 2.0").
+
+**High**
+6. The value came from the exact manufacturer page, with a quote that states it directly, and none of the above applies.
+
+**Not a rule (VR):** an exact page is not 100%: 4 of the 9 wrong values came from one. The level says "more trustworthy", calibration measures by how much.
+
+**Open points Claude found (VR to confirm; Claude's proposal in brackets):**
+- Text and page disagree (status `conflict`, page value kept): what level? [medium]
+- Fuzzy page matches never fill fields (decision 2026-12-06), so "fuzzy below exact" has nothing to score today. [no rule; revisit only if fuzzy ever fills]
+- Ports are scored per port type: one level for the whole ports field, or one per port type? [one for the field, the lowest of its port types]
+- Brand is copied from the input, not extracted. [high, fixed]
+- Which level goes to review is decided after the calibration table, not now.
+
 ## 2026-12-07: Phase 3 confidence uses three coarse levels; growing the golden set parked (VR)
 - **Problem:** on dev the pipeline filled 384 values and only 9 were wrong. A fine score (0.87 vs 0.93) can't be checked against 9 errors.
 - **Options:** (a) three coarse levels, high / medium / low, and report how uncertain each level's measured accuracy is; (b) grow the golden set with a few hundred more Icecat monitors and their pages first (network, Icecat account, about a day).
