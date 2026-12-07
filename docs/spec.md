@@ -130,11 +130,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 
 **Ports (decided 2026-12-02):** inputs and outputs both count. "1 x DP 1.4, DP Out" is DP: 2, as Icecat counts it.
 
-**Ports, every socket (VR, 2026-12-07):** count every socket on the monitor, by the shape of the socket. That includes the upstream port (the cable to the computer). So:
-- A USB-C upstream port counts as USB-C.
-- A Thunderbolt port has a USB-C socket, so it counts as USB-C, not DP, even when it carries DisplayPort video.
-- A USB-B upstream port is not USB-C. It is not on our type list, so it is left out.
-Later, the field may be split into upstream and downstream so customers can tell them apart. Not now.
+**Ports, upstream and Thunderbolt (2026-12-07, open):** the answer key counts USB-C and USB-A **downstream** sockets only (Icecat's "downstream ports quantity" fields), and USB-A already counts downstream only (VR, 2026-12-06). An "every socket" rule was written here earlier the same day and withdrawn: it contradicted the key. The plan is to split ports into the types Icecat stores (USB-C downstream, USB-C upstream, USB-B upstream, USB-A downstream, Thunderbolt); see `docs/phase2-results.md`, "To do before Phase 3". Until then, the rules above stand.
 
 **Resolution:**
 - Explicit pixel numbers always beat names. "Ultrawide WQHD 3440 x 1440" -> `3440x1440`.

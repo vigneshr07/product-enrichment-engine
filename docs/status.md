@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 2 complete, waiting for VR's sign-off (2026-12-07). All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. Next after sign-off: Phase 3 (confidence scoring and calibration). Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
+**Current phase:** 2 complete, waiting for VR's sign-off (2026-12-07). All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. Next: the 6 items under "To do before Phase 3" in `docs/phase2-results.md` (ports split, refresh range, color variant, MSI check, panel type list, dimensions row), then Phase 3 (confidence scoring and calibration). Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session

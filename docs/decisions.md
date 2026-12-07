@@ -2,7 +2,8 @@
 
 Each entry: the decision, the options, what we picked and why.
 
-## 2026-12-07: Ports count every socket, by socket shape (VR)
+## 2026-12-07: Ports count every socket, by socket shape (VR) [WITHDRAWN the same day]
+- **Withdrawn:** Claude wrote this rule without checking the answer key. The key counts USB sockets downstream only, and so does the 2026-12-06 USB-A decision, so the rule would have marked every monitor with a USB-C upstream port as an error. Icecat already stores upstream USB-C, USB-B upstream and Thunderbolt as separate fields. Replaced by the ports split plan (option A, recommended, VR to confirm), listed in `docs/phase2-results.md` under "To do before Phase 3". VR's reason for wanting the split: Thunderbolt and plain USB-C differ in speed, and an upstream port is a real spec a customer should see. The original entry is kept below for the record.
 - **Question:** on test, 5 of the 10 new wrong values were port counts where the page and Icecat disagree: USB-C with or without the upstream port (Lenovo T34WD-40 x2, BenQ RD270Q), Thunderbolt counted as DP or not (Lenovo P32UD-40), AOC "HDMI 3x".
 - **Options:** (a) every socket; (b) only sockets a shopper plugs a device into (no upstream); (c) only ports that carry video; (d) follow each manufacturer's own wording.
 - **Picked:** (a), every socket, by socket shape. Thunderbolt counts as USB-C. USB-B is not USB-C.

@@ -62,12 +62,20 @@ Embeddings find pages that **look similar**, and the most similar page is usuall
 7. Test scored once plus a write-up: **met** (this file).
 
 ## Open items carried forward
+Agreed with VR on 2026-12-07, after reviewing the 10 new wrong values on test.
+
+### To do before Phase 3
+1. **Ports split (option A, recommended; VR to confirm when we start).** Replace the one ports field's USB types with the types Icecat already stores: USB-C downstream, USB-C upstream, USB-B upstream, USB-A downstream, Thunderbolt (plus HDMI, DP, VGA, DVI, Audio). Touches the answer-key builder, prompt, port rules, scorer and tests, then a dev rerun. About half a day. Why first: ports cause 45 of the 69 test products sent to review, and Phase 3 calibrates per field, so the definition must be settled first. The new types are sparse in Icecat (USB-C upstream 16 of 260 products, USB-B upstream 14, Thunderbolt 5), so they will be scored on few products.
+2. **Refresh rate range: take the top value.** "48Hz - 120Hz" is 120, not 48. Small change in `normalize.py`.
+3. **Color variant on the page (the 2026-12-06 rule, not built).** If the color quote names two base colors (NEC: black and white versions), fill nothing and send to review.
+4. **MSI MAG241CR datasheet check.** Open the file and find where "3840 x 1600" came from (likely another model in a comparison table). Then decide a guard, for example a resolution whose shape does not fit the product goes to review.
+5. **Panel type must be one of IPS, VA, TN, OLED.** Anything else ("178° wide-view angle") is left empty, not "other". Note: LED, LCD and QLED describe the backlight or a color layer, not the panel type.
+6. **Dimensions from the without-stand row** (not discussed on the call; same kind of rule gap as item 2). When a quote holds both rows, take the numbers after "without stand".
+
+### Later
 - Chunking long pages (5 dev pages too long for the 8,192-token context; they now go to review).
-- Variant-on-page rule for color (the 2026-12-06 rule, still not built; the NEC case).
-- Dimensions: require the value to come from the without-stand row, not just a quote that mentions it.
-- Refresh rate range: take the top of the range.
-- Ports: VR decided every socket counts, by socket shape (decisions 2026-12-07). Still to do: update the prompt (upstream, Thunderbolt as USB-C, USB-B left out) and correct the answer key where Icecat differs, after checking each page.
 - Definition for VR: multi-color products.
-- Fuzzy threshold is fragile (18% on test). Options for later: brand filter, or drop fuzzy and use only strict plus review.
+- Fuzzy threshold is fragile (18% on test). Options: brand filter, or drop fuzzy and use only strict plus review.
 - A size class facet (23.8 to "24-inch") as a shopping filter, VR's idea.
 - Hand-check the 6 dev and 5 test page-vs-key disagreements; Icecat may be wrong.
+- Review rule: should a rejected field send the whole product to review? (54 of the 69 test review products have one.) Phase 3 question.
