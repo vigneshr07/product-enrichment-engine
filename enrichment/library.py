@@ -92,9 +92,10 @@ def page_for(row, library_dir=LIBRARY_DIR):
 #   model_names(title)   names to look for: code-like words from the title,
 #                        region tail dropped (34WP65CP-B.AEU -> 34WP65CP-B),
 #                        generation marker kept (E24u G5, not E24u).
-#   name_in_head(n, h)   whole-code match: case, spaces and hyphens ignored, but
-#                        the name may not sit inside a longer code (S2721D is not
-#                        found in "S2721DS").
+#   name_in_head(n, h)   whole-code match: case, spaces and hyphens ignored; the
+#                        name may not run on into a longer code (S2721D is not
+#                        found in "S2721DS"). Letters glued in front are allowed
+#                        ("FlexScanEV2736W"), a digit in front is not (VR, 2026-12-07).
 #   build_index()        every usable saved page: golden products and sibling
 #                        distractors alike. Only pages whose fetch status is
 #                        "found" count; byte-identical files are kept once.
@@ -127,7 +128,7 @@ def name_in_head(name, head):
     flat = squash(name)
     if not flat:
         return False
-    pattern = r"(?<![a-z0-9])" + r"[\s\-_]*".join(map(re.escape, flat)) + r"(?![a-z0-9])"
+    pattern = r"(?<![0-9])" + r"[\s\-_]*".join(map(re.escape, flat)) + r"(?![a-z0-9])"
     return re.search(pattern, (head or "").lower()) is not None
 
 

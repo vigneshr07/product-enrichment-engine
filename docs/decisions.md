@@ -7,7 +7,7 @@ Each entry: the decision, the options, what we picked and why.
 - **Picked (VR, on Claude's recommendation):** (b) library search. Run (a) first as a baseline, then (b), and compare.
 - **Why:** nobody hand-links 100k SKUs to pages, so (a) can't happen at scale. Only (b) lets the sibling pages compete, so only (b) makes the wrong-product match rate (target 0) and the break-it test mean something.
 - **Name rules that come with it (VR, on Claude's proposal):**
-  - **Whole code:** the model name must not sit inside a longer code. "S2721D" does not match a page titled "S2721DS". Case, spaces and hyphens are still ignored.
+  - **Whole code:** the model name must not sit inside a longer code. "S2721D" does not match a page titled "S2721DS". Case, spaces and hyphens are still ignored. **Refined (VR, same day):** letters glued in front are allowed, because some page titles glue the series onto the model (EIZO "FlexScanEV2736W"); a digit in front still blocks. The end of the name stays strict, which is where the sibling risk sits. Accepted risk: a longer code that ends in our name, like "XU2717D" for "U2717D".
   - **Generation markers are part of the name:** HP "E24u G5" is matched as "E24u G5", not "E24u" (G4 and G5 are different products).
   - **Region tails are dropped:** LG "34WP65CP-B.AEU" is matched as "34WP65CP-B" (same product, different market). Philips "/00" was already dropped.
 - **VR's principle:** no code for one-off cases. A handful of general rules, anything unclear goes to review, and the random 10% review sample shows whether a new kind of error appears at scale.

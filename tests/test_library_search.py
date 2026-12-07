@@ -37,6 +37,12 @@ class WholeCodeTest(unittest.TestCase):
         self.assertFalse(name_in_head("E24u G5", "QuickSpecs HP E24u G4 FHD USB-C Monitor"))
         self.assertTrue(name_in_head("E24u G5", "QuickSpecs HP E24u G5 FHD USB-C Monitor"))
 
+    def test_letters_glued_in_front_allowed(self):
+        self.assertTrue(name_in_head("EV2736W", 'FlexScanEV2736W 27" LCD Monitor'))
+
+    def test_digit_glued_in_front_blocks(self):
+        self.assertFalse(name_in_head("2717D", "Monitor 32717D"))
+
     def test_suffix_differs(self):
         self.assertFalse(name_in_head("XUB2292HSU-W6", "ProLite XUB2292HSU-B6"))
 
