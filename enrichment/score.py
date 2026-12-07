@@ -158,6 +158,53 @@ def print_page_matches(own, other):
         print(f"  WRONG PRODUCT: {pid} matched page {page}")
 
 
+# ---------- calibration (Phase 3) ----------
+
+LEVEL_ORDER = ["high", "medium", "low", "none"]
+
+
+def wilson(right, n, z=1.96):
+    """95% range for an accuracy measured on n values (Wilson interval).
+
+    With few values the range is wide: 9 right of 9 gives about 70% to 100%, not "100%".
+    """
+    if n == 0:
+        return None, None
+    p = right / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def calibration(details, output_rows):
+    """Accuracy of filled values per confidence level ("none": the run has no levels)."""
+    outputs = {r["product_id"]: r for r in output_rows}
+    table = {}
+    for d in details:
+        if d["outcome"] not in ("right", "wrong"):
+            continue
+        field = d["field"].split(":")[0]
+        lvl = (outputs.get(d["product_id"]) or {}).get(f"{field}_confidence") or "none"
+        cell = table.setdefault(lvl, {"filled": 0, "right": 0, "wrong": 0})
+        cell["filled"] += 1
+        cell[d["outcome"]] += 1
+    for cell in table.values():
+        cell["accuracy"] = cell["right"] / cell["filled"]
+        cell["low_end"], cell["high_end"] = wilson(cell["right"], cell["filled"])
+    return {lvl: table[lvl] for lvl in LEVEL_ORDER if lvl in table}
+
+
+def print_calibration(table):
+    if not table or list(table) == ["none"]:
+        return   # a run made before Phase 3: no levels
+    print(f"\n{'confidence':<12}{'filled':>7}{'right':>7}{'wrong':>7}{'accuracy':>10}   95% range")
+    for lvl, c in table.items():
+        print(f"{lvl:<12}{c['filled']:>7}{c['right']:>7}{c['wrong']:>7}{c['accuracy'] * 100:>9.1f}%"
+              f"   {c['low_end'] * 100:.0f}% to {c['high_end'] * 100:.0f}%")
+    print("Per scored value (each port type counts once). The range is how far the accuracy "
+          "could be off with this few values.")
+
+
 # ---------- summarizing ----------
 
 def summarize(details):
@@ -225,6 +272,7 @@ def main():
     missing = len(set(answers) - {r["product_id"] for r in output_rows})
     print_report(summarize(details), missing)
     print_page_matches(*page_matches(output_rows))
+    print_calibration(calibration(details, output_rows))
 
     if args.details:
         with open(args.details, "w", newline="") as f:

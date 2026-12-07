@@ -17,7 +17,8 @@ from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
 
-FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "model_confidence"]
+FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "confidence"]
+# confidence: high / medium / low from enrichment/confidence.py (Phase 3); was "model_confidence", never filled
 # model_answer keeps the model's full raw answer, so checks can be fixed and
 # re-applied later without asking the model again.
 EXTRA_COLUMNS = ["review_reason", "seconds", "prompt_tokens", "answer_tokens", "model_answer"]
@@ -112,7 +113,7 @@ def _text_field(out, row, field, item):
 def _ports(out, row, items):
     """Each stated port is checked on its own; field status sums them up."""
     kept, quotes, reasons, partial, rejected = {}, [], [], False, False
-    zeros = 0
+    zeros, sources = 0, set()
     for item in items or []:
         quote, port_type, count = item.get("quote", ""), item.get("type"), item.get("count")
         if not quote.strip() and count in (None, 0):
@@ -130,14 +131,18 @@ def _ports(out, row, items):
             reasons.append(f"ports {port_type}: count or type not supported by quote")
             continue
         quotes.append(quote)
+        sources.add(find_source(quote, row))
         if count is None:
             partial = True   # type stated, count not
         else:
-            kept[port_type] = count
+            # Two entries of one type are added up (VR, 2026-12-07): Lenovo T24v-30 lists
+            # "1x USB 2.0" and "3x USB 3.2 ... downstream" = USB-A 4. Before, the last one won.
+            kept[port_type] = kept.get(port_type, 0) + count
     status = ("rejected" if rejected else "partial" if partial
               else "found" if kept else "not_found")
+    source = "page" if "page" in sources else next(iter(sorted(sources - {None})), "")
     _set(out, "ports", value=ports_to_text(kept) if kept else "", status=status,
-         evidence=" | ".join(quotes),
+         evidence=" | ".join(quotes), source=source,
          raw="; ".join(f"{i.get('type')}:{i.get('count')}" for i in items or []
                        if i.get("quote", "").strip() or i.get("count") is not None))
     if partial:

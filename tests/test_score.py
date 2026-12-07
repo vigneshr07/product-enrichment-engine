@@ -7,7 +7,7 @@ import csv
 import tempfile
 from pathlib import Path
 
-from enrichment.score import page_matches, score, summarize
+from enrichment.score import calibration, page_matches, score, summarize, wilson
 
 
 def answer(**values):
@@ -97,3 +97,21 @@ class PageMatches(unittest.TestCase):
     def test_no_page_used(self):
         rows = [{"product_id": "p1", "review_reason": "page: model name ABC1 not in any page head"}]
         self.assertEqual(self.check(rows), ([], []))
+
+
+class Calibration(unittest.TestCase):
+    def test_accuracy_per_level(self):
+        details = [{"product_id": "p1", "field": "screen_size", "outcome": "right"},
+                   {"product_id": "p1", "field": "ports:HDMI", "outcome": "wrong"},
+                   {"product_id": "p1", "field": "ports:DP", "outcome": "right"},
+                   {"product_id": "p1", "field": "color", "outcome": "not_found"}]
+        rows = [{"product_id": "p1", "screen_size_confidence": "high", "ports_confidence": "medium"}]
+        table = calibration(details, rows)
+        self.assertEqual((table["high"]["filled"], table["high"]["right"]), (1, 1))
+        self.assertEqual((table["medium"]["filled"], table["medium"]["wrong"]), (2, 1))
+        self.assertNotIn("none", table)
+
+    def test_wilson_is_wide_for_few_values(self):
+        low, high = wilson(9, 9)
+        self.assertLess(low, 0.75)
+        self.assertEqual(high, 1.0)

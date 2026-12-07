@@ -39,6 +39,7 @@ import csv
 from pathlib import Path
 
 from enrichment import llm
+from enrichment.confidence import add_levels
 from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.fuzzy import FuzzyIndex, suggestion
 from enrichment.library import build_index, library_page_for, page_for
@@ -139,7 +140,7 @@ def main():
             possible = suggestion(fuzzy, row["name"]) if fuzzy and reason.startswith(NO_MATCH) else ""
             if possible:
                 notes.append(possible)   # fuzzy tier: review only, never fills fields
-            out = flag(text_out, notes)
+            out = add_levels(flag(text_out, notes))
             if reason.startswith(("ambiguous", "several models")) or possible:
                 out["needs_review"] = "true"
         else:
@@ -151,10 +152,10 @@ def main():
                 ask = _raise(saved_error)   # the saved row holds the text answer, not a page answer
             page_out = process_row(page_row, ask, run_info)
             if page_out["overall_status"] == "error":
-                out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
+                out = add_levels(flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"]))
                 out["needs_review"] = "true"   # a page we couldn't read is never silent (VR, 2026-12-07)
             else:
-                out = flag(merge(text_out, page_out), [f"page: {reason}"])
+                out = add_levels(flag(merge(text_out, page_out), [f"page: {reason}"]), page_found=True)
         if out["overall_status"] == "done" and out["needs_review"] == "false" \
                 and random_review(pid):
             out["needs_review"] = "true"

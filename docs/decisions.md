@@ -2,6 +2,21 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Confidence levels built and measured on dev (Claude, building VR's design)
+- **Built:** `enrichment/confidence.py` writes a level into each field's `confidence` column (renamed from `model_confidence`, which was never filled). The text run and the page run both call it. The scorer prints a calibration table: per level, values filled, right, wrong, accuracy and a 95% range (Wilson interval: how far the accuracy could be off with this few values).
+- **Bug found while building (fixed):** when the model gave two entries of one port type, the code kept the last one. Lenovo T24v-30 gave USB-A 1 ("1x USB 2.0") and USB-A 3 ("3x USB 3.2 ... downstream"), and we stored 3. Now they are added up (4, right). Side effect: ViewSonic VG2757V-2K DP went from 1 to 2 ("DisplayPort 1 | DisplayPort Out 1"), which is right under our spec (inputs and outputs count) but scored wrong, because Icecat says 1.
+- **Rule 5 detection changed from the plan:** "the page has more lines for this port type than the quote covers" flagged almost every spec sheet (USB appears in diagram labels and speed footnotes). Built instead: "the count was added up from two or more of the model's entries". Same intent (VR: the count needed adding up), measurable.
+- **Dev calibration (dev-c1-page, replay of dev-p4 answers, fuzzy tier off because Ollama was not running; fuzzy never fills values, so the table is unaffected):**
+
+| Level | Filled | Right | Wrong | Accuracy | 95% range |
+|---|---|---|---|---|---|
+| high | 287 | 286 | 1 | 99.7% | 98% to 100% |
+| medium | 73 | 69 | 4 | 94.5% | 87% to 98% |
+| low | 24 | 20 | 4 | 83.3% | 64% to 93% |
+
+  Without brand (always high, 100 values, all right): high 186 of 187. The one wrong high value is iiyama XUB2493HSU refresh rate: the page says 75 Hz, Icecat says 60 (likely Icecat). Both Acers that slipped past review are now low.
+- **Read it like this:** the levels rank in the right order (high above medium above low), and high and low do not overlap. Medium and low ranges overlap, so with 8 wrong values we cannot yet say how far apart they are.
+
 ## 2026-12-07: Confidence levels, draft design (VR, from the walk-through of the 9 wrong dev values; written up by Claude)
 Every filled value gets one level. Empty values (not found, rejected, partial) get none. The first rule that matches wins, checked in this order.
 
@@ -19,7 +34,7 @@ Every filled value gets one level. Empty values (not found, rejected, partial) g
 
 **Not a rule (VR):** an exact page is not 100%: 4 of the 9 wrong values came from one. The level says "more trustworthy", calibration measures by how much.
 
-**Open points Claude found (VR to confirm; Claude's proposal in brackets):**
+**Open points Claude found (VR accepted all of Claude's proposals in brackets, 2026-12-07):**
 - Text and page disagree (status `conflict`, page value kept): what level? [medium]
 - Fuzzy page matches never fill fields (decision 2026-12-06), so "fuzzy below exact" has nothing to score today. [no rule; revisit only if fuzzy ever fills]
 - Ports are scored per port type: one level for the whole ports field, or one per port type? [one for the field, the lowest of its port types]

@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). Next: VR does the readings (scikit-learn "Probability calibration", optional Guo et al. 2017, ECE video), then writes the high / medium / low rules in plain words; Claude checks them for holes, then builds.
+**Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). VR's level rules are built and measured on dev: high 99.7% right (287 values), medium 94.5% (73), low 83.3% (24). Next: VR does the readings (scikit-learn "Probability calibration", optional Guo et al. 2017, ECE video) and the calibration toy, then step 4: pick which levels go to review and rework the review rule (incl. "should a rejected field send the product to review?"). Then break-it (most confidently wrong values), test once, write-up.
 
 **Phase 3 draft signals (from VR's walk-through of the 9 wrong dev values, not final):**
 - Exact page with a quote that states the value directly: candidate for high. A page is not 100%: 4 of the 9 came from the exact page.

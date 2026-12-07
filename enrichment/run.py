@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 from enrichment import llm
+from enrichment.confidence import add_levels
 from enrichment.extract import output_columns, process_row, skipped_row
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
@@ -114,7 +115,7 @@ def run(input_path, run_id, ask, model_id, limit=None, out_dir=RUNS_DIR, quiet=F
             t = time.monotonic()
             row_ask = ask.for_row(row) if hasattr(ask, "for_row") else ask
             try:
-                out = process_row(row, row_ask, run_info)
+                out = add_levels(process_row(row, row_ask, run_info))   # text only: no page
             except llm.LLMUnavailable as error:
                 say(f"\nSTOPPED at {len(done_ids) + i - 1} of {len(inputs)}: {error}\n"
                     f"Nothing is lost. Start Ollama (`ollama serve`) and run the same "
