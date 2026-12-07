@@ -1,7 +1,8 @@
 # Status
 
-**Current phase:** 2 in progress (started 2026-12-06). Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`; test: hallucination 1.2%, accuracy 90.4%, coverage 30.5%). Next: scale the reference library from the 10-product pilot to all 200 golden products. See the handoff note below.
+**Current phase:** 2 complete, waiting for VR's sign-off (2026-12-07). All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. Next after sign-off: Phase 3 (confidence scoring and calibration). Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
+**Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session
 
 **Read order:** `CLAUDE.md` (working rules), this file, `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), `docs/learning-log.md` (local only), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
@@ -94,7 +95,11 @@
 6. [x] First task: "In-Plane-Switching" normalizer fix, re-scored by replay (test-p3-fix1: panel hallucination 1.3% to 0%, overall 1.2% to 1.1%, accuracy 90.4% to 90.9%; dev unchanged). Fix was found on test, so this is not a fresh test score.
 7. [x] Library pilot on 10 dev products (`docs/library-pilot.md`): 4 exact matches; strict tier built end to end on those 4 (`library.py`, `page_tier.py`), coverage 32% to 78%, 2 wrong values (with-stand dimensions, upstream USB counted as USB-A)
 8. [x] VR decided the guards (without stand only, downstream USB only, unclear = blank and flagged). Replay dev-page-b: hallucination 4.5% to 0% on the 4, coverage 78% to 73%.
-9. [~] Scale the library to all 200 golden products. Dev done 2026-12-07 (see `docs/library-pilot.md`): 52 found, 43 exact matches; library search built (decisions 2026-12-07); dev score `dev-page-c`/`dev-page-d`: coverage 31.2% to 48.7%, hallucination 0.9% to 2.3%, 0 pages matched to the wrong product. Next: VR decides the fixes for the 15 wrong values, then test-set URLs and fetch.
+9. [x] Library scaled to all 200 (dev 52 found, test 43 found, 22 siblings); library search (decisions 2026-12-07).
+10. [x] Dev fixes decided by VR (spec-sheet inch size, decimal comma, unit from quote, stand positions, several-models pages to review, page errors to review): dev-page-e hallucination 2.4% to 1.3%, accuracy 92.2% to 97.0%.
+11. [x] Fuzzy tier (`enrichment/fuzzy.py`, threshold 0.70): dev 2 of 5 right, test 2 of 11.
+12. [x] Break-it on the real library (`enrichment/break_it.py`): 0 of 38 filled from another page.
+13. [x] Test scored once (`test-page-a`) and write-up (`docs/phase2-results.md`). Remaining items carried forward are listed there.
 
 ## Phase 2 done criteria (agreed 2026-12-06)
 1. Reference library: manufacturer pages or spec sheets for the 200 golden monitors, fetched once and frozen locally (gitignored), plus sibling pages as distractors.

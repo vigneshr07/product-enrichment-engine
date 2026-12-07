@@ -2,6 +2,15 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Fuzzy tier settings, test library method (Claude, delegated by VR)
+VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls made:
+- **Fuzzy tier compares the product title with the page head** (first 300 characters), not with the whole page text. **Why:** the head carries the product name; whole pages are long and mostly shared boilerplate, so siblings would score even closer. Labels "search_query:" / "search_document:" as nomic-embed-text expects.
+- **Fuzzy runs only when the strict tier found no page** (not for ambiguous or several-models pages, which already go to review).
+- **Threshold 0.70, set on dev:** 5 suggestions, 2 right. 0.80 gave 2 suggestions (1 right), 0.65 gave 9 (3 right). Review time is the cost of a wrong suggestion, a missed one costs nothing extra (the product was not filled anyway). Fragile: scores sit in a narrow band.
+- **Break-it covers every matched product**, not one: own page removed, strict and fuzzy searched again; must be not found or review.
+- **Test library:** URLs built from the brand patterns that worked on dev first, web search only for brands with no pattern and for the Philips leaflet pattern that failed (HTTP 530). Pattern 404s on test were not searched further (Samsung, some Lenovo, ViewSonic, EIZO, AOC), unlike dev where 7 were corrected. So the test library is somewhat thinner than a full search would give; the test score is for the pipeline on this library, not a ceiling. No extra sibling distractors for test: the dev siblings and all dev pages sit in the same pile.
+- **Chunking long pages stays parked** (not a Phase 2 done criterion); page errors go to review instead.
+
 ## 2026-12-07: Fixes after the dev page-tier error analysis (VR)
 - **Screen size = the inch figure the manufacturer writes** (spec sheet), not the rounded box size and not a converted cm figure. A cm figure is converted only when no inch figure is given. **Why:** cm figures are often rounded ("27\" (69cm)" gave 27.2); Icecat stores the spec-sheet inch figure (23.8, 21.5, 31.5), so a box-size rule would have marked 44 of 99 answer-key values wrong. VR first leaned to the box size; changed after seeing the answer key. **Side effect:** the answer key now reads Icecat "54.5 cm (21.4\")" as 21.4 (was 21.5). **Parked idea (VR):** a derived "size class" (23.8 -> 24-inch) as a shopping filter, later.
 - **Decimal comma:** "23,8" is read as 23.8 (European pages). A comma followed by 3 digits ("1,000") is a thousands separator and is left alone.
