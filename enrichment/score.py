@@ -10,6 +10,7 @@ A field is skipped for a product when the answer key has no value.
 
 import argparse
 import csv
+import re
 from pathlib import Path
 
 from enrichment.normalize import FIELDS, normalize, ports
@@ -17,6 +18,8 @@ from enrichment.normalize import FIELDS, normalize, ports
 PROJECT = Path(__file__).resolve().parent.parent
 GOLDEN_DIR = PROJECT / "data" / "golden"
 CORRECTIONS_FILE = GOLDEN_DIR / "corrections.csv"
+URLS_FILE = PROJECT / "data" / "library_urls.csv"
+PAGE_MATCH = re.compile(r"library match on [^;]*?: ([^\s;,]+)")
 
 SCREEN_NEAR_MISS_INCHES = 0.5
 DIMENSION_TOLERANCE_CM = 1.0
@@ -122,6 +125,39 @@ def _detail(pid, unit, expected, got, status, outcome, error_type):
             "status": status, "outcome": outcome, "error_type": error_type}
 
 
+# ---------- page matches (Phase 2) ----------
+
+def page_matches(output_rows, urls_file=URLS_FILE):
+    """(own, other): products matched to a library page, split by whose page it was.
+
+    A page is the product's own when its id is the product's id, or when both rows in
+    the URL list point at the same document (one monitor sold under two part codes).
+    "other" is a wrong-product match: the target is 0.
+    """
+    urls = {}
+    if Path(urls_file).exists():
+        with open(urls_file) as f:
+            urls = {r["product_id"]: r["url"].strip() for r in csv.DictReader(f)}
+    own, other = [], []
+    for row in output_rows:
+        match = PAGE_MATCH.search(row.get("review_reason") or "")
+        if not match:
+            continue
+        pid, page = row["product_id"], match.group(1)
+        same_document = bool(urls.get(pid)) and urls.get(pid) == urls.get(page)
+        (own if page == pid or same_document else other).append((pid, page))
+    return own, other
+
+
+def print_page_matches(own, other):
+    if not own and not other:
+        return   # a text-only run: no library pages used
+    print(f"\nLibrary page matches: {len(own) + len(other)} "
+          f"(own page {len(own)}, another product's page {len(other)})")
+    for pid, page in other:
+        print(f"  WRONG PRODUCT: {pid} matched page {page}")
+
+
 # ---------- summarizing ----------
 
 def summarize(details):
@@ -188,6 +224,7 @@ def main():
     details = score(output_rows, answers)
     missing = len(set(answers) - {r["product_id"] for r in output_rows})
     print_report(summarize(details), missing)
+    print_page_matches(*page_matches(output_rows))
 
     if args.details:
         with open(args.details, "w", newline="") as f:

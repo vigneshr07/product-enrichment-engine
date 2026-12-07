@@ -3,7 +3,11 @@
 import unittest
 
 from enrichment.normalize import FIELDS
-from enrichment.score import score, summarize
+import csv
+import tempfile
+from pathlib import Path
+
+from enrichment.score import page_matches, score, summarize
 
 
 def answer(**values):
@@ -52,3 +56,44 @@ class Scorer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PageMatches(unittest.TestCase):
+    """Wrong-product check: a product filled from another product's library page."""
+
+    def setUp(self):
+        folder = tempfile.mkdtemp()
+        self.urls = Path(folder) / "urls.csv"
+        with self.urls.open("w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["product_id", "url"])
+            writer.writerows([["p1", "https://a/p1.pdf"], ["p2", "https://a/p2.pdf"],
+                              ["p3", "https://a/same.pdf"], ["p4", "https://a/same.pdf"],
+                              ["sib-x", "https://a/x.pdf"]])
+
+    def check(self, rows):
+        return page_matches(rows, self.urls)
+
+    def test_own_page(self):
+        rows = [{"product_id": "p1", "review_reason": "page: library match on ABC1: p1"}]
+        self.assertEqual(self.check(rows), ([("p1", "p1")], []))
+
+    def test_sibling_page_is_wrong(self):
+        rows = [{"product_id": "p1", "review_reason": "ports: rejected; page: library match on ABC1: sib-x; random 10%"}]
+        self.assertEqual(self.check(rows), ([], [("p1", "sib-x")]))
+
+    def test_other_golden_product_is_wrong(self):
+        rows = [{"product_id": "p1", "review_reason": "library match on ABC1: p2"}]
+        self.assertEqual(self.check(rows), ([], [("p1", "p2")]))
+
+    def test_same_document_counts_as_own(self):
+        rows = [{"product_id": "p4", "review_reason": "library match on T34: p3"}]
+        self.assertEqual(self.check(rows), ([("p4", "p3")], []))
+
+    def test_semicolon_not_part_of_id(self):
+        rows = [{"product_id": "p1", "review_reason": "library match on ABC1: p1; possible match: p2 (0.71)"}]
+        self.assertEqual(self.check(rows), ([("p1", "p1")], []))
+
+    def test_no_page_used(self):
+        rows = [{"product_id": "p1", "review_reason": "page: model name ABC1 not in any page head"}]
+        self.assertEqual(self.check(rows), ([], []))

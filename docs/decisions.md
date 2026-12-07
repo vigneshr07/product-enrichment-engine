@@ -2,6 +2,13 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Wrong-product check is part of the scorer (VR)
+- **Options:** keep it as a one-off check by hand; or build it into `enrichment/score.py` so every scored run reports it.
+- **Picked:** built in. Every run that used library pages now prints "Library page matches: N (own page N, another product's page N)" and lists each wrong one.
+- **Own page means:** the page id is the product's id, or both rows in `data/library_urls.csv` point at the same document (one monitor sold under two part codes, like the Lenovo T34WD-40).
+- **Why:** it is one of the two numbers that matter most for Phase 2, and the hand-check had 3 false alarms from a parsing slip. A tested check that runs every time is safer than one person remembering to do it.
+- **Rescored:** dev-page-f 38 of 38 own page, test-page-a 34 of 34. Same as the hand-check. No model calls, no change to any run.
+
 ## 2026-12-07: Fuzzy tier settings, test library method (Claude, delegated by VR)
 VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls made:
 - **Fuzzy tier compares the product title with the page head** (first 300 characters), not with the whole page text. **Why:** the head carries the product name; whole pages are long and mostly shared boilerplate, so siblings would score even closer. Labels "search_query:" / "search_document:" as nomic-embed-text expects.

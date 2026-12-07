@@ -100,6 +100,7 @@
 11. [x] Fuzzy tier (`enrichment/fuzzy.py`, threshold 0.70): dev 2 of 5 right, test 2 of 11.
 12. [x] Break-it on the real library (`enrichment/break_it.py`): 0 of 38 filled from another page.
 13. [x] Test scored once (`test-page-a`) and write-up (`docs/phase2-results.md`). Remaining items carried forward are listed there.
+14. [x] Wrong-product check built into the scorer after VR's review (dev 38 of 38 own page, test 34 of 34).
 
 ## Phase 2 done criteria (agreed 2026-12-06)
 1. Reference library: manufacturer pages or spec sheets for the 200 golden monitors, fetched once and frozen locally (gitignored), plus sibling pages as distractors.

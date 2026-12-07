@@ -35,7 +35,7 @@ Test scored once, at the end, with no changes after (done criterion 7). The answ
 **Read it like this:** on unseen products, pages add about 12 points of coverage (30.5% to 42.3%) and cost about 1 point of hallucination (1.1% to 2.0%). On dev the guards brought hallucination back to text-only level. On test they did not, because test showed new kinds of error (below). That is the dev/test gap: dev is tuned on, so it is optimistic.
 
 ## The two numbers that matter most
-- **Wrong-product page matches: 0 on dev, 0 on test** (target 0). On test, Lenovo T34WD-40 is in the golden set twice under two regional part codes. Both have the same PDF, the library keeps one copy, so one of them matched the other's file. Same model, so this is correct.
+- **Wrong-product page matches: 0 on dev, 0 on test** (target 0). On test, Lenovo T34WD-40 is in the golden set twice under two regional part codes. Both have the same PDF, the library keeps one copy, so one of them matched the other's file. Same model, so this is correct. The scorer now runs this check on every run (`enrichment/score.py`, `page_matches`): dev-page-f 38 of 38 own page, test-page-a 34 of 34.
 - **Break-it: 0 of 38.** With each matched dev product's own page removed, 21 became not found, 17 went to review, and none was filled from another page.
 
 ## Fuzzy tier: precision
