@@ -66,7 +66,8 @@ Embeddings find pages that **look similar**, and the most similar page is usuall
 - Variant-on-page rule for color (the 2026-12-06 rule, still not built; the NEC case).
 - Dimensions: require the value to come from the without-stand row, not just a quote that mentions it.
 - Refresh rate range: take the top of the range.
-- Definitions for VR: USB-C with upstream/power port, Thunderbolt as DP, multi-color.
+- Ports: VR decided every socket counts, by socket shape (decisions 2026-12-07). Still to do: update the prompt (upstream, Thunderbolt as USB-C, USB-B left out) and correct the answer key where Icecat differs, after checking each page.
+- Definition for VR: multi-color products.
 - Fuzzy threshold is fragile (18% on test). Options for later: brand filter, or drop fuzzy and use only strict plus review.
 - A size class facet (23.8 to "24-inch") as a shopping filter, VR's idea.
 - Hand-check the 6 dev and 5 test page-vs-key disagreements; Icecat may be wrong.

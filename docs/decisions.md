@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Ports count every socket, by socket shape (VR)
+- **Question:** on test, 5 of the 10 new wrong values were port counts where the page and Icecat disagree: USB-C with or without the upstream port (Lenovo T34WD-40 x2, BenQ RD270Q), Thunderbolt counted as DP or not (Lenovo P32UD-40), AOC "HDMI 3x".
+- **Options:** (a) every socket; (b) only sockets a shopper plugs a device into (no upstream); (c) only ports that carry video; (d) follow each manufacturer's own wording.
+- **Picked:** (a), every socket, by socket shape. Thunderbolt counts as USB-C. USB-B is not USB-C.
+- **Why:** this is a simple project, and (a) is the easiest rule for people and the model to apply the same way. (d) was rejected: manufacturers and Icecat count differently, so the same "2" would mean different things on different products.
+- **Later:** split into upstream and downstream so the spec is clearer for customers.
+- **Not done yet:** the prompt still says nothing about upstream ports, Thunderbolt or USB-B, and the answer key still has Icecat's counts. Updating the prompt and correcting the key (after checking each page) are carried forward. Test is not rerun for this.
+
 ## 2026-12-07: Wrong-product check is part of the scorer (VR)
 - **Options:** keep it as a one-off check by hand; or build it into `enrichment/score.py` so every scored run reports it.
 - **Picked:** built in. Every run that used library pages now prints "Library page matches: N (own page N, another product's page N)" and lists each wrong one.
