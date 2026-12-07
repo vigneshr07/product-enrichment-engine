@@ -81,3 +81,30 @@ VR's rules: dimensions without stand only, USB-A downstream only, unclear = blan
 | Rejected (flagged) | 10.8% | 19.4% |
 
 Both wrong values are now rejected and flagged. Dimensions coverage is 0%: the model never picked a row that clearly says "without stand", even though Philips has one. A prompt change could steer it (later). Phase 1 dev and test replays: no change.
+
+## Scaling to 100 dev products (2026-12-07)
+URLs: `data/library_urls.csv` (100 dev products plus 22 sibling distractors). Fetch result per row: `data/library_status.csv`. Script: `enrichment/library_fetch.py` (fetch once, 2 s apart, blocked sites never asked twice).
+
+**Library (100 dev products):** 52 found, 32 blocked (Acer 17 timeouts, LG 7 x 403, Fujitsu 3 x 401, others), 16 not found (JavaScript pages, manuals without specs, HP certificate chain, 2 with no page anywhere). Distractors: 12 of 22 found. About 35 URLs were built from brand patterns (Lenovo PSREF, iiyama, Fujitsu, Acer part code) instead of searched; 7 wrong URLs were corrected and refetched.
+
+**Matching:** lookup by ID: 43 exact matches. Library search (whole-code match, decisions 2026-12-07): 42 match their own page, 1 ambiguous (Dell S2721D: both user guides cover S2721D and S2721DS, goes to review), **0 matched another product's page**.
+
+**Runs:** `dev-page-c` (lookup by ID, real model calls) and `dev-page-d` (library search, replay of the same answers; no page differed, so no new calls).
+
+| Dev, 100 products | Text only (dev-p3-fix2) | Text + page (dev-page-c = dev-page-d) |
+|---|---|---|
+| Coverage | 31.2% | **48.7%** |
+| Hallucination | 0.9% | **2.3%** |
+| Accuracy | 96.0% | 92.5% |
+| Rejected (flagged) | 5.9% | 9.7% |
+
+Per field coverage: screen size 28 to 48%, refresh rate 35 to 60%, resolution 41 to 58%, color 7 to 26%, panel 33 to 56%, ports 4 to 30%, dimensions 0 to 13%.
+
+**15 new wrong values, sorted by cause:**
+- **Code (normalizer), 4:** inches read as cm (ViewSonic "Without Stand (in.): 24.2 x 14.6 x 2.7"); decimal comma (Philips "23,8"" read as 2.0); size taken from the cm figure, giving near misses (MSI "27" (69cm)" to 27.2, EIZO "684 mm diagonal" to 26.8).
+- **Dimensions guard too loose, 2:** Lenovo PSREF quotes list "Lowest/Highest Position" rows (with stand) in W x D x H order; the long quote passed the without-stand check.
+- **Wrong product inside the right page, 2 (one product):** HP LE2002x user guide covers four models; the model took the LE1902x line (18.5", 1366x768). The match was correct, the values belong to a sibling. The rule "a page covering several variants does not fill variant fields" (decisions 2026-12-06) is not built yet.
+- **Model misread, 1:** Lenovo T2224z "(2) detachable DisplayPort cable" read as 2 DP ports.
+- **Page vs answer key, 6 (likely Icecat or definition, needs a hand check):** iiyama XUB2493HSU 75 Hz (key 60), ViewSonic VG2757V USB-C 2 / USB-A 3 (key 1/1), EIZO USB-A 2 (key 3) and color "Gray, Black" (key black, the parked multi-color rule), Lenovo T24v-30 USB-A 3 (key 4).
+
+**Page errors, 6, not flagged for review (a gap):** 5 pages too long for the 8,192-token context (Dell user guides, BenQ manual, HP guide), 1 timeout (Samsung). Chunking is not built.
