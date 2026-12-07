@@ -1,6 +1,17 @@
 # Status
 
-**Current phase:** 3 (confidence scoring and calibration), starting 2026-12-07: fundamentals, scope and done criteria proposed, waiting for VR's OK. Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
+**Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). Next: VR does the readings (scikit-learn "Probability calibration", optional Guo et al. 2017, ECE video), then writes the high / medium / low rules in plain words; Claude checks them for holes, then builds.
+
+**Phase 3 draft signals (from VR's walk-through of the 9 wrong dev values, not final):**
+- Exact page with a quote that states the value directly: candidate for high. A page is not 100%: 4 of the 9 came from the exact page.
+- Page found but silent on the field, value from seller text (AOC U32G4): low.
+- Seller text only: medium at best when it states a real number ("2560 x 1440", "27 inch"); low for a name or marketing word ("Full HD", "up to 4K"; both Acers, which also slipped past review).
+- Screen size from seller text (marketing rounding, "45-inch" for 44.5): medium at best.
+- Port count added up across several lines, or a quote that doesn't show the final count (Lenovo T24v-30): medium. Separately, extraction should add up all lines for a port type.
+- Fuzzy (possible) page match: below exact.
+- Page vs Icecat disagreements (iiyama 75 vs 60 Hz, ViewSonic ports) may be Icecat errors, not ours.
+- Later, once there are more errors: cross-field checks; whether one failed port entry should lower the whole ports field (ViewSonic quirk).
+ Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session

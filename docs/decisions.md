@@ -2,6 +2,12 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Phase 3 confidence uses three coarse levels; growing the golden set parked (VR)
+- **Problem:** on dev the pipeline filled 384 values and only 9 were wrong. A fine score (0.87 vs 0.93) can't be checked against 9 errors.
+- **Options:** (a) three coarse levels, high / medium / low, and report how uncertain each level's measured accuracy is; (b) grow the golden set with a few hundred more Icecat monitors and their pages first (network, Icecat account, about a day).
+- **Picked (VR):** (a) now. (b) parked, to think about later.
+- **Why:** (a) works with the data we have and still answers the key question: is "high" right more often than "low"?
+
 ## 2026-12-07: Six rules before Phase 3 (VR approved the list; Claude built and measured)
 VR reviewed the 10 new wrong values on test and approved items 1 to 6 of the "To do before Phase 3" list.
 - **Ports split:** USB-C and USB-A are downstream only; new types `USB-C up`, `USB-B up`, `Thunderbolt`, from Icecat's own fields (answer key rebuilt locally from the saved Icecat files). Thunderbolt is not also USB-C or DP. Prompt p4 adds the types and the downstream rule. Golden set: dev has 5 USB-C up and 5 USB-B up values, no Thunderbolt; test has 10, 5 and 5.
