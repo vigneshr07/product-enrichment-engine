@@ -16,7 +16,8 @@ For each product:
        page rejected or partial, text not found -> page status (flagged for review)
   5. Flag for review: error, rejected, partial or conflict; a page error (too long, timeout);
      an ambiguous match; a page that lists several models (library mode, nothing filled
-     from it). Plus the same random 10%
+     from it); a fuzzy "possible match" (library mode: embedding search when the strict
+     tier found no page; review only, never fills fields). Plus the same random 10%
      of unflagged products as Phase 1 (picked by product ID, so reruns agree).
 
 Page lookup (--lookup):
@@ -39,6 +40,7 @@ from pathlib import Path
 
 from enrichment import llm
 from enrichment.extract import FIELD_COLUMNS, process_row
+from enrichment.fuzzy import FuzzyIndex, suggestion
 from enrichment.library import build_index, library_page_for, page_for
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
@@ -46,6 +48,7 @@ from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, wri
 
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
 FLAG_STATUSES = {"rejected", "partial", "conflict"}
+NO_MATCH = ("model name", "no model name")   # strict tier found no page: the fuzzy tier may suggest one
 
 
 def _field(row, field):
@@ -106,6 +109,7 @@ def main():
     parser.add_argument("--split", default="dev", choices=["dev", "test"])
     parser.add_argument("--answers-from", help="replay saved page answers from this page-tier run")
     parser.add_argument("--lookup", default="id", choices=["id", "library"])
+    parser.add_argument("--no-fuzzy", action="store_true", help="library mode: skip the fuzzy tier")
     args = parser.parse_args()
 
     inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
@@ -115,6 +119,7 @@ def main():
 
     saved = SavedAnswers(args.answers_from) if args.answers_from else None
     index = build_index() if args.lookup == "library" else None
+    fuzzy = FuzzyIndex(index) if index is not None and not args.no_fuzzy else None
     run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
@@ -130,8 +135,12 @@ def main():
         else:
             page_text, reason, page_id = library_page_for(row, index)
         if page_text is None:
-            out = flag(text_out, [f"page: {reason}"])
-            if reason.startswith(("ambiguous", "several models")):
+            notes = [f"page: {reason}"]
+            possible = suggestion(fuzzy, row["name"]) if fuzzy and reason.startswith(NO_MATCH) else ""
+            if possible:
+                notes.append(possible)   # fuzzy tier: review only, never fills fields
+            out = flag(text_out, notes)
+            if reason.startswith(("ambiguous", "several models")) or possible:
                 out["needs_review"] = "true"
         else:
             page_row = {"product_id": pid, "brand": row["brand"],
