@@ -74,4 +74,5 @@ Dev, page tier, new answer key: hallucination 1.3% to 1.0%, accuracy 97.0% to 97
 - Fuzzy threshold is fragile (18% on test). Options: brand filter, or drop fuzzy and use only strict plus review.
 - A size class facet (23.8 to "24-inch") as a shopping filter, VR's idea.
 - Hand-check the 6 dev and 5 test page-vs-key disagreements; Icecat may be wrong.
+- Ignored zero port counts (2026-12-07 fix): should a product with many of them (say 5 or more) still go to review, as a sign of a cut-off prompt? Parked by VR.
 - Review rule: should a rejected field send the whole product to review? (54 of the 69 test review products have one.) Phase 3 question.
