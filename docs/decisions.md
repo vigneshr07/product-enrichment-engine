@@ -2,6 +2,21 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Strict tier finds its page by library search; whole-code name match (VR)
+- **Question:** how does the strict tier find a product's page? (a) Lookup by ID: our URL list links each product to one hand-picked page, the identity check only confirms it. (b) Library search: all saved pages sit in one unlabelled pile (golden products plus sibling distractors); for each product, find the pages whose head (HTML title or main heading, PDF first page) carries the model name. One page = match, none = not found, two or more = ambiguous, goes to review.
+- **Picked (VR, on Claude's recommendation):** (b) library search. Run (a) first as a baseline, then (b), and compare.
+- **Why:** nobody hand-links 100k SKUs to pages, so (a) can't happen at scale. Only (b) lets the sibling pages compete, so only (b) makes the wrong-product match rate (target 0) and the break-it test mean something.
+- **Name rules that come with it (VR, on Claude's proposal):**
+  - **Whole code:** the model name must not sit inside a longer code. "S2721D" does not match a page titled "S2721DS". Case, spaces and hyphens are still ignored.
+  - **Generation markers are part of the name:** HP "E24u G5" is matched as "E24u G5", not "E24u" (G4 and G5 are different products).
+  - **Region tails are dropped:** LG "34WP65CP-B.AEU" is matched as "34WP65CP-B" (same product, different market). Philips "/00" was already dropped.
+- **VR's principle:** no code for one-off cases. A handful of general rules, anything unclear goes to review, and the random 10% review sample shows whether a new kind of error appears at scale.
+
+## 2026-12-07: HP pages with a broken certificate chain stay "not found" (VR)
+- **Found:** HP's spec server (h20195.www2.hp.com) sends an HP-internal middle certificate instead of the public DigiCert one that issued its certificate. Python refuses the connection (correctly); the Mac's curl fetches the missing certificate itself and works.
+- **Options:** (a) download HP pages with curl; (b) leave them "not found".
+- **Picked (VR):** (b). 4 dev products (plus 1 distractor). Written up as a real-world failure: a site's own setup error looks the same to a pipeline as a block.
+
 ## 2026-12-06: Guards for with-stand dimensions and upstream USB (VR)
 - **Found in the page-tier pilot:** two wrong values with real quotes. Philips dimensions taken from the "Product with stand" row; Dell USB-A counted as 5 from "5 x USB 3.0 ports (1 upstream, 4 downstream)".
 - **Picked (VR):** dimensions are without stand only; USB-A counts downstream ports only. **Anything unclear is left blank and flagged for review**, like a conflict.

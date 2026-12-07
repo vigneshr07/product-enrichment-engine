@@ -1,0 +1,74 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from enrichment.library import build_index, library_page_for, model_names, name_in_head
+
+
+def page(title, body="specs 1920 x 1080 60 hz hdmi"):
+    return f"<html><head><title>{title}</title></head><body>{body}</body></html>"
+
+
+class ModelNamesTest(unittest.TestCase):
+    def test_generation_marker_kept(self):
+        self.assertEqual(model_names("HP E24u G5 FHD USB-C Monitor"), ["E24u G5"])
+
+    def test_region_tail_dropped(self):
+        self.assertEqual(model_names("LG 34WP65CP-B.AEU"), ["34WP65CP-B"])
+
+    def test_plain_name(self):
+        self.assertEqual(model_names("DELL UltraSharp U2717D"), ["U2717D"])
+
+    def test_no_code(self):
+        self.assertEqual(model_names("Lenovo Tiny-in-One 23"), [])
+
+
+class WholeCodeTest(unittest.TestCase):
+    def test_longer_code_does_not_match(self):
+        self.assertFalse(name_in_head("S2721D", "Dell 27 Monitor - S2721DS"))
+
+    def test_exact_code_matches_with_neighbours(self):
+        self.assertTrue(name_in_head("S2721D", "Dell S2721D/S2721DS Monitor User's Guide"))
+
+    def test_spaces_hyphens_case_ignored(self):
+        self.assertTrue(name_in_head("E24q-20", "ThinkVision e24q 20 - Overview"))
+
+    def test_generation_must_match(self):
+        self.assertFalse(name_in_head("E24u G5", "QuickSpecs HP E24u G4 FHD USB-C Monitor"))
+        self.assertTrue(name_in_head("E24u G5", "QuickSpecs HP E24u G5 FHD USB-C Monitor"))
+
+    def test_suffix_differs(self):
+        self.assertFalse(name_in_head("XUB2292HSU-W6", "ProLite XUB2292HSU-B6"))
+
+
+class LibrarySearchTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        d = Path(self.dir.name)
+        (d / "ic-1.html").write_text(page("Dell 27 Monitor S2721D"))
+        (d / "sib-1.html").write_text(page("Dell 27 Monitor S2721DS"))
+        (d / "ic-2.html").write_text(page("ProLite XUB2292HSU-W6"))
+        (d / "ic-3.html").write_text(page("ProLite XUB2292HSU-W6 regional copy"))
+        (d / "ic-4.html").write_text(page("ProLite XUB2292HSU-W6"))   # byte-identical to ic-2
+        self.index = build_index(d, status_file=None)
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def test_sibling_does_not_steal_match(self):
+        text, reason, page_id = library_page_for({"name": "DELL S2721D"}, self.index)
+        self.assertEqual(page_id, "ic-1")
+
+    def test_two_pages_is_ambiguous(self):
+        text, reason, page_id = library_page_for({"name": "iiyama ProLite XUB2292HSU-W6"}, self.index)
+        self.assertIsNone(text)
+        self.assertIn("ambiguous: 2 pages", reason)   # identical copy counted once
+
+    def test_break_it_page_removed(self):
+        index = [p for p in self.index if p[0] != "ic-1"]
+        text, reason, page_id = library_page_for({"name": "DELL S2721D"}, index)
+        self.assertIsNone(page_id)   # never falls back to the S2721DS page
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -83,3 +83,88 @@ def page_for(row, library_dir=LIBRARY_DIR):
     if not matched:
         return None, f"model name {'/'.join(names)} not in page head"
     return text, f"exact match on {matched[0]}"
+
+
+# ---------------------------------------------------------------------------
+# Library search (decisions 2026-12-07): the strict tier finds its page in the
+# whole library, not through a hand-made product -> page link.
+#
+#   model_names(title)   names to look for: code-like words from the title,
+#                        region tail dropped (34WP65CP-B.AEU -> 34WP65CP-B),
+#                        generation marker kept (E24u G5, not E24u).
+#   name_in_head(n, h)   whole-code match: case, spaces and hyphens ignored, but
+#                        the name may not sit inside a longer code (S2721D is not
+#                        found in "S2721DS").
+#   build_index()        every usable saved page: golden products and sibling
+#                        distractors alike. Only pages whose fetch status is
+#                        "found" count; byte-identical files are kept once.
+#   library_page_for()   one page carries the name -> match; none -> not found;
+#                        two or more -> ambiguous, goes to review.
+# ---------------------------------------------------------------------------
+
+import csv
+import hashlib
+
+STATUS_FILE = Path("data/library_status.csv")
+REGION_TAIL = re.compile(r"\.[A-Za-z]{2,4}$")
+GENERATION = re.compile(r"^G\d{1,2}$", re.I)
+
+
+def model_names(title):
+    words = [w.strip(".-") for w in re.split(r"[\s,()\"/]+", title or "")]
+    names = []
+    for i, word in enumerate(words):
+        if word not in model_candidates(word):
+            continue
+        name = REGION_TAIL.sub("", word)
+        if i + 1 < len(words) and GENERATION.match(words[i + 1]):
+            name = f"{name} {words[i + 1]}"
+        names.append(name)
+    return names
+
+
+def name_in_head(name, head):
+    flat = squash(name)
+    if not flat:
+        return False
+    pattern = r"(?<![a-z0-9])" + r"[\s\-_]*".join(map(re.escape, flat)) + r"(?![a-z0-9])"
+    return re.search(pattern, (head or "").lower()) is not None
+
+
+def build_index(library_dir=LIBRARY_DIR, status_file=STATUS_FILE):
+    """[(page_id, head, text)] for every usable page in the library."""
+    usable = None
+    if status_file and Path(status_file).exists():
+        usable = {r["product_id"] for r in csv.DictReader(Path(status_file).open())
+                  if r["status"] == "found"}
+    index, seen = [], set()
+    for path in sorted(Path(library_dir).glob("*.*")):
+        page_id = path.stem
+        if usable is not None and page_id not in usable:
+            continue
+        data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        head, text = pdf_parts(data) if data[:5] == b"%PDF-" else html_parts(data.decode("utf-8", "replace"))
+        index.append((page_id, head, text))
+    return index
+
+
+def library_page_for(row, index):
+    """(page_text, reason, page_id). page_text is None unless exactly one page matches."""
+    names = model_names(row.get("name"))
+    if not names:
+        return None, "no model name in title", None
+    hits = {}
+    for page_id, head, text in index:
+        matched = [n for n in names if name_in_head(n, head)]
+        if matched:
+            hits[page_id] = (matched[0], text)
+    if not hits:
+        return None, f"model name {'/'.join(names)} not in any page head", None
+    if len(hits) > 1:
+        return None, f"ambiguous: {len(hits)} pages carry the name ({', '.join(sorted(hits))})", None
+    (page_id, (name, text)), = hits.items()
+    return text, f"library match on {name}: {page_id}", page_id

@@ -17,6 +17,13 @@ For each product:
   5. Flag for review: error, rejected, partial or conflict, plus the same random 10%
      of unflagged products as Phase 1 (picked by product ID, so reruns agree).
 
+Page lookup (--lookup):
+  id       the product's own page from our URL list, confirmed by the identity check
+  library  library search (decisions 2026-12-07): the one page in the whole library
+           whose head carries the model name as a whole code; two or more = ambiguous,
+           flagged for review. With --answers-from, a saved answer is replayed only
+           when the same page is chosen; a different page gets a real model call.
+
 All products in the split are processed. Rows are written as they finish; rerunning
 with the same --run-id resumes (rows already in the output file are skipped).
 
@@ -30,7 +37,7 @@ from pathlib import Path
 
 from enrichment import llm
 from enrichment.extract import FIELD_COLUMNS, process_row
-from enrichment.library import page_for
+from enrichment.library import build_index, library_page_for, page_for
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
 from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, write_rows
@@ -84,6 +91,7 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--split", default="dev", choices=["dev", "test"])
     parser.add_argument("--answers-from", help="replay saved page answers from this page-tier run")
+    parser.add_argument("--lookup", default="id", choices=["id", "library"])
     args = parser.parse_args()
 
     inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
@@ -92,6 +100,7 @@ def main():
     ids = list(inputs)
 
     saved = SavedAnswers(args.answers_from) if args.answers_from else None
+    index = build_index() if args.lookup == "library" else None
     run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
@@ -101,13 +110,19 @@ def main():
     for pid in todo:
         row, text_out = inputs[pid], dict(text_rows[pid])
         text_out.update(run_id=args.run_id, prompt_version=run_info["prompt_version"])
-        page_text, reason = page_for(row)
+        if index is None:
+            page_text, reason = page_for(row)
+            page_id = pid if page_text is not None else None
+        else:
+            page_text, reason, page_id = library_page_for(row, index)
         if page_text is None:
             out = flag(text_out, [f"page: {reason}"])
+            if reason.startswith("ambiguous"):
+                out["needs_review"] = "true"
         else:
             page_row = {"product_id": pid, "brand": row["brand"],
                         "model_number": row["model_number"], "page": page_text}
-            ask = saved.for_row(page_row) if saved else llm.ask
+            ask = saved.for_row(page_row) if saved and page_id == pid else llm.ask
             page_out = process_row(page_row, ask, run_info)
             if page_out["overall_status"] == "error":
                 out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
