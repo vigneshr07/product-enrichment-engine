@@ -90,3 +90,17 @@ class Merge(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SavedPageErrorTest(unittest.TestCase):
+    """A replay must repeat a saved page error, not replay the text answer stored in that row."""
+
+    def test_error_is_found(self):
+        from enrichment.page_tier import saved_page_error
+
+        class Saved:
+            stored = {"ic-1": {"review_reason": "page: exact match on X; page error: context too small"},
+                      "ic-2": {"review_reason": "page: exact match on Y"}}
+        self.assertEqual(saved_page_error(Saved, "ic-1"), "context too small")
+        self.assertEqual(saved_page_error(Saved, "ic-2"), "")
+        self.assertEqual(saved_page_error(Saved, "ic-3"), "")

@@ -153,8 +153,33 @@ def build_index(library_dir=LIBRARY_DIR, status_file=STATUS_FILE):
     return index
 
 
+LIST_SEP = r"\s*(?:,?\s+and\b|/|,|&)\s*"
+LIST_CODE = r"[A-Za-z]*\d[A-Za-z0-9\-]*"
+CODE_LIST = re.compile(rf"{LIST_CODE}(?:{LIST_SEP}{LIST_CODE})+")
+PIXELS = re.compile(r"^\d{3,5}x\d{3,5}$", re.I)
+
+
+def models_listed(head):
+    """Model codes the page head lists side by side, e.g. "LE1902x, LE2002x, and LE2202x".
+
+    A list counts when it holds two or more different codes and at least two of them start
+    with the same two letters (one family). Resolution lists ("640x480, 720x400") don't count.
+    Returns [] when the head lists one model only (decisions 2026-12-07, VR).
+    """
+    for match in CODE_LIST.finditer(head or ""):
+        codes = {squash(c) for c in re.split(LIST_SEP, match.group())
+                 if model_candidates(c) and not PIXELS.match(c)}
+        if len(codes) > 1 and len({c[:2] for c in codes}) < len(codes):
+            return sorted(codes)
+    return []
+
+
 def library_page_for(row, index):
-    """(page_text, reason, page_id). page_text is None unless exactly one page matches."""
+    """(page_text, reason, page_id). page_text is None unless exactly one page matches.
+
+    A page whose head lists several models is not used: nothing is filled from it and
+    the product goes to review (reason starts with "several models").
+    """
     names = model_names(row.get("name"))
     if not names:
         return None, "no model name in title", None
@@ -168,4 +193,8 @@ def library_page_for(row, index):
     if len(hits) > 1:
         return None, f"ambiguous: {len(hits)} pages carry the name ({', '.join(sorted(hits))})", None
     (page_id, (name, text)), = hits.items()
+    head = next(h for p, h, _ in index if p == page_id)
+    listed = models_listed(head)
+    if listed:
+        return None, f"several models on page {page_id} ({'/'.join(listed)})", None
     return text, f"library match on {name}: {page_id}", page_id

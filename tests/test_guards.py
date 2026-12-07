@@ -68,3 +68,25 @@ class DimensionsInProcessRow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StandPositionAndQuoteUnitTest(unittest.TestCase):
+    """VR, 2026-12-07: stand height positions are with-stand sizes; a unitless value takes its quote's unit."""
+
+    def test_position_rows_make_the_quote_unclear(self):
+        quote = ("Lowest Position 613.5 x 220.4 x 397.8 mm Highest Position 613.5 x 220.4 x 549.8 mm "
+                 "Head Only 613.5 x 76.4 x 372.9 mm")
+        self.assertFalse(says_without_stand(quote))
+
+    def test_head_only_alone_still_counts(self):
+        self.assertTrue(says_without_stand("Head Only 613.5 x 76.4 x 372.9 mm"))
+
+    def test_unitless_value_takes_inches_from_quote(self):
+        from enrichment.checks import value_from_quote
+        quote = "Physical Without Stand (in.): 24.2 x 14.6 x 2.7"
+        self.assertEqual(value_from_quote("dimensions", "24.2 x 14.6 x 2.7", quote), (61.5, 37.1, 6.9))
+
+    def test_two_units_in_quote_left_alone(self):
+        from enrichment.checks import value_from_quote
+        quote = "613.5 x 76.4 x 372.9 mm (24.15 x 3.01 x 14.68 inches)"
+        self.assertEqual(value_from_quote("dimensions", "613.5 x 76.4 x 372.9 mm", quote), (61.4, 7.6, 37.3))

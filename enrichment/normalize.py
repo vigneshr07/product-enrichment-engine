@@ -20,6 +20,11 @@ def _text(raw):
     return (raw or "").strip()
 
 
+def _decimal_comma(text):
+    """'23,8' -> '23.8' (European decimal comma). '1,000' (3 digits after) is left alone."""
+    return re.sub(r"(\d),(\d{1,2})(?!\d)", r"\1.\2", text)
+
+
 # ---------- brand ----------
 
 BRANDS = {  # lowercase alias -> standard name
@@ -47,16 +52,20 @@ def brand_is_known(raw):
 # ---------- screen size ----------
 
 def screen_size(raw):
-    """Inches, 1 decimal. Prefers a cm value (converted) over an inch value."""
-    text = _text(raw)
+    """Inches, 1 decimal: the inch figure as the manufacturer writes it (VR, 2026-12-07).
+
+    A cm figure is converted only when no inch figure is given: cm is often rounded
+    ("27\" (69cm)" would give 27.2).
+    """
+    text = _decimal_comma(_text(raw))
     if not text:
         return None
-    cm = re.search(r"(\d+(?:\.\d+)?)\s*cm", text, re.I)
-    if cm:
-        return round(float(cm.group(1)) / CM_PER_INCH, 1)
     inch = re.search(r"(\d+(?:\.\d+)?)\s*(?:\"|''|”|-?\s*inch(?:es)?\b|in\b)", text, re.I)
     if inch:
         return round(float(inch.group(1)), 1)
+    cm = re.search(r"(\d+(?:\.\d+)?)\s*cm", text, re.I)
+    if cm:
+        return round(float(cm.group(1)) / CM_PER_INCH, 1)
     return None
 
 
@@ -164,7 +173,7 @@ def _length_cm(number, unit):
 
 def dimensions(raw):
     """(W, H, D) in cm, 1 decimal. Needs exactly three lengths."""
-    text = _text(raw)
+    text = _decimal_comma(_text(raw))
     if not text:
         return None
     parts = re.findall(r"(\d+(?:\.\d+)?)\s*(mm|cm|\"|inches|inch|in)?", text, re.I)

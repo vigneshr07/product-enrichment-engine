@@ -114,7 +114,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | # | Field | Normalized format | Examples |
 |---|---|---|---|
 | 1 | brand | Name from a fixed brand list | "DELL", "Dell Inc." -> `Dell`; "LG Electronics" -> `LG` |
-| 2 | screen_size | Number in inches, 1 decimal. Convert cm. The actual size, not the marketed one. | "27-inch" -> `27.0`; "68.6 cm" -> `27.0`; "23.8 inch" -> `23.8` |
+| 2 | screen_size | Number in inches, 1 decimal: the inch figure the manufacturer writes (spec sheet). Convert cm only when no inch figure is given (decision 2026-12-07). | "27-inch" -> `27.0`; "68.6 cm" -> `27.0`; "23.8 inch" -> `23.8` |
 | 3 | refresh_rate | Highest refresh rate **at native resolution, without overclock**, whole number in Hz | "144Hz, 155Hz OC" -> `144` |
 | 4 | resolution | Native resolution as `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
 | 5 | color | One of: black, white, silver, grey, other | "Midnight Black" -> `black` |
@@ -194,7 +194,7 @@ The order of name vs description is provisional. Titles can be keyword-stuffed; 
 
 Icecat's structured fields, hidden from the pipeline, normalized with the **same code** as the pipeline's output.
 
-- **Screen size** comes from Icecat's cm value converted to inches (cm ÷ 2.54, 1 decimal). Icecat's own inch value is rounded and is not used (e.g. 54.5 cm = 21.5, not Icecat's 21.4).
+- **Screen size** comes from Icecat's inch value (changed 2026-12-07; it was the cm value converted, e.g. 54.5 cm = 21.5 instead of Icecat's 21.4). The cm value is used only when there is no inch value.
 - **Corrections file** (`data/golden/corrections.csv`): when the answer key is found to be wrong, the fix goes here (product, field, Icecat value, correct value, source checked), never as a silent edit. The scorer applies it on top of Icecat. First candidate: Dell S2719DGF refresh rate (Icecat says 60 Hz), pending a check on Dell's own page.
 
 ### Evidence check

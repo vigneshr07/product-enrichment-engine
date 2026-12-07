@@ -49,6 +49,21 @@ def find_source(quote, row):
     return None
 
 
+QUOTE_UNITS = {"mm": r"\bmm\b", "cm": r"\bcm\b", "in": r"\(in\.?\)|\binch(es)?\b|\d\s*\""}
+
+
+def _with_quote_unit(field, value, quote):
+    """Dimensions written without a unit take the unit of their quote, if it names one kind.
+
+    "24.2 x 14.6 x 2.7" from "Without Stand (in.): 24.2 x 14.6 x 2.7" is inches, not cm.
+    A quote naming two kinds (mm and inches) is left alone.
+    """
+    if field != "dimensions" or re.search(r"mm|cm|in|\"", value or "", re.I):
+        return value
+    units = [u for u, pattern in QUOTE_UNITS.items() if re.search(pattern, quote or "", re.I)]
+    return f"{value} {units[0]}" if len(units) == 1 else value
+
+
 def value_from_quote(field, value, quote):
     """The normalized value if the quote supports it, else None.
 
@@ -56,7 +71,7 @@ def value_from_quote(field, value, quote):
     ("165Hz" in "144Hz, 165Hz OC") or both normalize to the same thing
     ("2560 x 1440" vs "2560x1440").
     """
-    value_norm = normalize(field, value)
+    value_norm = normalize(field, _with_quote_unit(field, value, quote))
     value_in_quote = bool(_squash(value)) and _squash(value) in _squash(quote)
     if value_norm is None and value_in_quote:
         value_norm = normalize(field, quote)   # e.g. value "27" from quote "27-inch"
@@ -68,7 +83,7 @@ def value_from_quote(field, value, quote):
 
 
 WITHOUT_STAND = r"without (the )?(stand|base)|w/o (stand|base)|no stand|head only|monitor only|panel only"
-WITH_STAND = r"\bwith (the )?(stand|base)\b"
+WITH_STAND = r"\bwith (the )?(stand|base)\b|\b(lowest|highest) position\b"  # positions: height-adjustable stand (VR, 2026-12-07)
 
 
 def says_without_stand(quote):

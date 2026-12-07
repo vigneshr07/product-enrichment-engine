@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from enrichment.library import build_index, library_page_for, model_names, name_in_head
+from enrichment.library import build_index, library_page_for, model_names, models_listed, name_in_head
 
 
 def page(title, body="specs 1920 x 1080 60 hz hdmi"):
@@ -78,3 +78,25 @@ class LibrarySearchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeveralModelsTest(unittest.TestCase):
+    """VR, 2026-12-07: a page whose head lists several models fills nothing; product goes to review."""
+
+    def test_lists_found(self):
+        self.assertEqual(models_listed("HP Compaq LE1902x, LE2002x,\nLE2002xm, and LE2202x User Guide"),
+                         ["le1902x", "le2002x", "le2002xm", "le2202x"])
+        self.assertTrue(models_listed("HP v185w / v185ws / w185 LCD Monitor"))
+        self.assertTrue(models_listed("Dell S2721D/S2721DS Monitor"))
+
+    def test_single_model_and_resolution_lists_ignored(self):
+        self.assertEqual(models_listed("iiyama - G-Master G2445HSU-B2 Get ahead with the G2445HSU"), [])
+        self.assertEqual(models_listed("Modes 640x480, 720x400, 1920x1080"), [])
+        self.assertEqual(models_listed("Lenovo L25e-40 Monitor PSREF"), [])
+
+    def test_multi_model_page_is_not_used(self):
+        index = [("ic-1", "HP Compaq LE1902x, LE2002x, and LE2202x User Guide", "specs")]
+        text, reason, page_id = library_page_for({"name": "HP Compaq LE2002x 20in monitor"}, index)
+        self.assertIsNone(text)
+        self.assertIsNone(page_id)
+        self.assertTrue(reason.startswith("several models"), reason)

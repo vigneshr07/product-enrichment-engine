@@ -14,11 +14,20 @@ class ScreenSize(unittest.TestCase):
         for raw in ['27-inch', '27"', "27 inch", "27''", '27 Inches']:
             self.assertEqual(n.screen_size(raw), 27.0, raw)
 
-    def test_cm_is_converted_and_beats_rounded_inches(self):
-        # Icecat says 21.4", but 54.5 cm is 21.46 -> 21.5 (spec: use cm)
-        self.assertEqual(n.screen_size('54.5 cm (21.4")'), 21.5)
+    def test_inch_figure_beats_cm(self):
+        # VR, 2026-12-07: the inch figure as the manufacturer writes it; cm is often rounded
+        self.assertEqual(n.screen_size('54.5 cm (21.4")'), 21.4)
         self.assertEqual(n.screen_size('60.5 cm (23.8")'), 23.8)
+        self.assertEqual(n.screen_size('27" (69cm)'), 27.0)
+        self.assertEqual(n.screen_size('27" / 68 cm'), 27.0)
+
+    def test_cm_converted_only_when_no_inches(self):
         self.assertEqual(n.screen_size("68.6 cm"), 27.0)
+
+    def test_decimal_comma(self):
+        self.assertEqual(n.screen_size('23,8" / 60,5 cm'), 23.8)
+        self.assertEqual(n.dimensions("61,5 x 37 x 6,9 cm"), (61.5, 37.0, 6.9))
+        self.assertEqual(n.dimensions("1,000 x 500 x 50 mm"), None)   # thousands comma: not a decimal
 
     def test_nothing_usable(self):
         self.assertIsNone(n.screen_size(""))

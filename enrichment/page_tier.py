@@ -14,7 +14,9 @@ For each product:
                                             text value kept in the conflict column
        page not found                    -> text value as before
        page rejected or partial, text not found -> page status (flagged for review)
-  5. Flag for review: error, rejected, partial or conflict, plus the same random 10%
+  5. Flag for review: error, rejected, partial or conflict; a page error (too long, timeout);
+     an ambiguous match; a page that lists several models (library mode, nothing filled
+     from it). Plus the same random 10%
      of unflagged products as Phase 1 (picked by product ID, so reruns agree).
 
 Page lookup (--lookup):
@@ -85,6 +87,18 @@ def flag(out, notes):
     return out
 
 
+def saved_page_error(saved, pid):
+    """The page error stored in a saved page-tier row, or "" (replay must repeat it)."""
+    reason = saved.stored.get(pid, {}).get("review_reason", "")
+    return reason.split("page error: ", 1)[1] if "page error: " in reason else ""
+
+
+def _raise(message):
+    def ask(prompt):
+        raise llm.LLMError(f"replayed: {message}")
+    return ask
+
+
 def main():
     parser = argparse.ArgumentParser(description="Strict page tier on top of a Phase 1 run.")
     parser.add_argument("--from", dest="source_run", required=True, help="Phase 1 run id")
@@ -117,15 +131,19 @@ def main():
             page_text, reason, page_id = library_page_for(row, index)
         if page_text is None:
             out = flag(text_out, [f"page: {reason}"])
-            if reason.startswith("ambiguous"):
+            if reason.startswith(("ambiguous", "several models")):
                 out["needs_review"] = "true"
         else:
             page_row = {"product_id": pid, "brand": row["brand"],
                         "model_number": row["model_number"], "page": page_text}
             ask = saved.for_row(page_row) if saved and page_id == pid else llm.ask
+            saved_error = saved_page_error(saved, pid) if saved and page_id == pid else ""
+            if saved_error:
+                ask = _raise(saved_error)   # the saved row holds the text answer, not a page answer
             page_out = process_row(page_row, ask, run_info)
             if page_out["overall_status"] == "error":
                 out = flag(text_out, [f"page: {reason}", f"page error: {page_out['error']}"])
+                out["needs_review"] = "true"   # a page we couldn't read is never silent (VR, 2026-12-07)
             else:
                 out = flag(merge(text_out, page_out), [f"page: {reason}"])
         if out["overall_status"] == "done" and out["needs_review"] == "false" \
