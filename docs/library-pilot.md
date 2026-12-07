@@ -108,3 +108,31 @@ Per field coverage: screen size 28 to 48%, refresh rate 35 to 60%, resolution 41
 - **Page vs answer key, 6 (likely Icecat or definition, needs a hand check):** iiyama XUB2493HSU 75 Hz (key 60), ViewSonic VG2757V USB-C 2 / USB-A 3 (key 1/1), EIZO USB-A 2 (key 3) and color "Gray, Black" (key black, the parked multi-color rule), Lenovo T24v-30 USB-A 3 (key 4).
 
 **Page errors, 6, not flagged for review (a gap):** 5 pages too long for the 8,192-token context (Dell user guides, BenQ manual, HP guide), 1 timeout (Samsung). Chunking is not built.
+
+## Fixes after the error analysis (2026-12-07, `dev-page-e`, `dev-page-f`)
+Decisions 2026-12-07 (VR): spec-sheet inch size, decimal comma, unit taken from the quote, stand positions count as with-stand, pages that list several models fill nothing and go to review, page errors go to review. All replayed from the saved `dev-page-c` answers (no new model calls).
+
+The screen size rule also changes how the answer key reads Icecat (inch value instead of cm converted; one product moves from 21.5 to 21.4), so all runs were rescored with the new code:
+
+| Dev, 100 products | Text only (dev-p3-fix2) | Page, before fixes (dev-page-d) | Page, after fixes (dev-page-e) |
+|---|---|---|---|
+| Coverage | 31.2% | 48.7% | **47.7%** |
+| Hallucination | 1.0% | 2.4% | **1.3%** |
+| Accuracy | 95.5% | 92.2% | **97.0%** |
+| Rejected (flagged) | 5.9% | 9.7% | 10.0% |
+
+- Dimensions: hallucination 3.6% to 0%, coverage 13.1% to 10.7%. Screen size: hallucination 7.1% to 3.0%.
+- Several-models rule: 4 products (HP LE2002x, HP v185ws, Dell S2719DGF, Lenovo T2224z; the last is a false alarm, two regional part numbers of one model).
+- Remaining screen size misses are text-only answers that give the box size ("24"" vs Icecat 23.8; "45-inch" vs 44.5), plus 21.5 vs 21.4.
+- Products flagged for review: 68 to 71 (73 with the fuzzy tier).
+- A replay bug was found and fixed: a saved row with a page error holds the text answer, so replaying it as a page answer hid the error. Replay now repeats the saved page error.
+
+## Fuzzy tier (2026-12-07, `dev-page-f`)
+`enrichment/fuzzy.py`: for products the strict tier could not match, embed the product title (`nomic-embed-text`, "search_query:") and every usable page head (first 300 characters, "search_document:"), cosine similarity in numpy. Best page at or above 0.70 = "possible match", review only, never fills fields.
+
+- Dev: **5 suggestions, 2 right (40% precision)**. Right: Ernitec 65" (0.89), iiyama B2409HDS (0.70). Wrong: Philips 241B4LPCB to 275C5QHAB (0.83), Fujitsu L22T-7 to its sibling E24T-7 (0.77), Dahua LM40 to its sibling LM27 (0.70).
+- Of 9 unmatched dev products whose own page is in the library, only 3 rank their own page first. Two of the three wrong suggestions are siblings: embeddings find pages that look **similar**, and siblings look most similar. This is why fuzzy matches never fill fields.
+- Threshold 0.70 was picked on dev (at 0.80: 2 suggestions, 1 right; at 0.65: 9, 3 right). Scores from this model sit in a narrow band (0.52 to 0.89), so the threshold is fragile.
+
+## Break-it on the real library (2026-12-07)
+`enrichment/break_it.py`: for every dev product the strict tier matches (38), remove its own page and search again (strict and fuzzy). Result: **21 not found, 17 review (fuzzy possible match), 0 filled from another page.** Done criterion 6 met.

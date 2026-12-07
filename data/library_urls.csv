@@ -121,3 +121,103 @@ sib-fujitsu-e24t-7,dev,Fujitsu,distractor,https://sp.ts.fujitsu.com/dmsp/Publica
 sib-viewsonic-xg270,dev,Viewsonic,distractor,https://www.viewsonic.com/us/xg270-27-elite-1080p-1ms-240hz-ips-g-sync-compatible-gaming-monitor.html,product page,sibling of XG270QG (ic-87633758)
 sib-iiyama-xub2292hsu-b6,dev,iiyama,distractor,https://iiyama.com/gl_en/products/prolite-xub2292hsu-b6/,product page,color sibling of XUB2292HSU-W6 (ic-118322442); url built from pattern
 sib-acer-cb241y,dev,Acer,distractor,https://www.acer.com/gb-en/monitors/business/vero-cb1/pdp/UM.QB1EE.020,product spec page,sibling of CB241HY (ic-29572497)
+ic-13378862,test,Samsung,product,https://www.samsung.com/uk/support/model/S24B300EL/,support page,pattern-built
+ic-1635588,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/ET.D23RZ.C04,product spec page,pattern-built
+ic-24456652,test,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20160819_143250BL2series_EN.pdf,user manual pdf,search: BL2 series family manual
+ic-22824206,test,iiyama,product,https://iiyama.com/gl_en/products/prolite-b2283hs-b1/,product page,pattern-built
+ic-918411,test,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l17-7.pdf,data sheet pdf,pattern-built
+ic-14527716,test,Philips,product,,,search: no 229C4QHSW sheet found
+ic-39286640,test,ASUS,product,https://www.asus.com/Monitors/VC239HE-W/ProductPrint,product spec page,pattern-built
+ic-107907273,test,MSI,product,https://storage-asset.msi.com/datasheet/monitor/global/MPG-ARTYMIS-242C.pdf,data sheet pdf,pattern-built
+ic-87568721,test,Alienware,product,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-aw2521h-monitor_user's-guide_en-us.pdf,user guide pdf,search
+ic-55184341,test,Philips,product,https://www.documents.philips.com/assets/20230614/d5e7a22cec34469a80d2b02100f9bb0f.pdf,spec sheet pdf,search
+ic-131464194,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_E24_40/ThinkVision_E24_40_Spec.PDF,spec sheet pdf,pattern-built
+ic-129672,test,NEC,product,https://assets.sharpnecdisplays.us/documents/usermanuals/as527292vmmanual041305.pdf,user manual pdf,search: LCD52VM/72VM/92VM manual
+ic-16753138,test,Philips,product,https://www.documents.philips.com/assets/20230613/ebed9c30ae0f4624b83fb02000f3696c.pdf,spec sheet pdf,"search: S-line 19in sheet, model not confirmed"
+ic-7936943,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_L2230x/ThinkVision_L2230x_Spec.PDF,spec sheet pdf,pattern-built
+ic-26173109,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HB6EE.A06,product spec page,pattern-built
+ic-121565609,test,HP,product,https://h20195.www2.hp.com/v2/getpdf.aspx/c08990283.pdf,data sheet pdf,search
+ic-131625192,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T34wd_40/ThinkVision_T34wd_40_Spec.PDF,spec sheet pdf,pattern-built
+ic-139680798,test,EIZO,product,https://www.eizo.com/products/radiforce/rx570/,product page,pattern-built
+ic-65212803,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HX2EE.P02,product spec page,pattern-built
+ic-120077292,test,Nilox,product,,,search: nothing on nilox.com
+ic-120243847,test,HP,product,https://h20195.www2.hp.com/v2/getpdf.aspx/c08949493.pdf,data sheet pdf,search
+ic-18639109,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HB6EE.005,product spec page,pattern-built
+ic-86365883,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HV1EE.P07,product spec page,pattern-built
+ic-119532546,test,DELL,product,https://www.dell.com/support/product-details/en-us/product/u3425we-monitor/resources/manuals,support page,"search: guide PDF not found, support page only"
+ic-141989908,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T34wd_40/ThinkVision_T34wd_40_Spec.PDF,spec sheet pdf,pattern-built
+ic-121523884,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L27i_4A/Lenovo_L27i_4A_Spec.PDF,spec sheet pdf,pattern-built
+ic-30633418,test,Philips,product,https://www.documents.philips.com/assets/20230607/93e1f6a4728a42cea945b01a00667fee.pdf,spec sheet pdf,search: Chinese leaflet
+ic-18478801,test,Viewsonic,product,https://www.viewsonic.com/global/products/sheet/VX2770Sml-LED,data sheet page,pattern-built
+ic-74262941,test,Samsung,product,https://www.samsung.com/uk/support/model/LC24F396FHUXEN/,support page,pattern-built
+ic-108248578,test,LG,product,https://www.lg.com/uk/monitors/27mp60gp-b/,product page,pattern-built
+ic-92436584,test,Samsung,product,https://www.samsung.com/uk/support/model/LS27A600UUUXEN/,support page,pattern-built
+ic-131036257,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T27_40/ThinkVision_T27_40_Spec.PDF,spec sheet pdf,pattern-built
+ic-3661528,test,Philips,product,https://www.documents.philips.com/assets/20230601/70a88d7761cd445e8bb6b01401294716.pdf,spec sheet pdf,search
+ic-37116253,test,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-p24-8-we-pro.pdf,data sheet pdf,pattern-built
+ic-121156586,test,Viewsonic,product,https://www.viewsonic.com/global/products/sheet/VX2779J-HD-PRO,data sheet page,pattern-built
+ic-3328035,test,Fujitsu,product,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-b19-5-eco.pdf,data sheet pdf,pattern-built
+ic-21130385,test,LG,product,https://www.lg.com/uk/monitors/19mb35p-b/,product page,pattern-built
+ic-61162748,test,MSI,product,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG241CR.pdf,data sheet pdf,pattern-built
+ic-33320895,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2254/ThinkVision_T2254_Spec.PDF,spec sheet pdf,pattern-built
+ic-148844080,test,BenQ,product,https://www.benq.com/en-ap/monitor/programming/rd270q/spec.html,product spec page,search
+ic-111490637,test,LG,product,https://www.lg.com/uk/monitors/27gr83q-b/,product page,pattern-built
+ic-28495459,test,HP,product,https://kaas.hpcloud.hp.com/pdf-public/pdf_12506835_en-US-1.pdf,user guide pdf,search: multi-model guide
+ic-26177451,test,ASUS,product,https://www.asus.com/Monitors/VS229DA-W/ProductPrint,product spec page,pattern-built
+ic-1923064,test,NEC,product,https://www.sharpnecdisplays.us/products/displays/p221w-bk,product page,search
+ic-144924017,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HX5AA.302,product spec page,pattern-built
+ic-121567893,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.501,product spec page,pattern-built
+ic-7015219,test,AOC,product,https://www.aoc.com/us/monitors/2241sga,product page,pattern-built
+ic-27084719,test,Samsung,product,https://www.samsung.com/uk/support/model/LS27E65UXS/,support page,pattern-built
+ic-93475666,test,Samsung,product,https://www.samsung.com/uk/support/model/LS27H650FDUXEN/,support page,pattern-built
+ic-77816839,test,DELL,product,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-u2520d-monitor_user's-guide_en-us.pdf,user guide pdf,search
+ic-67460785,test,ASUS,product,https://www.asus.com/Monitors/VA279HAE/ProductPrint,product spec page,pattern-built
+ic-132885650,test,DELL,product,https://dl.dell.com/content/manual17050394-dell-ultrasharp-27-thunderbolt-hub-monitor-u2724de-user-s-guide.pdf?language=en-us,user guide pdf,search
+ic-20976669,test,Samsung,product,https://www.samsung.com/uk/support/model/LS22C20KBS/,support page,pattern-built
+ic-12822287,test,Samsung,product,https://www.samsung.com/uk/support/model/LS22B350BS/,support page,pattern-built
+ic-93529510,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L32p_30/Lenovo_L32p_30_Spec.PDF,spec sheet pdf,pattern-built
+ic-37632281,test,LG,product,https://www.lg.com/uk/monitors/27mp48hq-p/,product page,pattern-built
+ic-130536256,test,Samsung,product,https://www.samsung.com/uk/support/model/LS43FM702UUXEN/,support page,pattern-built
+ic-33101293,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HG6EE.010,product spec page,pattern-built
+ic-37350602,test,Samsung,product,https://www.samsung.com/uk/support/model/LC24F390FHLXZX/,support page,pattern-built
+ic-632205,test,EIZO,product,https://www.eizo.com/products/flexscan/s1921/,product page,pattern-built
+ic-16753251,test,Philips,product,https://www.documents.philips.com/assets/20230613/17cc2c5ab9754431b2d8b02000f9e567.pdf,spec sheet pdf,search
+ic-113000646,test,BenQ,product,https://www.benq.com/en-us/monitor/creative-pro/pd2706ua/spec.html,product spec page,search
+ic-37245770,test,ASUS,product,https://www.asus.com/Monitors/VG275Q/ProductPrint,product spec page,pattern-built
+ic-32819032,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_LT1913p/ThinkVision_LT1913p_Spec.PDF,spec sheet pdf,pattern-built
+ic-1747905,test,LG,product,https://www.lg.com/uk/monitors/w1942p/,product page,pattern-built
+ic-140241622,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P32UD_40/ThinkVision_P32UD_40_Spec.PDF,spec sheet pdf,pattern-built
+ic-134233825,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.HV0EE.609,product spec page,pattern-built
+ic-7967787,test,Philips,product,https://www.documents.philips.com/assets/20230529/ebc1f6e232f84419b288b01100c80006.pdf,spec sheet pdf,search: Chinese leaflet
+ic-120862410,test,BenQ,product,https://www.benq.com/en-us/monitor/business/bl2790t/spec.html,product spec page,search
+ic-14675147,test,DELL,product,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-p1913s_user's%20guide2_en-us.pdf,user guide pdf,search: P1913/P1913S/P2213 guide
+ic-37679418,test,NEC,product,https://www.sharpnecdisplays.eu/p/datasheet/en/datasheet/rp/E233WMI,data sheet page,search
+ic-85806,test,Viewsonic,product,https://www.viewsonic.com/global/products/sheet/VG700b,data sheet page,pattern-built
+ic-88696494,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.QB8EE.001,product spec page,pattern-built
+ic-109203069,test,LG,product,https://www.lg.com/uk/monitors/35bn77cp-b/,product page,pattern-built
+ic-119546896,test,ASUS,product,https://www.asus.com/Monitors/PA24ACRV/ProductPrint,product spec page,pattern-built
+ic-39284599,test,Samsung,product,https://www.samsung.com/uk/support/model/LC32F391FWUXXE/,support page,pattern-built
+ic-152319059,test,AOC,product,https://www.aoc.com/us/gaming/monitors/ag276qsg2,product page,pattern-built
+ic-95268005,test,LG,product,https://www.lg.com/uk/monitors/34wn700-b/,product page,pattern-built
+ic-15699177,test,BenQ,product,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20161012_141320XL11-series_EN.pdf,user manual pdf,search: XL series family manual
+ic-38574762,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/UM.JE1EE.009,product spec page,pattern-built
+ic-99706999,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Y25g_30/Legion_Y25g_30_Spec.PDF,spec sheet pdf,pattern-built
+ic-26029027,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2014/ThinkVision_T2014_Spec.PDF,spec sheet pdf,pattern-built
+ic-33273024,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2364t/ThinkVision_T2364t_Spec.PDF,spec sheet pdf,pattern-built
+ic-26434941,test,HP,product,https://h10032.www1.hp.com/ctg/Manual/c04542254.pdf,user guide pdf,search: 27cw/27xw guide
+ic-10671181,test,ASUS,product,https://www.asus.com/Monitors/VS229H/ProductPrint,product spec page,pattern-built
+ic-38023341,test,HP,product,,,search: no Z23n G2 page found
+ic-2171016,test,iiyama,product,https://iiyama.com/gl_en/products/prolite-e1908ws-1/,product page,pattern-built
+ic-29537158,test,Philips,product,https://www.documents.philips.com/assets/20230608/29df20b10638466cb6a8b01b0096cfcf.pdf,spec sheet pdf,search
+ic-139267702,test,ASUS,product,https://www.asus.com/Monitors/XG27ACMES-W/ProductPrint,product spec page,pattern-built
+ic-20091512,test,NEC,product,https://assets.sharpnecdisplays.us/documents/usermanuals/ea193mi_usermanual-en.pdf,user manual pdf,search
+ic-9716821,test,Acer,product,https://www.acer.com/ac/en/GB/content/model/ET.FH4HE.A01,product spec page,pattern-built
+ic-26615,test,Philips,product,,,search: no 170B2Y sheet found
+ic-130114182,test,Philips,product,https://www.documents.philips.com/assets/20240207/640e05123e9f40159cebb10f00585cb0.pdf,spec sheet pdf,search
+ic-37882587,test,Philips,product,https://www.documents.philips.com/assets/20230602/4370b8d92cc34ca1b5abb01500c0a3ad.pdf,spec sheet pdf,search: Chinese leaflet
+ic-120589481,test,ASUS,product,https://www.asus.com/Monitors/XG259CMS/ProductPrint,product spec page,pattern-built
+ic-10643187,test,Philips,product,https://www.documents.philips.com/assets/20230615/63bb2ba5ac69499dbddbb022008cdfc4.pdf,spec sheet pdf,search
+ic-33276143,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T1714p/ThinkVision_T1714p_Spec.PDF,spec sheet pdf,pattern-built
+ic-89384008,test,Lenovo,product,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T23i_20/ThinkVision_T23i_20_Spec.PDF,spec sheet pdf,pattern-built
+ic-26563940,test,HP,product,,,search: no Z27s page found (Z27 is another product)
+ic-31982624,test,HP,product,https://h10032.www1.hp.com/ctg/Manual/c05681961.pdf,user guide pdf,"search: V194/V197/V223/V243 guide, Indonesian"

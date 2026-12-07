@@ -1,60 +1,127 @@
 product_id,split,brand,role,http,final_url,type,kb,text_chars,spec_hints,status,reason
 ic-106122591,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QV7EE.A11,,0,0,0,blocked,failed: The read operation timed out
 ic-10632380,dev,HP,product,saved copy,https://h10032.www1.hp.com/ctg/Manual/c03108263.pdf,pdf,980,21355,5,found,5 spec hints
+ic-10643187,test,Philips,product,200,https://www.documents.philips.com/assets/20230615/63bb2ba5ac69499dbddbb022008cdfc4.pdf,pdf,608,5404,4,found,4 spec hints
+ic-10671181,test,ASUS,product,saved copy,https://www.asus.com/monitors/vs229h/all-series/filter/,html,326,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
+ic-107907273,test,MSI,product,403,https://storage-asset.msi.com/datasheet/monitor/global/MPG-ARTYMIS-242C.pdf,,0,0,0,blocked,http 403
+ic-108248578,test,LG,product,403,https://www.lg.com/uk/monitors/27mp60gp-b/,,0,0,0,blocked,http 403
 ic-108987552,dev,LG,product,403,https://www.lg.com/uk/monitors/ultrawide/34wp65cp-b/,,0,0,0,blocked,http 403
 ic-109144955,dev,LG,product,403,https://www.lg.com/us/monitors/lg-27uq85r-w-4k-uhd-monitor,,0,0,0,blocked,http 403
 ic-109199049,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24v_30/ThinkVision_T24v_30_Spec.PDF,pdf,572,6291,5,found,5 spec hints
+ic-109203069,test,LG,product,403,https://www.lg.com/uk/monitors/35bn77cp-b/,,0,0,0,blocked,http 403
+ic-111490637,test,LG,product,403,https://www.lg.com/uk/monitors/27gr83q-b/,,0,0,0,blocked,http 403
 ic-111629513,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L25e_40_Monitor/Lenovo_L25e_40_Monitor_Spec.PDF,pdf,484,5678,5,found,5 spec hints
 ic-112657201,dev,Dahua Technology,product,,,,0,0,0,not-found,not found: no page for LM40-E331A on dahuasecurity.com (only the 27 inch LM27-E331A)
+ic-113000646,test,BenQ,product,200,https://www.benq.com/en-us/monitor/creative-pro/pd2706ua/spec.html,html,373,5853,4,found,4 spec hints
 ic-11747456,dev,Philips,product,saved copy,https://www.usa.philips.com/c-p/241B4LPCB_27/brilliance-b-line-24-inch-61-cm-full-hd-display/support,html,270,104,0,not-found,only 0 spec hints in text (likely JavaScript page)
 ic-118322442,dev,iiyama,product,saved copy,https://iiyama.com/gl_en/products/prolite-xub2292hsu-w6/,html,269,16061,5,found,5 spec hints
 ic-118387189,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QX2EE.020,,0,0,0,blocked,failed: The read operation timed out
 ic-118544338,dev,MSI,product,403,https://www.msi.com/Monitor/MAG-321UPX-QD-OLED/Specification,,0,0,0,blocked,http 403
 ic-118598281,dev,Viewsonic,product,saved copy,https://www.viewsonic.com/media/wysiwyg/press-room/connect-collaborate-learn-mexico-24/Datasheet-VG2757V-2K.pdf,pdf,46,3290,6,found,6 spec hints
+ic-119532546,test,DELL,product,403,https://www.dell.com/support/product-details/en-us/product/u3425we-monitor/resources/manuals,,0,0,0,blocked,http 403
+ic-119546896,test,ASUS,product,saved copy,https://www.asus.com/monitors/pa24acrv/all-series/filter/,html,326,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
+ic-120077292,test,Nilox,product,,,,0,0,0,not-found,search: nothing on nilox.com
 ic-120145005,dev,Ernitec,product,,,,0,0,0,not-found,not found: only a multi-product catalog and the 32 inch sibling (0070-24132-PVMIP)
 ic-120235777,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P27pz_30/ThinkVision_P27pz_30_Spec.pdf,pdf,646,7006,5,found,5 spec hints
+ic-120243847,test,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,https://h20195.www2.hp.com/v2/getpdf.aspx/c08949493.pdf,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-120589481,test,ASUS,product,saved copy,https://www.asus.com/monitors/xg259cms/all-series/filter/,html,327,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
+ic-120862410,test,BenQ,product,200,https://www.benq.com/en-us/monitor/business/bl2790t/spec.html,html,356,5079,4,found,4 spec hints
 ic-120869749,dev,AOC,product,200,https://www.aoc.com/mt/monitors/u27b3af,html,361,6244,5,found,5 spec hints
 ic-121039038,dev,GIGABYTE,product,403,https://www.gigabyte.com/Monitor/GS27FA/sp,,0,0,0,blocked,http 403
+ic-121156586,test,Viewsonic,product,404,https://www.viewsonic.com/global/products/sheet/VX2779J-HD-PRO,,0,0,0,not-found,http 404 (url gone)
+ic-121523884,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L27i_4A/Lenovo_L27i_4A_Spec.PDF,pdf,622,5811,5,found,5 spec hints
+ic-121565609,test,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,https://h20195.www2.hp.com/v2/getpdf.aspx/c08990283.pdf,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-121567893,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.501,,0,0,0,blocked,failed: The read operation timed out
 ic-122733615,dev,iiyama,product,saved copy,https://iiyama.com/gl_en/products/g-master-g2445hsu-b2/,html,263,14699,5,found,5 spec hints
 ic-123145455,dev,iiyama,product,200,https://iiyama.com/gb_en/products/prolite-xub2797qsn-w2/,html,281,18107,7,found,7 spec hints
 ic-124447834,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/gb-en/predator/monitors/x32-qd-oled/pdp/UM.JXXEE.X02,,0,0,0,blocked,failed: The read operation timed out
+ic-12822287,test,Samsung,product,404,https://www.samsung.com/uk/support/model/LS22B350BS/,,0,0,0,not-found,http 404 (url gone)
+ic-129672,test,NEC,product,404,https://assets.sharpnecdisplays.us/documents/usermanuals/as527292vmmanual041305.pdf,,0,0,0,not-found,http 404 (url gone)
+ic-130114182,test,Philips,product,200,https://www.documents.philips.com/assets/20240207/640e05123e9f40159cebb10f00585cb0.pdf,pdf,758,6988,5,found,5 spec hints
+ic-130536256,test,Samsung,product,saved copy,https://www.samsung.com/uk/support/model/LS43FM702UUXEN/,html,470,11662,1,not-found,only 1 spec hints in text (likely JavaScript page)
 ic-13081150,dev,LG,product,403,https://lg.com/jp/monitor/lg-E2442V-BN-16-9-wide,,0,0,0,blocked,http 403
 ic-131013464,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.CX0EE.013,,0,0,0,blocked,failed: The read operation timed out
+ic-131036257,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T27_40/ThinkVision_T27_40_Spec.PDF,pdf,1355,6788,5,found,5 spec hints
+ic-131464194,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_E24_40/ThinkVision_E24_40_Spec.PDF,pdf,1236,5538,5,found,5 spec hints
 ic-131557944,dev,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-1861ENUC,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-131625192,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T34wd_40/ThinkVision_T34wd_40_Spec.PDF,pdf,1249,6933,5,found,5 spec hints
 ic-132192945,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20250514/080e8ed7ef3b4f9494dcb2dd01317a82.pdf,pdf,1253,10079,6,found,6 spec hints
 ic-132353239,dev,AOC,product,200,https://www.aoc.com/nz/monitors/27b36h3,html,311,4879,5,found,5 spec hints
 ic-132366955,dev,LG,product,403,https://www.lg.com/uk/monitors/gaming/45gx900a-b/,,0,0,0,blocked,http 403
 ic-132428233,dev,iiyama,product,saved copy,https://iiyama.com/gl_en/products/prolite-xub3493wqsu-b6/,html,265,15052,6,found,6 spec hints
+ic-132885650,test,DELL,product,200,https://dl.dell.com/content/manual17050394-dell-ultrasharp-27-thunderbolt-hub-monitor-u2724de-user-s-guide.pdf?language=en-us,pdf,7901,96574,7,found,7 spec hints
 ic-133017123,dev,LG,product,403,https://www.lg.com/uk/monitors/smart-monitors/32u850sa-w/,,0,0,0,blocked,http 403
+ic-13378862,test,Samsung,product,404,https://www.samsung.com/uk/support/model/S24B300EL/,,0,0,0,not-found,http 404 (url gone)
+ic-134233825,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HV0EE.609,,0,0,0,blocked,failed: The read operation timed out
 ic-135239964,dev,AOC,product,saved copy,https://www.aoc.com/us/gaming/monitors/u32g4,html,301,5175,4,found,4 spec hints
 ic-135319800,dev,Samsung,product,saved copy,https://www.samsung.com/us/monitors/gaming/34-inch-odyssey-oled-g8-g85sd-ultra-wqhd-175hz-03ms-g-sync-sku-ls34dg856snxza/,html,901,7292,4,found,4 spec hints
+ic-139267702,test,ASUS,product,saved copy,https://www.asus.com/monitors/xg27acmes-w/all-series/filter/,html,327,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
+ic-139680798,test,EIZO,product,saved copy,https://www.eizo.com/products/radiforce/rx570/,html,129,15289,4,found,4 spec hints
+ic-140241622,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_P32UD_40/ThinkVision_P32UD_40_Spec.PDF,pdf,1447,7538,5,found,5 spec hints
+ic-141989908,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T34wd_40/ThinkVision_T34wd_40_Spec.PDF,pdf,1249,6933,5,found,5 spec hints
 ic-144575779,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24i_30/ThinkVision_T24i_30_Spec.PDF,pdf,629,6125,5,found,5 spec hints
 ic-144585510,dev,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,https://h20195.www2.hp.com/v2/GetPDF.aspx/c08423193.pdf,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-144924017,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HX5AA.302,,0,0,0,blocked,failed: The read operation timed out
 ic-145154275,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HP0EE.019,,0,0,0,blocked,failed: The read operation timed out
+ic-14527716,test,Philips,product,,,,0,0,0,not-found,search: no 229C4QHSW sheet found
 ic-145474131,dev,Ernitec,product,saved copy,https://ernitec.com/product/65-24-7-4k-uhd-surveillance-monitor-water-vandal-proof-3x-hdmi-2-0-1x-dp-2x-speakers/,html,394,5879,5,found,5 spec hints
+ic-14675147,test,DELL,product,200,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-p1913s_user's%20guide2_en-us.pdf,pdf,1477,58160,5,found,5 spec hints
+ic-148844080,test,BenQ,product,200,https://www.benq.com/en-ap/monitor/programming/rd270q/spec.html,html,320,5721,5,found,5 spec hints
+ic-152319059,test,AOC,product,saved copy,https://www.aoc.com/us/gaming/monitors/ag276qsg2,html,411,6186,6,found,6 spec hints
+ic-15699177,test,BenQ,product,200,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20161012_141320XL11-series_EN.pdf,pdf,7565,59988,4,found,4 spec hints
+ic-1635588,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/ET.D23RZ.C04,,0,0,0,blocked,failed: The read operation timed out
 ic-16483715,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HB3EE.001,,0,0,0,blocked,failed: The read operation timed out
 ic-16497204,dev,EIZO,product,saved copy,https://www.eizo.com/products/flexscan/ev2736w/,html,117,12087,5,found,5 spec hints
+ic-16753138,test,Philips,product,200,https://www.documents.philips.com/assets/20230613/ebed9c30ae0f4624b83fb02000f3696c.pdf,pdf,640,7043,4,found,4 spec hints
+ic-16753251,test,Philips,product,200,https://www.documents.philips.com/assets/20230613/17cc2c5ab9754431b2d8b02000f9e567.pdf,pdf,683,6415,5,found,5 spec hints
 ic-16753258,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230608/abe0e57021944673b877b01b00fd649f.pdf,pdf,373,4816,4,found,4 spec hints
 ic-17380106,dev,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-b24t-7-led.pdf,,0,0,0,blocked,http 401
+ic-1747905,test,LG,product,403,https://www.lg.com/uk/monitors/w1942p/,,0,0,0,blocked,http 403
 ic-18288184,dev,BenQ,product,200,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/GL2023A/UM_EN.pdf,pdf,4938,42844,1,not-found,only 1 spec hints in text (likely JavaScript page)
+ic-18478801,test,Viewsonic,product,saved copy,https://www.viewsonic.com/global/products/sheet/VX2770Sml-LED,html,23,1923,5,found,5 spec hints
 ic-1861658,dev,HP,product,saved copy,https://h10032.www1.hp.com/ctg/Manual/c01668465.pdf,pdf,2272,30577,3,found,3 spec hints
+ic-18639109,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HB6EE.005,,0,0,0,blocked,failed: The read operation timed out
+ic-1923064,test,NEC,product,200,https://getsupport.sharpusa.com/display-projector-support,html,46,2078,1,not-found,only 1 spec hints in text (likely JavaScript page)
 ic-19536508,dev,BenQ,product,200,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/GL2023A/UM_EN.pdf,pdf,4938,42844,1,not-found,only 1 spec hints in text (likely JavaScript page)
+ic-20091512,test,NEC,product,404,https://assets.sharpnecdisplays.us/documents/usermanuals/ea193mi_usermanual-en.pdf,,0,0,0,not-found,http 404 (url gone)
+ic-20976669,test,Samsung,product,404,https://www.samsung.com/uk/support/model/LS22C20KBS/,,0,0,0,not-found,http 404 (url gone)
+ic-21130385,test,LG,product,403,https://www.lg.com/uk/monitors/19mb35p-b/,,0,0,0,blocked,http 403
 ic-21504871,dev,LG,product,403,https://www.lg.com/uk/monitors/24m45hq-b/,,0,0,0,blocked,http 403
 ic-21542729,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.VT2AA.A01,,0,0,0,blocked,failed: The read operation timed out
 ic-21604260,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QG6EE.002,,0,0,0,blocked,failed: The read operation timed out
+ic-2171016,test,iiyama,product,200,https://iiyama.com/gl_en/products/prolite-e1908ws-1/,html,214,10612,3,found,3 spec hints
 ic-2252163,dev,EIZO,product,saved copy,https://www.eizoglobal.com/support/db/files/manuals/radiforce/um_eng_FlexScanMX240W.pdf,pdf,3427,59789,3,found,3 spec hints
+ic-22824206,test,iiyama,product,saved copy,https://iiyama.com/gl_en/products/prolite-b2283hs-b1/,html,223,13073,5,found,5 spec hints
+ic-24456652,test,BenQ,product,200,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20160819_143250BL2series_EN.pdf,pdf,3045,57689,2,not-found,only 2 spec hints in text (likely JavaScript page)
 ic-25021937,dev,ASUS,product,saved copy,https://www.asus.com/monitors/vx228h/all-series/filter/,html,327,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
 ic-25072999,dev,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led.pdf,,0,0,0,blocked,http 401
 ic-26028947,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2224z/ThinkVision_T2224z_Spec.PDF,pdf,25,3668,6,found,6 spec hints
+ic-26029027,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2014/ThinkVision_T2014_Spec.PDF,pdf,30,3128,4,found,4 spec hints
+ic-26173109,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HB6EE.A06,,0,0,0,blocked,failed: The read operation timed out
+ic-26177451,test,ASUS,product,saved copy,https://www.asus.com/monitors/vs229da-w/all-series/filter/,html,326,1495,0,not-found,only 0 spec hints in text (likely JavaScript page)
 ic-26348155,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_Tiny_In_One_23/ThinkCentre_Tiny_In_One_23_Spec.PDF,pdf,27,4295,6,found,6 spec hints
+ic-26434941,test,HP,product,200,https://h10032.www1.hp.com/ctg/Manual/c04542254.pdf,pdf,1038,49318,5,found,5 spec hints
+ic-26563940,test,HP,product,,,,0,0,0,not-found,search: no Z27s page found (Z27 is another product)
+ic-26615,test,Philips,product,,,,0,0,0,not-found,search: no 170B2Y sheet found
 ic-26891866,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QG7EE.009,,0,0,0,blocked,failed: The read operation timed out
+ic-27084719,test,Samsung,product,404,https://www.samsung.com/uk/support/model/LS27E65UXS/,,0,0,0,not-found,http 404 (url gone)
+ic-28495459,test,HP,product,200,https://kaas.hpcloud.hp.com/pdf-public/pdf_12506835_en-US-1.pdf,pdf,924,20609,6,found,6 spec hints
+ic-29537158,test,Philips,product,200,https://www.documents.philips.com/assets/20230608/29df20b10638466cb6a8b01b0096cfcf.pdf,pdf,655,7932,5,found,5 spec hints
 ic-29572497,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QB1EE.001,,0,0,0,blocked,failed: The read operation timed out
 ic-29900043,dev,iiyama,product,saved copy,https://iiyama.com/gl_en/products/prolite-t1521msc-b1/,html,255,12970,3,found,3 spec hints
 ic-30213948,dev,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,http://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA6-2509EEE,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
 ic-30380606,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2254p/ThinkVision_T2254p_Spec.PDF,pdf,198,4379,4,found,4 spec hints
+ic-30633418,test,Philips,product,200,https://www.documents.philips.com/assets/20230607/93e1f6a4728a42cea945b01a00667fee.pdf,pdf,1024,3963,4,found,4 spec hints
 ic-30634147,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230606/c68b8c54255b4840a502b0190115b6b6.pdf,pdf,765,3848,4,found,4 spec hints
+ic-31982624,test,HP,product,200,https://h10032.www1.hp.com/ctg/Manual/c05681961.pdf,pdf,578,25045,6,found,6 spec hints
+ic-32819032,test,Lenovo,product,404,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_LT1913p/ThinkVision_LT1913p_Spec.PDF,,0,0,0,not-found,http 404 (url gone)
+ic-33101293,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HG6EE.010,,0,0,0,blocked,failed: The read operation timed out
 ic-33266263,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230608/678d50f911d84fad96d2b01b00c54b92.pdf,pdf,899,7849,5,found,5 spec hints
 ic-33266265,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230613/9c5851cf30f7418a9b42b02000c27b81.pdf,pdf,783,8146,5,found,5 spec hints
+ic-33273024,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2364t/ThinkVision_T2364t_Spec.PDF,pdf,30,3330,6,found,6 spec hints
+ic-33276143,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T1714p/ThinkVision_T1714p_Spec.PDF,pdf,30,4426,3,found,3 spec hints
+ic-3328035,test,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-b19-5-eco.pdf,,0,0,0,blocked,http 401
+ic-33320895,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2254/ThinkVision_T2254_Spec.PDF,pdf,833,3789,3,found,3 spec hints
 ic-33417287,dev,BenQ,product,saved copy,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20160523_131643DL2020_EN.pdf,pdf,4228,35864,4,found,4 spec hints
 ic-3413926,dev,iiyama,product,200,https://iiyama.com/gb_en/products/prolite-b2409hds-1/,html,224,11427,5,found,5 spec hints
 ic-3427004,dev,LG,product,403,https://www.lg.com/hk_en/monitors/w2486l-pf/,,0,0,0,blocked,http 403
@@ -62,41 +129,74 @@ ic-3517391,dev,Acer,product,failed: The read operation timed out,https://www.ace
 ic-3544533,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230609/70a0fb886af5466a8bd6b01c00c2d2de.pdf,pdf,1422,2600,3,found,3 spec hints
 ic-35621003,dev,DELL,product,saved copy,https://i.dell.com/sites/csdocuments/product_docs/en/dell_ultrasharp_27_infinityedge_monitor_-_u2717d_product_spec_sheet.pdf,pdf,868,6216,6,found,6 spec hints
 ic-3639419,dev,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-e19-9.pdf,,0,0,0,blocked,http 401
+ic-3661528,test,Philips,product,200,https://www.documents.philips.com/assets/20230601/70a88d7761cd445e8bb6b01401294716.pdf,pdf,697,5816,4,found,4 spec hints
 ic-37061844,dev,DELL,product,saved copy,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2240t_user's%20guide_en-us.pdf,pdf,2376,49867,5,found,5 spec hints
+ic-37116253,test,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-p24-8-we-pro.pdf,,0,0,0,blocked,http 401
+ic-37245770,test,ASUS,product,saved copy,https://www.asus.com/displays-desktops/monitors/gaming/vg275q/,html,524,14095,3,found,3 spec hints
+ic-37350602,test,Samsung,product,404,https://www.samsung.com/uk/support/model/LC24F390FHLXZX/,,0,0,0,not-found,http 404 (url gone)
+ic-37632281,test,LG,product,403,https://www.lg.com/uk/monitors/27mp48hq-p/,,0,0,0,blocked,http 403
 ic-37642722,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230601/16f4d0139af7455f914ab01400bc1ad3.pdf,pdf,610,7763,5,found,5 spec hints
 ic-37642759,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230612/9cfb3d93ac7d4923b9ffb01f00df8bbd.pdf,pdf,839,8600,5,found,5 spec hints
 ic-37644455,dev,HP,product,failed: The read operation timed out,https://support.hp.com/us-en/product/hp-elitedisplay-e233-23-inch-monitor/17210309/document/c05628287,,0,0,0,blocked,failed: The read operation timed out
+ic-37679418,test,NEC,product,200,https://www.sharpdisplays.eu/p/datasheet/en/datasheet/rp/E233WMI,html,43,8270,5,found,5 spec hints
+ic-37882587,test,Philips,product,200,https://www.documents.philips.com/assets/20230602/4370b8d92cc34ca1b5abb01500c0a3ad.pdf,pdf,650,3865,3,found,3 spec hints
+ic-38023341,test,HP,product,,,,0,0,0,not-found,search: no Z23n G2 page found
+ic-38574762,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.JE1EE.009,,0,0,0,blocked,failed: The read operation timed out
 ic-39203340,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.KX1EE.F01,,0,0,0,blocked,failed: The read operation timed out
+ic-39284599,test,Samsung,product,404,https://www.samsung.com/uk/support/model/LC32F391FWUXXE/,,0,0,0,not-found,http 404 (url gone)
+ic-39286640,test,ASUS,product,saved copy,https://www.asus.com/displays-desktops/monitors/eye-care/vc239he-w/,html,528,9706,4,found,4 spec hints
 ic-39639614,dev,BenQ,product,saved copy,https://www.benq.com/en-ap/monitor/home.html,html,584,16417,7,found,7 spec hints
 ic-44507154,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.001,,0,0,0,blocked,failed: The read operation timed out
 ic-50765797,dev,HP,product,failed: The read operation timed out,https://store.hp.com/us/en/pdp/hp-eliteone-1000-238-in-fhd-touch-display,,0,0,0,blocked,failed: The read operation timed out
+ic-55184341,test,Philips,product,200,https://www.documents.philips.com/assets/20230614/d5e7a22cec34469a80d2b02100f9bb0f.pdf,pdf,1073,9155,5,found,5 spec hints
 ic-5884207,dev,Philips,product,530,https://download.p4c.philips.com/files/1/192e1sb1_94/192e1sb1_94_dfu_aen.pdf,,0,0,0,not-found,no content (530)
 ic-60026098,dev,MSI,product,saved copy,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG271C.pdf,pdf,1098,2522,4,found,4 spec hints
+ic-61162748,test,MSI,product,saved copy,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG241CR.pdf,pdf,887,3124,5,found,5 spec hints
+ic-632205,test,EIZO,product,404,https://www.eizo.com/products/flexscan/s1921/,,0,0,0,not-found,http 404 (url gone)
+ic-65212803,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HX2EE.P02,,0,0,0,blocked,failed: The read operation timed out
 ic-66658872,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230608/bc4f42a47f7c4dcfb2cbb01b013cf4f4.pdf,pdf,672,6869,5,found,5 spec hints
+ic-67460785,test,ASUS,product,saved copy,https://www.asus.com/displays-desktops/monitors/eye-care/va279hae/,html,496,10301,4,found,4 spec hints
 ic-69947766,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.PDF,pdf,427,4503,5,found,5 spec hints
+ic-7015219,test,AOC,product,404,https://www.aoc.com/us/monitors/2241sga,,0,0,0,not-found,http 404 (url gone)
 ic-70321813,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.JE2EE.C01,,0,0,0,blocked,failed: The read operation timed out
+ic-74262941,test,Samsung,product,saved copy,https://www.samsung.com/uk/support/model/LC24F396FHUXEN/,html,480,21790,2,not-found,only 2 spec hints in text (likely JavaScript page)
 ic-76514738,dev,DELL,product,saved copy,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_en-us.pdf,pdf,6780,54733,7,found,7 spec hints
 ic-76544455,dev,Samsung,product,saved copy,https://www.samsung.com/de/business/monitors/business/business-sr65-ls27r652fduxen/,html,348,9214,2,not-found,only 2 spec hints in text (likely JavaScript page)
 ic-76707209,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QB7EE.002,,0,0,0,blocked,failed: The read operation timed out
 ic-77537317,dev,MSI,product,saved copy,https://storage-asset.msi.com/datasheet/monitor/global/Optix-MAG241C.pdf,pdf,1010,2538,4,found,4 spec hints
+ic-77816839,test,DELL,product,200,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-u2520d-monitor_user's-guide_en-us.pdf,pdf,5918,65132,7,found,7 spec hints
 ic-78706606,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.JX2EE.P04,,0,0,0,blocked,failed: The read operation timed out
 ic-78801466,dev,iiyama,product,saved copy,https://iiyama.com/gl_en/products/prolite-xub2493hsu-b1/,html,254,13272,5,found,5 spec hints
+ic-7936943,test,Lenovo,product,404,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_L2230x/ThinkVision_L2230x_Spec.PDF,,0,0,0,not-found,http 404 (url gone)
 ic-79566321,dev,HP,product,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,https://h20195.www2.hp.com/v2/GetPDF.aspx/c06631380.pdf,,0,0,0,not-found,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-7967787,test,Philips,product,200,https://www.documents.philips.com/assets/20230529/ebc1f6e232f84419b288b01100c80006.pdf,pdf,625,3777,3,found,3 spec hints
 ic-79678870,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_C27_20/Lenovo_C27_20_Spec.PDF,pdf,443,3451,4,found,4 spec hints
+ic-85806,test,Viewsonic,product,404,https://www.viewsonic.com/global/products/sheet/VG700b,,0,0,0,not-found,http 404 (url gone)
+ic-86365883,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.HV1EE.P07,,0,0,0,blocked,failed: The read operation timed out
 ic-87140807,dev,DELL,product,saved copy,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-s2721d-monitor_User's-Guide_en-us.pdf,pdf,9196,55436,7,found,7 spec hints
 ic-87320349,dev,Samsung,product,saved copy,https://www.samsung.com/dk/monitors/high-resolution/smart-m7-32-inch-uhd-4k-ls32am704uuxen/,html,931,36451,3,found,3 spec hints
+ic-87568721,test,Alienware,product,saved copy,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-aw2521h-monitor_user's-guide_en-us.pdf,pdf,6305,71137,5,found,5 spec hints
 ic-87633758,dev,Viewsonic,product,saved copy,https://www.viewsonic.com/global/products/sheet/XG270QG,html,31,3573,6,found,6 spec hints
 ic-88662366,dev,Samsung,product,saved copy,https://www.samsung.com/ie/monitors/,html,476,10127,7,found,7 spec hints
+ic-88696494,test,Acer,product,failed: [Errno 60] Operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QB8EE.001,,0,0,0,blocked,failed: [Errno 60] Operation timed out
 ic-89217211,dev,HP,product,failed: The read operation timed out,https://support.hp.com/nz-en/document/c07019061,,0,0,0,blocked,failed: The read operation timed out
+ic-89384008,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T23i_20/ThinkVision_T23i_20_Spec.PDF,pdf,761,4213,4,found,4 spec hints
 ic-8940076,dev,BenQ,product,saved copy,https://esupportdownload.benq.com/esupport/LCD%20Monitor/UserManual/LCD%20Monitor_um_User%20Manual_20091014_163440G2222HD(A)L_EN.pdf,pdf,864,37062,1,not-found,only 1 spec hints in text (likely JavaScript page)
 ic-89571136,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_S24e_20/ThinkVision_S24e_20_Spec.PDF,pdf,605,5146,5,found,5 spec hints
+ic-918411,test,Fujitsu,product,401,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l17-7.pdf,,0,0,0,blocked,http 401
+ic-92436584,test,Samsung,product,saved copy,https://www.samsung.com/uk/support/model/LS27A600UUUXEN/,html,475,16604,1,not-found,only 1 spec hints in text (likely JavaScript page)
 ic-93108058,dev,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_E24q_20/ThinkVision_E24q_20_Spec.PDF,pdf,806,4899,6,found,6 spec hints
+ic-93475666,test,Samsung,product,saved copy,https://www.samsung.com/uk/support/model/LS27H650FDUXEN/,html,467,8892,1,not-found,only 1 spec hints in text (likely JavaScript page)
+ic-93529510,test,Lenovo,product,saved copy,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_L32p_30/Lenovo_L32p_30_Spec.PDF,pdf,1509,5977,5,found,5 spec hints
 ic-94029864,dev,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/UM.QC1EE.V01,,0,0,0,blocked,failed: The read operation timed out
+ic-95268005,test,LG,product,403,https://www.lg.com/uk/monitors/34wn700-b/,,0,0,0,blocked,http 403
 ic-95784094,dev,Samsung,product,saved copy,https://www.samsung.com/uk/support/model/LS27AG320NUXXU/,html,471,12158,2,not-found,only 2 spec hints in text (likely JavaScript page)
 ic-9593436,dev,ASUS,product,saved copy,https://www.asus.com/me-en/commercial-monitors/vw226tl/all-series/filter/,html,281,1493,0,not-found,only 0 spec hints in text (likely JavaScript page)
 ic-96520416,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230607/db5dbb84952b4e90af7cb01a013c33ed.pdf,pdf,1020,9518,6,found,6 spec hints
+ic-9716821,test,Acer,product,failed: The read operation timed out,https://www.acer.com/ac/en/GB/content/model/ET.FH4HE.A01,,0,0,0,blocked,failed: The read operation timed out
 ic-9721683,dev,Philips,product,saved copy,https://www.documents.philips.com/assets/20230531/4488f18a8932459a98fab01300f80231.pdf,pdf,1000,6663,4,found,4 spec hints
 ic-99499301,dev,Samsung,product,saved copy,https://www.samsung.com/ca/business/monitors/,html,350,6410,2,not-found,only 2 spec hints in text (likely JavaScript page)
+ic-99706999,test,Lenovo,product,404,https://psref.lenovo.com/syspool/Sys/PDF/Legion/Legion_Y25g_30/Legion_Y25g_30_Spec.PDF,,0,0,0,not-found,http 404 (url gone)
 ic-99954229,dev,ASUS,product,saved copy,https://rog.asus.com/us/monitors/27-to-31-5-inches/rog-strix-xg27aq-w-model/spec/,html,233,6520,5,found,5 spec hints
 ic-99962262,dev,MSI,product,saved copy,https://storage-asset.msi.com/specSheet/de/monitor/MPG%20ARTYMIS%20273CQRXDE%20QD.pdf,pdf,536,6110,5,found,5 spec hints
 sib-acer-cb241y,dev,Acer,distractor,failed: The read operation timed out,https://www.acer.com/gb-en/monitors/business/vero-cb1/pdp/UM.QB1EE.020,,0,0,0,blocked,failed: The read operation timed out
