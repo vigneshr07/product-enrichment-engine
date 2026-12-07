@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** 2 complete, waiting for VR's sign-off (2026-12-07). All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Next: Phase 3 (confidence scoring and calibration), starting with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
+**Current phase:** 3 (confidence scoring and calibration), starting 2026-12-07: fundamentals, scope and done criteria proposed, waiting for VR's OK. Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session
