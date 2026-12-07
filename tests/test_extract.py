@@ -88,10 +88,13 @@ class TestProcessRow(unittest.TestCase):
         out = process_row(row, fake(answer(color=("a black finish", "black"))), RUN_INFO)
         self.assertEqual(out["color_value"], "black")
 
-    def test_zero_count_with_no_quote_is_rejected(self):
+    def test_zero_count_with_no_quote_is_ignored_and_noted(self):
+        # was "rejected" until 2026-12-07; a 0 with no quote is now "not mentioned", never stored as 0
         out = process_row(IIYAMA, fake(answer(
             ports=[{"quote": "", "type": "DVI", "count": 0}])), RUN_INFO)
-        self.assertEqual(out["ports_status"], "rejected")
+        self.assertEqual((out["ports_value"], out["ports_status"]), ("", "not_found"))
+        self.assertIn("zero counts without quote ignored", out["review_reason"])
+        self.assertEqual(out["needs_review"], "false")
 
     def test_type_without_count_is_partial(self):
         out = process_row(IIYAMA, fake(answer(

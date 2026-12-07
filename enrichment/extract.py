@@ -11,7 +11,8 @@ import json
 import re
 from datetime import datetime, timezone
 
-from enrichment.checks import find_source, names_a_color, port_from_quote, says_without_stand, value_from_quote
+from enrichment.checks import (base_colors, dimensions_from_stand_row, find_source, fits_aspect_ratio, names_a_color, port_from_quote,
+                               says_without_stand, value_from_quote)
 from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
 from enrichment.prompt import TEXT_FIELDS, build_prompt
@@ -81,6 +82,11 @@ def _text_field(out, row, field, item):
     if field == "color" and not names_a_color(value):
         _set(out, field, status="rejected", source=source)
         return ["color: value is not a color"]
+    if field == "color" and len(base_colors(quote)) > 1:
+        # VR, 2026-12-06/07: the quote names several colors (versions on one page, or two-tone).
+        # The text can't say which one this product is: fill nothing, send to review.
+        _set(out, field, status="partial", source=source)
+        return ["color: quote names several colors"]
     normalized = value_from_quote(field, value, quote)
     if normalized is None:
         _set(out, field, status="rejected", source=source)
@@ -89,7 +95,16 @@ def _text_field(out, row, field, item):
         if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
             _set(out, field, status="rejected", source=source)
             return ["dimensions: quote does not clearly say without stand"]
+        if not dimensions_from_stand_row(value, quote):
+            _set(out, field, status="rejected", source=source)
+            return ["dimensions: value is not the without-stand row of the quote"]
         normalized = " x ".join(f"{n:.1f}" for n in normalized)
+    if field == "resolution" and not fits_aspect_ratio(normalized, row.get(source)):
+        _set(out, field, status="rejected", source=source)
+        return ["resolution: does not fit the aspect ratio the text states"]
+    if field == "panel_type" and normalized == "other":
+        _set(out, field, status="not_found", raw=value, evidence=quote)   # VR, 2026-12-07: only IPS, VA, TN, OLED
+        return ["panel_type: not one of IPS, VA, TN, OLED (left empty)"]
     _set(out, field, value=str(normalized), status="found", source=source)
     return []
 
@@ -97,10 +112,15 @@ def _text_field(out, row, field, item):
 def _ports(out, row, items):
     """Each stated port is checked on its own; field status sums them up."""
     kept, quotes, reasons, partial, rejected = {}, [], [], False, False
+    zeros = 0
     for item in items or []:
         quote, port_type, count = item.get("quote", ""), item.get("type"), item.get("count")
-        if not quote.strip() and count is None:
-            continue   # model listed a type with nothing stated: same as not mentioned
+        if not quote.strip() and count in (None, 0):
+            # model listed a type with nothing stated, or "0" with no quote: same as not mentioned,
+            # never stored as 0. The 4B model fills the whole type list with 0s (p4's longer list,
+            # 2026-12-07). Noted, not flagged: many zeros can also mean a cut-off prompt (2026-12-01).
+            zeros += count == 0
+            continue
         if not quote.strip() or find_source(quote, row) is None:
             rejected = True
             reasons.append(f"ports {port_type}: quote not in text")
@@ -122,6 +142,8 @@ def _ports(out, row, items):
                        if i.get("quote", "").strip() or i.get("count") is not None))
     if partial:
         reasons.append("ports: type stated without count")
+    if zeros:
+        reasons.append(f"ports: {zeros} zero counts without quote ignored (note)")
     return reasons
 
 
@@ -154,7 +176,8 @@ def process_row(row, ask, run_info):
     reasons += _ports(out, row, answer.get("ports"))
 
     out["overall_status"] = "done"
-    flagging = [r for r in reasons if "brand not on list" not in r]
+    flagging = [r for r in reasons if "brand not on list" not in r and "(note)" not in r
+                and not r.startswith("panel_type: not one of")]
     if flagging:
         out.update({"needs_review": "true", "review_reason": "; ".join(flagging)})
     elif reasons:

@@ -19,8 +19,11 @@ SOURCE_COLUMNS = ["name", "description", "model_number", "brand", "page"]  # pag
 PORT_WORDS = {  # words that name each port type in text
     "HDMI": r"hdmi",
     "DP": r"displayport|display port|\bdp\b",
-    "USB-C": r"usb[- ]?c\b|type[- ]?c\b|thunderbolt",
+    "USB-C": r"usb[- ]?c\b|type[- ]?c\b",
     "USB-A": r"usb[- ]?a\b|usb type[- ]?a|usb \d(\.\d)?|usb hub|usb ports?|usb downstream",
+    "USB-C up": r"(usb[- ]?c\b|type[- ]?c\b).*up[- ]?stream|up[- ]?stream.*(usb[- ]?c\b|type[- ]?c\b)",
+    "USB-B up": r"usb[- ]?b\b|type[- ]?b\b",
+    "Thunderbolt": r"thunderbolt",
     "VGA": r"vga|d-sub",
     "DVI": r"dvi",
     "Audio": r"audio|headphone|3\.5 ?mm|line[- ]out|earphone",
@@ -39,6 +42,12 @@ COLOR_WORDS = (r"\b(black|white|silver|grey|gray|red|blue|green|gold|pink|purple
 
 def names_a_color(value):
     return bool(re.search(COLOR_WORDS, value or "", re.I))
+
+
+def base_colors(text):
+    """The base colors a text names: "Black ...; White ..." -> {"black", "white"}."""
+    found = re.findall(r"\b(black|white|silver|grey|gray)\b", text or "", re.I)
+    return {"grey" if f.lower() == "gray" else f.lower() for f in found}
 
 
 def find_source(quote, row):
@@ -95,6 +104,51 @@ def says_without_stand(quote):
     return bool(re.search(WITHOUT_STAND, text)) and not re.search(WITH_STAND, text)
 
 
+def without_stand_row(quote):
+    """The part of the quote after "without stand", up to the next ';', '|' or line break.
+
+    "544.3 x 374.5 x 213.9; Without stand: 544.3 x 322.2 x 53.3" -> "without stand: 544.3 x 322.2 x 53.3"
+    """
+    match = re.search(WITHOUT_STAND, quote or "", re.I)
+    if not match:
+        return ""
+    return re.split(r"[;|\n]", quote[match.start():], maxsplit=1)[0]
+
+
+def dimensions_from_stand_row(value, quote):
+    """False if the quote holds a readable without-stand row and the value is not that row (VR, 2026-12-07).
+
+    A quote can hold both rows ("...213.9; Without stand: ...53.3"); the value must come from the second.
+    When the row has no three readable numbers, the check can't tell, so it passes.
+    """
+    row = without_stand_row(quote)
+    first_digit = re.search(r"\d", row)
+    numbers = row[first_digit.start():] if first_digit else ""   # drop the label: "(in.)" is not a value unit
+    row_value = normalize("dimensions", _with_quote_unit("dimensions", numbers, quote)) if numbers else None
+    if row_value is None:
+        return True
+    return normalize("dimensions", _with_quote_unit("dimensions", value, quote)) == row_value
+
+
+ASPECT_RATIO = r"aspect\s*ratio\W{0,5}(\d{1,2})\s*:\s*(\d{1,2})\b"
+
+
+def fits_aspect_ratio(resolution, source_text, tolerance=0.05):
+    """False if the source states an aspect ratio and the resolution's shape doesn't fit it (VR, 2026-12-07).
+
+    MSI MAG241CR's datasheet says "Aspect Ratio 16:9" and "1920 x 1080" in its table, and
+    "21:9 3840 x 1600" in a paragraph copied from another model. 21:9 is a rounded name
+    (3440 x 1440 is 2.39, not 2.33), hence the 5% tolerance. No stated ratio: passes.
+    """
+    ratio = re.search(ASPECT_RATIO, source_text or "", re.I)
+    pixels = re.fullmatch(r"(\d+)x(\d+)", resolution or "")
+    if not ratio or not pixels or int(ratio.group(2)) == 0:
+        return True
+    stated = int(ratio.group(1)) / int(ratio.group(2))
+    shape = int(pixels.group(1)) / int(pixels.group(2))
+    return abs(shape - stated) / stated <= tolerance
+
+
 def _downstream_numbers(text):
     """Numbers written right before 'downstream': '4 downstream', '4 x usb 3.0 downstream'."""
     return {int(n) for n in re.findall(r"(?<![\d.])(\d+)\s*(?:x\s*)?(?:[a-z0-9 .-]{0,20}?\s)?downstream", text)}
@@ -107,9 +161,10 @@ def port_from_quote(port_type, count, quote):
         return False
     if count is None:
         return True
-    if port_type == "USB-A" and "upstream" in text:
-        # USB-A counts downstream ports only (VR, 2026-12-06): the upstream port
-        # goes to the computer. The count must be the stated downstream number.
+    if port_type in ("USB-A", "USB-C") and re.search(r"up[- ]?stream", text):
+        # USB-A and USB-C count downstream ports only (VR, 2026-12-06 and 2026-12-07):
+        # the upstream port goes to the computer and has its own type.
+        # The count must be the stated downstream number.
         return count in _downstream_numbers(text)
     # whole numbers only: skips version numbers like "HDMI 2.0"
     numbers = {int(n) for n in re.findall(r"(?<![\d.])(\d+)(?![\d.])", text)}

@@ -2,6 +2,26 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-07: Six rules before Phase 3 (VR approved the list; Claude built and measured)
+VR reviewed the 10 new wrong values on test and approved items 1 to 6 of the "To do before Phase 3" list.
+- **Ports split:** USB-C and USB-A are downstream only; new types `USB-C up`, `USB-B up`, `Thunderbolt`, from Icecat's own fields (answer key rebuilt locally from the saved Icecat files). Thunderbolt is not also USB-C or DP. Prompt p4 adds the types and the downstream rule. Golden set: dev has 5 USB-C up and 5 USB-B up values, no Thunderbolt; test has 10, 5 and 5.
+- **Refresh rate range gives its top value** ("48Hz - 120Hz" is 120). A list like "144Hz, 165Hz OC" is not a range.
+- **Color quote naming two or more base colors:** nothing filled, status `partial`, review. Covers both "versions on one page" (NEC) and two-tone products.
+- **Resolution must fit a stated aspect ratio** (within 5%), else rejected. Claude's choice of guard for item 4: MSI MAG241CR's own datasheet says 1920 x 1080 and 16:9 in its table, and "21:9 3840 x 1600" in a paragraph copied from another model. Option rejected: "a page naming two resolutions goes to review" (pages list many supported modes, too many false alarms).
+- **Panel type only IPS, VA, TN or OLED;** anything else left empty, noted, not flagged.
+- **Dimensions must be the without-stand row** when the quote holds both rows. The row's label is ignored when reading units ("(in.)" is a label).
+- **Found while measuring, fixed in code (Claude):** p4's longer type list made the 4B model list all 10 port types with count 0 and no quote in about 36 dev products; each was "rejected", ports rejections went from 39 to 57 products. Now a 0 with no quote is treated as "not mentioned": never stored as 0 (spec rule 3 still holds), noted, not flagged. Trade-off: in Phase 1 a burst of invented zeros revealed a cut-off prompt; the note keeps that visible. The old test expecting "rejected" was changed.
+- **Measured on dev (new answer key, replays unless noted):**
+
+| Run | Prompt | Halluc. | Accuracy | Coverage | Review |
+|---|---|---|---|---|---|
+| dev-page-f (before) | p3 | 1.3% | 97.0% | 47.6% | 73 |
+| dev-r2-page (new code) | p3 | 1.0% | 97.8% | 47.4% | 72 |
+| dev-p4b-page (new code, real p4 run, zeros fix replayed) | p4 | 1.0% | 97.9% | 47.2% | 72 |
+
+- **Picked:** p4. Same scores as p3 within noise, and only p4 can report the new port types (dev: USB-B up 1 right; most new-type values not found). Text tier alone: p3 0.9% / 96.0% / 31.2%, p4 0.9% / 96.0% / 31.1%.
+- **Not done:** test is not rerun (scored at the end of Phase 3). Review stays at 72 of 100 on dev, mostly ports rejections (49 products): whether a rejected field should send a product to review is the first Phase 3 question.
+
 ## 2026-12-07: Ports count every socket, by socket shape (VR) [WITHDRAWN the same day]
 - **Withdrawn:** Claude wrote this rule without checking the answer key. The key counts USB sockets downstream only, and so does the 2026-12-06 USB-A decision, so the rule would have marked every monitor with a USB-C upstream port as an error. Icecat already stores upstream USB-C, USB-B upstream and Thunderbolt as separate fields. Replaced by the ports split plan (option A, recommended, VR to confirm), listed in `docs/phase2-results.md` under "To do before Phase 3". VR's reason for wanting the split: Thunderbolt and plain USB-C differ in speed, and an upstream port is a real spec a customer should see. The original entry is kept below for the record.
 - **Question:** on test, 5 of the 10 new wrong values were port counts where the page and Icecat disagree: USB-C with or without the upstream port (Lenovo T34WD-40 x2, BenQ RD270Q), Thunderbolt counted as DP or not (Lenovo P32UD-40), AOC "HDMI 3x".

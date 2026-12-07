@@ -160,6 +160,9 @@ PORT_FEATURES = {  # our port type -> Icecat feature name
     "DP": "DisplayPorts quantity",
     "USB-C": "USB Type-C downstream ports quantity",
     "USB-A": "USB Type-A downstream ports quantity",
+    "USB-C up": "Number of USB Type-C upstream ports quantity",   # added 2026-12-07 (ports split)
+    "USB-B up": "Number of USB Type-B upstream ports quantity",
+    "Thunderbolt": "Thunderbolt 4 ports quantity",
     "VGA": "VGA (D-Sub) ports quantity",
     "DVI": "DVI ports quantity",
     "Audio": "Headphone outputs",

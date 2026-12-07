@@ -119,18 +119,18 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | 4 | resolution | Native resolution as `WIDTHxHEIGHT` | "2560 x 1440" -> `2560x1440` |
 | 5 | color | One of: black, white, silver, grey, other | "Midnight Black" -> `black` |
 | 6 | panel_type | One of: IPS, VA, TN, OLED, other | "In-Plane Switching", "Rapid IPS" -> `IPS` |
-| 7 | ports | Count per type, fixed order, `TYPE:N` joined by `; ` | `HDMI:2; DP:1; USB-C:1` |
+| 7 | ports | Count per type, fixed order, `TYPE:N` joined by `; ` | `HDMI:2; DP:1; USB-C:1; USB-C up:1` |
 | 8 | dimensions | Without stand, `W x H x D` in cm, 1 decimal. Convert mm and inches. | `61.1 x 36.6 x 5.3` |
 
 ### Field details
 
 **Brand:** sub-brands are kept as their own brand (Alienware stays Alienware). The brand list is a small file in the repo; a name not on the list is kept as written and flagged.
 
-**Refresh rate (decided 2026-12-02):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors (e.g. 160Hz at 4K, 320Hz at Full HD) give the native-resolution value (160). Overclock values (e.g. 155Hz OC) are not used. Other modes and overclock values stay in the raw text and evidence, not in the value.
+**Refresh rate (decided 2026-12-02):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors (e.g. 160Hz at 4K, 320Hz at Full HD) give the native-resolution value (160). Overclock values (e.g. 155Hz OC) are not used. Other modes and overclock values stay in the raw text and evidence, not in the value. A range ("48Hz - 120Hz", variable refresh) gives its top value, 120 (VR, 2026-12-07).
 
 **Ports (decided 2026-12-02):** inputs and outputs both count. "1 x DP 1.4, DP Out" is DP: 2, as Icecat counts it.
 
-**Ports, upstream and Thunderbolt (2026-12-07, open):** the answer key counts USB-C and USB-A **downstream** sockets only (Icecat's "downstream ports quantity" fields), and USB-A already counts downstream only (VR, 2026-12-06). An "every socket" rule was written here earlier the same day and withdrawn: it contradicted the key. The plan is to split ports into the types Icecat stores (USB-C downstream, USB-C upstream, USB-B upstream, USB-A downstream, Thunderbolt); see `docs/phase2-results.md`, "To do before Phase 3". Until then, the rules above stand.
+**Ports split (VR, 2026-12-07):** USB-C and USB-A count **downstream** sockets only (for devices), as Icecat counts them. The upstream socket (the cable to the computer) is its own type, by shape: `USB-C up` or `USB-B up`. Thunderbolt is its own type, not also USB-C or DP. Why: Thunderbolt and plain USB-C differ in speed and video support, and the upstream port is a real spec a customer should see. An "every socket" rule was written earlier the same day and withdrawn (it contradicted the key).
 
 **Resolution:**
 - Explicit pixel numbers always beat names. "Ultrawide WQHD 3440 x 1440" -> `3440x1440`.
@@ -143,7 +143,9 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | UWQHD, Ultrawide WQHD | 3440x1440 |
 | 4K, UHD | 3840x2160 |
 
-**Color:** if the color name contains a base color word (black, white, silver, grey or gray), use that. Otherwise `other`. If several colors are listed ("Black, Silver"), the first base color wins. The raw name is kept in `color_raw`.
+**Color:** if the color name contains a base color word (black, white, silver, grey or gray), use that. Otherwise `other`. If several colors are listed ("Black, Silver"), the first base color wins (this is how the answer key is read). The raw name is kept in `color_raw`.
+
+**Color in the pipeline (VR, 2026-12-07):** if the model's color quote names two or more base colors (a page covering black and white versions, or a two-tone product), nothing is filled; status `partial`, flagged for review. Which one this product is can't be told from the text.
 
 **Panel type:**
 
@@ -153,16 +155,20 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | VA, MVA, PVA | VA |
 | TN, TN+Film | TN |
 | OLED, QD-OLED, WOLED | OLED |
-| Any other named panel type (e.g. Acer's WVA) | other |
+| Any other named panel type (e.g. Acer's WVA) | other (answer key only) |
 
 LED, Mini-LED, LCD and TFT describe the backlight or display, not the panel. On their own they give `not_found`, not a panel type. In the answer key they count as "no answer" (field skipped).
 
+**Panel type in the pipeline (VR, 2026-12-07):** only IPS, VA, TN or OLED is filled. Anything else ("178° wide-view angle", WVA) is left empty (`not_found`, noted, not flagged). QLED is a color layer on an LCD panel, not a panel type.
+
 **Ports:**
-- Types, in this order: HDMI, DP (DisplayPort), USB-C, USB-A, VGA, DVI, Audio.
-- USB-C that carries video still counts as USB-C, not DP.
+- Types, in this order: HDMI, DP (DisplayPort), USB-C, USB-A, USB-C up, USB-B up, Thunderbolt, VGA, DVI, Audio.
+- USB-C that carries video still counts as USB-C, not DP. Thunderbolt counts as Thunderbolt only.
 - A headphone or audio jack counts as Audio.
 
-**Dimensions:** only the without-stand size. If only the with-stand size is given, status is `not_found`. Never mix the two.
+**Dimensions:** only the without-stand size. If only the with-stand size is given, status is `not_found`. Never mix the two. When the quote holds both rows ("544.3 x 374.5 x 213.9; Without stand: 544.3 x 322.2 x 53.3"), the value must be the without-stand row, else `rejected` (VR, 2026-12-07).
+
+**Resolution vs aspect ratio (2026-12-07):** if the source text states an aspect ratio ("Aspect Ratio 16:9"), the resolution's shape must fit it within 5%, else `rejected`. Catches pages that copy text from another model (MSI MAG241CR: table 1920 x 1080, 16:9; paragraph "21:9 3840 x 1600").
 
 ## 4. Rules
 

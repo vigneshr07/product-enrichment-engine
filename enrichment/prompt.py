@@ -12,9 +12,10 @@ import json
 
 from enrichment.normalize import PORT_TYPES
 
-PROMPT_VERSION = "p3"   # bump to p2, p3... after any wording change
+PROMPT_VERSION = "p4"   # bump to p2, p3... after any wording change
 # p2 (2026-12-02): color, ports and resolution lines tightened after the p1 error analysis
 # p3 (2026-12-02): refresh rate = highest at native resolution, no overclock; ports count inputs and outputs
+# p4 (2026-12-07): ports split: USB-C/USB-A downstream, USB-C up, USB-B up, Thunderbolt (VR)
 
 # The 6 single-value fields the model extracts. Ports has its own shape (a list).
 TEXT_FIELDS = ["screen_size", "refresh_rate", "resolution",
@@ -35,7 +36,7 @@ Fields:
 - color: the physical color of the monitor's frame and body, only if the text names a color (e.g. black, white, silver). Words about finish, material or design (glossy, metal, slim) are not colors. Not color technology, color gamut or number of colors. If no color is named, leave it empty.
 - panel_type: the display panel technology (e.g. IPS, VA, TN, OLED). LED, LCD and TFT are not panel types.
 - dimensions: width x height x depth WITHOUT the stand, with unit. If only the size with stand is given, leave it empty.
-- ports: one entry per connector type the text mentions: HDMI, DP (DisplayPort), USB-C, USB-A, VGA, DVI, Audio (headphone or audio jack). Inputs and outputs both count (e.g. a DisplayPort output is a DP port). Leave out any type the text does not mention; never give a count of 0 for a port that is not mentioned. Give the count only if the text states it; otherwise leave count empty."""
+- ports: one entry per connector type the text mentions: HDMI, DP (DisplayPort), USB-C, USB-A, USB-C up, USB-B up, Thunderbolt, VGA, DVI, Audio (headphone or audio jack). Inputs and outputs both count (e.g. a DisplayPort output is a DP port). USB-C and USB-A are downstream ports only (for devices). The upstream port that connects to the computer is "USB-C up" or "USB-B up" by its shape. A Thunderbolt port is "Thunderbolt" only, not also USB-C or DP. Leave out any type the text does not mention; never give a count of 0 for a port that is not mentioned. Give the count only if the text states it; otherwise leave count empty."""
 
 
 # ---------- the answer shape ----------

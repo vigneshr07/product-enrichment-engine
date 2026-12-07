@@ -11,7 +11,10 @@ import re
 FIELDS = ["brand", "screen_size", "refresh_rate", "resolution",
           "color", "panel_type", "ports", "dimensions"]
 
-PORT_TYPES = ["HDMI", "DP", "USB-C", "USB-A", "VGA", "DVI", "Audio"]
+# USB-C and USB-A are downstream (sockets for devices). The upstream socket (the cable to
+# the computer) and Thunderbolt are their own types (VR, 2026-12-07), as Icecat stores them.
+PORT_TYPES = ["HDMI", "DP", "USB-C", "USB-A", "USB-C up", "USB-B up", "Thunderbolt",
+              "VGA", "DVI", "Audio"]
 
 CM_PER_INCH = 2.54
 
@@ -71,8 +74,16 @@ def screen_size(raw):
 
 # ---------- refresh rate ----------
 
+RATE_RANGE = r"(\d+(?:\.\d+)?)\s*(?:hz)?\s*(?:-|–|~|to)\s*(\d+(?:\.\d+)?)\s*hz"
+
+
 def refresh_rate(raw):
-    match = re.search(r"(\d+(?:\.\d+)?)\s*hz", _text(raw), re.I)
+    """Hz as a whole number. A range ("48Hz - 120Hz", "48~120 Hz") gives its top (VR, 2026-12-07)."""
+    text = _text(raw)
+    span = re.search(RATE_RANGE, text, re.I)
+    if span:
+        return int(round(max(float(span.group(1)), float(span.group(2)))))
+    match = re.search(r"(\d+(?:\.\d+)?)\s*hz", text, re.I)
     return int(round(float(match.group(1)))) if match else None
 
 
