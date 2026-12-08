@@ -149,6 +149,22 @@ def fits_aspect_ratio(resolution, source_text, tolerance=0.05):
     return abs(shape - stated) / stated <= tolerance
 
 
+PIXEL_PAIR = r"\d{3,5}\s*[x×*]\s*\d{3,5}"
+
+
+def names_other_resolution(quote, resolution):
+    """True if the quote names pixel numbers and none of them is this product's resolution (VR, 2026-12-08).
+
+    Break-it: a sibling row "FHD 1920 x 1080 @ 144Hz" pasted next to the real "2560 x 1440 @ 60Hz"
+    made the model take 144 as the refresh rate. A dual-mode quote ("160Hz at 3840 x 2160,
+    320Hz at 1920 x 1080") names the product's own resolution too, so it passes.
+    No pixel numbers in the quote, or no resolution found: the check can't tell, so it passes.
+    """
+    named = {normalize("resolution", m) for m in re.findall(PIXEL_PAIR, quote or "")}
+    named.discard(None)
+    return bool(resolution) and bool(named) and resolution not in named
+
+
 def _downstream_numbers(text):
     """Numbers written right before 'downstream': '4 downstream', '4 x usb 3.0 downstream'."""
     return {int(n) for n in re.findall(r"(?<![\d.])(\d+)\s*(?:x\s*)?(?:[a-z0-9 .-]{0,20}?\s)?downstream", text)}

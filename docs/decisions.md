@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-08: Cross-field check, refresh rate vs resolution (VR agreed, from break-it)
+- **Problem (break-it):** a sibling row in the page's own format and the same 16:9 shape ("FHD 1920 x 1080 @ 144Hz") next to the only real row made the model take 144 as the refresh rate, published as high, in 3 of 4 runs.
+- **Options:** (1) cross-field check: if the refresh rate's quote names pixel numbers and none is the product's resolution, reject the refresh rate; (2) a page stating two different values for one field lowers the level or goes to review.
+- **Picked:** (1) now. Precise, and a dual-mode quote ("160Hz at 4K, 320Hz at Full HD") names the product's own resolution, so it passes. (2) stays a candidate to measure on test, since it may hit honest pages (dual mode, overclock, 60Hz over HDMI vs 144Hz over DP).
+- **Built:** `names_other_resolution` in `enrichment/checks.py`, applied in `process_row` after all fields (resolution from the same answer).
+- **Result:** break-it Dell before and after now caught (refresh rejected, 3 rejected fields, review). Lenovo after still gets through: its quote "Refresh Rate 144Hz" names no resolution, so the check can't see it. That is what option (2) or a model-identity check would cover. Dev replay `dev-rv3-page`: no change (refresh 97.1% accurate, 0 new rejections, review 60).
+- **Bigger fix, for later (VR's direction):** extract only from the part of a page that carries the exact model number; a page covering several models goes to review or is split by model first.
+
 ## 2026-12-08: A rejected field alone no longer sends a product to review (VR)
 - **Rule (VR's words):** a product goes to review if it has more than two rejected fields, or a rejected field plus a medium or low value. One or two rejected fields alone do not. To be looked at again once there is more data to cross-check.
 - **Options measured on dev (`dev-rv1-page`):** any rejected field sends it (76 to review, 0 wrong published); 3 or more rejected (51, 2 wrong published: LG 45GX900A-B screen size 45 vs 44.5, iiyama refresh 75 vs 60); never (41, same 2).

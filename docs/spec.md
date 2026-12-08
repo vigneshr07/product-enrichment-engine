@@ -170,6 +170,8 @@ LED, Mini-LED, LCD and TFT describe the backlight or display, not the panel. On 
 
 **Resolution vs aspect ratio (2026-12-07):** if the source text states an aspect ratio ("Aspect Ratio 16:9"), the resolution's shape must fit it within 5%, else `rejected`. Catches pages that copy text from another model (MSI MAG241CR: table 1920 x 1080, 16:9; paragraph "21:9 3840 x 1600").
 
+**Refresh rate vs resolution (VR, 2026-12-08):** if the refresh rate's quote names pixel numbers and none of them is the product's resolution, the refresh rate is `rejected` (it likely belongs to another model on the same page).
+
 ## 4. Rules
 
 ### Where values come from (trust order, highest first)

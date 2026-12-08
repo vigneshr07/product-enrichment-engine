@@ -11,7 +11,7 @@ import json
 import re
 from datetime import datetime, timezone
 
-from enrichment.checks import (base_colors, dimensions_from_stand_row, find_source, fits_aspect_ratio, names_a_color, port_from_quote,
+from enrichment.checks import (base_colors, dimensions_from_stand_row, find_source, fits_aspect_ratio, names_a_color, names_other_resolution, port_from_quote,
                                says_without_stand, value_from_quote)
 from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
@@ -179,6 +179,10 @@ def process_row(row, ask, run_info):
     for field in TEXT_FIELDS:
         reasons += _text_field(out, row, field, answer.get(field))
     reasons += _ports(out, row, answer.get("ports"))
+    if out["refresh_rate_value"] and names_other_resolution(out["refresh_rate_evidence"], out["resolution_value"]):
+        # cross-field check (VR, 2026-12-08): the refresh rate belongs to another resolution, likely another model
+        _set(out, "refresh_rate", value="", status="rejected")
+        reasons.append("refresh_rate: quote names a different resolution")
 
     out["overall_status"] = "done"
     flagging = [r for r in reasons if "brand not on list" not in r and "(note)" not in r
