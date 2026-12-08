@@ -70,7 +70,7 @@ Wrong rate of the **other** filled values in a product:
 - **Ultrawide names** in seller text ("WQHD" or "4K" on a 3440 x 1440 monitor) are the most common low-level error. The level catches them, the mapping can't.
 - **Page vs answer key** disagreements are now the main source of wrong high values on both sets (dev 1, test 3). Hand-checking them would tell whether accuracy is really lower than the key says, or higher.
 
-## Done criteria (proposed for sign-off; no formal list was agreed at the start of Phase 3)
+## Done criteria (no formal list was agreed at the start of Phase 3; proposed at the end and signed off by VR 2026-12-08)
 1. Confidence levels designed by VR from the dev errors, built, tested: **met**.
 2. Calibration table in the scorer, levels checked against measured accuracy on dev: **met**.
 3. Review rule decided by VR from the levels, measured on dev: **met**.
