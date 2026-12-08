@@ -2,6 +2,10 @@
 
 **Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). VR's level rules are built and measured on dev: high 99.7% right (287 values), medium 94.5% (73), low 83.3% (24). Step 4 done 2026-12-08 (decisions): low always to review, medium sampled 20%, high published with the random 10%; a rejected field sends the product to review only with 3 or more rejected or alongside a medium or low value. Dev review 60 of 100; 8 of 9 wrong dev values land in review (the one published is iiyama 75 vs 60 Hz, likely Icecat). Next: VR does the readings (scikit-learn "Probability calibration", optional Guo et al. 2017, ECE video) and the calibration toy; then break-it (most confidently wrong values), test once, write-up.
 
+**Phase 3 break-it (2026-12-08):**
+- Sibling line pasted into a real page (VR predicted a wrong value would get through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.
+- One rejected field plus all high (VR predicted it gets published): yes. 16 of the 40 published dev products have 1 or 2 rejected fields; the only wrong value among them is iiyama refresh 75 vs 60 (likely Icecat).
+
 **Phase 3 draft signals (from VR's walk-through of the 9 wrong dev values, not final):**
 - Exact page with a quote that states the value directly: candidate for high. A page is not 100%: 4 of the 9 came from the exact page.
 - Page found but silent on the field, value from seller text (AOC U32G4): low.
