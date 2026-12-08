@@ -117,7 +117,7 @@ docs/         spec, design decisions, phase results, status
 data/         only ID lists and URL lists are committed (see below)
 ```
 
-Good places to start reading: [docs/spec.md](docs/spec.md) (what the engine must do) and [docs/decisions.md](docs/decisions.md).
+Good places to start reading: [docs/spec.md](docs/spec.md) (what the engine must do), [docs/decisions.md](docs/decisions.md) (every design choice) and [docs/assumptions.md](docs/assumptions.md) (what the project takes as true, and which assumptions broke).
 
 ## Running it
 

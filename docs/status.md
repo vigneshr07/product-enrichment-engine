@@ -22,7 +22,7 @@
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session
 
-**Read order:** this file, `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
+**Read order:** this file, `docs/assumptions.md` (what we take as true; review at the start of each phase), `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
 
 **Where Phase 2 stands**
 - Two toys: `toys/embedding_toy.py` (hand-made vectors, VR added a "brand" number) and `toys/embedding_real.py` (nomic-embed-text). Lesson that drives the design: embeddings rank a sibling model almost as high as the right one and treat model numbers as nothing special.

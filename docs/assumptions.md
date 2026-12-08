@@ -1,0 +1,60 @@
+# Assumptions
+
+Things the project takes as true without having proved them. Each one is cheap to make and can be expensive to undo, so they are written down and checked on purpose.
+
+**How this file is used**
+- At the start of each phase, read the list. For each assumption the phase depends on, ask: does it still hold, and what would it cost if it didn't?
+- A new assumption is added the moment it is made, with how costly it would be to undo.
+- An assumption is never deleted. When it breaks or is checked, its status changes and the decision that followed is linked.
+
+**Why this file exists:** the engine was built for monitors only, and nobody wrote down "only monitors will ever matter". It surfaced by chance, when the repo was about to go public, and cost a refactor (decisions 2026-12-08). Listed on day one, it would have been a design choice made on purpose.
+
+**Cost to undo:** low (a setting or one function), medium (one module, or a rerun), high (touches the design, many files, or the golden set).
+
+## Scope and product
+
+| # | Assumption | Made | Cost | Status |
+|---|---|---|---|---|
+| 1 | One category is enough; the code can be monitor-specific | Phase 0 | high | **Broke** 2026-12-08: the engine must be general. Monitor knowledge moved to `enrichment/categories/monitors/`. Second category: packaged food (Open Food Facts). |
+| 2 | The field types (number, pair, choice, counts, 3D size) cover other categories | 2026-12-08 | medium | **To check** with food: yes/no and list types are likely missing. |
+| 3 | Input is English text: a title and a description, no images | Phase 0 | high | Holds for monitors. Open Food Facts is multilingual: decide what to do with non-English rows. |
+| 4 | Most input has no barcode, so matching relies on model numbers | Phase 0 | medium | Holds for monitors. **Flips for food**: barcodes are on almost every product, and model numbers don't exist. |
+| 5 | 8 fields per category is the right size | Phase 0 | low | Holds. |
+
+## Data and measurement
+
+| # | Assumption | Made | Cost | Status |
+|---|---|---|---|---|
+| 6 | The answer key (Icecat) is right | Phase 0 | high | **Partly broke**: hand-checks found errors (Dell refresh rate, iiyama, ports). Corrections file added. The key's own error rate is not measured, so accuracy has a floor we can't see. |
+| 7 | 200 products (100 dev, 100 test) are enough to measure with | Phase 0 | high | **Strained** in Phase 3: 9 wrong values on dev can't separate medium from low. Growing the golden set is parked. |
+| 8 | Scoring test once per phase keeps it unbiased | Phase 0 | medium | **Wears out** over phases: decisions slowly adapt to test. A fresh holdout is needed before Phase 7. |
+| 9 | Icecat text generated from spec fields is the only leak to exclude | Phase 0 | high | Holds so far (leakage rule in the spec). |
+| 10 | The manufacturer's page is the most trusted source | Phase 2 | medium | **Weakened** by break-it 2026-12-08: a page can carry another model's spec row, and high confidence trusted it. Cross-field check added; model-scoped extraction parked. |
+| 11 | Pages are fetched once and don't change | Phase 2 | low | Holds for a frozen library. Live search (Phase 6 and 7) breaks it. |
+| 12 | A page fits in the model's context (8,192 tokens) | Phase 2 | medium | **Partly broke**: 5 dev pages are too long and go to review. Chunking parked. |
+
+## Model and pipeline
+
+| # | Assumption | Made | Cost | Status |
+|---|---|---|---|---|
+| 13 | One model call for all fields is as good as one call per field | Phase 1 | medium | **To check** in Phase 4. |
+| 14 | At temperature 0 the same prompt gives the same answer, so saved answers can be replayed | Phase 1 | medium | Holds; every rule change is measured by replay. |
+| 15 | A small local model (4B) is good enough | Phase 1 | medium | **To check** in Phase 4 (8B, hosted, paid). |
+| 16 | A quote found word for word in the source means the value is supported | Phase 0 | high | Holds for invention. Does not catch a real quote about the wrong product (sibling rows). |
+| 17 | Product name is more trustworthy than description | Phase 0 | low | Provisional; the conflict log was meant to measure it. |
+
+## Confidence and review
+
+| # | Assumption | Made | Cost | Status |
+|---|---|---|---|---|
+| 18 | Rules drawn from the 9 dev errors generalize | Phase 3 | medium | **To check** on test: the levels were designed and measured on the same dev set, so dev calibration is optimistic. |
+| 19 | One or two rejected fields don't make the rest of a product shaky | 2026-12-08 | medium | **To check** on test: do products with a rejected field have more wrong values in their other fields? |
+| 20 | A 20% sample of medium values works as a smoke alarm | 2026-12-08 | low | Unproven: the alarm needs reviewer verdicts, which don't exist yet (Phase 5). |
+
+## Engineering
+
+| # | Assumption | Made | Cost | Status |
+|---|---|---|---|---|
+| 21 | CSV files are enough storage; no database | Phase 1 | medium | Holds at this size. No history of a product's values over time. Phase 5. |
+| 22 | One machine, one product at a time | Phase 1 | low | Holds (about 8 s per product). |
+| 23 | The repo stays private, so working notes can live in committed docs | 2026-12-01 | medium | **Broke** 2026-12-08: going public meant moving learning notes out of `status.md` and `decisions.md`. |
