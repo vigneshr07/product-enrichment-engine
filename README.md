@@ -1,16 +1,41 @@
 # Enrichment rebuild
 
-A learning project: a product content enrichment pipeline for computer monitors, rebuilt from scratch on public data.
+A product content enrichment engine, rebuilt from scratch on public data as a learning project.
 
-It reads a plain seller-style product title and description, fills 8 spec fields, and checks every value before keeping it. The guiding rule: **a wrong value is worse than a blank one.** When the pipeline isn't sure, it leaves the field empty or sends the product to a person.
+Catalogs are full of products with thin, messy seller data. An enrichment engine fills in the missing specs (size, resolution, ports, dimensions and so on) from the product's own text and from trusted outside sources, and says how sure it is about each value. This project rebuilds one, end to end, and uses it to learn evaluation, retrieval, confidence calibration, pipeline hardening and agents on one real problem instead of studying them separately.
 
-This is not production code. It is a place to learn evaluation, retrieval, confidence calibration and pipeline hardening on one real problem, one phase at a time.
+It is inspired by a production pipeline for a catalog of about 100,000 products. That code is not used or available here; everything is written from scratch.
+
+**The guiding rule: a wrong value is worse than a blank one.** When the engine isn't sure, it leaves the field empty or sends the product to a person.
+
+Learning comes first, speed and polish second. This is not production code.
+
+## General engine, one category at a time
+
+The method is meant to work for any product category. The first category is **computer monitors**, with 8 fields, because a narrow scope makes every result measurable.
+
+What carries over to any category:
+- evidence checks: every value needs a quote that appears word for word in the source
+- source trust order and conflict handling (manufacturer page beats seller text)
+- exact model matching against a reference library, with fuzzy matching for review only
+- confidence levels, calibration against measured accuracy, and the review rule
+- the golden set method and the scorer
+
+What is specific to each category: the field list, the normalization rules (for example "Full HD" to 1920x1080), the field checks (dimensions without stand, ports by type), and the prompt. Adding a category means writing those, plus a golden set to measure it. Honest status: only monitors exist today, so "general" is the design goal, not yet a measured result.
+
+## Key design positions
+
+- **Deterministic pipeline first.** Fixed steps decided in code. An agent is added only where the path isn't known in advance (no barcode, an ambiguous title, conflicting sources).
+- **Then an agent version**, run on the same golden set as the pipeline. Compare accuracy, cost per product and speed. Measure the answer, don't assume it.
+- **Confidence is not accuracy.** Every confidence level is checked against measured accuracy on the golden set.
+- **Spec-driven and eval-driven.** The spec and the scorer came before the pipeline. Every change is measured on a dev set; the test set is scored once, at the end of each phase.
+- **Keep it simple.** Fewest moving parts that do the job; one tool per category.
 
 ## What it does
 
 **Input:** one CSV row per product (`product_id`, `name`, `description`, `model_number`, `gtin`, `brand`).
 
-**Output:** for each of 8 fields (brand, screen size, refresh rate, resolution, color, panel type, ports, dimensions):
+**Output:** for each field (for monitors: brand, screen size, refresh rate, resolution, color, panel type, ports, dimensions):
 - the normalized value
 - the exact quote it came from, and where (seller text or manufacturer page)
 - a status (`found`, `not_found`, `rejected`, `conflict`, `partial`)
@@ -20,7 +45,7 @@ This is not production code. It is a place to learn evaluation, retrieval, confi
 ## How it works
 
 1. **Extract from the seller text.** A small local model (Qwen3 4B via [Ollama](https://ollama.com)) returns a value and a quote for each field.
-2. **Check everything in code.** The quote must appear word for word in the source. The value must be readable from the quote. Field rules apply (for example, dimensions must be the without-stand size, and a resolution must fit a stated aspect ratio). Anything that fails is removed and marked `rejected`.
+2. **Check everything in code.** The quote must appear word for word in the source. The value must be readable from the quote. Field rules apply (for example, dimensions must be the without-stand size, a resolution must fit a stated aspect ratio, a refresh rate quote must not name another resolution). Anything that fails is removed and marked `rejected`.
 3. **Find the manufacturer page.** A saved local library of manufacturer pages and spec sheets is searched by exact model name (suffix included). If that finds nothing, an embedding search (`nomic-embed-text`, plain numpy) suggests a possible page for a reviewer, and never fills fields.
 4. **Extract from the page** with the same checks. The page beats the seller text; a disagreement is recorded as a `conflict`.
 5. **Give each value a confidence level** from things code can verify: page vs seller text, a number vs a marketing name ("Full HD", "up to 4K"), a conflict, a port count added up from several lines.
@@ -28,9 +53,10 @@ This is not production code. It is a place to learn evaluation, retrieval, confi
 
 ## How it is measured
 
-- **Golden set:** 200 monitors from the [Open Icecat](https://icecat.biz) catalog. Icecat's structured spec fields are hidden and used as the answer key; the pipeline only sees seller-like text. Split into dev (looked at while building) and test (scored once at the end of each phase).
+- **Golden set:** 200 monitors from the [Open Icecat](https://icecat.biz) catalog. Icecat's structured spec fields are hidden and used as the answer key; the engine only sees seller-like text. Split into dev (looked at while building) and test (scored once per phase).
 - **Metrics per field:** hallucination rate (wrong values out of all fields: the headline number), accuracy (right out of filled), coverage (filled out of all).
 - **Calibration:** for each confidence level, how often its values are actually right, with a 95% range.
+- **Break-it tests:** each working piece is attacked on purpose (a removed page, a sibling model's spec row pasted into a page) to see the failure before fixing it.
 
 ## Results so far
 
@@ -53,21 +79,33 @@ Details: [Phase 1 baseline](docs/phase1-baseline.md), [Phase 2 results](docs/pha
 
 ## Phases
 
-| Phase | Build | Status |
-|---|---|---|
-| 0 | Spec, dataset, golden set, scorer | done |
-| 1 | Extraction from seller text with a local model | done |
-| 2 | Manufacturer page library: strict match, then embedding match | done |
-| 3 | Confidence levels, calibration, review rule | in progress |
-| 4 | Model benchmark, eval harness, LLM-as-judge | planned |
-| 5 | Hardening: retries, idempotency, bad feeds, monitoring | planned |
-| 6 | Orchestration, REST API, guardrails | planned |
-| 7 | Agent version vs pipeline, write-up | planned |
+Each phase ends with something finished and working, and meets its done criteria before the next starts.
+
+| Phase | Build | Learn | Status |
+|---|---|---|---|
+| 0 | Spec, scope, dataset, golden set, scorer | Spec-driven and eval-driven development; golden sets | done |
+| 1 | Extraction from seller text with a local model | Baseline: coverage vs accuracy; tokens, temperature, structured output | done |
+| 2 | Manufacturer page library: strict model match, then embedding match | Strict vs fuzzy matching; embeddings, vector search, RAG | done |
+| 3 | Confidence levels, calibration, review rule | Confidence vs accuracy, calibration, review thresholds | in progress |
+| 4 | Model benchmark on the golden set | Eval harness, LLM-as-judge, cost and speed per product | planned |
+| 5 | Hardening | Retries, idempotency, conflicting updates, bad supplier feeds, monitoring, reconciliation | planned |
+| 6 | Orchestration, REST API with keys, rate limits, guardrails, token metering | One agent framework, agent patterns, model serving | planned |
+| 7 | Agent version vs pipeline, public results page, write-up | Experiment design, agent vs workflow tradeoffs | planned |
+
+## Models
+
+The engine's own models (separate from the coding assistant that builds it):
+- **Now:** Qwen3 4B (instruct) via Ollama, local and free; `nomic-embed-text` for embeddings.
+- **Phase 4 benchmark:** a larger local model of the same family (about 8B) to see what size buys, a hosted free tier, and optionally a small paid Claude model, all on the same golden set.
+
+## How it is built
+
+The design of the core logic (matching rules, confidence levels, review rule, retries) is written in plain English first, then turned into code with [Claude Code](https://claude.com/claude-code) as the pair programmer. Every design choice, the options considered and why, is in [docs/decisions.md](docs/decisions.md).
 
 ## Repository layout
 
 ```
-enrichment/   the pipeline: extraction, checks, page library, confidence, scorer
+enrichment/   the engine: extraction, checks, page library, confidence, scorer
 scripts/      golden set builder (Open Icecat)
 tests/        unit tests
 toys/         small learning versions (embedding search in plain numpy)
@@ -75,7 +113,7 @@ docs/         spec, design decisions, phase results, status
 data/         only ID lists and URL lists are committed (see below)
 ```
 
-Good places to start reading: [docs/spec.md](docs/spec.md) (what the pipeline must do) and [docs/decisions.md](docs/decisions.md) (every design choice, the options and why).
+Good places to start reading: [docs/spec.md](docs/spec.md) (what the engine must do) and [docs/decisions.md](docs/decisions.md).
 
 ## Running it
 
