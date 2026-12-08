@@ -29,7 +29,26 @@
  Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
-## Handoff note (end of session 2026-12-06): read this first in a new session
+## Handoff note (end of session 2026-12-08): read this first in a new session
+
+**Where things stand**
+- Phase 3 signed off by VR 2026-12-08 and pushed (GitHub `main` at f39a9db). Results: `docs/phase3-results.md`.
+- After sign-off, the spec docs were written and committed (d584d42), **not pushed yet**: `docs/functional-spec.md` (new), `spec.md` renamed to `docs/requirements.md`, `extraction-spec.md` renamed to `docs/phase1-extraction-design.md` (history), decisions numbered D1 to D47 with an index, Phase 1 summary opening, README "Stack" and docs map. 154 tests pass.
+- The repo is still private on GitHub; switching it to public is VR's own click. A license is optional, later.
+
+**First in the new session**
+1. Read this file, `docs/assumptions.md`, `docs/decisions.md` (index first), `docs/learning-log.md` (local only).
+2. Ask VR the open questions above (impact vs priority, non-English text, `not_applicable`, label skim, Phase 0 write-up). VR had not answered the impact question when the session ended.
+3. Ask VR to explain back: when to open `requirements.md` vs `functional-spec.md`, and what else moves if the "Full HD" mapping in `settings.toml` changes (answer: the answer key, since both go through the same normalizer).
+4. Push d584d42 once VR has reviewed the docs (memory rule: push about every 2 hours, inform after).
+
+**Then: the food category (Open Food Facts)**, in this order: assumptions check first (CLAUDE.md rule 10; #2, #3, #4 matter most: field types, non-English, barcodes instead of model numbers), VR designs the fields and rules in plain English, new field types (yes/no and list), an Open Food Facts golden set builder (network: ask VR first), barcode matching. Phase 4 (model benchmark) order relative to food is VR's call.
+
+**VR on their own:** Phase 3 readings and the calibration toy exercises (`toys/calibration_toy.py`), planned 2026-12-09.
+
+**Small things noticed:** git prints "'credential-manager' is not a git command" on push (a login helper in VR's git settings that isn't installed; push still works; changing it is VR's call). The unknown-category check has no test.
+
+## Handoff note (end of session 2026-12-06, older)
 
 **Read order:** this file, `docs/assumptions.md` (what we take as true; review at the start of each phase), `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/requirements.md` (fields, rules, scoring) and `docs/functional-spec.md` (behavior, constraints, impact areas).
 
