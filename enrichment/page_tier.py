@@ -39,6 +39,7 @@ import csv
 from pathlib import Path
 
 from enrichment import llm
+from enrichment.category import CATEGORY
 from enrichment.confidence import add_levels, review_by_level
 from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.fuzzy import FuzzyIndex, suggestion
@@ -60,7 +61,7 @@ def merge(text_out, page_out):
     """One output row: text answers, overridden field by field by the page answers."""
     out = dict(text_out)
     for field in FIELDS:
-        if field == "brand":
+        if CATEGORY.type_of(field) == "brand":
             continue   # brand is copied from the input, same in both
         page, text = _field(page_out, field), _field(text_out, field)
         if page["status"] == "found":

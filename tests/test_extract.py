@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 
 from enrichment import run as runner
-from enrichment.checks import find_source, port_from_quote, value_from_quote
+from enrichment.checks import find_source, value_from_quote
+from enrichment.categories.monitors.rules import port_from_quote
 from enrichment.extract import process_row
 from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.prompt import TEXT_FIELDS

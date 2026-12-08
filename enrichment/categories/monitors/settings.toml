@@ -1,0 +1,145 @@
+# Category settings: computer monitors.
+#
+# Everything the engine needs to know about one product category that can be written
+# down as data: the fields, their types, the words and patterns that map text to values,
+# the prompt wording, and how the scorer compares values.
+#
+# Logic that can't be written as settings lives next to this file in rules.py.
+# Rules and decisions behind these values: docs/spec.md and docs/decisions.md.
+#
+# Patterns are Python regular expressions, matched without regard to case.
+# They are written in single quotes ('...' or '''...''') so backslashes stay as they are.
+
+[category]
+name = "monitors"
+product = "a computer monitor"          # used in the prompt: "specifications for <product>"
+
+[prompt]
+version = "p4"   # bump after any wording change, so runs can be compared
+# p2 (2026-12-02): color, ports and resolution lines tightened after the p1 error analysis
+# p3 (2026-12-02): refresh rate = highest at native resolution, no overclock; ports count inputs and outputs
+# p4 (2026-12-07): ports split: USB-C/USB-A downstream, USB-C up, USB-B up, Thunderbolt (VR)
+
+[prompt.example]   # printed by `uv run python -m enrichment.prompt`
+name = "iiyama G-MASTER G2445HSU-B2"
+brand = "iiyama"
+model_number = "G2445HSU-B2"
+description = '''Indulge in exceptional gaming with the 24" G2445HSU monitor...'''
+
+# ---------- fields, in output column order ----------
+# Field types (normalizers in enrichment/normalize.py):
+#   brand    copied from the input brand column, mapped through [brands]
+#   number   a number with a unit; `units` are tried in order, the first that matches wins
+#   pair     two numbers like 2560 x 1440, or a name from `names`
+#   choice   one value from a fixed list
+#   counts   a count per type ("HDMI:2; DP:1")
+#   size3d   three lengths, W x H x D
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "screen_size"
+type = "number"
+decimals = 1
+decimal_comma = true                     # "23,8" is 23.8
+near_miss = 0.5                          # scorer: within 0.5 inch is tagged near_miss (still wrong)
+units = [
+  # the inch figure as the manufacturer writes it; cm only when no inch figure (VR, 2026-12-07)
+  { pattern = '''(\d+(?:\.\d+)?)\s*(?:"|''|”|-?\s*inch(?:es)?\b|in\b)''' },
+  { pattern = '(\d+(?:\.\d+)?)\s*cm', divide = 2.54 },
+]
+prompt = '''the diagonal screen size, with unit (e.g. 27", 68.6 cm).'''
+
+[[fields]]
+name = "refresh_rate"
+type = "number"
+decimals = 0
+range = '(\d+(?:\.\d+)?)\s*(?:hz)?\s*(?:-|–|~|to)\s*(\d+(?:\.\d+)?)\s*hz'   # a range gives its top (VR, 2026-12-07)
+units = [ { pattern = '(\d+(?:\.\d+)?)\s*hz' } ]
+prompt = '''the highest refresh rate at the native resolution, with unit (e.g. 144Hz). Not an overclocked value, and not a rate that needs a lower resolution.'''
+
+[[fields]]
+name = "resolution"
+type = "pair"
+pattern = '(\d{3,5})\s*[x×*]\s*(\d{3,5})'   # explicit pixel numbers always beat names
+names = [   # checked in this order; ultrawide before plain WQHD
+  { pattern = '\buwqhd\b|ultra\s*-?wide\s*wqhd', value = "3440x1440" },
+  { pattern = '\b(full[\s-]*hd|fhd|1080p)\b', value = "1920x1080" },
+  { pattern = '\b(wqhd|qhd|quad[\s-]*hd|1440p)\b', value = "2560x1440" },
+  { pattern = '\b(4k|uhd)\b', value = "3840x2160" },
+]
+prompt = '''the native (maximum) resolution of THIS model in pixels (e.g. 2560 x 1440), or its name if no pixels are given (e.g. Full HD, 4K). Ignore "up to" claims and other display modes.'''
+
+[[fields]]
+name = "color"
+type = "choice"
+pick = "first_in_text"     # several colors named: the first one in the text wins
+default = "other"          # a color name with no base color word
+values = [
+  { value = "black", pattern = '\bblack\b' },
+  { value = "white", pattern = '\bwhite\b' },
+  { value = "silver", pattern = '\bsilver\b' },
+  { value = "grey", pattern = '\b(grey|gray)\b' },
+]
+prompt = '''the physical color of the monitor's frame and body, only if the text names a color (e.g. black, white, silver). Words about finish, material or design (glossy, metal, slim) are not colors. Not color technology, color gamut or number of colors. If no color is named, leave it empty.'''
+
+[[fields]]
+name = "panel_type"
+type = "choice"
+pick = "first_in_list"     # checked in list order
+default = "other"          # another named panel type (e.g. WVA)
+not_a_value = '\b(lcd|led|tft|mini-?led)\b'   # backlight or display words alone: no panel type stated
+values = [
+  { value = "OLED", pattern = '\b(qd-?oled|woled|oled)\b' },
+  { value = "IPS", pattern = '(\b|fast|rapid|nano)(ips|ah-ips|ahva|pls)\b|in[\s-]*plane[\s-]*switch' },
+  { value = "VA", pattern = '\b(va|mva|pva)\b' },
+  { value = "TN", pattern = '\btn\b' },
+]
+prompt = '''the display panel technology (e.g. IPS, VA, TN, OLED). LED, LCD and TFT are not panel types.'''
+
+[[fields]]
+name = "ports"
+type = "counts"
+# USB-C and USB-A are downstream (sockets for devices). The upstream socket (the cable to
+# the computer) and Thunderbolt are their own types (VR, 2026-12-07), as Icecat stores them.
+types = ["HDMI", "DP", "USB-C", "USB-A", "USB-C up", "USB-B up", "Thunderbolt", "VGA", "DVI", "Audio"]
+prompt = '''one entry per connector type the text mentions: HDMI, DP (DisplayPort), USB-C, USB-A, USB-C up, USB-B up, Thunderbolt, VGA, DVI, Audio (headphone or audio jack). Inputs and outputs both count (e.g. a DisplayPort output is a DP port). USB-C and USB-A are downstream ports only (for devices). The upstream port that connects to the computer is "USB-C up" or "USB-B up" by its shape. A Thunderbolt port is "Thunderbolt" only, not also USB-C or DP. Leave out any type the text does not mention; never give a count of 0 for a port that is not mentioned. Give the count only if the text states it; otherwise leave count empty.'''
+
+[[fields]]
+name = "dimensions"
+type = "size3d"
+decimal_comma = true
+tolerance = 1.0            # scorer: each of W, H, D within 1 cm
+part = '(\d+(?:\.\d+)?)\s*(mm|cm|"|inches|inch|in)?'
+units = { mm = { divide = 10 }, '"' = { multiply = 2.54 }, in = { multiply = 2.54 }, inch = { multiply = 2.54 }, inches = { multiply = 2.54 } }   # cm or no unit: as is
+prompt = '''width x height x depth WITHOUT the stand, with unit. If only the size with stand is given, leave it empty.'''
+
+# ---------- brands: lowercase alias -> standard name ----------
+# A brand not on the list is kept as written and noted.
+[brands]
+"dell" = "Dell"
+"dell inc." = "Dell"
+"alienware" = "Alienware"
+"lg" = "LG"
+"lg electronics" = "LG"
+"samsung" = "Samsung"
+"hp" = "HP"
+"acer" = "Acer"
+"asus" = "ASUS"
+"lenovo" = "Lenovo"
+"philips" = "Philips"
+"benq" = "BenQ"
+"msi" = "MSI"
+"aoc" = "AOC"
+"eizo" = "EIZO"
+"iiyama" = "iiyama"
+"viewsonic" = "ViewSonic"
+"nec" = "NEC"
+"fujitsu" = "Fujitsu"
+"gigabyte" = "GIGABYTE"
+"dahua technology" = "Dahua"
+"dahua" = "Dahua"
+"ernitec" = "Ernitec"
+"nilox" = "Nilox"

@@ -13,7 +13,8 @@ import csv
 import re
 from pathlib import Path
 
-from enrichment.normalize import FIELDS, normalize, ports
+from enrichment.category import CATEGORY
+from enrichment.normalize import FIELDS, normalize
 
 PROJECT = Path(__file__).resolve().parent.parent
 GOLDEN_DIR = PROJECT / "data" / "golden"
@@ -21,8 +22,6 @@ CORRECTIONS_FILE = GOLDEN_DIR / "corrections.csv"
 URLS_FILE = PROJECT / "data" / "library_urls.csv"
 PAGE_MATCH = re.compile(r"library match on [^;]*?: ([^\s;,]+)")
 
-SCREEN_NEAR_MISS_INCHES = 0.5
-DIMENSION_TOLERANCE_CM = 1.0
 
 
 # ---------- loading ----------
@@ -50,14 +49,10 @@ def parse_output(field, text):
     text = (text or "").strip()
     if not text:
         return None
-    if field == "screen_size":
+    spec = CATEGORY.fields[field]
+    if spec["type"] == "number":
         try:
-            return round(float(text), 1)
-        except ValueError:
-            return normalize(field, text)
-    if field == "refresh_rate":
-        try:
-            return int(float(text))
+            return int(float(text)) if spec["decimals"] == 0 else round(float(text), spec["decimals"])
         except ValueError:
             return normalize(field, text)
     return normalize(field, text)
@@ -69,13 +64,14 @@ def compare(field, got, expected):
     """Return (outcome, error_type) for a filled-in value."""
     if got is None:
         return "wrong", "bad_format"   # filled in, but not a readable value
-    if field == "screen_size":
-        if abs(got - expected) < 0.05:
+    spec = CATEGORY.fields[field.split(":")[0]]   # "ports:HDMI" is one kind of the ports field
+    if spec["type"] == "number" and spec["decimals"] > 0:
+        if abs(got - expected) < 0.5 / 10 ** spec["decimals"]:   # equal at the field's precision
             return "right", ""
-        near = abs(got - expected) <= SCREEN_NEAR_MISS_INCHES
+        near = "near_miss" in spec and abs(got - expected) <= spec["near_miss"]
         return "wrong", "near_miss" if near else "wrong"
-    if field == "dimensions":
-        ok = all(abs(g - e) <= DIMENSION_TOLERANCE_CM for g, e in zip(got, expected))
+    if spec["type"] == "size3d":
+        ok = all(abs(g - e) <= spec["tolerance"] for g, e in zip(got, expected))
         return ("right", "") if ok else ("wrong", "wrong")
     return ("right", "") if got == expected else ("wrong", "wrong")
 
@@ -97,8 +93,8 @@ def score(output_rows, answers):
             status = (row or {}).get(f"{field}_status", "missing_row")
             text = (row or {}).get(f"{field}_value", "")
 
-            if field == "ports":
-                got_ports = ports(text) if text.strip() else None
+            if CATEGORY.type_of(field) == "counts":   # scored per kind
+                got_ports = normalize(field, text) if text.strip() else None
                 for port_type, count in expected.items():
                     unit = f"ports:{port_type}"
                     if got_ports is None:            # ports field left empty

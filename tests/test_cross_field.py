@@ -2,7 +2,7 @@
 
 import unittest
 
-from enrichment.checks import names_other_resolution
+from enrichment.categories.monitors.rules import names_other_resolution
 from enrichment.extract import process_row
 from enrichment.prompt import TEXT_FIELDS
 

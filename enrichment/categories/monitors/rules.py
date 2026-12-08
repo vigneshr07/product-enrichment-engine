@@ -1,0 +1,202 @@
+"""Monitor rules: the checks that can't be written as settings.
+
+The engine calls these hooks (every category's rules.py has the same ones):
+
+  NOTES                            review reasons that are only noted, never flagged
+  quote_check(field, value, quote) before the value is read from the quote:
+                                   (status, reason) to stop, or None
+  value_check(field, value, quote, normalized, source_text)
+                                   after the value is read: (status, reason) to stop, or None
+  count_supported(field, kind, count, quote)
+                                   for count fields: does the quote name this kind and state this count?
+  cross_checks(out)                after all fields: [(field, reason)] values to reject
+  weak_quote(field, quote)         confidence: the quote gives a name, not a number (level low)
+
+Decisions behind each rule: docs/decisions.md and docs/spec.md.
+"""
+
+import re
+
+from enrichment.checks import with_quote_unit
+from enrichment.evidence import _squash
+from enrichment.normalize import normalize
+
+NOTES = ("panel_type: not one of",)   # VR, 2026-12-07: left empty, noted, not flagged
+
+
+# ---------- color ----------
+
+# A color value must name a color. "Glossy finish" or "Metal" are not colors,
+# even though the normalizer would map them to "other".
+COLOR_WORDS = (r"\b(black|white|silver|grey|gray|red|blue|green|gold|pink|purple|beige|"
+               r"brown|yellow|orange|bronze|cream|ivory|titanium|graphite|charcoal|"
+               r"champagne|rose)\b")
+
+
+def names_a_color(value):
+    return bool(re.search(COLOR_WORDS, value or "", re.I))
+
+
+def base_colors(text):
+    """The base colors a text names: "Black ...; White ..." -> {"black", "white"}."""
+    found = re.findall(r"\b(black|white|silver|grey|gray)\b", text or "", re.I)
+    return {"grey" if f.lower() == "gray" else f.lower() for f in found}
+
+
+# ---------- dimensions: without stand ----------
+
+WITHOUT_STAND = r"without (the )?(stand|base)|w/o (stand|base)|no stand|head only|monitor only|panel only"
+WITH_STAND = r"\bwith (the )?(stand|base)\b|\b(lowest|highest) position\b"  # positions: height-adjustable stand (VR, 2026-12-07)
+
+
+def says_without_stand(quote):
+    """True only if the quote clearly gives the size without stand (VR, 2026-12-06).
+
+    "with stand", both, or neither = unclear, so the value is not used.
+    """
+    text = _squash(quote)
+    return bool(re.search(WITHOUT_STAND, text)) and not re.search(WITH_STAND, text)
+
+
+def without_stand_row(quote):
+    """The part of the quote after "without stand", up to the next ';', '|' or line break.
+
+    "544.3 x 374.5 x 213.9; Without stand: 544.3 x 322.2 x 53.3" -> "without stand: 544.3 x 322.2 x 53.3"
+    """
+    match = re.search(WITHOUT_STAND, quote or "", re.I)
+    if not match:
+        return ""
+    return re.split(r"[;|\n]", quote[match.start():], maxsplit=1)[0]
+
+
+def dimensions_from_stand_row(value, quote):
+    """False if the quote holds a readable without-stand row and the value is not that row (VR, 2026-12-07).
+
+    A quote can hold both rows ("...213.9; Without stand: ...53.3"); the value must come from the second.
+    When the row has no three readable numbers, the check can't tell, so it passes.
+    """
+    row = without_stand_row(quote)
+    first_digit = re.search(r"\d", row)
+    numbers = row[first_digit.start():] if first_digit else ""   # drop the label: "(in.)" is not a value unit
+    row_value = normalize("dimensions", with_quote_unit("dimensions", numbers, quote)) if numbers else None
+    if row_value is None:
+        return True
+    return normalize("dimensions", with_quote_unit("dimensions", value, quote)) == row_value
+
+
+# ---------- resolution ----------
+
+ASPECT_RATIO = r"aspect\s*ratio\W{0,5}(\d{1,2})\s*:\s*(\d{1,2})\b"
+PIXEL_PAIR = r"\d{3,5}\s*[x×*]\s*\d{3,5}"
+
+
+def fits_aspect_ratio(resolution, source_text, tolerance=0.05):
+    """False if the source states an aspect ratio and the resolution's shape doesn't fit it (VR, 2026-12-07).
+
+    MSI MAG241CR's datasheet says "Aspect Ratio 16:9" and "1920 x 1080" in its table, and
+    "21:9 3840 x 1600" in a paragraph copied from another model. 21:9 is a rounded name
+    (3440 x 1440 is 2.39, not 2.33), hence the 5% tolerance. No stated ratio: passes.
+    """
+    ratio = re.search(ASPECT_RATIO, source_text or "", re.I)
+    pixels = re.fullmatch(r"(\d+)x(\d+)", resolution or "")
+    if not ratio or not pixels or int(ratio.group(2)) == 0:
+        return True
+    stated = int(ratio.group(1)) / int(ratio.group(2))
+    shape = int(pixels.group(1)) / int(pixels.group(2))
+    return abs(shape - stated) / stated <= tolerance
+
+
+def names_other_resolution(quote, resolution):
+    """True if the quote names pixel numbers and none of them is this product's resolution (VR, 2026-12-08).
+
+    Break-it: a sibling row "FHD 1920 x 1080 @ 144Hz" pasted next to the real "2560 x 1440 @ 60Hz"
+    made the model take 144 as the refresh rate. A dual-mode quote ("160Hz at 3840 x 2160,
+    320Hz at 1920 x 1080") names the product's own resolution too, so it passes.
+    No pixel numbers in the quote, or no resolution found: the check can't tell, so it passes.
+    """
+    named = {normalize("resolution", m) for m in re.findall(PIXEL_PAIR, quote or "")}
+    named.discard(None)
+    return bool(resolution) and bool(named) and resolution not in named
+
+
+# ---------- ports ----------
+
+PORT_WORDS = {  # words that name each port type in text
+    "HDMI": r"hdmi",
+    "DP": r"displayport|display port|\bdp\b",
+    "USB-C": r"usb[- ]?c\b|type[- ]?c\b",
+    "USB-A": r"usb[- ]?a\b|usb type[- ]?a|usb \d(\.\d)?|usb hub|usb ports?|usb downstream",
+    "USB-C up": r"(usb[- ]?c\b|type[- ]?c\b).*up[- ]?stream|up[- ]?stream.*(usb[- ]?c\b|type[- ]?c\b)",
+    "USB-B up": r"usb[- ]?b\b|type[- ]?b\b",
+    "Thunderbolt": r"thunderbolt",
+    "VGA": r"vga|d-sub",
+    "DVI": r"dvi",
+    "Audio": r"audio|headphone|3\.5 ?mm|line[- ]out|earphone",
+}
+
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+                "single": 1, "dual": 2, "twin": 2}
+
+
+def _downstream_numbers(text):
+    """Numbers written right before 'downstream': '4 downstream', '4 x usb 3.0 downstream'."""
+    return {int(n) for n in re.findall(r"(?<![\d.])(\d+)\s*(?:x\s*)?(?:[a-z0-9 .-]{0,20}?\s)?downstream", text)}
+
+
+def port_from_quote(port_type, count, quote):
+    """True if the quote names this port type and, if a count is given, states it."""
+    text = _squash(quote)
+    if not re.search(PORT_WORDS[port_type], text):
+        return False
+    if count is None:
+        return True
+    if port_type in ("USB-A", "USB-C") and re.search(r"up[- ]?stream", text):
+        # USB-A and USB-C count downstream ports only (VR, 2026-12-06 and 2026-12-07):
+        # the upstream port goes to the computer and has its own type.
+        # The count must be the stated downstream number.
+        return count in _downstream_numbers(text)
+    # whole numbers only: skips version numbers like "HDMI 2.0"
+    numbers = {int(n) for n in re.findall(r"(?<![\d.])(\d+)(?![\d.])", text)}
+    numbers |= {n for word, n in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", text)}
+    return count in numbers   # "HDMI and DP inputs" states no count: the model should say none
+
+
+# ---------- the hooks ----------
+
+def quote_check(field, value, quote):
+    if field == "color" and not names_a_color(value):
+        return "rejected", "color: value is not a color"
+    if field == "color" and len(base_colors(quote)) > 1:
+        # VR, 2026-12-06/07: the quote names several colors (versions on one page, or two-tone).
+        # The text can't say which one this product is: fill nothing, send to review.
+        return "partial", "color: quote names several colors"
+    return None
+
+
+def value_check(field, value, quote, normalized, source_text):
+    if field == "dimensions":
+        if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
+            return "rejected", "dimensions: quote does not clearly say without stand"
+        if not dimensions_from_stand_row(value, quote):
+            return "rejected", "dimensions: value is not the without-stand row of the quote"
+    if field == "resolution" and not fits_aspect_ratio(normalized, source_text):
+        return "rejected", "resolution: does not fit the aspect ratio the text states"
+    if field == "panel_type" and normalized == "other":
+        return "not_found", "panel_type: not one of IPS, VA, TN, OLED (left empty)"   # VR, 2026-12-07
+    return None
+
+
+def count_supported(field, kind, count, quote):
+    return port_from_quote(kind, count, quote)
+
+
+def cross_checks(out):
+    if out["refresh_rate_value"] and names_other_resolution(out["refresh_rate_evidence"], out["resolution_value"]):
+        # VR, 2026-12-08: the refresh rate belongs to another resolution, likely another model
+        return [("refresh_rate", "refresh_rate: quote names a different resolution")]
+    return []
+
+
+def weak_quote(field, quote):
+    # rule 2: a resolution given as a name (Full HD, 4K) instead of pixel numbers
+    return field == "resolution" and not re.search(PIXEL_PAIR, quote or "")

@@ -8,7 +8,7 @@
 
 import unittest
 
-from enrichment.checks import port_from_quote, says_without_stand
+from enrichment.categories.monitors.rules import port_from_quote, says_without_stand
 from enrichment.extract import process_row
 from enrichment.prompt import TEXT_FIELDS
 

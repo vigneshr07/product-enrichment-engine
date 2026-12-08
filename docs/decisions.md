@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-08: A general engine: one settings file and one rules file per category (VR)
+- **Why:** the engine should enrich any category, not only monitors. VR asked for a settings file instead of monitor knowledge spread through the code.
+- **Options for the second category, to prove it:** keyboards (Icecat, but still electronics); apparel (no clearly open dataset with answers); packaged food from Open Food Facts (open license, barcodes, very different fields). **Picked: Open Food Facts** (VR). No model numbers, ingredient text, weights, yes/no labels and lists: a real test of "generic".
+- **Built (step 1):** `enrichment/categories/monitors/settings.toml` (fields and their types, words and patterns, prompt wording, scoring tolerances, brand list) and `enrichment/categories/monitors/rules.py` (checks that can't be settings: without stand, aspect ratio, ports, colors, refresh rate vs resolution). The engine picks a category with `ENRICH_CATEGORY` (default `monitors`). Field types written once in `normalize.py`: brand, number, pair, choice, counts, size3d. TOML because Python reads it with no install.
+- **Proof monitors did not change:** dev and test replayed before and after from saved answers: every cell identical (4 runs, 400 rows), all 400 prompts identical, answer schema identical, scorer details identical. 154 tests pass.
+- **Not generic yet:** the golden set builder (`scripts/build_golden_set.py`) is an Icecat adapter for monitors; Open Food Facts gets its own. The page library matches on model numbers; food matches on barcodes.
+- **Next:** VR designs the food fields and rules in plain English; new field types likely needed: yes/no (vegan, organic) and a list (allergens).
+
 ## 2026-12-08: Cross-field check, refresh rate vs resolution (VR agreed, from break-it)
 - **Problem (break-it):** a sibling row in the page's own format and the same 16:9 shape ("FHD 1920 x 1080 @ 144Hz") next to the only real row made the model take 144 as the refresh rate, published as high, in 3 of 4 runs.
 - **Options:** (1) cross-field check: if the refresh rate's quote names pixel numbers and none is the product's resolution, reject the refresh rate; (2) a page stating two different values for one field lowers the level or goes to review.

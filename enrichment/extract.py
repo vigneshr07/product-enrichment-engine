@@ -8,14 +8,15 @@ without Ollama.
 """
 
 import json
-import re
 from datetime import datetime, timezone
 
-from enrichment.checks import (base_colors, dimensions_from_stand_row, find_source, fits_aspect_ratio, names_a_color, names_other_resolution, port_from_quote,
-                               says_without_stand, value_from_quote)
+from enrichment.category import CATEGORY
+from enrichment.checks import find_source, value_from_quote
 from enrichment.llm import LLMError, LLMUnavailable
-from enrichment.normalize import FIELDS, normalize, BACKLIGHT_WORDS, brand, brand_is_known, ports_to_text
-from enrichment.prompt import TEXT_FIELDS, build_prompt
+from enrichment.normalize import FIELDS, brand, brand_is_known, counts_to_text, not_a_value, size3d_to_text
+from enrichment.prompt import COUNT_FIELDS, TEXT_FIELDS, build_prompt
+
+RULES = CATEGORY.rules   # the category's own checks (enrichment/categories/<name>/rules.py)
 
 FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "confidence"]
 # confidence: high / medium / low from enrichment/confidence.py (Phase 3); was "model_confidence", never filled
@@ -72,46 +73,34 @@ def _text_field(out, row, field, item):
         _set(out, field, status="not_found")
         return []
     _set(out, field, raw=value, evidence=quote)
-    if field == "panel_type" and re.search(BACKLIGHT_WORDS, value, re.I) \
-            and normalize("panel_type", value) is None:
-        _set(out, field, status="not_found")   # LED/LCD are not panel types (spec v2)
+    if not_a_value(field, value):
+        _set(out, field, status="not_found")   # e.g. LED/LCD are not panel types (spec v2)
         return []
     source = find_source(quote, row)
     if not quote.strip() or source is None:
         _set(out, field, status="rejected")
         return [f"{field}: quote not in text"]
-    if field == "color" and not names_a_color(value):
-        _set(out, field, status="rejected", source=source)
-        return ["color: value is not a color"]
-    if field == "color" and len(base_colors(quote)) > 1:
-        # VR, 2026-12-06/07: the quote names several colors (versions on one page, or two-tone).
-        # The text can't say which one this product is: fill nothing, send to review.
-        _set(out, field, status="partial", source=source)
-        return ["color: quote names several colors"]
+    stop = RULES.quote_check(field, value, quote)
+    if stop:
+        _set(out, field, status=stop[0], source=source)
+        return [stop[1]]
     normalized = value_from_quote(field, value, quote)
     if normalized is None:
         _set(out, field, status="rejected", source=source)
         return [f"{field}: value not supported by quote"]
-    if field == "dimensions":
-        if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
-            _set(out, field, status="rejected", source=source)
-            return ["dimensions: quote does not clearly say without stand"]
-        if not dimensions_from_stand_row(value, quote):
-            _set(out, field, status="rejected", source=source)
-            return ["dimensions: value is not the without-stand row of the quote"]
-        normalized = " x ".join(f"{n:.1f}" for n in normalized)
-    if field == "resolution" and not fits_aspect_ratio(normalized, row.get(source)):
-        _set(out, field, status="rejected", source=source)
-        return ["resolution: does not fit the aspect ratio the text states"]
-    if field == "panel_type" and normalized == "other":
-        _set(out, field, status="not_found", raw=value, evidence=quote)   # VR, 2026-12-07: only IPS, VA, TN, OLED
-        return ["panel_type: not one of IPS, VA, TN, OLED (left empty)"]
+    stop = RULES.value_check(field, value, quote, normalized, row.get(source))
+    if stop:
+        # not_found: the category leaves it empty on purpose (no source); otherwise flagged
+        _set(out, field, status=stop[0], **({} if stop[0] == "not_found" else {"source": source}))
+        return [stop[1]]
+    if CATEGORY.type_of(field) == "size3d":
+        normalized = size3d_to_text(normalized)
     _set(out, field, value=str(normalized), status="found", source=source)
     return []
 
 
-def _ports(out, row, items):
-    """Each stated port is checked on its own; field status sums them up."""
+def _counts(out, row, field, items):
+    """Each stated kind (port type) is checked on its own; field status sums them up."""
     kept, quotes, reasons, partial, rejected = {}, [], [], False, False
     zeros, sources = 0, set()
     for item in items or []:
@@ -124,11 +113,11 @@ def _ports(out, row, items):
             continue
         if not quote.strip() or find_source(quote, row) is None:
             rejected = True
-            reasons.append(f"ports {port_type}: quote not in text")
+            reasons.append(f"{field} {port_type}: quote not in text")
             continue
-        if not port_from_quote(port_type, count, quote):
+        if not RULES.count_supported(field, port_type, count, quote):
             rejected = True
-            reasons.append(f"ports {port_type}: count or type not supported by quote")
+            reasons.append(f"{field} {port_type}: count or type not supported by quote")
             continue
         quotes.append(quote)
         sources.add(find_source(quote, row))
@@ -141,14 +130,14 @@ def _ports(out, row, items):
     status = ("rejected" if rejected else "partial" if partial
               else "found" if kept else "not_found")
     source = "page" if "page" in sources else next(iter(sorted(sources - {None})), "")
-    _set(out, "ports", value=ports_to_text(kept) if kept else "", status=status,
+    _set(out, field, value=counts_to_text(field, kept) if kept else "", status=status,
          evidence=" | ".join(quotes), source=source,
          raw="; ".join(f"{i.get('type')}:{i.get('count')}" for i in items or []
                        if i.get("quote", "").strip() or i.get("count") is not None))
     if partial:
-        reasons.append("ports: type stated without count")
+        reasons.append(f"{field}: type stated without count")
     if zeros:
-        reasons.append(f"ports: {zeros} zero counts without quote ignored (note)")
+        reasons.append(f"{field}: {zeros} zero counts without quote ignored (note)")
     return reasons
 
 
@@ -170,7 +159,7 @@ def process_row(row, ask, run_info):
                 "prompt_tokens": result.get("prompt_tokens") or "",
                 "answer_tokens": result.get("answer_tokens") or "",
                 "model_answer": json.dumps(answer, ensure_ascii=False)})
-    if not isinstance(answer, dict) or any(f not in answer for f in TEXT_FIELDS + ["ports"]):
+    if not isinstance(answer, dict) or any(f not in answer for f in TEXT_FIELDS + COUNT_FIELDS):
         out.update({"overall_status": "error", "error": "answer not in the expected shape",
                     "needs_review": "true", "review_reason": "error"})
         return out
@@ -178,15 +167,15 @@ def process_row(row, ask, run_info):
     reasons = _brand(out, row)
     for field in TEXT_FIELDS:
         reasons += _text_field(out, row, field, answer.get(field))
-    reasons += _ports(out, row, answer.get("ports"))
-    if out["refresh_rate_value"] and names_other_resolution(out["refresh_rate_evidence"], out["resolution_value"]):
-        # cross-field check (VR, 2026-12-08): the refresh rate belongs to another resolution, likely another model
-        _set(out, "refresh_rate", value="", status="rejected")
-        reasons.append("refresh_rate: quote names a different resolution")
+    for field in COUNT_FIELDS:
+        reasons += _counts(out, row, field, answer.get(field))
+    for field, reason in RULES.cross_checks(out):   # checks across fields, e.g. refresh rate vs resolution
+        _set(out, field, value="", status="rejected")
+        reasons.append(reason)
 
     out["overall_status"] = "done"
     flagging = [r for r in reasons if "brand not on list" not in r and "(note)" not in r
-                and not r.startswith("panel_type: not one of")]
+                and not r.startswith(RULES.NOTES)]
     if flagging:
         # a rejected field alone no longer flags (VR, 2026-12-08): see confidence.review_by_level
         partial = any(out.get(f"{f}_status") in ("partial", "conflict") for f in FIELDS)

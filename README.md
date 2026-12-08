@@ -21,7 +21,11 @@ What carries over to any category:
 - confidence levels, calibration against measured accuracy, and the review rule
 - the golden set method and the scorer
 
-What is specific to each category: the field list, the normalization rules (for example "Full HD" to 1920x1080), the field checks (dimensions without stand, ports by type), and the prompt. Adding a category means writing those, plus a golden set to measure it. Honest status: only monitors exist today, so "general" is the design goal, not yet a measured result.
+What is specific to each category lives in its own folder, `enrichment/categories/<name>/`:
+- `settings.toml`: the fields and their types (number with unit, pair, choice from a list, counts per type, 3D size), the words that map text to values (for example "Full HD" to 1920x1080), the prompt wording and the scoring tolerances
+- `rules.py`: checks that can't be written as settings (for monitors: dimensions without stand, resolution vs aspect ratio, ports by type)
+
+Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category means writing those two files, plus a golden set to measure it. Honest status: only monitors exist today; packaged food (Open Food Facts) is next, to prove the design on a very different category.
 
 ## Key design positions
 

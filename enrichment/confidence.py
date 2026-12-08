@@ -36,23 +36,23 @@ import hashlib
 import json
 import re
 
-from enrichment.normalize import FIELDS, ports
+from enrichment.category import CATEGORY
+from enrichment.normalize import FIELDS, normalize
 
 LEVELS = ["high", "medium", "low"]
 MEDIUM_SAMPLE_PERCENT = 20   # VR can change this
 REJECTED_LIMIT = 3           # this many rejected fields send a product to review on their own
 UP_TO = r"\bup\s*to\b"
-PIXELS = r"\d{3,5}\s*[x×*]\s*\d{3,5}"
 
 
-def _added_up_types(out):
-    """Port types the model gave in two or more entries (the pipeline adds them up)."""
+def _added_up_types(out, field):
+    """Kinds (port types) the model gave in two or more entries (the pipeline adds them up)."""
     try:
         answer = json.loads(out.get("model_answer") or "{}")
     except json.JSONDecodeError:
         return set()
     seen, twice = set(), set()
-    for item in (answer.get("ports") if isinstance(answer, dict) else None) or []:
+    for item in (answer.get(field) if isinstance(answer, dict) else None) or []:
         if not (item.get("quote") or "").strip() or not item.get("count"):
             continue
         port_type = item.get("type")
@@ -68,7 +68,8 @@ def level(field, out, page_found):
     value = out.get(f"{field}_value", "")
     if not value:
         return ""
-    if field == "brand":
+    kind = CATEGORY.type_of(field)
+    if kind == "brand":
         return "high"
     source = out.get(f"{field}_source", "")
     quote = out.get(f"{field}_evidence", "")
@@ -77,12 +78,12 @@ def level(field, out, page_found):
             return "low"                                            # rule 1
         if re.search(UP_TO, quote, re.I):
             return "low"                                            # rule 2
-        if field == "resolution" and not re.search(PIXELS, quote):
-            return "low"                                            # rule 2
+        if CATEGORY.rules.weak_quote(field, quote):
+            return "low"                                            # rule 2 (e.g. resolution as a name)
         return "medium"                                             # rules 3 and 4
     if out.get(f"{field}_status") == "conflict":
         return "medium"
-    if field == "ports" and set(ports(value) or {}) & _added_up_types(out):
+    if kind == "counts" and set(normalize(field, value) or {}) & _added_up_types(out, field):
         return "medium"                                             # rule 5
     return "high"                                                   # rule 6
 

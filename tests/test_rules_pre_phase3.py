@@ -10,9 +10,9 @@
 
 import unittest
 
-from enrichment.checks import dimensions_from_stand_row, fits_aspect_ratio, port_from_quote
+from enrichment.categories.monitors.rules import dimensions_from_stand_row, fits_aspect_ratio, port_from_quote
 from enrichment.extract import process_row
-from enrichment.normalize import ports, refresh_rate
+from enrichment.normalize import normalize
 from enrichment.prompt import TEXT_FIELDS
 
 RUN_INFO = {"run_id": "t", "model": "fake", "prompt_version": "p4"}
@@ -29,7 +29,7 @@ def run(description, **fields):
 
 class PortsSplit(unittest.TestCase):
     def test_new_types_parse(self):
-        self.assertEqual(ports("USB-C:1; USB-C up:1; USB-B up:1; Thunderbolt:2"),
+        self.assertEqual(normalize("ports", "USB-C:1; USB-C up:1; USB-B up:1; Thunderbolt:2"),
                          {"USB-C": 1, "USB-C up": 1, "USB-B up": 1, "Thunderbolt": 2})
 
     def test_thunderbolt_is_not_usb_c(self):
@@ -61,11 +61,11 @@ class ZeroWithoutQuote(unittest.TestCase):
 
 class RefreshRange(unittest.TestCase):
     def test_range_gives_top(self):
-        self.assertEqual(refresh_rate("48Hz - 120Hz"), 120)
-        self.assertEqual(refresh_rate("48~165 Hz"), 165)
+        self.assertEqual(normalize("refresh_rate", "48Hz - 120Hz"), 120)
+        self.assertEqual(normalize("refresh_rate", "48~165 Hz"), 165)
 
     def test_overclock_list_is_not_a_range(self):
-        self.assertEqual(refresh_rate("144Hz, 165Hz OC"), 144)
+        self.assertEqual(normalize("refresh_rate", "144Hz, 165Hz OC"), 144)
 
 
 class SeveralColors(unittest.TestCase):
