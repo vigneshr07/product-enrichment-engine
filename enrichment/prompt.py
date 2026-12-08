@@ -1,4 +1,4 @@
-"""The prompt and the answer shape for one product (extraction spec sections 3 to 5).
+"""The prompt and the answer shape for one product (docs/phase1-extraction-design.md, sections 3 to 5).
 
 Three things live here:
 - PROMPT_VERSION: from the category's settings; change it whenever the wording changes.

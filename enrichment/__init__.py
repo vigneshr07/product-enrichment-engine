@@ -1,1 +1,1 @@
-"""Monitor enrichment pipeline. See docs/spec.md."""
+"""Product enrichment engine. See docs/requirements.md and docs/functional-spec.md."""

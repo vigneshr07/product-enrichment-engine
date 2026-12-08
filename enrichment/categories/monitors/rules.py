@@ -12,7 +12,7 @@ The engine calls these hooks (every category's rules.py has the same ones):
   cross_checks(out)                after all fields: [(field, reason)] values to reject
   weak_quote(field, quote)         confidence: the quote gives a name, not a number (level low)
 
-Decisions behind each rule: docs/decisions.md and docs/spec.md.
+Decisions behind each rule: docs/decisions.md and docs/requirements.md.
 """
 
 import re

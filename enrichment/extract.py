@@ -1,4 +1,4 @@
-"""One product, start to finish (extraction spec sections 6 to 11).
+"""One product, start to finish (docs/phase1-extraction-design.md, sections 6 to 11).
 
 process_row(row, ask, run_info) -> one output row (a dict).
 

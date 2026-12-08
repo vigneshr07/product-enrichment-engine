@@ -5,7 +5,7 @@
 # the prompt wording, and how the scorer compares values.
 #
 # Logic that can't be written as settings lives next to this file in rules.py.
-# Rules and decisions behind these values: docs/spec.md and docs/decisions.md.
+# Rules and decisions behind these values: docs/requirements.md and docs/decisions.md.
 #
 # Patterns are Python regular expressions, matched without regard to case.
 # They are written in single quotes ('...' or '''...''') so backslashes stay as they are.

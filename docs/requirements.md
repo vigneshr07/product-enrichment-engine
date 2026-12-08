@@ -1,6 +1,8 @@
-# Spec: Monitor enrichment pipeline
+# Requirements: what the engine must produce, and how it is scored
 
-Status: v2, agreed 2026-11-28 (Phase 0)
+Status: v2, agreed 2026-11-28 (Phase 0), updated as later decisions changed it. Renamed from `spec.md` on 2026-12-08.
+
+**Which doc answers what:** this file says *what* the engine must produce (input, output, fields, value rules) and how results are scored. How the engine *behaves* today, its limits and what a change touches: `docs/functional-spec.md`. The original Phase 1 design of the per-product steps: `docs/phase1-extraction-design.md` (history). Field details below are for the first category, monitors; each category's fields live in its own settings file (`enrichment/categories/<name>/settings.toml`).
 
 ## 1. Goal
 

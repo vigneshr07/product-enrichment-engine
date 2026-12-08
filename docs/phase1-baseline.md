@@ -1,9 +1,18 @@
-# Phase 1 baseline: extraction from product text alone
+# Phase 1 baseline: extraction from product text alone (2026-12-02)
 
-Date: 2026-12-02. Final setup: model `qwen3:4b-instruct-2507-q4_K_M` (ID `0edcdef34593`) via Ollama on an M2 Pro, prompt **p3**, one model call per product, temperature 0.
+Phase 1 asked one question: **from a plain seller title and marketing description alone, how much of 8 monitor specs can a small local model fill in, and how often does it get them wrong?** The answer is the baseline every later phase is measured against.
 
-## The question
-How much of 8 monitor specs can a small local model fill in from a plain seller-style title and marketing description alone, and how often does it get them wrong?
+Design: `docs/phase1-extraction-design.md`. Answer key check: `docs/hand-check.md`. Decisions: `docs/decisions.md` (2026-12-01 and 2026-12-02).
+
+## What was built
+- **One model call per product** (`enrichment/prompt.py`, `enrichment/llm.py`): Qwen3 4B Instruct via Ollama, temperature 0, the answer forced into a fixed JSON shape (structured output). For each field the model writes a quote first, then the value.
+- **Checks in code** (`enrichment/evidence.py`, `enrichment/checks.py`): the quote must appear in the input text, the value must be readable from the quote, and a color must name a color. Anything that fails is removed and marked `rejected`.
+- **Normalizer** (`enrichment/normalize.py`): turns written values into one format ("27-inch" to 27.0, "Full HD" to 1920x1080). The answer key goes through the same code, so both sides are compared like for like.
+- **Runner** (`enrichment/run.py`): CSV in, CSV out. Each product's row is written as soon as it is done, a stopped run resumes, every run prints a report, and each product gets a review flag with reasons. An Ollama outage stops the run instead of failing every product; a prompt cut off by the context limit is an error, not a quiet answer.
+- **Replay** (`--answers-from`): each row keeps the model's raw answer, so a code fix is measured in seconds without calling the model again.
+- **Hand-check** of 30 dev products against manufacturer pages, with fixes kept in a corrections file, not silent edits. The scorer (`enrichment/score.py`) was built in Phase 0.
+
+**Final setup:** model `qwen3:4b-instruct-2507-q4_K_M` (ID `0edcdef34593`) via Ollama on an M2 Pro, prompt **p3**, one model call per product, temperature 0.
 
 **Input:** brand + series + model name, the brand's marketing description (empty for about 1 in 5), model number. **Answer key:** Icecat's structured specs, hidden from the pipeline, with corrections from a hand-check.
 

@@ -1,4 +1,4 @@
-"""Run the pipeline over a whole input file (extraction spec sections 12 and 13).
+"""Run the pipeline over a whole input file (docs/phase1-extraction-design.md, sections 12 and 13).
 
     caffeinate -i uv run python -m enrichment.run data/golden/dev_input.csv --run-id dev-p1-a
 

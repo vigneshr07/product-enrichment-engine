@@ -6,7 +6,7 @@ Three steps, each safe to re-run (finished work is skipped):
     uv run python scripts/build_golden_set.py fetch   # download a sample of them
     uv run python scripts/build_golden_set.py build   # make input + hidden answers, split dev/test
 
-Follows the leakage rule in docs/spec.md: input never contains Icecat text
+Follows the leakage rule in docs/requirements.md: input never contains Icecat text
 that was generated from the spec fields.
 """
 

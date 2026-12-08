@@ -64,22 +64,27 @@ Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category
 
 ## Results so far
 
+All on the test set, scored once per phase.
+
 | | Coverage | Hallucination | Accuracy |
 |---|---|---|---|
-| Phase 1, seller text only (test) | 30.5% | 1.1% | 90.9% |
-| Phase 2, plus manufacturer pages (test) | 42.3% | 2.0% | 90.4% |
+| Phase 1, seller text only | 30.5% | 1.1% | 90.9% |
+| Phase 2, plus manufacturer pages | 42.3% | 2.0% | 90.4% |
+| Phase 3, plus field rules and confidence levels | 41.3% | 1.2% | 93.0% |
 
 Wrong-product page matches: 0 on dev and 0 on test.
 
-Phase 3 confidence levels on dev (test not scored yet):
+Phase 3 confidence levels (how often each level's values are actually right):
 
-| Level | Accuracy | 95% range |
-|---|---|---|
-| high | 99.7% | 98% to 100% |
-| medium | 94.5% | 87% to 98% |
-| low | 83.3% | 64% to 93% |
+| Level | Dev accuracy | Test accuracy | Test 95% range |
+|---|---|---|---|
+| high | 99.7% | 98.7% | 96% to 100% |
+| medium | 94.5% | 92.2% | 84% to 96% |
+| low | 83.3% | 84.6% | 66% to 94% |
 
-Details: [Phase 1 baseline](docs/phase1-baseline.md), [Phase 2 results](docs/phase2-results.md), [current status](docs/status.md).
+With the review rule, 63 of 100 test products go to a person, and 12 of the 13 wrong test values are among them.
+
+Details: [Phase 1 baseline](docs/phase1-baseline.md), [Phase 2 results](docs/phase2-results.md), [Phase 3 results](docs/phase3-results.md), [current status](docs/status.md).
 
 ## Phases
 
@@ -90,17 +95,32 @@ Each phase ends with something finished and working, and meets its done criteria
 | 0 | Spec, scope, dataset, golden set, scorer | Spec-driven and eval-driven development; golden sets | done |
 | 1 | Extraction from seller text with a local model | Baseline: coverage vs accuracy; tokens, temperature, structured output | done |
 | 2 | Manufacturer page library: strict model match, then embedding match | Strict vs fuzzy matching; embeddings, vector search, RAG | done |
-| 3 | Confidence levels, calibration, review rule | Confidence vs accuracy, calibration, review thresholds | in progress |
+| 3 | Confidence levels, calibration, review rule | Confidence vs accuracy, calibration, review thresholds | done |
 | 4 | Model benchmark on the golden set | Eval harness, LLM-as-judge, cost and speed per product | planned |
 | 5 | Hardening | Retries, idempotency, conflicting updates, bad supplier feeds, monitoring, reconciliation | planned |
 | 6 | Orchestration, REST API with keys, rate limits, guardrails, token metering | One agent framework, agent patterns, model serving | planned |
 | 7 | Agent version vs pipeline, public results page, write-up | Experiment design, agent vs workflow tradeoffs | planned |
 
-## Models
+## Stack
 
-The engine's own models (separate from the coding assistant that builds it):
-- **Now:** Qwen3 4B (instruct) via Ollama, local and free; `nomic-embed-text` for embeddings.
-- **Phase 4 benchmark:** a larger local model of the same family (about 8B) to see what size buys, a hosted free tier, and optionally a small paid Claude model, all on the same golden set.
+Everything runs on one Mac (Apple M2 Pro, 16 GB RAM). No cloud services, no paid APIs.
+
+| Part | What is used | Why |
+|---|---|---|
+| Language | Python 3.13, managed with [uv](https://docs.astral.sh/uv/) | uv installs Python and the packages and keeps them per project |
+| Model server | [Ollama](https://ollama.com), local | Runs open models on the Mac's GPU and serves them to code over a local web address |
+| Extraction model | Qwen3 4B Instruct, 4-bit (`qwen3:4b-instruct-2507-q4_K_M`) | Small, fast, good at following a fixed answer format; an honest floor before Phase 4 compares bigger models |
+| Embedding model | `nomic-embed-text` via Ollama | Turns titles and page heads into vectors for the fuzzy page search |
+| Vector search | numpy | 200 products need no vector database |
+| PDF reading | pypdf | Manufacturer spec sheets are often PDFs |
+| Everything else | Python's standard library | Web requests, CSV, settings files (TOML), tests (unittest) |
+| Storage | CSV files | Enough at this size; a database comes with hardening (Phase 5) |
+| Data | [Open Icecat](https://icecat.biz) catalog, manufacturer pages | Icecat is the answer key; manufacturer pages are the outside source |
+| Build tools | git, GitHub, Homebrew, [Claude Code](https://claude.com/claude-code) | Claude Code is the pair programmer, separate from the engine's own models |
+
+**Planned, not used yet:** Phase 4 compares Qwen3 8B, the Thinking variant and 8-bit precision, a hosted free-tier model and optionally a small paid Claude model, all on the same golden set, with one eval tool (Promptfoo or DeepEval). Phase 5 adds SQLite. Phase 6 adds one agent framework (LangGraph or the Claude Agent SDK).
+
+**Left out on purpose:** no vector database, no headless browser to get past blocked sites, no agent framework yet. Fewest moving parts first.
 
 ## How it is built
 
@@ -113,11 +133,21 @@ enrichment/   the engine: extraction, checks, page library, confidence, scorer
 scripts/      golden set builder (Open Icecat)
 tests/        unit tests
 toys/         small learning versions (embedding search in plain numpy)
-docs/         spec, design decisions, phase results, status
+docs/         requirements, functional spec, decisions, assumptions, phase results, status
 data/         only ID lists and URL lists are committed (see below)
 ```
 
-Good places to start reading: [docs/spec.md](docs/spec.md) (what the engine must do), [docs/decisions.md](docs/decisions.md) (every design choice) and [docs/assumptions.md](docs/assumptions.md) (what the project takes as true, and which assumptions broke).
+## Docs: which one answers what
+
+| Question | Doc |
+|---|---|
+| What must the engine produce, and how is it scored? | [docs/requirements.md](docs/requirements.md) |
+| How does it behave in each situation, what limits it, what does a change touch? | [docs/functional-spec.md](docs/functional-spec.md) |
+| What was decided, what kind of decision, and what it did to the results? | [docs/decisions.md](docs/decisions.md) (index at the top) |
+| What do we take as true without proof, and which assumptions broke? | [docs/assumptions.md](docs/assumptions.md) |
+| What did each phase find? | [Phase 1](docs/phase1-baseline.md), [Phase 2](docs/phase2-results.md), [Phase 3](docs/phase3-results.md) |
+| Where does the project stand now? | [docs/status.md](docs/status.md) |
+| How was Phase 1 designed, step by step? (history) | [docs/phase1-extraction-design.md](docs/phase1-extraction-design.md) |
 
 ## Running it
 

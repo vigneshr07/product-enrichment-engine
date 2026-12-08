@@ -1,4 +1,4 @@
-"""Ask the local model (Ollama) for one product's answer (extraction spec step 4).
+"""Ask the local model (Ollama) for one product's answer (docs/phase1-extraction-design.md, step 4).
 
 Talks to Ollama over HTTP on this Mac (localhost), using only Python's
 built-in tools. No network beyond the machine itself.

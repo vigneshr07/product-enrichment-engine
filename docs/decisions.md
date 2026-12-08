@@ -1,8 +1,99 @@
 # Decisions
 
-Each entry: the decision, the options, what we picked and why.
+Every design decision: the options, what was picked, why, and what it did to the results. Read the index first; each ID links to the full entry below (newest first).
 
-## 2026-12-08: A general engine: one settings file and one rules file per category (VR)
+**Type:** Scope (what is in or out), Data (dataset, golden set, answer key), Measurement (scoring, done criteria), Field rules (field definitions and value checks), Matching and search (finding the product's own page), Architecture (pipeline steps, failure handling, code structure), Model (model and prompt), Review (confidence levels, who looks at what), Tools, repo and docs.
+
+**Impact:** High = changes the design or a headline number, or is costly to undo. Medium = changes one part, or one or two fields measurably. Low = a detail, or easy to swap.
+
+**Status:** In force, Changed by (a later decision changed part of it), Replaced by, Withdrawn, Open, Done.
+
+**New entries:** heading `## D<next number>. <date>: <decision>`, then problem, options, picked, why, result. Add a row to the index.
+
+## Index
+
+### After Phase 3 (2026-12-08)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D47](#d47-2026-12-08-docs-restructure-requirements-functional-spec-numbered-decisions-vr-asked-claude-picked-the-names) | 2026-12-08 | Docs restructure: spec files renamed by what they answer, functional spec added, decisions numbered with an index | Tools, repo and docs | Low | In force | Found two gaps between requirements and code (non-English text, `not_applicable`). |
+
+### Phase 3: confidence and review (2026-12-07 to 2026-12-08)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D46](#d46-2026-12-08-a-general-engine-one-settings-file-and-one-rules-file-per-category-vr) | 2026-12-08 | General engine: one settings file and one rules file per category | Architecture | High | In force | Monitor knowledge moved out of the code; replays identical before and after (400 rows). Second category: packaged food. |
+| [D45](#d45-2026-12-08-cross-field-check-refresh-rate-vs-resolution-vr-agreed-from-break-it) | 2026-12-08 | A refresh rate whose quote names another resolution is rejected (cross-field check) | Field rules | Medium | In force | Break-it: 2 of 3 wrong refresh rates now caught. Dev unchanged. |
+| [D44](#d44-2026-12-08-a-rejected-field-alone-no-longer-sends-a-product-to-review-vr) | 2026-12-08 | One or two rejected fields alone don't send a product to review | Review | Medium | In force, to revisit with more data | Dev review 76 to 60. Test: products with a rejected field were not more often wrong elsewhere (5.1% vs 8.2%). |
+| [D43](#d43-2026-12-08-which-levels-go-to-review-vr-phase-3-step-4) | 2026-12-08 | Low always reviewed, medium sampled at 20%, high published | Review | High | In force | Test: 63 of 100 products to review; 12 of 13 wrong values among them. |
+| [D42](#d42-2026-12-07-confidence-levels-built-and-measured-on-dev-claude-building-vrs-design) | 2026-12-07 | Confidence levels built; calibration table in the scorer | Review | Medium | In force | Right: high 99.7%, medium 94.5%, low 83.3% on dev; 98.7%, 92.2%, 84.6% on test. |
+| [D41](#d41-2026-12-07-confidence-levels-draft-design-vr-from-the-walk-through-of-the-9-wrong-dev-values-written-up-by-claude) | 2026-12-07 | What makes a value high, medium or low | Review | High | In force | Order held on test: high above medium above low. |
+| [D40](#d40-2026-12-07-phase-3-confidence-uses-three-coarse-levels-growing-the-golden-set-parked-vr) | 2026-12-07 | Three coarse levels, not a fine score; growing the golden set parked | Review | Medium | In force | Levels separate on test; medium and low ranges still overlap. |
+
+### Phase 2: manufacturer pages (2026-12-06 to 2026-12-07)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D39](#d39-2026-12-07-six-rules-before-phase-3-vr-approved-the-list-claude-built-and-measured) | 2026-12-07 | Six field rules before Phase 3 (ports split, range top value, two-color quotes, aspect ratio, panel list, without-stand row); prompt p4 | Field rules | Medium | In force | Dev hallucination 1.3% to 1.0%, accuracy 97.0% to 97.9%. |
+| [D38](#d38-2026-12-07-ports-count-every-socket-by-socket-shape-vr-withdrawn-the-same-day) | 2026-12-07 | Ports count every socket | Field rules | Low | Withdrawn | Withdrawn the same day: it contradicted the answer key. Replaced by the ports split (D39). |
+| [D37](#d37-2026-12-07-wrong-product-check-is-part-of-the-scorer-vr) | 2026-12-07 | Wrong-product check built into the scorer | Measurement | Medium | In force | Every scored run reports it: own page 38 of 38 on dev, 34 of 34 on test. |
+| [D36](#d36-2026-12-07-fuzzy-tier-settings-test-library-method-claude-delegated-by-vr) | 2026-12-07 | Fuzzy search settings (title vs page head, threshold 0.70); how the test library was built | Matching and search | Medium | In force | Suggestions right: 2 of 5 on dev, 2 of 11 on test. Threshold is fragile. |
+| [D35](#d35-2026-12-07-fixes-after-the-dev-page-tier-error-analysis-vr) | 2026-12-07 | Fixes after the dev page error analysis (spec-sheet inch size, decimal comma, unit from the quote, several-models pages and page errors to review) | Field rules | High | In force | Dev hallucination 2.4% to 1.3%, accuracy 92.2% to 97.0%. |
+| [D34](#d34-2026-12-07-strict-tier-finds-its-page-by-library-search-whole-code-name-match-vr) | 2026-12-07 | Strict tier searches the whole library by model name, as a whole code | Matching and search | High | In force | 0 wrong-product matches on dev and test. |
+| [D33](#d33-2026-12-07-hp-pages-with-a-broken-certificate-chain-stay-not-found-vr) | 2026-12-07 | HP pages with a broken certificate stay "not found" | Matching and search | Low | In force | 4 dev products without a page. |
+| [D32](#d32-2026-12-06-guards-for-with-stand-dimensions-and-upstream-usb-vr) | 2026-12-06 | Dimensions without stand only, USB downstream only; unclear = blank and flagged | Field rules | Medium | In force | Pilot page tier: hallucination 4.5% to 0%, coverage 77.8% to 73.3%. |
+| [D31](#d31-2026-12-06-strict-match-key-is-the-model-name-part-code-optional) | 2026-12-06 | Match key is the model name; part code optional | Matching and search | High | In force | Pilot: 4 of 10 exact matches. 0 wrong-product matches later. |
+| [D30](#d30-2026-12-06-library-pages-plain-download-plus-pdf-spec-sheets-blocked-pages-are-not-found) | 2026-12-06 | Library: plain downloads plus PDF spec sheets; blocked pages are "not found" | Matching and search | Medium | In force | Pages for 52 dev and 43 test products, plus 22 sibling pages. |
+| [D29](#d29-2026-12-06-phase-2-design-manufacturer-pages-only-exact-match-first-anything-not-exact-goes-to-review) | 2026-12-06 | Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review | Architecture | High | In force | Test coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, 0 wrong-product matches. |
+
+### Phase 1: extraction from seller text (2026-12-01 to 2026-12-02)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D28](#d28-2026-12-02-final-phase-1-prompt-is-p3) | 2026-12-02 | Final Phase 1 prompt is p3 | Model | Low | Replaced by p4 (D39) | Same scores as p2. Test: hallucination 1.2%, accuracy 90.4%, coverage 30.5%. |
+| [D27](#d27-2026-12-02-an-ollama-outage-stops-the-run-instead-of-failing-every-product) | 2026-12-02 | An Ollama outage stops the run instead of failing every product | Architecture | Medium | In force | No more mass error rows; rerunning resumes. Two tests replay the break. |
+| [D26](#d26-2026-12-02-refresh-rate-definition-dell-correction-dp-out) | 2026-12-02 | Refresh rate = highest at native resolution, no overclock; Dell key fix; DP Out counts | Field rules | Medium | In force | Prompt p3. Looser port counting rejected: ports hallucination would go 0.7% to 2.6%. |
+| [D25](#d25-2026-12-02-one-call-vs-seven-call-experiment-moves-to-phase-4) | 2026-12-02 | One-call vs seven-call experiment moved to Phase 4 | Scope | Low | Open (Phase 4) | Phase 1 to 3 use one call per product. |
+| [D24](#d24-2026-12-02-color-word-check-and-prompt-p2-measured-separately) | 2026-12-02 | Color must name a color (code); prompt p2 | Field rules | Medium | In force | Color hallucination 3.1% to 0%; products flagged 74 to 47. |
+| [D23](#d23-2026-12-02-model-code-decoding-dropped) | 2026-12-02 | Model-code decoding dropped | Field rules | Medium | In force | Screen size coverage 32.3% to 29.3%, hallucination unchanged. |
+| [D22](#d22-2026-12-02-vr-approved-the-build-time-calls) | 2026-12-02 | Build-time calls approved; unknown brand noted, not flagged | Field rules | Low | In force | No measured change. |
+| [D21](#d21-2026-12-02-context-guard-a-cut-prompt-is-an-error-not-a-quiet-answer) | 2026-12-02 | A prompt cut off by the context limit is an error, not a quiet answer | Architecture | Medium | In force | A silent failure made loud. Context stays 8,192 tokens. |
+| [D20](#d20-2026-12-02-fixes-after-the-first-dev-run-dev-p1-a) | 2026-12-02 | Fixes after the first dev run; the model's raw answer is kept for replay | Architecture | High | In force | Replay measures a code fix in seconds, with no model call. Used for every rule change since. |
+| [D19](#d19-2026-12-02-evidence-check-ignores-curly-vs-straight-quotes-and-dash-types) | 2026-12-02 | Evidence check treats curly and straight quotes alike | Field rules | Low | In force | Real quotes no longer rejected as inventions. |
+| [D18](#d18-2026-12-02-save-as-you-go-and-resume-in-phase-1-network-pause-in-phase-2) | 2026-12-02 | Save as you go and resume | Architecture | Medium | In force | A stopped run resumes without losing finished work. |
+| [D17](#d17-2026-12-02-phase-1-done-criteria-no-target-score) | 2026-12-02 | Phase 1 done criteria, no target score | Measurement | Medium | Done | Met: test hallucination 1.2% at 30.5% coverage (VR's bar: about 2% at 30%). |
+| [D16](#d16-2026-12-02-extraction-logic-spec-v1-agreed-docsphase1-extraction-designmd) | 2026-12-02 | Phase 1 extraction design agreed | Architecture | High | In force, partly changed since | Built as designed. Not found alone never flags a product. |
+| [D15](#d15-2026-12-01-github-repo-starts-private) | 2026-12-01 | GitHub repo starts private | Tools, repo and docs | Low | In force | Changes D5. Prepared for public on 2026-12-08; the switch is VR's. |
+| [D14](#d14-2026-12-01-phase-1-model-is-qwen3-4b-instruct-via-ollama) | 2026-12-01 | Extraction model: Qwen3 4B Instruct, 4-bit, via Ollama | Model | High | In force, Phase 4 compares | About 7 s per product. Bigger and hosted models are compared in Phase 4. |
+| [D13](#d13-2026-12-01-run-models-with-ollama-not-lm-studio-or-raw-mlx) | 2026-12-01 | Run models with Ollama | Model | Medium | In force | Also serves the embedding model since Phase 2. |
+
+### Phase 0: setup, scope, dataset, spec (2026-11-27 to 2026-11-28)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D12](#d12-2026-11-28-when-sources-disagree-pick-the-higher-trust-source-and-log-the-conflict-provisional) | 2026-11-28 | When sources disagree, keep the higher-trust value and log the conflict | Field rules | Medium | In force, provisional | The manufacturer page beats seller text. Whether the higher-trust source is right more often is not measured yet. |
+| [D11](#d11-2026-11-28-screen-size-is-scored-strictly-near-misses-tagged) | 2026-11-28 | Screen size scored strictly; near misses tagged | Measurement | Low | In force | 24 for 23.8 counts as wrong; near misses shown separately. |
+| [D10](#d10-2026-11-28-spec-v2-agreed) | 2026-11-28 | Spec v2 agreed (leakage rule, hallucination as the headline metric, rejected status) | Scope | High | In force, updated since | Basis for all scoring. Now `docs/requirements.md`. |
+| [D9](#d9-2026-11-28-golden-set-is-frozen-by-an-id-list-content-stays-local) | 2026-11-28 | Golden set frozen by an ID list; content stays local | Data | Medium | In force | The same 200 monitors in every phase. |
+| [D8](#d8-2026-11-28-golden-set-input-is-a-plain-seller-style-feed-same-for-every-phase) | 2026-11-28 | Golden set input is a plain seller-style feed, the same for every phase | Data | High | In force | Phase scores are comparable. Phase 1 is an honest low baseline (30.5% coverage). |
+| [D7](#d7-2026-11-28-strict-upcgtin-match-moves-from-phase-1-to-phase-2) | 2026-11-28 | Strict UPC/GTIN match moved from Phase 1 to Phase 2 | Scope | Low | Replaced by D31 | Matching uses model names, since most input has no barcode. |
+| [D6](#d6-2026-11-28-category-is-monitors-8-scored-fields-pending-icecat-check) | 2026-11-28 | Category is monitors, 8 scored fields | Scope | High | Changed by D46 | The engine is now general; monitors is the first category. |
+| [D5](#d5-2026-11-27-public-repo-personal-notes-stay-local) | 2026-11-27 | Public repo; personal notes stay local | Tools, repo and docs | Medium | Changed by D15 | Private notes never committed. |
+| [D4](#d4-2026-11-27-dataset-is-open-icecat) | 2026-11-27 | Dataset is Open Icecat | Data | High | In force | 200-monitor golden set. The key has errors: 6 of 30 hand-checked dev products. |
+| [D3](#d3-2026-11-27-use-one-claude-code-install-desktop-app) | 2026-11-27 | One Claude Code install (desktop app) | Tools, repo and docs | Low | In force | None to measure. |
+| [D2](#d2-2026-11-27-commit-email-is-the-github-noreply-address) | 2026-11-27 | Commit email is the GitHub noreply address | Tools, repo and docs | Low | In force | History holds no personal email (checked 2026-12-08). |
+| [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
+
+## Entries, newest first
+
+## D47. 2026-12-08: Docs restructure: requirements, functional spec, numbered decisions (VR asked; Claude picked the names)
+- **Problem (VR):** two files called "spec" with no clear difference; decisions too long to scan, with no type, result or importance; no Phase 1 summary; the stack not written down in one place.
+- **Options for the spec files:** keep both and add a note; merge them into one; rename each by the question it answers.
+- **Picked:** rename. `spec.md` became `docs/requirements.md` (what the engine must produce and how it is scored; kept up to date). `extraction-spec.md` became `docs/phase1-extraction-design.md` (the Phase 1 design as agreed; history, parts changed since). New `docs/functional-spec.md`: behavior as built, constraints, impact areas, requirements vs what is built. Merging was rejected: the Phase 1 design records what was agreed at the time, and rewriting it would lose that.
+- **Decisions file:** numbered D1 to D47, oldest first, with an index table (type, impact, status, result). The entries themselves are unchanged. **Impact instead of priority or severity:** severity describes a bug and priority describes work not yet done; for a decision already made, the useful question is how much it changed. VR to confirm.
+- **Result:** writing the functional spec against the code found two gaps: non-English text is not detected, and the `not_applicable` status is never produced (`docs/functional-spec.md`, section 6).
+
+## D46. 2026-12-08: A general engine: one settings file and one rules file per category (VR)
 - **Why:** the engine should enrich any category, not only monitors. VR asked for a settings file instead of monitor knowledge spread through the code.
 - **Options for the second category, to prove it:** keyboards (Icecat, but still electronics); apparel (no clearly open dataset with answers); packaged food from Open Food Facts (open license, barcodes, very different fields). **Picked: Open Food Facts** (VR). No model numbers, ingredient text, weights, yes/no labels and lists: a real test of "generic".
 - **Built (step 1):** `enrichment/categories/monitors/settings.toml` (fields and their types, words and patterns, prompt wording, scoring tolerances, brand list) and `enrichment/categories/monitors/rules.py` (checks that can't be settings: without stand, aspect ratio, ports, colors, refresh rate vs resolution). The engine picks a category with `ENRICH_CATEGORY` (default `monitors`). Field types written once in `normalize.py`: brand, number, pair, choice, counts, size3d. TOML because Python reads it with no install.
@@ -10,7 +101,7 @@ Each entry: the decision, the options, what we picked and why.
 - **Not generic yet:** the golden set builder (`scripts/build_golden_set.py`) is an Icecat adapter for monitors; Open Food Facts gets its own. The page library matches on model numbers; food matches on barcodes.
 - **Next:** VR designs the food fields and rules in plain English; new field types likely needed: yes/no (vegan, organic) and a list (allergens).
 
-## 2026-12-08: Cross-field check, refresh rate vs resolution (VR agreed, from break-it)
+## D45. 2026-12-08: Cross-field check, refresh rate vs resolution (VR agreed, from break-it)
 - **Problem (break-it):** a sibling row in the page's own format and the same 16:9 shape ("FHD 1920 x 1080 @ 144Hz") next to the only real row made the model take 144 as the refresh rate, published as high, in 3 of 4 runs.
 - **Options:** (1) cross-field check: if the refresh rate's quote names pixel numbers and none is the product's resolution, reject the refresh rate; (2) a page stating two different values for one field lowers the level or goes to review.
 - **Picked:** (1) now. Precise, and a dual-mode quote ("160Hz at 4K, 320Hz at Full HD") names the product's own resolution, so it passes. (2) stays a candidate to measure on test, since it may hit honest pages (dual mode, overclock, 60Hz over HDMI vs 144Hz over DP).
@@ -18,7 +109,7 @@ Each entry: the decision, the options, what we picked and why.
 - **Result:** break-it Dell before and after now caught (refresh rejected, 3 rejected fields, review). Lenovo after still gets through: its quote "Refresh Rate 144Hz" names no resolution, so the check can't see it. That is what option (2) or a model-identity check would cover. Dev replay `dev-rv3-page`: no change (refresh 97.1% accurate, 0 new rejections, review 60).
 - **Bigger fix, for later (VR's direction):** extract only from the part of a page that carries the exact model number; a page covering several models goes to review or is split by model first.
 
-## 2026-12-08: A rejected field alone no longer sends a product to review (VR)
+## D44. 2026-12-08: A rejected field alone no longer sends a product to review (VR)
 - **Rule (VR's words):** a product goes to review if it has more than two rejected fields, or a rejected field plus a medium or low value. One or two rejected fields alone do not. To be looked at again once there is more data to cross-check.
 - **Options measured on dev (`dev-rv1-page`):** any rejected field sends it (76 to review, 0 wrong published); 3 or more rejected (51, 2 wrong published: LG 45GX900A-B screen size 45 vs 44.5, iiyama refresh 75 vs 60); never (41, same 2).
 - **Why the extra condition:** a rejected field means the model gave a value we couldn't verify, which may mean the whole answer was sloppy, so its other values are shakier. Dev is too small to prove it (8 of the 9 wrong values sit in products with a rejected field, but so do 57 of 100 products). Pairing "rejected" with "medium or low" covers that risk cheaply; it catches the LG. Claude recommended it, VR agreed.
@@ -27,7 +118,7 @@ Each entry: the decision, the options, what we picked and why.
 - **Dev (`dev-rv2-page`, replay, fuzzy off):** review 76 to 60. 8 of 9 wrong values in review; the one published is iiyama 75 vs 60 Hz (high, page value; likely an Icecat error).
 - **Check on test:** do products with a rejected field have more wrong values in their other fields? That decides whether to loosen or tighten this.
 
-## 2026-12-08: Which levels go to review (VR, Phase 3 step 4)
+## D43. 2026-12-08: Which levels go to review (VR, Phase 3 step 4)
 - **Options:** (a) review low and medium in full, since their 95% ranges overlap; (b) review all low, a sample of medium, publish high.
 - **Picked:** (b), by VR. Low always goes to a person. A product with a medium value goes to review 20% of the time (`MEDIUM_SAMPLE_PERCENT` in `enrichment/confidence.py`); the rest is published. High is published, with the existing random 10% of unflagged products. A rejected field still sends the product to review (VR: yes).
 - **Why:** (a) sent 84 of 100 dev products to review, which leaves little work saved. The overlap comes from small numbers (8 wrong values), not from the levels behaving alike: medium is wrong about 1 in 18, low about 1 in 6. The medium sample is a smoke alarm, not a filter: it measures the error rate of the medium values nobody checks. If the sample's error rate climbs well above the measured 5.5% (say over 10%), review all medium until the cause is found. VR may revisit once there is more data.
@@ -35,7 +126,7 @@ Each entry: the decision, the options, what we picked and why.
 - **Dev (replay `dev-rv1-page`, no model calls, fuzzy tier off):** review 69 to 76 (21 with a low value, 5 medium sample, 6 random 10%). All 9 wrong dev values land in review. Honest note: the 3 wrong medium values (ViewSonic ports, LG screen size) were caught by a rejected field on the same product, not by the sample. The one wrong high value (iiyama 75 vs 60 Hz) also sits in review only because of a rejected field.
 - **Not built:** the alarm itself (tracking the sample's error rate over time). That needs reviewer verdicts, which don't exist yet; Phase 5 (monitoring) is the natural home.
 
-## 2026-12-07: Confidence levels built and measured on dev (Claude, building VR's design)
+## D42. 2026-12-07: Confidence levels built and measured on dev (Claude, building VR's design)
 - **Built:** `enrichment/confidence.py` writes a level into each field's `confidence` column (renamed from `model_confidence`, which was never filled). The text run and the page run both call it. The scorer prints a calibration table: per level, values filled, right, wrong, accuracy and a 95% range (Wilson interval: how far the accuracy could be off with this few values).
 - **Bug found while building (fixed):** when the model gave two entries of one port type, the code kept the last one. Lenovo T24v-30 gave USB-A 1 ("1x USB 2.0") and USB-A 3 ("3x USB 3.2 ... downstream"), and we stored 3. Now they are added up (4, right). Side effect: ViewSonic VG2757V-2K DP went from 1 to 2 ("DisplayPort 1 | DisplayPort Out 1"), which is right under our spec (inputs and outputs count) but scored wrong, because Icecat says 1.
 - **Rule 5 detection changed from the plan:** "the page has more lines for this port type than the quote covers" flagged almost every spec sheet (USB appears in diagram labels and speed footnotes). Built instead: "the count was added up from two or more of the model's entries". Same intent (VR: the count needed adding up), measurable.
@@ -50,7 +141,7 @@ Each entry: the decision, the options, what we picked and why.
   Without brand (always high, 100 values, all right): high 186 of 187. The one wrong high value is iiyama XUB2493HSU refresh rate: the page says 75 Hz, Icecat says 60 (likely Icecat). Both Acers that slipped past review are now low.
 - **Read it like this:** the levels rank in the right order (high above medium above low), and high and low do not overlap. Medium and low ranges overlap, so with 8 wrong values we cannot yet say how far apart they are.
 
-## 2026-12-07: Confidence levels, draft design (VR, from the walk-through of the 9 wrong dev values; written up by Claude)
+## D41. 2026-12-07: Confidence levels, draft design (VR, from the walk-through of the 9 wrong dev values; written up by Claude)
 Every filled value gets one level. Empty values (not found, rejected, partial) get none. The first rule that matches wins, checked in this order.
 
 **Low**
@@ -74,13 +165,13 @@ Every filled value gets one level. Empty values (not found, rejected, partial) g
 - Brand is copied from the input, not extracted. [high, fixed]
 - Which level goes to review is decided after the calibration table, not now.
 
-## 2026-12-07: Phase 3 confidence uses three coarse levels; growing the golden set parked (VR)
+## D40. 2026-12-07: Phase 3 confidence uses three coarse levels; growing the golden set parked (VR)
 - **Problem:** on dev the pipeline filled 384 values and only 9 were wrong. A fine score (0.87 vs 0.93) can't be checked against 9 errors.
 - **Options:** (a) three coarse levels, high / medium / low, and report how uncertain each level's measured accuracy is; (b) grow the golden set with a few hundred more Icecat monitors and their pages first (network, Icecat account, about a day).
 - **Picked (VR):** (a) now. (b) parked, to think about later.
 - **Why:** (a) works with the data we have and still answers the key question: is "high" right more often than "low"?
 
-## 2026-12-07: Six rules before Phase 3 (VR approved the list; Claude built and measured)
+## D39. 2026-12-07: Six rules before Phase 3 (VR approved the list; Claude built and measured)
 VR reviewed the 10 new wrong values on test and approved items 1 to 6 of the "To do before Phase 3" list.
 - **Ports split:** USB-C and USB-A are downstream only; new types `USB-C up`, `USB-B up`, `Thunderbolt`, from Icecat's own fields (answer key rebuilt locally from the saved Icecat files). Thunderbolt is not also USB-C or DP. Prompt p4 adds the types and the downstream rule. Golden set: dev has 5 USB-C up and 5 USB-B up values, no Thunderbolt; test has 10, 5 and 5.
 - **Refresh rate range gives its top value** ("48Hz - 120Hz" is 120). A list like "144Hz, 165Hz OC" is not a range.
@@ -100,7 +191,7 @@ VR reviewed the 10 new wrong values on test and approved items 1 to 6 of the "To
 - **Picked:** p4. Same scores as p3 within noise, and only p4 can report the new port types (dev: USB-B up 1 right; most new-type values not found). Text tier alone: p3 0.9% / 96.0% / 31.2%, p4 0.9% / 96.0% / 31.1%.
 - **Not done:** test is not rerun (scored at the end of Phase 3). Review stays at 72 of 100 on dev, mostly ports rejections (49 products): whether a rejected field should send a product to review is the first Phase 3 question.
 
-## 2026-12-07: Ports count every socket, by socket shape (VR) [WITHDRAWN the same day]
+## D38. 2026-12-07: Ports count every socket, by socket shape (VR) [WITHDRAWN the same day]
 - **Withdrawn:** Claude wrote this rule without checking the answer key. The key counts USB sockets downstream only, and so does the 2026-12-06 USB-A decision, so the rule would have marked every monitor with a USB-C upstream port as an error. Icecat already stores upstream USB-C, USB-B upstream and Thunderbolt as separate fields. Replaced by the ports split plan (option A, recommended, VR to confirm), listed in `docs/phase2-results.md` under "To do before Phase 3". VR's reason for wanting the split: Thunderbolt and plain USB-C differ in speed, and an upstream port is a real spec a customer should see. The original entry is kept below for the record.
 - **Question:** on test, 5 of the 10 new wrong values were port counts where the page and Icecat disagree: USB-C with or without the upstream port (Lenovo T34WD-40 x2, BenQ RD270Q), Thunderbolt counted as DP or not (Lenovo P32UD-40), AOC "HDMI 3x".
 - **Options:** (a) every socket; (b) only sockets a shopper plugs a device into (no upstream); (c) only ports that carry video; (d) follow each manufacturer's own wording.
@@ -109,14 +200,14 @@ VR reviewed the 10 new wrong values on test and approved items 1 to 6 of the "To
 - **Later:** split into upstream and downstream so the spec is clearer for customers.
 - **Not done yet:** the prompt still says nothing about upstream ports, Thunderbolt or USB-B, and the answer key still has Icecat's counts. Updating the prompt and correcting the key (after checking each page) are carried forward. Test is not rerun for this.
 
-## 2026-12-07: Wrong-product check is part of the scorer (VR)
+## D37. 2026-12-07: Wrong-product check is part of the scorer (VR)
 - **Options:** keep it as a one-off check by hand; or build it into `enrichment/score.py` so every scored run reports it.
 - **Picked:** built in. Every run that used library pages now prints "Library page matches: N (own page N, another product's page N)" and lists each wrong one.
 - **Own page means:** the page id is the product's id, or both rows in `data/library_urls.csv` point at the same document (one monitor sold under two part codes, like the Lenovo T34WD-40).
 - **Why:** it is one of the two numbers that matter most for Phase 2, and the hand-check had 3 false alarms from a parsing slip. A tested check that runs every time is safer than one person remembering to do it.
 - **Rescored:** dev-page-f 38 of 38 own page, test-page-a 34 of 34. Same as the hand-check. No model calls, no change to any run.
 
-## 2026-12-07: Fuzzy tier settings, test library method (Claude, delegated by VR)
+## D36. 2026-12-07: Fuzzy tier settings, test library method (Claude, delegated by VR)
 VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls made:
 - **Fuzzy tier compares the product title with the page head** (first 300 characters), not with the whole page text. **Why:** the head carries the product name; whole pages are long and mostly shared boilerplate, so siblings would score even closer. Labels "search_query:" / "search_document:" as nomic-embed-text expects.
 - **Fuzzy runs only when the strict tier found no page** (not for ambiguous or several-models pages, which already go to review).
@@ -125,7 +216,7 @@ VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls 
 - **Test library:** URLs built from the brand patterns that worked on dev first, web search only for brands with no pattern and for the Philips leaflet pattern that failed (HTTP 530). Pattern 404s on test were not searched further (Samsung, some Lenovo, ViewSonic, EIZO, AOC), unlike dev where 7 were corrected. So the test library is somewhat thinner than a full search would give; the test score is for the pipeline on this library, not a ceiling. No extra sibling distractors for test: the dev siblings and all dev pages sit in the same pile.
 - **Chunking long pages stays parked** (not a Phase 2 done criterion); page errors go to review instead.
 
-## 2026-12-07: Fixes after the dev page-tier error analysis (VR)
+## D35. 2026-12-07: Fixes after the dev page-tier error analysis (VR)
 - **Screen size = the inch figure the manufacturer writes** (spec sheet), not the rounded box size and not a converted cm figure. A cm figure is converted only when no inch figure is given. **Why:** cm figures are often rounded ("27\" (69cm)" gave 27.2); Icecat stores the spec-sheet inch figure (23.8, 21.5, 31.5), so a box-size rule would have marked 44 of 99 answer-key values wrong. VR first leaned to the box size; changed after seeing the answer key. **Side effect:** the answer key now reads Icecat "54.5 cm (21.4\")" as 21.4 (was 21.5). **Parked idea (VR):** a derived "size class" (23.8 -> 24-inch) as a shopping filter, later.
 - **Decimal comma:** "23,8" is read as 23.8 (European pages). A comma followed by 3 digits ("1,000") is a thousands separator and is left alone.
 - **Unit from the quote:** dimensions written without a unit take the unit their quote names ("Without Stand (in.): 24.2 x 14.6 x 2.7" is inches). A quote naming two kinds of unit is left alone.
@@ -134,7 +225,7 @@ VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls 
 - **Page errors go to review:** a page too long for the context window or a timeout now flags the product (it was silent). Chunking long pages is the real fix, parked.
 - **Six page-vs-Icecat disagreements are not hand-checked (VR).** They stay counted as wrong; the write-up says the answer key may be wrong for them.
 
-## 2026-12-07: Strict tier finds its page by library search; whole-code name match (VR)
+## D34. 2026-12-07: Strict tier finds its page by library search; whole-code name match (VR)
 - **Question:** how does the strict tier find a product's page? (a) Lookup by ID: our URL list links each product to one hand-picked page, the identity check only confirms it. (b) Library search: all saved pages sit in one unlabelled pile (golden products plus sibling distractors); for each product, find the pages whose head (HTML title or main heading, PDF first page) carries the model name. One page = match, none = not found, two or more = ambiguous, goes to review.
 - **Picked (VR, on Claude's recommendation):** (b) library search. Run (a) first as a baseline, then (b), and compare.
 - **Why:** nobody hand-links 100k SKUs to pages, so (a) can't happen at scale. Only (b) lets the sibling pages compete, so only (b) makes the wrong-product match rate (target 0) and the break-it test mean something.
@@ -144,12 +235,12 @@ VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls 
   - **Region tails are dropped:** LG "34WP65CP-B.AEU" is matched as "34WP65CP-B" (same product, different market). Philips "/00" was already dropped.
 - **VR's principle:** no code for one-off cases. A handful of general rules, anything unclear goes to review, and the random 10% review sample shows whether a new kind of error appears at scale.
 
-## 2026-12-07: HP pages with a broken certificate chain stay "not found" (VR)
+## D33. 2026-12-07: HP pages with a broken certificate chain stay "not found" (VR)
 - **Found:** HP's spec server (h20195.www2.hp.com) sends an HP-internal middle certificate instead of the public DigiCert one that issued its certificate. Python refuses the connection (correctly); the Mac's curl fetches the missing certificate itself and works.
 - **Options:** (a) download HP pages with curl; (b) leave them "not found".
 - **Picked (VR):** (b). 4 dev products (plus 1 distractor). Written up as a real-world failure: a site's own setup error looks the same to a pipeline as a block.
 
-## 2026-12-06: Guards for with-stand dimensions and upstream USB (VR)
+## D32. 2026-12-06: Guards for with-stand dimensions and upstream USB (VR)
 - **Found in the page-tier pilot:** two wrong values with real quotes. Philips dimensions taken from the "Product with stand" row; Dell USB-A counted as 5 from "5 x USB 3.0 ports (1 upstream, 4 downstream)".
 - **Picked (VR):** dimensions are without stand only; USB-A counts downstream ports only. **Anything unclear is left blank and flagged for review**, like a conflict.
 - **How code applies it (Claude):**
@@ -158,21 +249,21 @@ VR asked Claude to make the remaining Phase 2 calls and finish the phase. Calls 
 - **Measured** (replay, same model answers): page tier on the 4 matched products, hallucination 4.5% to **0%**, coverage 77.8% to 73.3%. Phase 1 dev and test: no change.
 - **Not done yet:** the prompt still says "inputs and outputs count" for ports and doesn't steer the model to the without-stand row. A prompt change needs a new version and a real run; parked until the library is larger.
 
-## 2026-12-06: Strict match key is the model name, part code optional
+## D31. 2026-12-06: Strict match key is the model name, part code optional
 - **Found in the library pilot:** the input's model_number is often a retailer or ordering part code (Dell YVNNX, HP 9TY83AA), while manufacturer pages often show only the model name (U2717D).
 - **Options:** require the part code on the page; accept the model name alone; require both.
 - **Picked (VR):** the model name is the primary key. A page that shows our model name exactly counts as an exact match, even without the part code.
 - **Guards (Claude's proposal, same rules as before):** the full model name must match, suffix included (XUB2292HSU-W6 is not XUB2292HSU-B6; Acer "X32 X" is not "X32 X5"). Case, spaces and hyphens are cleaned before comparing. The model name comes from the product title, or from model_number when that is the model name. If a page covers several variants, fields that differ by variant (color, some ports) are not filled from it.
 - **Added after VR asked for the downsides** (one name covering regional versions or revisions, short names colliding, pages that mention other models, picking the wrong word from the title): the page must be on the brand's own site, and the model name must appear in the page's title or main heading (for a PDF, its first page), not just anywhere in the text. A part code on the page as well is recorded as an extra-strong match. The wrong-product match rate on the golden set shows whether the risks bite.
 
-## 2026-12-06: Library pages: plain download plus PDF spec sheets; blocked pages are "not found"
+## D30. 2026-12-06: Library pages: plain download plus PDF spec sheets; blocked pages are "not found"
 - **Found in the pilot:** 3 of 10 sites blocked or stalled plain code (LG, MSI, Acer), 2 were JavaScript shells (Lenovo, Samsung), 3 of 3 PDFs downloaded fine.
 - **Options:** (a) save blocked pages by hand; (b) add a headless browser; (c) plain download plus PDF spec sheets, accept "not found" for the rest.
 - **Picked (VR, on Claude's recommendation):** (c). Prefer a PDF spec sheet when the brand offers one (Lenovo PSREF has one). Never disguise the client to get past a block.
 - **Why:** a block is the site saying no, and headless browsers are often blocked too. VR's original pipeline (search built into the model) also hit many blocked sites, so the pipeline must handle "not found" well rather than fight it. Fewest moving parts first; add a headless browser later only if measured coverage is too low.
 - **Pages are fetched once and kept** (`data/library/`, local): reruns use the saved copy, so results are repeatable and sites are not hit again.
 
-## 2026-12-06: Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review
+## D29. 2026-12-06: Phase 2 design: manufacturer pages only, exact match first, anything not exact goes to review
 Decided by VR after the two embedding toys.
 - **Reference source.** Options: manufacturer pages only, or retailers too. **Picked:** manufacturer pages and spec sheets only (PDF text can be extracted). **Why:** retailer pages often copy Icecat, our answer key (leakage). **Known:** manufacturers are Icecat's own source, so agreement is expected; the interesting cases are where they differ. Some brands may have no usable page; then the result is "not found".
 - **Search order (hybrid search, in order, not in parallel).** 1) Exact model-number search. 2) Only if that finds nothing, embedding search. **Why:** Toy 2 showed embeddings don't treat model numbers as special (the exact query "Dell S2719DGF" scored lower than the vague "Dell 27 inch gaming monitor", and the 24-inch sibling was only 0.09 behind). In order is simpler than parallel and needs no tie-break rule.
@@ -182,32 +273,32 @@ Decided by VR after the two embedding toys.
 - **What the reviewer sees for a possible match.** Options: (a) just a link to the page; (b) link plus values pre-extracted by the model, marked unconfirmed. **Picked (VR):** (b). **Why:** business teams won't open each page and retype specs. **Guard against click-to-accept (automation bias), Claude's proposal:** the reviewer first confirms the product identity (our model number shown next to the page's, with the difference highlighted); only then can values be accepted. Each value shows its quote. Rejected identities are logged, so fuzzy suggestion precision stays measurable.
 - **Consequence:** automatic coverage gains come only from exact matches. The fuzzy tier's value is measured as **how often its review suggestion is the right product**, not as coverage.
 
-## 2026-12-02: Final Phase 1 prompt is p3
+## D28. 2026-12-02: Final Phase 1 prompt is p3
 - **Measured on dev (with hand-check corrections applied to the key):** p2 vs p3: hallucination 0.9% vs 0.9%, accuracy 95.8% vs 96.0%, coverage 31.1% vs 31.2%, flagged 47 vs 46. The same 7 wrong values in both.
 - **Picked:** p3, because its wording matches the agreed definitions (refresh rate at native resolution, ports in and out) at equal scores.
 - **Seen:** the new refresh-rate wording did not change the AOC U32G4 answer (still 320 Hz, Full HD). Ports rejections went up (29 to 39 products): with "inputs and outputs count", the model lists more ports but still without written counts. Both are prompt limits of the 4B model, noted for Phase 4.
 - **Then:** the test set was run once with p3 (test-p3-a). No further tuning after that.
 
-## 2026-12-02: An Ollama outage stops the run instead of failing every product
+## D27. 2026-12-02: An Ollama outage stops the run instead of failing every product
 - **Found by VR's break-it test:** Ollama stopped (Ctrl+C) during the p3 dev run. The runner marked the remaining 76 products `error` in about 8 seconds, and resume skips error rows, so they could not be recovered.
 - **Picked:** "Ollama not reachable" now stops the whole run with a clear message and writes no error rows. Rerunning the same command resumes. Old outage error rows are redone on resume. Product-level failures (bad answer, context too small, timeout) are still `error` rows and the run continues.
 - **Why:** an outage is a problem with the world, not with a product (same rule as retries). One outage must not look like 76 bad products.
 - **Tests:** two automated tests replay the break (outage mid-run, then resume; old outage rows retried).
 
-## 2026-12-02: Refresh rate definition, Dell correction, DP Out
+## D26. 2026-12-02: Refresh rate definition, Dell correction, DP Out
 - **Refresh rate (VR):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors give the native-resolution value (AOC U32G4: 160, not 320 at Full HD). Other modes and overclock values stay in the raw text and evidence. Options considered: store both values in the field (not scorable, breaks the one-number format and filters); count overclock (Dell would be 155); a separate "other modes" field (parked, new schema).
 - **Dell S2719DGF correction (VR checked Dell's spec page):** Icecat says 60 Hz; correct is 144 Hz (HDMI 2 and DP at 2560x1440; 155 Hz is overclock on DP only; 60 Hz is HDMI 1). Added to `corrections.csv`.
 - **Ports (VR):** inputs and outputs both count ("1 x DP 1.4, DP Out" = DP: 2), matching Icecat.
 - **Prompt p3:** refresh rate and ports lines reworded to match. Needs a real dev run.
 - **Not changed: the strict port count rule.** Tested by replaying the p2 answers with a looser rule (a named port with no number counts as 1, repeated types added up): ports coverage 3.7% to 10.7%, but ports hallucination 0.7% to 2.6% and accuracy 80% to 76%. A plain "HDMI" mention is often 2 ports, not 1 (5 of the 7 new wrong values). So "DP Out" stays a known miss rather than loosening the rule for all ports.
 
-## 2026-12-02: One-call vs seven-call experiment moves to Phase 4
+## D25. 2026-12-02: One-call vs seven-call experiment moves to Phase 4
 - **Options:** (a) move to Phase 4; (b) split only ports now, full test in Phase 4; (c) run the full seven-call test now. (Seven, not eight: brand is copied by code.)
 - **Picked:** (a). Phase 1 uses one call per product. Done criterion 4 is dropped from Phase 1.
 - **Why:** most remaining wrong values are the text's fault or our definitions, which splitting can't fix (p2 fixed none of them). With 9 wrong values out of 884, a gain of 2 or 3 on 100 products would be within noise. It costs about 7 times the model time. In Phase 4 it sits with the other model comparisons, possibly on a larger golden set where a difference can mean something.
 - **Origin:** VR's call.
 
-## 2026-12-02: Color-word check and prompt p2 (measured separately)
+## D24. 2026-12-02: Color-word check and prompt p2 (measured separately)
 - **From the error analysis of 12 wrong dev values:** about 4 were the model's fault (3 invented colors, 1 dual-mode resolution), about 5 the text's (marketing rounding, text written for another variant, text vs Icecat disagreement), about 3 our definitions (DP Out, WVA, dual-mode refresh rate). Only the model's share can be fixed by a prompt.
 - **Step 1, code only (replay of p1 answers, dev-p1-e):** a color value must name a color, else `rejected`. Color hallucination 3.1% to 0%, overall 1.5% to 1.1%.
 - **Step 2, prompt only (real run, dev-p2-a, same code):** p2 tightens color (named colors only), ports (leave out unmentioned types, never 0) and resolution (native, ignore "up to" and other modes).
@@ -216,7 +307,7 @@ Decided by VR after the two embedding toys.
 - **Picked:** keep p2. Same hallucination, slightly lower coverage, but 36% fewer products to review, which is the real cost for a content team.
 - **Why two steps:** changing code and prompt together would confound the result (no way to tell which change did what).
 
-## 2026-12-02: Model-code decoding dropped
+## D23. 2026-12-02: Model-code decoding dropped
 - **Options:** (a) keep as a test, judge at end of Phase 1; (b) drop; (c) only sizes where Dell's class equals the actual size (27, 25); (d) record the decoded value as a reviewer hint only.
 - **Picked:** (b), drop. `decode.py` removed (recoverable from git history).
 - **Why:**
@@ -228,16 +319,16 @@ Decided by VR after the two embedding toys.
 - **Side effect:** nothing produces `conflict` in Phase 1 now. Conflicts return in Phase 2 with two real sources.
 - **Origin:** VR's call, after weighing the options.
 
-## 2026-12-02: VR approved the build-time calls
+## D22. 2026-12-02: VR approved the build-time calls
 - VR reviewed and approved all five calls Claude made alone during the build: typographic look-alikes in the evidence check, "Quad HD" as a resolution name, port counts must be written in the quote, LED/LCD give `not_found`, and the brand-list rule below.
 - **Brand not on the brand list:** noted in `review_reason` but not flagged for review. Changes spec v2 ("kept as written and flagged"). **Why:** brand is copied from the seller column, so a reviewer has nothing to check it against in Phase 1. Revisit in Phase 2, when brand is verified from outside sources.
 
-## 2026-12-02: Context guard: a cut prompt is an error, not a quiet answer
+## D21. 2026-12-02: Context guard: a cut prompt is an error, not a quiet answer
 - **Found by breaking it on purpose (VR):** with the context limit set to 300, the iiyama call returned a normal-looking answer with no error. Screen size was lost and all 7 ports came back as invented zeros. Only the Ollama server log said `truncated = 1`. The reported prompt token count stayed at the full 475, so it doesn't reveal a cut by itself.
 - **Picked:** after every call, if prompt tokens plus answer tokens reach the context limit, raise an error. The product becomes an `error` row and is flagged. Context stays at 8,192 (longest dev prompt about 1,900 tokens).
 - **Why:** silent failures are the dangerous kind. Every limit should either be checked or made to fail loudly.
 
-## 2026-12-02: Fixes after the first dev run (dev-p1-a)
+## D20. 2026-12-02: Fixes after the first dev run (dev-p1-a)
 Code bugs found by reading the rejected values, fixed before the next run. No prompt change (still p1).
 - **LED, LCD, Mini-LED as panel type:** were `rejected`; now `not_found`, as spec v2 already said.
 - **"Full-HD" (hyphen) and "Quad HD":** not recognized by the normalizer, so correct values were rejected. Added both. "Quad HD" is a new name in the spec's resolution list (same as QHD).
@@ -247,26 +338,26 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 - **Caution:** these fixes were found by looking at dev set errors, so the dev score is now a bit optimistic. The test set, scored once at the end, is the honest number.
 - **Origin:** Claude's calls while building.
 
-## 2026-12-02: Evidence check ignores curly vs straight quotes and dash types
+## D19. 2026-12-02: Evidence check ignores curly vs straight quotes and dash types
 - **Found in the first 3-product run:** the text said `23.8” diagonal` (curly quote), the model quoted `23.8" diagonal` (straight). The quote was rejected as "not in text", though it is.
 - **Picked:** treat typographic look-alikes as equal (” “ ″ as ", ’ ‘ as ', long dashes as -, non-breaking space as space). Words and numbers must still match exactly. Changes spec v2's evidence rule, which allowed only spaces and case.
 - **Why:** these are the same character to a reader, and models swap them all the time. Keeping them strict would count real quotes as inventions and inflate the rejected rate.
 - **Origin:** Claude's call while building (VR asked for the build to be finished first, Q&A after).
 
-## 2026-12-02: Save as you go and resume in Phase 1; network pause in Phase 2
+## D18. 2026-12-02: Save as you go and resume in Phase 1; network pause in Phase 2
 - **Request (VR):** the network is unreliable; a run should pause on a network drop and resume, never losing finished work.
 - **Finding:** Phase 1 uses no network. Ollama runs on the Mac (localhost), and input and output are local files.
 - **Picked:** Phase 1 writes each product's row as soon as it's done and resumes a stopped run by skipping finished products (spec section 13). The run is kept awake with `caffeinate`. Network pause and wait moves to Phase 2, when hosted models and web pages need the network. Full retries and backoff stay in Phase 5.
 - **Why:** the real risk in Phase 1 is a stop (Mac sleeps, crash, Ctrl+C), not the network. Save-as-you-go is cheap and is a first, small taste of idempotency (Phase 5).
 
-## 2026-12-02: Phase 1 done criteria, no target score
+## D17. 2026-12-02: Phase 1 done criteria, no target score
 - **Picked:** 7 criteria (see `status.md`). No accuracy or coverage target.
 - **Why no target:** Phase 1 is a baseline. A target would invite tuning the prompt to the dev set until the number looks good.
 - **What success means (VR):** low hallucination matters most. Low coverage is expected, since text-only input states only some fields. Example: 2% hallucination with 30% coverage counts as a success.
 - **Hand-check:** 30 products in Phase 1, the other 70 later (about 100 brand pages was too much for one phase).
 - **One call vs eight:** build one call per product first; run eight calls (one per field) once as an experiment, since it's about 8 times slower. Pick on measured results.
 
-## 2026-12-02: Extraction logic spec v1 agreed (`docs/extraction-spec.md`)
+## D16. 2026-12-02: Extraction logic spec v1 agreed (`docs/phase1-extraction-design.md`)
 - **Origin:** VR designed it; Claude reviewed it against spec v2 and found 4 holes. VR agreed with all 4 and asked Claude to decide them.
 - **Review flag:** `not_found` alone does not flag a product. **Why:** most products have at least one unstated field (21% have no description), so the flag would be on for nearly everything and mean nothing. A reviewer can't fill what the text doesn't say.
 - **Confidence:** not computed in Phase 1; the model is not asked for it either. **Options:** code score from quote found, source and format; or defer. **Why defer:** every value that survives the checks has the same facts, so the score would barely vary. Phase 3 designs it from measured right and wrong answers. The spec v2 `model_confidence` column stays empty (changed from v2, where the model's rating was recorded but not trusted).
@@ -274,17 +365,17 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 - **Value check:** besides the quote existing in the text, code checks the value can be read from the quote, or it is `rejected`. **Why:** a real quote with a wrong value ("24-inch" quoted, 27 returned) would otherwise pass.
 - **Also settled:** model number is optional (as in v2; VR's draft made it required, which would skip real feeds without one). Decoded is a source, not a status. No retry on a bad answer shape (same answer at temperature 0; retries are Phase 5). Code, not the model, records which column a quote came from. Model-code decoding (Dell only) is a deliberate test exception to the "no inferring" rule.
 
-## 2026-12-01: GitHub repo starts private
+## D15. 2026-12-01: GitHub repo starts private
 - **Options:** push to a public repo now (the 2026-11-27 plan), or private for now.
 - **Picked:** private (`github.com/vigneshr07/product-enrichment-engine`). Switch to public later, at the latest for the Phase 7 write-up.
 - **Origin:** VR's call.
 
-## 2026-11-27: Public repo, personal notes stay local
+## D5. 2026-11-27: Public repo, personal notes stay local
 - **Options:** private repo with everything in it; public repo with everything; public repo with personal files kept out of git.
 - **Picked:** public repo. Code, design decisions and status are public. Personal notes and working instructions are listed in `.gitignore` and stay on the local machine only.
 - **Why:** the build and its decisions are worth sharing. Personal details are not. Git history is permanent, so private files must never be committed, not just deleted later.
 
-## 2026-12-01: Phase 1 model is Qwen3 4B Instruct via Ollama
+## D14. 2026-12-01: Phase 1 model is Qwen3 4B Instruct via Ollama
 - **Options:** family: Qwen (Alibaba), Llama (Meta), Granite (IBM), DeepSeek small reasoning models. Size: 4B or 8B. Variant: Thinking or Instruct. Precision: Q4_K_M (2.5 GB), Q8_0 (4.3 GB), FP16 (8.1 GB).
 - **Picked:** `qwen3:4b-instruct-2507-q4_K_M` (Ollama ID `0edcdef34593`). Qwen3 8B, the Thinking variant and Q8 join in Phase 4.
 - **Why Instruct, not Thinking:** the default `qwen3:4b` tag (ID `359d7dd4bcda`) is the Thinking-only model. Its template always opens a `<think>` block, so thinking can't be switched off (`/set nothink` only changes the display). Measured on the iiyama toy prompt: same 4 values, Instruct 10.5 s (353 tokens) vs Thinking 79.2 s (3,478 tokens), at about the same tokens per second. The time difference is all in how many tokens are generated.
@@ -297,17 +388,17 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 - **Phase 4 plan (draft, final list set at the start of Phase 4):** Qwen3 4B vs 8B (what size buys, same family), Instruct vs Thinking, Q4 vs Q8, then other families at about 8B (Llama, Granite), and one hosted free-tier model as planned in the project brief. Side test: Ollama vs MLX speed.
 - **Changed:** first written (same day) as 8B for Phase 1; switched to 4B to match the Phase 1 plan in `status.md`.
 
-## 2026-12-01: Run models with Ollama (not LM Studio or raw MLX)
+## D13. 2026-12-01: Run models with Ollama (not LM Studio or raw MLX)
 - **Options:** Ollama (background service with an API), LM Studio (desktop app), MLX directly (Apple's library, from Python).
 - **Picked:** Ollama. It already installed MLX as a dependency.
 - **Why:** the pipeline is code calling models, Ollama is built for that, serves embeddings too (Phase 2), and is practice for model serving (Phase 6). One tool per category. Speed differences don't change accuracy, which is what we measure.
 
-## 2026-11-27: Dataset is Open Icecat
+## D4. 2026-11-27: Dataset is Open Icecat
 - **Options:** Open Icecat (brand-supplied electronics specs, free account, per-product XML) or Open Food Facts (crowd-entered food data, no account, one big download).
 - **Picked:** Open Icecat.
 - **Why:** answers come from manufacturers, so the golden set is a trustworthy answer key. Open Food Facts answers are often wrong or missing, which would blur whether a miss is the pipeline's fault. Cost: needs an account and per-product fetching.
 
-## 2026-11-28: Category is monitors, 8 scored fields (pending Icecat check)
+## D6. 2026-11-28: Category is monitors, 8 scored fields (pending Icecat check)
 - **Fields:** brand, screen size (inches), refresh rate (Hz), resolution (width x height), color, panel type (IPS, VA, TN, OLED), ports (counts per type, for example HDMI: 2), dimensions (without stand, W x H x D cm).
 - **Dropped:** warranty (depends on country and seller, not the product); additional details (no single right answer; may return later as a generated description scored by an LLM judge).
 - **Changed:** "Display technology and type" became panel type only, because the original column mixed panel type, backlight and LCD.
@@ -319,27 +410,27 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
   - Brand needs normalizing ("DELL" vs "Dell").
 - **Identifier lessons:** a regional model code (Samsung ...XXL, India) was not found. Dell U2520D has no GTIN in Icecat, so GTIN-only matching would miss it. BenQ's part code is 9H.LMALE.EBL, not the model name GW2790Q.
 
-## 2026-11-28: Strict UPC/GTIN match moves from Phase 1 to Phase 2
+## D7. 2026-11-28: Strict UPC/GTIN match moves from Phase 1 to Phase 2
 - **Options:** keep the UPC match tier in Phase 1 (original plan), or move it to Phase 2.
 - **Picked:** Phase 1 is extraction only (name and description). Phase 2 starts with a strict UPC/GTIN match tier, then adds embedding/RAG matching.
 - **Why:** a UPC match needs a reference catalog to look up. Icecat is the answer key, not a source, so Phase 1 has nothing to match against. In Phase 2, strict vs fuzzy matching becomes a measured comparison (coverage vs accuracy).
 
-## 2026-11-28: Golden set input is a plain seller-style feed, same for every phase
+## D8. 2026-11-28: Golden set input is a plain seller-style feed, same for every phase
 - **Options:** (a) short model code only, brand empty; (b) brand-written spec name as the title (rich); (c) rich input in Phase 1, plain input in Phase 2; (d) plain input: brand + series + model name, description, model number, GTIN.
 - **Picked:** (d), for all phases.
 - **Why:** (a) is harder than any real feed. (b) has most answers in the title, so a high score would mislead; real seller data is often short or wrong. (c) changes input and method at the same time, so Phase 1 and Phase 2 scores couldn't be compared (confounding). With (d), Phase 1 is an honest low baseline, and Phase 2's gain is the measured value of outside lookup.
 - **Side effects:** brand scores near 100% (sellers always give it). Seller errors aren't simulated yet; inject them later (Phase 5).
 - **Origin:** VR's call at the golden set checkpoint.
 
-## 2026-11-28: Golden set is frozen by an ID list; content stays local
+## D9. 2026-11-28: Golden set is frozen by an ID list; content stays local
 - **Options:** commit the full golden set files; commit nothing; commit only the list of Icecat IDs and their split.
 - **Picked:** commit `data/golden/ids.csv` only. Content files (input text, answers) are gitignored.
 - **Why:** Icecat's index changes daily, so re-sampling later would quietly give different monitors and make scores across phases incomparable. The ID list freezes the set; the scripts rebuild from it. Content files are Icecat text, and republishing them in a public repo may not be allowed.
 - **Catch:** if the content is lost and re-fetched, Icecat may have corrected some answers. Keep a backup of `data/golden/` outside git to freeze the answers too.
 
-## 2026-11-28: Spec v2 agreed
+## D10. 2026-11-28: Spec v2 agreed
 - **Options:** spec draft v1 as written, or v1 plus gaps found in two reviews.
-- **Picked:** v2 (see `docs/spec.md`). Key choices:
+- **Picked:** v2 (see `docs/requirements.md`). Key choices:
   - **Leakage rule:** golden set input is Icecat's short name plus the brand's marketing description. Generated title, generated bullets and SEO text are excluded; brand column left empty.
   - **Hallucination rate is the headline metric.** New `rejected` status counts inventions caught by the evidence check.
   - Not found, not applicable and zero are different values.
@@ -348,12 +439,12 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
   - Phase 0 ends with a working scorer and a dummy baseline (all `not_found` scores 0% coverage, 0% hallucination).
 - **Why:** both reviews independently flagged leakage and the need to separate inventions from real gaps.
 
-## 2026-11-28: Screen size is scored strictly, near misses tagged
+## D11. 2026-11-28: Screen size is scored strictly, near misses tagged
 - **Question:** Icecat says the MSI MAG 245F X24 is 23.8", Amazon says 24" (marketing rounding). Is 24 right?
 - **Picked:** wrong. Exact match to the answer key (Icecat) only.
 - **Added:** each wrong value also gets an error type: `near miss` (within 0.5 inch) or `wrong`. The accuracy number stays strict; the report shows near misses separately, so rounding doesn't hide real errors.
 
-## 2026-11-28: When sources disagree, pick the higher-trust source and log the conflict (provisional)
+## D12. 2026-11-28: When sources disagree, pick the higher-trust source and log the conflict (provisional)
 - **Options:** (a) pick the higher-trust source automatically; (b) send every conflict to human review.
 - **Picked:** (a), plus: record that a conflict happened and the losing value, and lower confidence for that value. No human review by default.
 - **Trust order (draft):** manufacturer data (Icecat) > product title > seller spec table. Model number is a tiebreaker (for example "U2520D" points to 25 inch).
@@ -361,17 +452,17 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 - **Check in Phase 1:** on the golden set, how often is the higher-trust source right when sources conflict? If too low, route conflicts to review.
 - **Origin:** toy golden set. Dell U2520D title said 25 inch, spec table said 24.
 
-## 2026-11-27: Use one Claude Code install (desktop app)
+## D3. 2026-11-27: Use one Claude Code install (desktop app)
 - **Options:** also install the terminal version (about 350 MB), or use only the desktop app.
 - **Picked:** desktop app only.
 - **Why:** it does the same job. Fewest moving parts.
 
-## 2026-11-27: Commit email is the GitHub noreply address
+## D2. 2026-11-27: Commit email is the GitHub noreply address
 - **Options:** personal email, or GitHub noreply.
 - **Picked:** noreply.
 - **Why:** the repo is public; noreply keeps the real email out of history while commits still link to the GitHub account.
 
-## 2026-11-27: Install tools with Homebrew
+## D1. 2026-11-27: Install tools with Homebrew
 - **Options:** each tool's own installer, or Homebrew.
 - **Picked:** Homebrew (uv, Ollama).
 - **Why:** one way to install, update and remove everything.

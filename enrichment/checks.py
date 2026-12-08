@@ -1,4 +1,4 @@
-"""Checks on the model's answer that code can verify (extraction spec steps 6 and 7).
+"""Checks on the model's answer that code can verify (docs/phase1-extraction-design.md, steps 6 and 7).
 
 - find_source: which input column the quote really comes from (evidence check).
 - value_from_quote: is the value actually what the quote says?

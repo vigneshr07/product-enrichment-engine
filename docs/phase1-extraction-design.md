@@ -1,6 +1,8 @@
-# Extraction logic spec, Phase 1
+# Phase 1 extraction design
 
-Status: v1, agreed 2026-12-02. Designed by VR, reviewed against `docs/spec.md` (v2). Where this file is more specific, it wins for Phase 1. Field formats, normalization and scoring stay as in `spec.md`.
+**History, kept as agreed.** This is the per-product design VR wrote at the start of Phase 1 (renamed from `extraction-spec.md` on 2026-12-08). Parts have changed since: confidence levels, the review rule, conflicts, the ports split and the manufacturer page tier. **How the engine behaves today: `docs/functional-spec.md`.** Changes and why: `docs/decisions.md`.
+
+Status: v1, agreed 2026-12-02. Designed by VR, reviewed against `docs/requirements.md` (v2). Where this file is more specific, it wins for Phase 1. Field formats, normalization and scoring stay as in `requirements.md`.
 
 **Scope:** the recipe for one product, from one input row to one output row. It runs the same way for every product, with no human in the loop during the run.
 
@@ -28,7 +30,7 @@ Status: v1, agreed 2026-12-02. Designed by VR, reviewed against `docs/spec.md` (
 
 ## 4. Fields
 
-The model returns the value as written in the text. Code turns it into the format below (see `spec.md` for the full mapping rules).
+The model returns the value as written in the text. Code turns it into the format below (see `requirements.md` for the full mapping rules).
 
 | Field | Definition | Format (after code) |
 |---|---|---|
@@ -61,7 +63,7 @@ The model returns the value as written in the text. Code turns it into the forma
 10. Write the output row with run ID, exact model ID and prompt version (code).
 
 ## 7. Confidence
-Not computed in Phase 1. Every value that survives steps 6 and 7 has the same checkable facts, so a score would barely vary. Phase 3 designs confidence using measured right and wrong answers from Phase 1. The `model_confidence` column from `spec.md` is left empty.
+Not computed in Phase 1. Every value that survives steps 6 and 7 has the same checkable facts, so a score would barely vary. Phase 3 designs confidence using measured right and wrong answers from Phase 1. The `model_confidence` column from `requirements.md` is left empty.
 
 ## 8. Model-code decoding: dropped (2026-12-02)
 Tried as a test (Dell only, screen size from codes like S2719DGF = 27") and removed. It gives the marketed size class, not the actual size (24 vs 23.8), so it turns honest gaps into wrong values; it is inferring (spec rule 5); and rule tables per brand and category don't scale. Phase 2's outside sources solve missing sizes for every brand at once. See decisions.
@@ -82,7 +84,7 @@ Tried as a test (Dell only, screen size from codes like S2719DGF = 27") and remo
 One failed product never stops the run.
 
 ## 10. Field statuses
-`found`, `not_found`, `rejected`, `conflict`, `partial`, `not_applicable` (as in `spec.md`). In Phase 1 nothing produces `conflict` (it needs two sources; returns in Phase 2).
+`found`, `not_found`, `rejected`, `conflict`, `partial`, `not_applicable` (as in `requirements.md`). In Phase 1 nothing produces `conflict` (it needs two sources; returns in Phase 2).
 
 ## 11. Human review
 Flag a product when any of these apply:

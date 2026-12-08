@@ -1,8 +1,15 @@
 # Status
 
-**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** the parked functional-spec docs (below), then the food category (Open Food Facts), starting with the assumptions check.
+**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** VR reviews the spec docs (open questions below), then the food category (Open Food Facts), starting with the assumptions check.
 
-**Parked, do not lose (2026-12-08):** write the rest of a functional spec next to `docs/assumptions.md`, the way a product spec would have it: **constraints** (what limits the tool: one machine, local models, context size, licenses, no live web yet), **impact areas** (what a change touches: which fields, files, runs and scores), and **how the tool behaves** (what it does with bad input, missing pages, conflicts, errors, and what a user sees in each case). Possibly also requirements, use cases and a traceability list (requirement to code to test). Pick up right after the Phase 3 sign-off, before the food category starts.
+**Spec docs done (2026-12-08):** `docs/functional-spec.md` (users and use cases, behavior in each situation, constraints, impact areas, requirements vs what is built). `spec.md` renamed to `docs/requirements.md`, `extraction-spec.md` to `docs/phase1-extraction-design.md` (history). Decisions numbered D1 to D47 with an index (type, impact, status, result). Phase 1 write-up has a summary opening. README has a Stack section and a docs map.
+
+**Open questions for VR (2026-12-08):**
+1. Decision index: VR asked for priority or severity. Used **impact** (high, medium, low) instead, since severity fits bugs and priority fits work not yet done. Keep, rename, or add cost to undo as well?
+2. Non-English text: requirements say skip and log, the engine processes it (functional spec gap 1). Decide before food.
+3. `not_applicable` status: never produced. Keep for food, or drop (functional spec gap 2).
+4. Impact and type labels on D1 to D47 are Claude's first pass: worth a skim to correct.
+5. Phase 0 has no results write-up like Phases 1 to 3 (its output was the spec, golden set and scorer). Add one, or leave it.
 
 **Phase 3 break-it (2026-12-08):**
 - Sibling line pasted into a real page (prediction: a wrong value gets through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.
@@ -24,7 +31,7 @@
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session
 
-**Read order:** this file, `docs/assumptions.md` (what we take as true; review at the start of each phase), `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
+**Read order:** this file, `docs/assumptions.md` (what we take as true; review at the start of each phase), `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/requirements.md` (fields, rules, scoring) and `docs/functional-spec.md` (behavior, constraints, impact areas).
 
 **Where Phase 2 stands**
 - Two toys: `toys/embedding_toy.py` (hand-made vectors, VR added a "brand" number) and `toys/embedding_real.py` (nomic-embed-text). Lesson that drives the design: embeddings rank a sibling model almost as high as the right one and treat model numbers as nothing special.
@@ -57,7 +64,7 @@
 - Phase 4 list: 4B vs 8B, Instruct vs Thinking, Q4 vs Q8, Llama/Granite, a hosted model, 1 vs 7 calls, Ollama vs MLX, bigger golden set. Phase 6 list: a vector database (skipped in Phase 2: numpy is enough at this size).
 
 **Tools in use**
-- Models: Ollama `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:4b` (Thinking, Phase 4), `nomic-embed-text` (embeddings). Start Ollama before runs. Libraries: numpy, pypdf.
+- Models: Ollama `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:4b` (Thinking, Phase 4), `nomic-embed-text` (embeddings). Start Ollama before runs. Libraries: numpy, pypdf. Full stack and why each part: README, "Stack".
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
@@ -71,7 +78,7 @@
 - [x] Create free Open Icecat account
 - [x] Pick category and fields: monitors, 8 fields (see decisions)
 - [x] Fetch a few sample monitors from Icecat and confirm the 8 fields exist (4 of 5 found; all 8 fields present)
-- [x] Spec and done criteria (spec v2 agreed, `docs/spec.md`)
+- [x] Spec and done criteria (spec v2 agreed, `docs/requirements.md`)
 - [x] Build golden set: 200 monitors (26 brands), plain seller-style input, 100 dev / 100 test, frozen in `data/golden/ids.csv`
 - [x] Scoring decisions: WVA maps to other, TFT skipped; screen size from cm; corrections file for answer key fixes
 - [x] Scorer code (`enrichment/score.py`)
@@ -81,9 +88,9 @@
 ## Phase 1 progress
 2. [x] VR: Ollama running, models pulled. Phase 1 model: `qwen3:4b-instruct-2507-q4_K_M` (see decisions)
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
-4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
+4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/phase1-extraction-design.md`); build not started.
 5. [x] Agree Phase 1 done criteria (2026-12-02, see below)
-6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `extract.py`, `run.py` (`decode.py` later dropped). 51 tests passing.
+6. [x] Build the one-call pipeline per `docs/phase1-extraction-design.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `extract.py`, `run.py` (`decode.py` later dropped). 51 tests passing.
 7. [x] First full dev runs: dev-p1-a (found check bugs), dev-p1-b (clean run, 13 min, about 8 s per product), dev-p1-c (dev-p1-b's answers replayed with the panel fixes). Outputs in `data/runs/` (local only).
 8. [x] Dev scores reviewed. Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
 9. [x] Error analysis (12 wrong values sorted into model / text / definition) and prompt p2, with a color-word check. Current dev baseline: **dev-p2-a** (prompt p2): hallucination 1.1%, accuracy 93.8%, coverage 31.1%, flagged 47 of 100.
@@ -124,7 +131,7 @@
 
 ## Phase 1 done criteria (agreed 2026-12-02)
 1. Pipeline runs end to end on all 100 dev monitors: CSV in, CSV out, no crash, no human help.
-2. Follows `docs/extraction-spec.md`, with code tests for the new parts (value-vs-quote check, decoding, review flags).
+2. Follows `docs/phase1-extraction-design.md`, with code tests for the new parts (value-vs-quote check, decoding, review flags).
 3. Dev run scored: hallucination rate, accuracy, coverage, per field and overall.
 4. ~~One-call vs eight-call experiment~~ Moved to Phase 4 (2026-12-02, see decisions). Phase 1 uses one call per product.
 5. Answer key checked: Dell S2719DGF refresh rate fixed in `corrections.csv`; hand-check of 30 products (the other 70 later).

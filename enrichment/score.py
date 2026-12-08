@@ -1,4 +1,4 @@
-"""Score a pipeline output file against the golden set (docs/spec.md, section 5).
+"""Score a pipeline output file against the golden set (docs/requirements.md, section 5).
 
     uv run python -m enrichment.score data/runs/<run>.csv --split dev
     uv run python -m enrichment.score data/runs/<run>.csv --split dev --details details.csv
