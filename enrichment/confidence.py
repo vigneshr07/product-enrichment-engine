@@ -21,14 +21,23 @@ Ports get one level for the whole field: the lowest of its port types.
 
 A level is a ranking, not a probability. How often each level is right is measured
 by the calibration table in enrichment/score.py.
+
+Review by level (VR, 2026-12-08, Phase 3 step 4), on top of the existing flags
+(rejected, conflict, partial, page errors), which still send a product to review:
+  low     any low value sends the product to review, every time
+  medium  a sample: a product with a medium value goes to review MEDIUM_SAMPLE_PERCENT
+          of the time. The rest is published. The sample watches the error rate.
+  high    published; the existing random 10% of unflagged products still applies.
 """
 
+import hashlib
 import json
 import re
 
 from enrichment.normalize import FIELDS, ports
 
 LEVELS = ["high", "medium", "low"]
+MEDIUM_SAMPLE_PERCENT = 20   # VR can change this
 UP_TO = r"\bup\s*to\b"
 PIXELS = r"\d{3,5}\s*[x×*]\s*\d{3,5}"
 
@@ -79,4 +88,27 @@ def add_levels(out, page_found=False):
     """Write the level of every field into its `<field>_confidence` column."""
     for field in FIELDS:
         out[f"{field}_confidence"] = level(field, out, page_found)
+    return out
+
+
+def in_sample(product_id, percent, salt):
+    """Same answer every time for the same product. The salt keeps samples independent."""
+    digest = hashlib.sha256(f"{salt}:{product_id}".encode()).hexdigest()
+    return int(digest, 16) % 100 < percent
+
+
+def review_by_level(out):
+    """Send low values to review always, and a sample of medium ones (VR, 2026-12-08)."""
+    if out.get("overall_status") != "done":
+        return out
+    low = [f for f in FIELDS if out.get(f"{f}_confidence") == "low"]
+    medium = [f for f in FIELDS if out.get(f"{f}_confidence") == "medium"]
+    reason = ""
+    if low:
+        reason = "low confidence: " + ", ".join(low)
+    elif medium and in_sample(out.get("product_id", ""), MEDIUM_SAMPLE_PERCENT, "medium"):
+        reason = f"medium sample {MEDIUM_SAMPLE_PERCENT}%: " + ", ".join(medium)
+    if reason:
+        out["needs_review"] = "true"
+        out["review_reason"] = "; ".join(filter(None, [out.get("review_reason", ""), reason]))
     return out

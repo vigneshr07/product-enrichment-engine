@@ -2,6 +2,14 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-08: Which levels go to review (VR, Phase 3 step 4)
+- **Options:** (a) review low and medium in full, since their 95% ranges overlap; (b) review all low, a sample of medium, publish high.
+- **Picked:** (b), by VR. Low always goes to a person. A product with a medium value goes to review 20% of the time (`MEDIUM_SAMPLE_PERCENT` in `enrichment/confidence.py`); the rest is published. High is published, with the existing random 10% of unflagged products. A rejected field still sends the product to review (VR: yes).
+- **Why:** (a) sent 84 of 100 dev products to review, which leaves little work saved. The overlap comes from small numbers (8 wrong values), not from the levels behaving alike: medium is wrong about 1 in 18, low about 1 in 6. The medium sample is a smoke alarm, not a filter: it measures the error rate of the medium values nobody checks. If the sample's error rate climbs well above the measured 5.5% (say over 10%), review all medium until the cause is found. VR may revisit once there is more data.
+- **Sample:** picked from the product ID with its own salt, so a rerun picks the same products and the medium sample is independent of the random 10%.
+- **Dev (replay `dev-rv1-page`, no model calls, fuzzy tier off):** review 69 to 76 (21 with a low value, 5 medium sample, 6 random 10%). All 9 wrong dev values land in review. Honest note: the 3 wrong medium values (ViewSonic ports, LG screen size) were caught by a rejected field on the same product, not by the sample. The one wrong high value (iiyama 75 vs 60 Hz) also sits in review only because of a rejected field.
+- **Not built:** the alarm itself (tracking the sample's error rate over time). That needs reviewer verdicts, which don't exist yet; Phase 5 (monitoring) is the natural home.
+
 ## 2026-12-07: Confidence levels built and measured on dev (Claude, building VR's design)
 - **Built:** `enrichment/confidence.py` writes a level into each field's `confidence` column (renamed from `model_confidence`, which was never filled). The text run and the page run both call it. The scorer prints a calibration table: per level, values filled, right, wrong, accuracy and a 95% range (Wilson interval: how far the accuracy could be off with this few values).
 - **Bug found while building (fixed):** when the model gave two entries of one port type, the code kept the last one. Lenovo T24v-30 gave USB-A 1 ("1x USB 2.0") and USB-A 3 ("3x USB 3.2 ... downstream"), and we stored 3. Now they are added up (4, right). Side effect: ViewSonic VG2757V-2K DP went from 1 to 2 ("DisplayPort 1 | DisplayPort Out 1"), which is right under our spec (inputs and outputs count) but scored wrong, because Icecat says 1.

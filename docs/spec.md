@@ -79,7 +79,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | `<field>_evidence` | The exact text snippet the value came from |
 | `<field>_source` | Where the snippet came from: `name`, `description`, `brand`, or a page URL (Phase 2+) |
 | `<field>_conflict` | The losing value and its source, if sources disagreed |
-| `<field>_model_confidence` | The model's own confidence (0 to 1). Recorded, not trusted. Real confidence is built and calibrated in Phase 3 from things we can check: evidence found word for word, source trust, sources agreeing, valid format. |
+| `<field>_confidence` | `high`, `medium` or `low`, from rules on things we can check (source, page found, conflict, names vs numbers, added-up port counts). Built in Phase 3 (`enrichment/confidence.py`), checked against measured accuracy by the scorer's calibration table. Replaced `model_confidence`, which was never filled. |
 
 ### Field status
 
@@ -99,7 +99,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | `product_id` | From input |
 | `detected_model_number` | Model number the pipeline found in the text (or the input column) |
 | `overall_status` | `done`, `skipped` (bad row), or `error` |
-| `needs_review` | `true` if any field is `conflict`, `rejected` or `partial`. Rule refined in Phase 3. |
+| `needs_review` | `true` if any field is `conflict`, `rejected` or `partial`, or any value has confidence `low`, or the product is in the 20% sample of products with a `medium` value (Phase 3, 2026-12-08). Plus the random 10% of the rest. |
 | `error` | Error message, empty if none |
 | `run_id`, `model`, `prompt_version`, `timestamp` | Run info, so runs can be compared |
 

@@ -39,7 +39,7 @@ import csv
 from pathlib import Path
 
 from enrichment import llm
-from enrichment.confidence import add_levels
+from enrichment.confidence import add_levels, review_by_level
 from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.fuzzy import FuzzyIndex, suggestion
 from enrichment.library import build_index, library_page_for, page_for
@@ -156,6 +156,7 @@ def main():
                 out["needs_review"] = "true"   # a page we couldn't read is never silent (VR, 2026-12-07)
             else:
                 out = add_levels(flag(merge(text_out, page_out), [f"page: {reason}"]), page_found=True)
+        review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" \
                 and random_review(pid):
             out["needs_review"] = "true"

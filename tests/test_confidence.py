@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from enrichment.confidence import add_levels, level
+from enrichment.confidence import MEDIUM_SAMPLE_PERCENT, add_levels, in_sample, level, review_by_level
 from enrichment.extract import process_row
 from enrichment.prompt import TEXT_FIELDS
 
@@ -83,6 +83,45 @@ class InPipeline(unittest.TestCase):
         self.assertEqual(out["ports_confidence"], "medium")   # from seller text, no page: rule 3
         self.assertEqual(out["brand_confidence"], "high")
         self.assertEqual(out["color_confidence"], "")
+
+
+def leveled(pid, **levels):
+    out = {"product_id": pid, "overall_status": "done", "needs_review": "false", "review_reason": ""}
+    out.update({f"{f}_confidence": lv for f, lv in levels.items()})
+    return out
+
+
+class ReviewByLevel(unittest.TestCase):
+    def test_low_always_goes_to_review(self):
+        out = review_by_level(leveled("p1", resolution="low", brand="high"))
+        self.assertEqual(out["needs_review"], "true")
+        self.assertIn("low confidence: resolution", out["review_reason"])
+
+    def test_high_only_is_not_flagged_here(self):
+        out = review_by_level(leveled("p1", brand="high", color="high"))
+        self.assertEqual(out["needs_review"], "false")
+
+    def test_medium_is_sampled_and_repeatable(self):
+        ids = [f"p{i}" for i in range(1000)]
+        picked = [pid for pid in ids if review_by_level(leveled(pid, ports="medium"))["needs_review"] == "true"]
+        self.assertTrue(MEDIUM_SAMPLE_PERCENT * 7 <= len(picked) <= MEDIUM_SAMPLE_PERCENT * 13)   # about 20% of 1000
+        again = [pid for pid in ids if review_by_level(leveled(pid, ports="medium"))["needs_review"] == "true"]
+        self.assertEqual(picked, again)   # a rerun picks the same products
+
+    def test_existing_flag_kept(self):
+        out = leveled("p1", resolution="low")
+        out.update({"needs_review": "true", "review_reason": "color: rejected"})
+        out = review_by_level(out)
+        self.assertEqual(out["review_reason"], "color: rejected; low confidence: resolution")
+
+    def test_error_rows_untouched(self):
+        out = leveled("p1", resolution="low")
+        out["overall_status"] = "error"
+        self.assertEqual(review_by_level(out)["needs_review"], "false")
+
+    def test_medium_sample_independent_of_random_10(self):
+        both = sum(in_sample(f"p{i}", 20, "medium") and in_sample(f"p{i}", 10, "x") for i in range(2000))
+        self.assertLess(both, 100)   # independent: about 2% of 2000 = 40, not 10%
 
 
 if __name__ == "__main__":
