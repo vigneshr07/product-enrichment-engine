@@ -99,7 +99,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | `product_id` | From input |
 | `detected_model_number` | Model number the pipeline found in the text (or the input column) |
 | `overall_status` | `done`, `skipped` (bad row), or `error` |
-| `needs_review` | `true` if any field is `conflict`, `rejected` or `partial`, or any value has confidence `low`, or the product is in the 20% sample of products with a `medium` value (Phase 3, 2026-12-08). Plus the random 10% of the rest. |
+| `needs_review` | `true` if any field is `conflict` or `partial`; any value has confidence `low`; 3 or more fields are `rejected`; a field is `rejected` and the product has a `medium` or `low` value; or the product is in the 20% sample of products with a `medium` value (Phase 3, VR 2026-12-08, to revisit with more data). Plus the random 10% of the rest. |
 | `error` | Error message, empty if none |
 | `run_id`, `model`, `prompt_version`, `timestamp` | Run info, so runs can be compared |
 

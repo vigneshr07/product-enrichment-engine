@@ -57,7 +57,7 @@ class DimensionsInProcessRow(unittest.TestCase):
         q = "Product with stand (mm): 528 x 410 x 184 mm"
         out = self.run_dims(q, q, "528 x 410 x 184 mm")
         self.assertEqual((out["dimensions_status"], out["dimensions_value"]), ("rejected", ""))
-        self.assertEqual(out["needs_review"], "true")
+        self.assertIn("without stand", out["review_reason"])   # recorded; review decided by level (VR, 2026-12-08)
 
     def test_without_stand_quote_is_kept(self):
         q = "Product without stand (mm): 528 x 336 x 33 mm"

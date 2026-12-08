@@ -74,7 +74,8 @@ class TestProcessRow(unittest.TestCase):
         out = process_row(IIYAMA, fake(answer(refresh_rate=("144Hz refresh", "144Hz"))), RUN_INFO)
         self.assertEqual(out["refresh_rate_status"], "rejected")
         self.assertEqual(out["refresh_rate_value"], "")
-        self.assertEqual(out["needs_review"], "true")
+        self.assertEqual(out["needs_review"], "false")   # one rejected field alone: not flagged (VR, 2026-12-08)
+        self.assertIn("refresh_rate: quote not in text", out["review_reason"])   # but still recorded
 
     def test_led_is_not_a_panel_type(self):
         row = dict(IIYAMA, description="A bright LED screen.")

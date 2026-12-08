@@ -119,6 +119,26 @@ class ReviewByLevel(unittest.TestCase):
         out["overall_status"] = "error"
         self.assertEqual(review_by_level(out)["needs_review"], "false")
 
+    def test_one_or_two_rejected_alone_not_flagged(self):
+        out = leveled("p1", brand="high", color="high")
+        out.update({"ports_status": "rejected", "dimensions_status": "rejected"})
+        self.assertEqual(review_by_level(out)["needs_review"], "false")
+
+    def test_three_rejected_flagged(self):
+        out = leveled("p1", brand="high")
+        out.update({f"{f}_status": "rejected" for f in ("ports", "dimensions", "color")})
+        out = review_by_level(out)
+        self.assertEqual(out["needs_review"], "true")
+        self.assertIn("3 rejected fields", out["review_reason"])
+
+    def test_rejected_plus_medium_flagged(self):
+        # LG 45GX900A-B: ports rejected, screen size "45-inch" from text (medium, key 44.5)
+        ids = [f"p{i}" for i in range(50)]
+        for pid in ids:
+            out = leveled(pid, brand="high", screen_size="medium")
+            out["ports_status"] = "rejected"
+            self.assertEqual(review_by_level(out)["needs_review"], "true")   # every time, not sampled
+
     def test_medium_sample_independent_of_random_10(self):
         both = sum(in_sample(f"p{i}", 20, "medium") and in_sample(f"p{i}", 10, "x") for i in range(2000))
         self.assertLess(both, 100)   # independent: about 2% of 2000 = 40, not 10%

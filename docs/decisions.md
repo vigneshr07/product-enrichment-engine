@@ -2,6 +2,15 @@
 
 Each entry: the decision, the options, what we picked and why.
 
+## 2026-12-08: A rejected field alone no longer sends a product to review (VR)
+- **Rule (VR's words):** a product goes to review if it has more than two rejected fields, or a rejected field plus a medium or low value. One or two rejected fields alone do not. To be looked at again once there is more data to cross-check.
+- **Options measured on dev (`dev-rv1-page`):** any rejected field sends it (76 to review, 0 wrong published); 3 or more rejected (51, 2 wrong published: LG 45GX900A-B screen size 45 vs 44.5, iiyama refresh 75 vs 60); never (41, same 2).
+- **Why the extra condition:** a rejected field means the model gave a value we couldn't verify, which may mean the whole answer was sloppy, so its other values are shakier. Dev is too small to prove it (8 of the 9 wrong values sit in products with a rejected field, but so do 57 of 100 products). Pairing "rejected" with "medium or low" covers that risk cheaply; it catches the LG. Claude recommended it, VR agreed.
+- **Why it is fine to publish with 1 or 2 rejected:** a rejected value was removed, so it can't publish anything wrong; the product goes out with those fields blank.
+- **Built:** `review_by_level` in `enrichment/confidence.py` (`REJECTED_LIMIT = 3`). Rejected fields are still listed in `review_reason`, but no longer set `needs_review` in `extract.py` or `page_tier.py`.
+- **Dev (`dev-rv2-page`, replay, fuzzy off):** review 76 to 60. 8 of 9 wrong values in review; the one published is iiyama 75 vs 60 Hz (high, page value; likely an Icecat error).
+- **Check on test:** do products with a rejected field have more wrong values in their other fields? That decides whether to loosen or tighten this.
+
 ## 2026-12-08: Which levels go to review (VR, Phase 3 step 4)
 - **Options:** (a) review low and medium in full, since their 95% ranges overlap; (b) review all low, a sample of medium, publish high.
 - **Picked:** (b), by VR. Low always goes to a person. A product with a medium value goes to review 20% of the time (`MEDIUM_SAMPLE_PERCENT` in `enrichment/confidence.py`); the rest is published. High is published, with the existing random 10% of unflagged products. A rejected field still sends the product to review (VR: yes).

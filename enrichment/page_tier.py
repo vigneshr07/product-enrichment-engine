@@ -48,7 +48,7 @@ from enrichment.prompt import PROMPT_VERSION
 from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, write_rows
 
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
-FLAG_STATUSES = {"rejected", "partial", "conflict"}
+FLAG_STATUSES = {"partial", "conflict"}   # rejected: see confidence.review_by_level (VR, 2026-12-08)
 NO_MATCH = ("model name", "no model name")   # strict tier found no page: the fuzzy tier may suggest one
 
 
@@ -82,11 +82,12 @@ def merge(text_out, page_out):
 
 def flag(out, notes):
     """Recompute the review flag from the merged field statuses."""
+    flagged = [f for f in FIELDS if out.get(f"{f}_status") in FLAG_STATUSES]
     reasons = [f"{f}: {out[f + '_status']}" for f in FIELDS
-               if out.get(f"{f}_status") in FLAG_STATUSES]
+               if out.get(f"{f}_status") in FLAG_STATUSES | {"rejected"}]   # rejected: listed, decided later
     if out.get("overall_status") == "error":
         reasons.insert(0, "error")
-    out["needs_review"] = "true" if reasons else "false"
+    out["needs_review"] = "true" if flagged or out.get("overall_status") == "error" else "false"
     out["review_reason"] = "; ".join(reasons + notes)
     return out
 

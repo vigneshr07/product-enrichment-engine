@@ -23,11 +23,13 @@ A level is a ranking, not a probability. How often each level is right is measur
 by the calibration table in enrichment/score.py.
 
 Review by level (VR, 2026-12-08, Phase 3 step 4), on top of the existing flags
-(rejected, conflict, partial, page errors), which still send a product to review:
+(conflict, partial, page errors), which still send a product to review:
   low     any low value sends the product to review, every time
   medium  a sample: a product with a medium value goes to review MEDIUM_SAMPLE_PERCENT
           of the time. The rest is published. The sample watches the error rate.
   high    published; the existing random 10% of unflagged products still applies.
+  rejected  3 or more rejected fields, or any rejected field plus a medium or low value,
+          sends the product to review. 1 or 2 rejected fields alone do not (VR, 2026-12-08).
 """
 
 import hashlib
@@ -38,6 +40,7 @@ from enrichment.normalize import FIELDS, ports
 
 LEVELS = ["high", "medium", "low"]
 MEDIUM_SAMPLE_PERCENT = 20   # VR can change this
+REJECTED_LIMIT = 3           # this many rejected fields send a product to review on their own
 UP_TO = r"\bup\s*to\b"
 PIXELS = r"\d{3,5}\s*[x×*]\s*\d{3,5}"
 
@@ -98,17 +101,27 @@ def in_sample(product_id, percent, salt):
 
 
 def review_by_level(out):
-    """Send low values to review always, and a sample of medium ones (VR, 2026-12-08)."""
+    """Review rule by level and rejected fields (VR, 2026-12-08). Revisit with more data.
+
+    A rejected field (a value we removed) no longer sends a product to review on its own.
+    It does when 3 or more fields are rejected (the answer looks broken), or when the
+    product also has a medium or low value (a sloppy answer makes the rest shakier).
+    """
     if out.get("overall_status") != "done":
         return out
     low = [f for f in FIELDS if out.get(f"{f}_confidence") == "low"]
     medium = [f for f in FIELDS if out.get(f"{f}_confidence") == "medium"]
-    reason = ""
+    rejected = [f for f in FIELDS if out.get(f"{f}_status") == "rejected"]
+    reasons = []
     if low:
-        reason = "low confidence: " + ", ".join(low)
-    elif medium and in_sample(out.get("product_id", ""), MEDIUM_SAMPLE_PERCENT, "medium"):
-        reason = f"medium sample {MEDIUM_SAMPLE_PERCENT}%: " + ", ".join(medium)
-    if reason:
+        reasons.append("low confidence: " + ", ".join(low))
+    if len(rejected) >= REJECTED_LIMIT:
+        reasons.append(f"{len(rejected)} rejected fields")
+    elif rejected and (low or medium):
+        reasons.append("rejected field plus medium or low value")
+    if not reasons and medium and in_sample(out.get("product_id", ""), MEDIUM_SAMPLE_PERCENT, "medium"):
+        reasons.append(f"medium sample {MEDIUM_SAMPLE_PERCENT}%: " + ", ".join(medium))
+    if reasons:
         out["needs_review"] = "true"
-        out["review_reason"] = "; ".join(filter(None, [out.get("review_reason", ""), reason]))
+        out["review_reason"] = "; ".join(filter(None, [out.get("review_reason", "")] + reasons))
     return out

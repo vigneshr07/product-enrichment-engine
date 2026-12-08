@@ -184,7 +184,9 @@ def process_row(row, ask, run_info):
     flagging = [r for r in reasons if "brand not on list" not in r and "(note)" not in r
                 and not r.startswith("panel_type: not one of")]
     if flagging:
-        out.update({"needs_review": "true", "review_reason": "; ".join(flagging)})
+        # a rejected field alone no longer flags (VR, 2026-12-08): see confidence.review_by_level
+        partial = any(out.get(f"{f}_status") in ("partial", "conflict") for f in FIELDS)
+        out.update({"needs_review": "true" if partial else "false", "review_reason": "; ".join(flagging)})
     elif reasons:
         out["review_reason"] = "; ".join(reasons)   # noted, not flagged
     return out
