@@ -1,12 +1,12 @@
 # Status
 
-**Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). VR's level rules are built and measured on dev: high 99.7% right (287 values), medium 94.5% (73), low 83.3% (24). Step 4 done 2026-12-08 (decisions): low always to review, medium sampled 20%, high published with the random 10%; a rejected field sends the product to review only with 3 or more rejected or alongside a medium or low value. Dev review 60 of 100; 8 of 9 wrong dev values land in review (the one published is iiyama 75 vs 60 Hz, likely Icecat). Next: VR does the readings (scikit-learn "Probability calibration", optional Guo et al. 2017, ECE video) and the calibration toy; then break-it (most confidently wrong values), test once, write-up.
+**Current phase:** 3 (confidence scoring and calibration), started 2026-12-07. Three coarse levels (decisions 2026-12-07). VR's level rules are built and measured on dev: high 99.7% right (287 values), medium 94.5% (73), low 83.3% (24). Step 4 done 2026-12-08 (decisions): low always to review, medium sampled 20%, high published with the random 10%; a rejected field sends the product to review only with 3 or more rejected or alongside a medium or low value. Dev review 60 of 100; 8 of 9 wrong dev values land in review (the one published is iiyama 75 vs 60 Hz, likely Icecat). Break-it done (below). Next: calibration toy, test scored once, write-up.
 
 **Phase 3 break-it (2026-12-08):**
-- Sibling line pasted into a real page (VR predicted a wrong value would get through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.
+- Sibling line pasted into a real page (prediction: a wrong value gets through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.
 - Harder case, pages that state the value once (Dell U2717D "Maximum resolution QHD 2560 x 1440 @ 60Hz"; Lenovo E24q-20 "Resolution 2560 x 1440", "Refresh Rate 75Hz"), with a sibling row in the same format and the same 16:9 shape ("FHD 1920 x 1080 @ 144Hz") right before or after: **3 of 4 runs got a wrong value through.** Dell before and after: refresh 144 (truth 60), high, published. Lenovo after: refresh 144 (truth 75), high, published. Lenovo before: resolution 1920x1080, but the seller text disagreed, so conflict, medium, and review (caught by the rejected-plus-medium rule). Resolution held in 3 of 4; refresh fell in 3 of 4, likely because the prompt asks for the highest refresh rate. The aspect-ratio guard can't help (same shape). Candidate fixes for VR to decide: (a) cross-field check, the refresh quote names a resolution that is not the chosen one ("1920 x 1080 @ 144Hz" vs 2560x1440); (b) a page stating two different values for one field lowers the level or sends to review. Script: scratchpad only.
 - Fix built (decisions 2026-12-08, cross-field check): Dell before and after now caught; Lenovo after still gets through ("Refresh Rate 144Hz" names no resolution). Dev unchanged.
-- One rejected field plus all high (VR predicted it gets published): yes. 16 of the 40 published dev products have 1 or 2 rejected fields; the only wrong value among them is iiyama refresh 75 vs 60 (likely Icecat).
+- One rejected field plus all high (prediction: it gets published): yes. 16 of the 40 published dev products have 1 or 2 rejected fields; the only wrong value among them is iiyama refresh 75 vs 60 (likely Icecat).
 
 **Phase 3 draft signals (from VR's walk-through of the 9 wrong dev values, not final):**
 - Exact page with a quote that states the value directly: candidate for high. A page is not 100%: 4 of the 9 came from the exact page.
@@ -22,10 +22,10 @@
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
 ## Handoff note (end of session 2026-12-06): read this first in a new session
 
-**Read order:** `CLAUDE.md` (working rules), this file, `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), `docs/learning-log.md` (local only), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
+**Read order:** this file, `docs/decisions.md` (newest entries at the top; everything from 2026-12-06 is Phase 2), `docs/library-pilot.md` (pilot findings and scores), then `docs/extraction-spec.md` and `docs/spec.md` for field definitions.
 
 **Where Phase 2 stands**
-- Fundamentals done: VR watched transformers, attention, embeddings, RAG failures and explained them back. Two toys: `toys/embedding_toy.py` (hand-made vectors, VR added a "brand" number) and `toys/embedding_real.py` (nomic-embed-text). Lesson that drives the design: embeddings rank a sibling model almost as high as the right one and treat model numbers as nothing special.
+- Two toys: `toys/embedding_toy.py` (hand-made vectors, VR added a "brand" number) and `toys/embedding_real.py` (nomic-embed-text). Lesson that drives the design: embeddings rank a sibling model almost as high as the right one and treat model numbers as nothing special.
 - Design decided by VR (all in decisions, 2026-12-06): manufacturer pages and spec sheets only (retailers leak Icecat); exact model-name match first, embedding search only when that finds nothing; anything not exact never fills fields, it goes to review as a "possible match" with pre-filled values, after the reviewer first confirms the product identity; never the wrong product over more fields; model name (from the title) is the match key, part code optional; full name incl. suffix must match; name must be in the page title or main heading (PDF: first page); pages are plain downloads plus PDF spec sheets, blocked or JavaScript pages are "not found", never disguise the client; dimensions only if the quote clearly says without stand; USB-A counts downstream ports only; unclear = blank and flagged; conflict = flagged, manufacturer page wins.
 - Done criteria for Phase 2 are agreed (list below).
 - Built: `enrichment/library.py` (saved page text, identity check), `enrichment/library_pilot.py` (fetch once, 2 s apart, honest client name), `enrichment/page_tier.py` (page-only model call through the Phase 1 checks, merge with Phase 1 text answers, `--answers-from` replay), guards in `checks.py`/`extract.py`. 69 tests pass (`uv run python -m unittest discover tests`).
@@ -54,23 +54,17 @@
 - Carry-overs: hand-check the other 70 dev products (and some test) before Phase 7; re-verify doubtful hand-checks (ViewSonic, iiyama G2445HSU, Philips 221S3UCB); coverage ceiling estimate.
 - Phase 4 list: 4B vs 8B, Instruct vs Thinking, Q4 vs Q8, Llama/Granite, a hosted model, 1 vs 7 calls, Ollama vs MLX, bigger golden set. Phase 6 list: a vector database (skipped in Phase 2: numpy is enough at this size).
 
-**Working agreements in force**
-- VR designs core logic in plain English, Claude builds and points out holes first; explain each file; predict before running (VR may say "just run it"); suggest break-it tests; small hands-on changes for VR.
-- Commit automatically and just inform VR; push to GitHub about every 2 hours (last push 2026-12-06 20:26, commit `841740b`; later commits are local until the next push). Private files (see `CLAUDE.md`) are never committed or pushed for any reason; no personal details in public files.
-- Ask before installs, network use, deletes, accounts. Report every command run, in plain words. Plain language, no em dashes, explain jargon once.
-- VR often talks through a voice call; transcripts can contain misheard words or background audio (ignore audio that isn't VR talking about the project).
+**Tools in use**
 - Models: Ollama `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:4b` (Thinking, Phase 4), `nomic-embed-text` (embeddings). Start Ollama before runs. Libraries: numpy, pypdf.
 
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
 - git identity set: name VR, GitHub noreply email
 - Repo on GitHub, private for now: `github.com/vigneshr07/enrichment-rebuild` (2026-12-01)
-- Notes files created: decisions, status (plus local-only personal notes)
+- Notes files created: decisions, status
 
 ## Phase 0 progress
-- [x] Golden set explanation (explained back correctly)
 - [x] Dataset: Open Icecat
-- [x] Fundamentals: read "Your AI Product Needs Evals" (Hamel Husain)
 - [x] Toy golden set: 10 monitors by hand in a spreadsheet (lessons in decisions: conflict rule)
 - [x] Create free Open Icecat account
 - [x] Pick category and fields: monitors, 8 fields (see decisions)
@@ -83,28 +77,26 @@
 - [x] Dummy baseline through the scorer: 0% coverage, 0% hallucination, accuracy undefined (dev set)
 
 ## Phase 1 progress
-1. [x] VR: watched 3Blue1Brown LLMs + Transformers (high level) and an Ollama beginner video
 2. [x] VR: Ollama running, models pulled. Phase 1 model: `qwen3:4b-instruct-2507-q4_K_M` (see decisions)
 3. [x] Toy version: 2 dev monitors by hand (iiyama: 4 filled, 1 near miss, 0 inventions; Dell: empty description, brand only, no memory leak)
 4. [ ] VR designs the extraction logic in plain English; Claude builds it. Design done 2026-12-02 (`docs/extraction-spec.md`); build not started.
 5. [x] Agree Phase 1 done criteria (2026-12-02, see below)
-6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `extract.py`, `run.py` (`decode.py` later dropped). 51 tests passing. VR asked to finish the build first and do the explain-back for all files afterwards.
+6. [x] Build the one-call pipeline per `docs/extraction-spec.md` (2026-12-02). Files: `prompt.py`, `llm.py`, `checks.py`, `extract.py`, `run.py` (`decode.py` later dropped). 51 tests passing.
 7. [x] First full dev runs: dev-p1-a (found check bugs), dev-p1-b (clean run, 13 min, about 8 s per product), dev-p1-c (dev-p1-b's answers replayed with the panel fixes). Outputs in `data/runs/` (local only).
-8. [x] VR: predicted the dev scores, explain-back on all files. Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
+8. [x] Dev scores reviewed. Decoding dropped after the decode.py review; current dev baseline is dev-p1-d: hallucination 1.5%, accuracy 89.6%, coverage 32.0%.
 9. [x] Error analysis (12 wrong values sorted into model / text / definition) and prompt p2, with a color-word check. Current dev baseline: **dev-p2-a** (prompt p2): hallucination 1.1%, accuracy 93.8%, coverage 31.1%, flagged 47 of 100.
 9b. [-] One-call vs seven-call experiment: moved to Phase 4.
 10. [x] Dell answer-key fix (VR), hand-check of 30 dev products (`docs/hand-check.md`, 6 corrections), final prompt p3, test set scored once (`test-p3-a`), baseline write-up (`docs/phase1-baseline.md`).
 11. [x] VR reviewed the baseline report and signed off Phase 1 (2026-12-02).
 
 ## Start of Phase 2 (to do)
-- [x] VR: transformer deep dive and the Phase 2 videos (embeddings, attention, RAG and how it fails), done 2026-12-06. Phase 2 started 2026-12-06. Phase 2 explained on 2026-12-02: strict tier, fuzzy tier, reference library (leakage rule, distractors), wrong-product match rate.
+- [x] Phase 2 started 2026-12-06. Phase 2 explained on 2026-12-02: strict tier, fuzzy tier, reference library (leakage rule, distractors), wrong-product match rate.
 - Open design questions: reference source (manufacturer only or retailers too), when a fuzzy match is good enough, more fields vs never the wrong product.
-- Fundamentals block, then agree Phase 2 done criteria.
+- Agree Phase 2 done criteria.
 - First: normalizer fix for "In-Plane-Switching" (found on test), re-scored by replay.
 - Parked definition questions for VR: multi-color products (first color vs main color); "Ultrawide 4K" mapping.
 
 ## Phase 2 progress
-1. [x] VR: videos (transformers, embeddings, attention, RAG failures) and explain-back (2026-12-06)
 2. [x] Toy 1: hand-made vectors (`toys/embedding_toy.py`), VR added a brand dimension
 3. [x] Toy 2: real embeddings with `nomic-embed-text` (`toys/embedding_real.py`)
 4. [x] Design decisions: manufacturer pages only, exact model number first then embeddings, anything not exact goes to review (see decisions, 2026-12-06)
