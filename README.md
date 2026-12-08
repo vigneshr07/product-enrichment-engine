@@ -1,4 +1,4 @@
-# Enrichment rebuild
+# Product enrichment engine
 
 A product content enrichment engine, rebuilt from scratch on public data as a learning project.
 

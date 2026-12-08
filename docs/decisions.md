@@ -268,7 +268,7 @@ Code bugs found by reading the rejected values, fixed before the next run. No pr
 
 ## 2026-12-01: GitHub repo starts private
 - **Options:** push to a public repo now (the 2026-11-27 plan), or private for now.
-- **Picked:** private (`github.com/vigneshr07/enrichment-rebuild`). Switch to public later, at the latest for the Phase 7 write-up.
+- **Picked:** private (`github.com/vigneshr07/product-enrichment-engine`). Switch to public later, at the latest for the Phase 7 write-up.
 - **Origin:** VR's call.
 
 ## 2026-11-27: Public repo, personal notes stay local

@@ -60,7 +60,7 @@
 ## Done
 - Tools installed: Homebrew, git, GitHub CLI (logged in), Python 3.13, SQLite, uv 0.13.10, Ollama 0.40.18
 - git identity set: name VR, GitHub noreply email
-- Repo on GitHub, private for now: `github.com/vigneshr07/enrichment-rebuild` (2026-12-01)
+- Repo on GitHub, private for now: `github.com/vigneshr07/product-enrichment-engine` (2026-12-01)
 - Notes files created: decisions, status
 
 ## Phase 0 progress
