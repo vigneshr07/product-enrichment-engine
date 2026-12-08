@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D48](#d48-2026-12-08-open-questions-on-the-spec-docs-answered-vr) | 2026-12-08 | Open questions on the spec docs: keep "impact"; food golden set English only, other rows skipped by a language check; keep `not_applicable` for food | Scope | Medium | In force | Language check and `not_applicable` to be built with food. |
 | [D47](#d47-2026-12-08-docs-restructure-requirements-functional-spec-numbered-decisions-vr-asked-claude-picked-the-names) | 2026-12-08 | Docs restructure: spec files renamed by what they answer, functional spec added, decisions numbered with an index | Tools, repo and docs | Low | In force | Found two gaps between requirements and code (non-English text, `not_applicable`). |
 
 ### Phase 3: confidence and review (2026-12-07 to 2026-12-08)
@@ -86,11 +87,18 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 ## Entries, newest first
 
+## D48. 2026-12-08: Open questions on the spec docs answered (VR)
+- **Impact vs undo cost (D47):** keep "impact" as it is; no undo-cost column in the index. Undo cost is already tracked per assumption in `docs/assumptions.md`, and the index is optional polish, not something food needs. Labels on D1 to D47 stay as Claude's first pass; no skim planned.
+- **Phase 0 write-up:** not written. Its outputs (requirements, golden set, scorer) are already documents.
+- **Non-English text (functional spec gap 1, #3):** options were translate, process as is, or skip. **Picked:** build the food golden set from English-language products only, and add a cheap language check that marks other rows "skipped: not English" and logs them. No translation. Matches the requirement that already says skip and log. Why: Open Food Facts is multilingual, and the choice decides which products enter the golden set, which is costly to undo once built.
+- **`not_applicable` (functional spec gap 2):** keep it. Food likely needs it, for example "contains no allergens" (a value) is not the same as "allergens don't apply" (`not_applicable`). Decided per field when VR designs the food fields.
+- **Result:** both gaps move from "to decide" to "to build with food".
+
 ## D47. 2026-12-08: Docs restructure: requirements, functional spec, numbered decisions (VR asked; Claude picked the names)
 - **Problem (VR):** two files called "spec" with no clear difference; decisions too long to scan, with no type, result or importance; no Phase 1 summary; the stack not written down in one place.
 - **Options for the spec files:** keep both and add a note; merge them into one; rename each by the question it answers.
 - **Picked:** rename. `spec.md` became `docs/requirements.md` (what the engine must produce and how it is scored; kept up to date). `extraction-spec.md` became `docs/phase1-extraction-design.md` (the Phase 1 design as agreed; history, parts changed since). New `docs/functional-spec.md`: behavior as built, constraints, impact areas, requirements vs what is built. Merging was rejected: the Phase 1 design records what was agreed at the time, and rewriting it would lose that.
-- **Decisions file:** numbered D1 to D47, oldest first, with an index table (type, impact, status, result). The entries themselves are unchanged. **Impact instead of priority or severity:** severity describes a bug and priority describes work not yet done; for a decision already made, the useful question is how much it changed. VR to confirm.
+- **Decisions file:** numbered D1 to D47, oldest first, with an index table (type, impact, status, result). The entries themselves are unchanged. **Impact instead of priority or severity:** severity describes a bug and priority describes work not yet done; for a decision already made, the useful question is how much it changed. Confirmed by VR (D48).
 - **Result:** writing the functional spec against the code found two gaps: non-English text is not detected, and the `not_applicable` status is never produced (`docs/functional-spec.md`, section 6).
 
 ## D46. 2026-12-08: A general engine: one settings file and one rules file per category (VR)

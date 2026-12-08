@@ -17,7 +17,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 |---|---|---|---|---|
 | 1 | One category is enough; the code can be monitor-specific | Phase 0 | high | **Broke** 2026-12-08: the engine must be general. Monitor knowledge moved to `enrichment/categories/monitors/`. Second category: packaged food (Open Food Facts). |
 | 2 | The field types (number, pair, choice, counts, 3D size) cover other categories | 2026-12-08 | medium | **To check** with food: yes/no and list types are likely missing. |
-| 3 | Input is English text: a title and a description, no images | Phase 0 | high | **Partly broke** on test (2026-12-08): a manufacturer page was in Chinese (Philips 245P2EB). Open Food Facts is multilingual: decide what to do with non-English rows and pages. Not enforced today: the engine doesn't detect non-English input (`docs/functional-spec.md`, gap 1). |
+| 3 | Input is English text: a title and a description, no images | Phase 0 | high | **Partly broke** on test (2026-12-08): a manufacturer page was in Chinese (Philips 245P2EB). Open Food Facts is multilingual: decide what to do with non-English rows and pages. Not enforced today: the engine doesn't detect non-English input (`docs/functional-spec.md`, gap 1). Decided (D48): food golden set English only, other rows skipped by a language check. |
 | 4 | Most input has no barcode, so matching relies on model numbers | Phase 0 | medium | Holds for monitors. **Flips for food**: barcodes are on almost every product, and model numbers don't exist. |
 | 5 | 8 fields per category is the right size | Phase 0 | low | Holds. |
 

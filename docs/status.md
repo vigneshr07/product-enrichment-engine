@@ -1,15 +1,10 @@
 # Status
 
-**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** VR reviews the spec docs (open questions below), then the food category (Open Food Facts), starting with the assumptions check.
+**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** the food category (Open Food Facts), starting with the assumptions check.
 
 **Spec docs done (2026-12-08):** `docs/functional-spec.md` (users and use cases, behavior in each situation, constraints, impact areas, requirements vs what is built). `spec.md` renamed to `docs/requirements.md`, `extraction-spec.md` to `docs/phase1-extraction-design.md` (history). Decisions numbered D1 to D47 with an index (type, impact, status, result). Phase 1 write-up has a summary opening. README has a Stack section and a docs map.
 
-**Open questions for VR (2026-12-08):**
-1. Decision index: VR asked for priority or severity. Used **impact** (high, medium, low) instead, since severity fits bugs and priority fits work not yet done. Keep, rename, or add cost to undo as well?
-2. Non-English text: requirements say skip and log, the engine processes it (functional spec gap 1). Decide before food.
-3. `not_applicable` status: never produced. Keep for food, or drop (functional spec gap 2).
-4. Impact and type labels on D1 to D47 are Claude's first pass: worth a skim to correct.
-5. Phase 0 has no results write-up like Phases 1 to 3 (its output was the spec, golden set and scorer). Add one, or leave it.
+**Open questions on the spec docs: answered by VR 2026-12-08 (D48).** Keep "impact", no undo-cost column, no label skim, no Phase 0 write-up. Food golden set English only, with a language check that skips other rows. Keep `not_applicable` for food. The spec docs were pushed 2026-12-08 (344dcbe).
 
 **Phase 3 break-it (2026-12-08):**
 - Sibling line pasted into a real page (prediction: a wrong value gets through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.

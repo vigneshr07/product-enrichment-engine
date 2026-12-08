@@ -151,7 +151,7 @@ Requirements from `docs/requirements.md`, where they are built, and which tests 
 | Pause on a network drop; retries | | | Not built (Phase 5) |
 | A simple UI | | | Not built (parked) |
 
-**Gaps found while writing this file (for VR to decide):**
-1. Non-English text: the requirements say skip and log; the engine processes it. Decide before food, since Open Food Facts is multilingual (#3).
-2. `not_applicable`: defined but never produced. Keep it for food, or remove it.
+**Gaps found while writing this file:**
+1. Non-English text: the requirements say skip and log; the engine processes it. **Decided (D48):** food golden set uses English products only; a cheap language check marks other rows "skipped: not English". To build with food.
+2. `not_applicable`: defined but never produced. **Decided (D48):** keep it; food fields decide where it applies. To build with food.
 3. The unknown-category check has no test.
