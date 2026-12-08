@@ -17,7 +17,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 |---|---|---|---|---|
 | 1 | One category is enough; the code can be monitor-specific | Phase 0 | high | **Broke** 2026-12-08: the engine must be general. Monitor knowledge moved to `enrichment/categories/monitors/`. Second category: packaged food (Open Food Facts). |
 | 2 | The field types (number, pair, choice, counts, 3D size) cover other categories | 2026-12-08 | medium | **To check** with food: yes/no and list types are likely missing. |
-| 3 | Input is English text: a title and a description, no images | Phase 0 | high | Holds for monitors. Open Food Facts is multilingual: decide what to do with non-English rows. |
+| 3 | Input is English text: a title and a description, no images | Phase 0 | high | **Partly broke** on test (2026-12-08): a manufacturer page was in Chinese (Philips 245P2EB). Open Food Facts is multilingual: decide what to do with non-English rows and pages. |
 | 4 | Most input has no barcode, so matching relies on model numbers | Phase 0 | medium | Holds for monitors. **Flips for food**: barcodes are on almost every product, and model numbers don't exist. |
 | 5 | 8 fields per category is the right size | Phase 0 | low | Holds. |
 
@@ -47,8 +47,8 @@ Things the project takes as true without having proved them. Each one is cheap t
 
 | # | Assumption | Made | Cost | Status |
 |---|---|---|---|---|
-| 18 | Rules drawn from the 9 dev errors generalize | Phase 3 | medium | **To check** on test: the levels were designed and measured on the same dev set, so dev calibration is optimistic. |
-| 19 | One or two rejected fields don't make the rest of a product shaky | 2026-12-08 | medium | **To check** on test: do products with a rejected field have more wrong values in their other fields? |
+| 18 | Rules drawn from the 9 dev errors generalize | Phase 3 | medium | **Holds** on test (2026-12-08): high 98.7%, medium 92.2%, low 84.6%, order kept (`docs/phase3-results.md`). Medium and low ranges still overlap. |
+| 19 | One or two rejected fields don't make the rest of a product shaky | 2026-12-08 | medium | **Holds, not proven** (test 2026-12-08): products with a rejected field were wrong in 5.1% of other values, products without in 8.2%. Groups differ in more than one way; small numbers. |
 | 20 | A 20% sample of medium values works as a smoke alarm | 2026-12-08 | low | Unproven: the alarm needs reviewer verdicts, which don't exist yet (Phase 5). |
 
 ## Engineering
