@@ -152,6 +152,6 @@ Requirements from `docs/requirements.md`, where they are built, and which tests 
 | A simple UI | | | Not built (parked) |
 
 **Gaps found while writing this file:**
-1. Non-English text: the requirements say skip and log; the engine processes it. **Decided (D48):** food golden set uses English products only; a cheap language check marks other rows "skipped: not English". To build with food.
-2. `not_applicable`: defined but never produced. **Decided (D48):** keep it; food fields decide where it applies. To build with food.
+1. Non-English text: the requirements say skip and log; the engine processes it. **Decided (D48):** food golden set uses English products only; a cheap language check marks other rows "skipped: not English". To build with the second category (D49).
+2. `not_applicable`: defined but never produced. **Decided (D48):** keep it; food fields decide where it applies. To build with the second category (D49).
 3. The unknown-category check has no test.

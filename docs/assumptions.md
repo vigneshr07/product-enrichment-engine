@@ -15,11 +15,13 @@ Things the project takes as true without having proved them. Each one is cheap t
 
 | # | Assumption | Made | Cost | Status |
 |---|---|---|---|---|
-| 1 | One category is enough; the code can be monitor-specific | Phase 0 | high | **Broke** 2026-12-08: the engine must be general. Monitor knowledge moved to `enrichment/categories/monitors/`. Second category: packaged food (Open Food Facts). |
+| 1 | One category is enough; the code can be monitor-specific | Phase 0 | high | **Broke** 2026-12-08: the engine must be general. Monitor knowledge moved to `enrichment/categories/monitors/`. Second category: deferred until after Phase 4 or 5, category open (D49). |
 | 2 | The field types (number, pair, choice, counts, 3D size) cover other categories | 2026-12-08 | medium | **To check** with food: yes/no and list types are likely missing. |
 | 3 | Input is English text: a title and a description, no images | Phase 0 | high | **Partly broke** on test (2026-12-08): a manufacturer page was in Chinese (Philips 245P2EB). Open Food Facts is multilingual: decide what to do with non-English rows and pages. Not enforced today: the engine doesn't detect non-English input (`docs/functional-spec.md`, gap 1). Decided (D48): food golden set English only, other rows skipped by a language check. |
 | 4 | Most input has no barcode, so matching relies on model numbers | Phase 0 | medium | Holds for monitors. **Flips for food**: barcodes are on almost every product, and model numbers don't exist. |
 | 5 | 8 fields per category is the right size | Phase 0 | low | Holds. |
+| 24 | The answer key is independent of the input text | Phase 0 | high | Holds for Icecat monitors. **To check** for any second category: Open Food Facts computes some fields (allergens) from the ingredients text, so scoring against them grades the input against itself. Raised 2026-12-08. |
+| 25 | The reference source for matching is separate from the answer key | Phase 2 | high | Holds for monitors (manufacturer pages vs Icecat). **To check**: a barcode lookup in Open Food Facts returns the answer key itself, so a perfect score would mean nothing. Raised 2026-12-08. |
 
 ## Data and measurement
 

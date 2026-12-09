@@ -1,10 +1,16 @@
 # Status
 
-**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** the food category (Open Food Facts), starting with the assumptions check.
+**Next phase:** Phase 4 (model benchmark) on monitors, decided 2026-12-09 (D49). The second category is deferred until after Phase 4 or 5, before Phase 6; which category is still open. Phase 4 starts with the assumptions check (CLAUDE.md rule 10) and agreeing done criteria.
+
+**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).
 
 **Spec docs done (2026-12-08):** `docs/functional-spec.md` (users and use cases, behavior in each situation, constraints, impact areas, requirements vs what is built). `spec.md` renamed to `docs/requirements.md`, `extraction-spec.md` to `docs/phase1-extraction-design.md` (history). Decisions numbered D1 to D47 with an index (type, impact, status, result). Phase 1 write-up has a summary opening. README has a Stack section and a docs map.
 
 **Open questions on the spec docs: answered by VR 2026-12-08 (D48).** Keep "impact", no undo-cost column, no label skim, no Phase 0 write-up. Food golden set English only, with a language check that skips other rows. Keep `not_applicable` for food. The spec docs were pushed 2026-12-08 (344dcbe).
+
+**Parked for VR (explain-back, asked 2026-12-08):** if the "Full HD" mapping in `enrichment/categories/monitors/settings.toml` changes, what else moves, and why?
+
+**Food kickoff (2026-12-08 to 2026-12-09):** assumptions check given (new #24, #25), then VR deferred the second category (D49). Fundamentals block and toys (barcode check digit, list scoring, language check) are kept for when it starts.
 
 **Phase 3 break-it (2026-12-08):**
 - Sibling line pasted into a real page (prediction: a wrong value gets through): it did not. 6 local model runs on Lenovo E24q-20 and Philips 27M1N3500LS, a sibling's "1920 x 1080 at 144/240 Hz" line in the middle or at the top, with or without the sibling's model name: the model kept the real values every time (high, published, right). Both pages state the real values 2 to 9 times, so one stray line loses. Not yet tried: a page that states the value only once (the MSI datasheet case, caught by the aspect-ratio guard). Script: scratchpad only, not kept.
@@ -37,7 +43,7 @@
 3. Ask VR to explain back: when to open `requirements.md` vs `functional-spec.md`, and what else moves if the "Full HD" mapping in `settings.toml` changes (answer: the answer key, since both go through the same normalizer).
 4. Push d584d42 once VR has reviewed the docs (memory rule: push about every 2 hours, inform after).
 
-**Then: the food category (Open Food Facts)**, in this order: assumptions check first (CLAUDE.md rule 10; #2, #3, #4 matter most: field types, non-English, barcodes instead of model numbers), VR designs the fields and rules in plain English, new field types (yes/no and list), an Open Food Facts golden set builder (network: ask VR first), barcode matching. Phase 4 (model benchmark) order relative to food is VR's call.
+**Then: the food category (Open Food Facts)** (deferred 2026-12-09, D49; order below kept for when a second category starts): assumptions check first (CLAUDE.md rule 10; #2, #3, #4 matter most: field types, non-English, barcodes instead of model numbers), VR designs the fields and rules in plain English, new field types (yes/no and list), an Open Food Facts golden set builder (network: ask VR first), barcode matching. Phase 4 (model benchmark) order relative to food is VR's call.
 
 **VR on their own:** Phase 3 readings and the calibration toy exercises (`toys/calibration_toy.py`), planned 2026-12-09.
 

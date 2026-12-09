@@ -12,10 +12,11 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 ## Index
 
-### After Phase 3 (2026-12-08)
+### After Phase 3 (2026-12-08 to 2026-12-09)
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D49](#d49-2026-12-09-second-category-deferred-monitors-go-through-phase-4-first-vr) | 2026-12-09 | Second category deferred: monitors go through Phase 4 (or 5) first; category to be picked later, before Phase 6 | Scope | High | In force | Next phase is Phase 4 (model benchmark). |
 | [D48](#d48-2026-12-08-open-questions-on-the-spec-docs-answered-vr) | 2026-12-08 | Open questions on the spec docs: keep "impact"; food golden set English only, other rows skipped by a language check; keep `not_applicable` for food | Scope | Medium | In force | Language check and `not_applicable` to be built with food. |
 | [D47](#d47-2026-12-08-docs-restructure-requirements-functional-spec-numbered-decisions-vr-asked-claude-picked-the-names) | 2026-12-08 | Docs restructure: spec files renamed by what they answer, functional spec added, decisions numbered with an index | Tools, repo and docs | Low | In force | Found two gaps between requirements and code (non-English text, `not_applicable`). |
 
@@ -23,7 +24,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
-| [D46](#d46-2026-12-08-a-general-engine-one-settings-file-and-one-rules-file-per-category-vr) | 2026-12-08 | General engine: one settings file and one rules file per category | Architecture | High | In force | Monitor knowledge moved out of the code; replays identical before and after (400 rows). Second category: packaged food. |
+| [D46](#d46-2026-12-08-a-general-engine-one-settings-file-and-one-rules-file-per-category-vr) | 2026-12-08 | General engine: one settings file and one rules file per category | Architecture | High | In force, changed by D49 | Monitor knowledge moved out of the code; replays identical before and after (400 rows). Second category: deferred and reopened (D49). |
 | [D45](#d45-2026-12-08-cross-field-check-refresh-rate-vs-resolution-vr-agreed-from-break-it) | 2026-12-08 | A refresh rate whose quote names another resolution is rejected (cross-field check) | Field rules | Medium | In force | Break-it: 2 of 3 wrong refresh rates now caught. Dev unchanged. |
 | [D44](#d44-2026-12-08-a-rejected-field-alone-no-longer-sends-a-product-to-review-vr) | 2026-12-08 | One or two rejected fields alone don't send a product to review | Review | Medium | In force, to revisit with more data | Dev review 76 to 60. Test: products with a rejected field were not more often wrong elsewhere (5.1% vs 8.2%). |
 | [D43](#d43-2026-12-08-which-levels-go-to-review-vr-phase-3-step-4) | 2026-12-08 | Low always reviewed, medium sampled at 20%, high published | Review | High | In force | Test: 63 of 100 products to review; 12 of 13 wrong values among them. |
@@ -86,6 +87,15 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D49. 2026-12-09: Second category deferred; monitors go through Phase 4 first (VR)
+- **Problem (VR):** at the food kickoff, VR asked why food now, with Phases 4 to 7 on monitors still to do. VR's goal when the repo was going public was a **generic engine** any catalog team could use for any category. Open Food Facts was Claude's suggestion, not VR's idea (D46 says "VR" for that pick; corrected here).
+- **Options:** (1) full food category now; (2) a one-session smoke test now (about 20 products, 2 or 3 fields), full category later; (3) monitors first, second category later.
+- **For now:** catches monitor-only design before later phases build on it; a benchmark on two categories says more. **For later:** learning comes first, and Phases 4 to 7 hold most of the new topics, while a second category mostly repeats Phases 0 to 3; food has unsized problems (answer key built from the input text, barcode lookup returns the answer key, #24 and #25); waiting costs little because the general engine is built.
+- **Picked (3):** monitors through Phase 4, possibly Phase 5. The second category is picked and started after that, **before Phase 6**, so the API's "which category" input is designed with two real categories, not quietly assuming monitors (the assumption #1 trap).
+- **Category still open.** Food is closer to grocery than general e-commerce (VR). Apparel is closer to typical catalogs but was rejected in D46 for lack of an open dataset with correct answers; if it comes back, finding one is the first job. Variants (size, color) would be new.
+- **What carries over:** D48 (English only with a language check; keep `not_applicable`) applies to whichever category comes second.
+- **Size of what is left (Claude's estimate, 2026-12-09):** Phase 4 medium, 2 to 3 sessions; Phases 5, 6 and 7 large, 3 to 5 sessions each; about 11 to 16 sessions in all.
 
 ## D48. 2026-12-08: Open questions on the spec docs answered (VR)
 - **Impact vs undo cost (D47):** keep "impact" as it is; no undo-cost column in the index. Undo cost is already tracked per assumption in `docs/assumptions.md`, and the index is optional polish, not something food needs. Labels on D1 to D47 stay as Claude's first pass; no skim planned.
