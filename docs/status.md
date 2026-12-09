@@ -8,7 +8,7 @@
 
 **Open questions on the spec docs: answered by VR 2026-12-08 (D48).** Keep "impact", no undo-cost column, no label skim, no Phase 0 write-up. Food golden set English only, with a language check that skips other rows. Keep `not_applicable` for food. The spec docs were pushed 2026-12-08 (344dcbe).
 
-**Size of what is left (estimate 2026-12-09, from measured pace):** Phases 0 to 3 took 7 working days, about 35 to 45 hours (about 10 per phase, from git commit times). Estimate: Phase 4 12 to 18 hours (about 25 if every model comparison on the list is run; pick 3 or 4), Phase 5 12 to 18, Phase 6 15 to 20, Phase 7 15 to 20. Total about 55 to 75 hours, 10 to 12 working days. A second category before Phase 6 (D49) adds about 10 to 15. Plan: Phase 4 in December, Phases 5 to 7 from January.
+**Size of what is left (estimate 2026-12-09, from measured pace):** Phases 0 to 3 took 7 working days, about 35 to 45 hours (about 10 per phase, from git commit times). Estimate: Phase 4 12 to 18 hours (about 25 if every model comparison on the list is run; pick 3 or 4), Phase 5 12 to 18, Phase 6 15 to 20, Phase 7 15 to 20. Total about 55 to 75 hours, 10 to 12 working days. A second category before Phase 6 (D49) adds about 10 to 15. Plan (VR, 2026-12-09): Phases 4 to 7 back to back; other learning runs separately and is tracked outside this repo.
 
 **Parked for VR (explain-back, asked 2026-12-08):** if the "Full HD" mapping in `enrichment/categories/monitors/settings.toml` changes, what else moves, and why?
 
