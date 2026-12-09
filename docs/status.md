@@ -32,7 +32,22 @@
  Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
 **Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
-## Handoff note (end of session 2026-12-08): read this first in a new session
+## Handoff note (end of session 2026-12-09): read this first in a new session
+
+**Where things stand**
+- Phases 0 to 3 signed off. Spec docs reviewed and pushed. Open questions on them answered (D48). Second category deferred until after Phase 4 or 5, before Phase 6; which category is open (D49).
+- Plan (VR): Phases 4 to 7 back to back. Size estimate from measured pace: about 55 to 75 hours (see "Size of what is left" above).
+- New working rules 11 to 16 in CLAUDE.md (local): start each session with the 10-minute quiz (rule 11) from the revisit list; first quiz is due 2026-12-10. Add anything handed over or parked to the revisit list (rule 14). Short replies, one question at a time (rule 15).
+
+**Phase 4 (model benchmark): kickoff in progress, nothing built**
+1. Assumptions check (rule 10) given, waiting on VR. Most important: #7 (100 test products can't separate models a point or two apart; proposed: gaps under about 3 points count as a tie, or grow the golden set first) and a new one, "prompt p4 is fair to every model" (tuned on the 4B Instruct, high cost). Also new: "LLM-as-judge can be trusted" (check it against the scorer first). #14 (temperature 0 repeats) needs checking for Thinking models. Add the two new assumptions to `docs/assumptions.md` once VR confirms them.
+2. Proposed runs, each changing one thing from the baseline (4B Instruct 2507, Q4_K_M): A = Qwen3 8B Q4 with thinking off (size; not perfectly clean, the 8B is a different release), B = `qwen3:4b` Thinking (already installed), C = 4B Instruct Q8 (compression). Downloads about 9 GB: check exact tags in the Ollama library first and ask VR (network).
+3. VR's prediction pending (rule 3): which of size, thinking, compression moves accuracy most and least.
+4. Then: fundamentals block (rule 6: eval tool, LLM-as-judge, what a tie means), done criteria, toy, runs. Pick 3 or 4 comparisons, not the whole Phase 4 list.
+
+**Small things:** git prints "'credential-manager' is not a git command" on push (harmless). The unknown-category check has no test.
+
+## Handoff note (end of session 2026-12-08): older
 
 **Where things stand**
 - Phase 3 signed off by VR 2026-12-08 and pushed (GitHub `main` at f39a9db). Results: `docs/phase3-results.md`.
