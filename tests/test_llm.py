@@ -41,9 +41,13 @@ class TestModelChoice(unittest.TestCase):
             self.assertEqual(self.sent()["model"], "qwen3:8b-q4_K_M")
 
     def test_think_only_when_asked(self):
-        with mock.patch.object(llm, "THINK", False):
+        with mock.patch.object(llm, "THINK", False), \
+             mock.patch.object(llm, "TIMEOUT_SECONDS", llm.TIMEOUT_SECONDS), \
+             mock.patch.object(llm, "CONTEXT_TOKENS", llm.CONTEXT_TOKENS):
             llm.use_model(None, think=True)
             self.assertIs(self.sent()["think"], True)
+            self.assertEqual(self.sent()["options"]["num_ctx"], llm.THINK_CONTEXT_TOKENS)
+            self.assertEqual(llm.TIMEOUT_SECONDS, llm.THINK_TIMEOUT_SECONDS)
             llm.use_model(None)
             self.assertIs(self.sent()["think"], False)
 

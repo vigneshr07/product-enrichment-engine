@@ -111,6 +111,7 @@ def main():
     parser.add_argument("--model", help=f"Ollama model name (default {llm.MODEL})")
     parser.add_argument("--think", action="store_true", help="let a thinking model think (Phase 4 thinking run)")
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--limit", type=int, help="only the first N products of the split (must match the --from run)")
     parser.add_argument("--split", default="dev", choices=["dev", "test"])
     parser.add_argument("--answers-from", help="replay saved page answers from this page-tier run")
     parser.add_argument("--lookup", default="id", choices=["id", "library"])
@@ -121,7 +122,7 @@ def main():
     inputs = {r["product_id"]: r for r in csv.DictReader(INPUTS[args.split].open())}
     with open(RUNS_DIR / f"{args.source_run}.csv", newline="") as f:
         text_rows = {r["product_id"]: r for r in csv.DictReader(f)}
-    ids = list(inputs)
+    ids = list(inputs)[:args.limit] if args.limit else list(inputs)
 
     saved = SavedAnswers(args.answers_from) if args.answers_from else None
     index = build_index() if args.lookup == "library" else None

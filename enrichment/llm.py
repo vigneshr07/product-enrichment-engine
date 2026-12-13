@@ -22,15 +22,20 @@ TIMEOUT_SECONDS = 120   # VR: safe to change. Longer than any normal answer.
 CONTEXT_TOKENS = 8192   # longest dev prompt is about 1,900 tokens; Ollama's default is 4,096
 
 
+THINK_TIMEOUT_SECONDS = 600     # capacity only: room for the reasoning, same answer rules
+THINK_CONTEXT_TOKENS = 32768
 THINK = False   # Phase 4 (D52): thinking off, except in the run that tests thinking (--think)
 
 
 def use_model(name, think=False):
     """Pick the model for this whole run (--model, --think). Default: MODEL above, no thinking."""
-    global MODEL, THINK
+    global MODEL, THINK, TIMEOUT_SECONDS, CONTEXT_TOKENS
     if name:
         MODEL = name
     THINK = think
+    if think:   # reasoning runs to about 5,000 tokens and 2 minutes (smoke test 2026-12-13)
+        TIMEOUT_SECONDS = THINK_TIMEOUT_SECONDS
+        CONTEXT_TOKENS = THINK_CONTEXT_TOKENS
 
 
 class LLMError(Exception):

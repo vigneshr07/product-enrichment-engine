@@ -256,6 +256,8 @@ def main():
     parser.add_argument("output_file")
     parser.add_argument("--split", choices=["dev", "test"], required=True)
     parser.add_argument("--details", help="also write one row per scored unit to this CSV")
+    parser.add_argument("--only-present", action="store_true",
+                        help="score only the products in the output file (a sample run, e.g. 20 products)")
     args = parser.parse_args()
 
     if args.split == "test":
@@ -264,6 +266,10 @@ def main():
     answers = load_answers(args.split)
     with open(args.output_file) as f:
         output_rows = list(csv.DictReader(f))
+    if args.only_present:
+        present = {r["product_id"] for r in output_rows}
+        answers = {pid: a for pid, a in answers.items() if pid in present}
+        print(f"NOTE: scoring only the {len(answers)} products in this file.\n")
     details = score(output_rows, answers)
     missing = len(set(answers) - {r["product_id"] for r in output_rows})
     print_report(summarize(details), missing)
