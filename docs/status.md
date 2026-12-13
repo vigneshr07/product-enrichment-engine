@@ -1,6 +1,6 @@
 # Status
 
-**Next phase:** Phase 4 (model benchmark) on monitors, decided 2026-12-09 (D49). The second category is deferred until after Phase 4 or 5, before Phase 6; which category is still open. Phase 4 starts with the assumptions check (CLAUDE.md rule 10) and agreeing done criteria.
+**Current phase:** Phase 4 (model benchmark) on monitors, started 2026-12-13 (D50 to D54). Decided 2026-12-09 (D49). The second category is deferred until after Phase 4 or 5, before Phase 6; which category is still open. Phase 4 starts with the assumptions check (CLAUDE.md rule 10) and agreeing done criteria.
 
 **Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).
 
@@ -31,8 +31,17 @@
 - Later, once there are more errors: cross-field checks; whether one failed port entry should lower the whole ports field (ViewSonic quirk).
  Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
 
-**Read first in a new session:** `docs/phase2-results.md`, then the handoff note below (written 2026-12-06, still accurate on design; numbers superseded by the results file).
-## Handoff note (end of session 2026-12-09): read this first in a new session
+**Read first in a new session:** the newest handoff note below.
+
+## Handoff note (2026-12-13): read this first in a new session
+
+**Phase 4 (model benchmark), in progress.** Decisions D50 to D54 (2026-12-13): Qwen3 8B and the 4B Thinking first, 8-bit and hosted parked, no paid models (D50); a gap under about 3 points is a tie and disagreements are hand-checked (D51); prompt p4 unchanged, thinking off except in the thinking run (D52); done criteria (D53); Promptfoo as a toy (D54).
+- Built: `--model` on `enrichment.run` and `enrichment.page_tier`, `"think": False` by default (commit ab1e1ab). Smoke test: 4B answers unchanged.
+- 8B downloaded (`qwen3:8b-q4_K_M`). Dev run done: `dev-8b-text` then `dev-8b-page` (19.2 min text pass, 10.4 s per product, 1 timeout: ic-118598281). Scored in `data/runs/dev-8b-page-score.txt`, not yet read with VR.
+- VR's prediction is in the private learning log.
+- Next: 4B Thinking dev run; read dev results with VR against the prediction; test runs; D51 hand-check; Promptfoo toy (needs OK for the npx download).
+
+## Handoff note (end of session 2026-12-09): older
 
 **Where things stand**
 - Phases 0 to 3 signed off. Spec docs reviewed and pushed. Open questions on them answered (D48). Second category deferred until after Phase 4 or 5, before Phase 6; which category is open (D49).

@@ -28,7 +28,8 @@ Things the project takes as true without having proved them. Each one is cheap t
 | # | Assumption | Made | Cost | Status |
 |---|---|---|---|---|
 | 6 | The answer key (Icecat) is right | Phase 0 | high | **Partly broke**: hand-checks found errors (Dell refresh rate, iiyama, ports). Corrections file added. The key's own error rate is not measured, so accuracy has a floor we can't see. |
-| 7 | 200 products (100 dev, 100 test) are enough to measure with | Phase 0 | high | **Strained** in Phase 3: 9 wrong values on dev can't separate medium from low. Growing the golden set is parked. |
+| 7 | 200 products (100 dev, 100 test) are enough to measure with | Phase 0 | high | **Strained** in Phase 3: 9 wrong values on dev can't separate medium from low. Growing the golden set is parked. Phase 4: for model comparisons, gaps under about 3 points count as a tie and disagreements are hand-checked (D51). |
+| 27 | An LLM judge can stand in for a person when grading | Phase 4 | medium | **To check** against VR's D51 hand-check, if the judge experiment runs. |
 | 8 | Scoring test once per phase keeps it unbiased | Phase 0 | medium | **Wears out** over phases: decisions slowly adapt to test. A fresh holdout is needed before Phase 7. |
 | 9 | Icecat text generated from spec fields is the only leak to exclude | Phase 0 | high | Holds so far (leakage rule in the spec). |
 | 10 | The manufacturer's page is the most trusted source | Phase 2 | medium | **Weakened** by break-it 2026-12-08: a page can carry another model's spec row, and high confidence trusted it. Cross-field check added; model-scoped extraction parked. |
@@ -41,7 +42,8 @@ Things the project takes as true without having proved them. Each one is cheap t
 |---|---|---|---|---|
 | 13 | One model call for all fields is as good as one call per field | Phase 1 | medium | **To check** in Phase 4. |
 | 14 | At temperature 0 the same prompt gives the same answer, so saved answers can be replayed | Phase 1 | medium | Holds; every rule change is measured by replay. |
-| 15 | A small local model (4B) is good enough | Phase 1 | medium | **To check** in Phase 4 (8B, hosted, paid). |
+| 15 | A small local model (4B) is good enough | Phase 1 | medium | **To check** in Phase 4 (8B and 4B Thinking first; D50). |
+| 26 | Prompt p4 is fair to every model | Phase 4 | high | **Leans to the 4B Instruct** (tuned on its dev mistakes). Accepted as a caveat (D52). |
 | 16 | A quote found word for word in the source means the value is supported | Phase 0 | high | Holds for invention. Does not catch a real quote about the wrong product (sibling rows). |
 | 17 | Product name is more trustworthy than description | Phase 0 | low | Provisional; the conflict log was meant to measure it. |
 

@@ -12,6 +12,16 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 ## Index
 
+### Phase 4 (2026-12-13 onward)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | To do. |
+| [D53](#d53-2026-12-13-phase-4-done-criteria-vr) | 2026-12-13 | Phase 4 done criteria (7 items) | Measurement | Medium | In force | |
+| [D52](#d52-2026-12-13-same-prompt-thinking-off-vr) | 2026-12-13 | Model comparisons run on prompt p4 unchanged; thinking off except in the thinking run: one change at a time | Model | Medium | In force | `--model` option and `think: false` added; 4B answers unchanged by it (smoke test). |
+| [D51](#d51-2026-12-13-when-is-one-model-better-vr-option-c) | 2026-12-13 | Comparing models: a gap under about 3 points is a tie; values where the two models disagree are hand-checked | Measurement | High | In force | |
+| [D50](#d50-2026-12-13-phase-4-narrowed-8b-and-4b-thinking-first-no-paid-models-vr) | 2026-12-13 | Phase 4 narrowed: Qwen3 8B and the 4B Thinking first; 8-bit and hosted parked; no paid models | Scope | High | In force | 8B downloaded (`qwen3:8b-q4_K_M`, 5.2 GB); dev run done. |
+
 ### After Phase 3 (2026-12-08 to 2026-12-09)
 
 | ID | Date | Decision | Type | Impact | Status | Result |
@@ -87,6 +97,39 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D54. 2026-12-13: Try Promptfoo as a toy; our scorer stays the source of truth (VR)
+- **Problem:** Phase 4 listed "one eval tool (Promptfoo or DeepEval)". Our scorer already does the job, so a tool adds little to the numbers. VR wants to see how a real tool works and how its scoring differs from ours.
+- **Options:** skip; Promptfoo (Node, YAML config, model and prompt comparison, works with Ollama, no account); DeepEval (Python, LLM-as-judge metrics, nudges toward a paid dashboard); RAGAS and Inspect AI (fit less); LangSmith and Braintrust (hosted, need an account, data leaves the Mac: out).
+- **Picked:** Promptfoo, as a toy on about 10 dev products, 4B and 8B. Two ways: built-in checks only, then our normalizer plugged in as a custom Python check. Telemetry off (`PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1`).
+- **Why:** the lesson is the split: a tool runs and reports; deciding what counts as right (Full HD = 1920x1080, port counts) is domain work we still own.
+
+## D53. 2026-12-13: Phase 4 done criteria (VR)
+1. Each model is run and scored like the 4B: dev first, then test once; prompt p4.
+2. Side-by-side table: accuracy, hallucination, coverage, products to review, seconds per product.
+3. The confidence levels still hold for a new model (high was right 98.7% on test for the 4B); if not, the review rule is re-tuned before any switch.
+4. D51 applied: disagreements hand-checked.
+5. VR's prediction compared with the result, with why it differed.
+6. A decision: which model the pipeline uses from now on, and why.
+7. A decision on the parked runs (8-bit, hosted): run or close.
+- **Left out:** LLM-as-judge (open; proposed as a check on the D51 hand-check values).
+
+## D52. 2026-12-13: Same prompt, thinking off (VR)
+- **Problem:** prompt p4 was tuned on the 4B's dev mistakes, so it may suit the 4B better (assumption #26). The Qwen3 8B thinks by default; the 4B Instruct does not.
+- **Options:** (a) p4 unchanged; (b) tune a prompt for each new model; (c) p4 unchanged, then read the new model's dev mistakes for signs the prompt confused it.
+- **Picked (a), VR:** change one thing at a time. Tuning a second prompt changes model and prompt together, and the cause of any gap is lost. Thinking is off for the same reason, except in the run that tests thinking.
+- **Caveat:** the comparison leans slightly toward the 4B Instruct; if another model still wins, the win is real, maybe understated. The 8B is also an older Qwen3 release than the 4B 2507, so "size" includes a small version change.
+- **Built:** `--model` on `enrichment.run` and `enrichment.page_tier`; `"think": False` in every model call by default. Smoke test: the 4B's answers on 2 dev products are identical to `dev-p4-text`.
+
+## D51. 2026-12-13: When is one model better? (VR, option c)
+- **Problem:** 100 test products and an answer key wrong in about 20% of hand-checked dev products (#6, #7). A gap of a point or two can be luck or key errors.
+- **Options:** (a) trust any gap; (b) under about 3 points is a tie, keep the faster model; (c) as (b), plus hand-check the values where the two models gave different answers (likely 20 to 40).
+- **Picked (c):** the hand-check targets exactly the values that decide the comparison; "on the values where they disagreed, model A was right X times, model B Y times" is stronger than two totals.
+
+## D50. 2026-12-13: Phase 4 narrowed: 8B and 4B Thinking first; no paid models (VR)
+- **Problem:** the plan listed size, thinking, 8-bit, a hosted free-tier model and optionally a paid Claude model.
+- **Picked:** Qwen3 8B (4-bit, thinking off) first, then the 4B Thinking (already installed, costs only machine time). 8-bit and hosted are parked until those results. No paid models: a learning project with no spend beyond what VR already pays.
+- **Why (VR):** size is the change most likely to matter; the thinking run is free to try. VR's prediction (expects little from thinking and 8-bit) is recorded before the runs.
 
 ## D49. 2026-12-09: Second category deferred; monitors go through Phase 4 first (VR)
 - **Problem (VR):** at the food kickoff, VR asked why food now, with Phases 4 to 7 on monitors still to do. VR's goal when the repo was going public was a **generic engine** any catalog team could use for any category. Open Food Facts was Claude's suggestion, not VR's idea (D46 says "VR" for that pick; corrected here).
