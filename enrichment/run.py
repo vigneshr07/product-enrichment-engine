@@ -204,10 +204,12 @@ class SavedAnswers:
 def main():
     parser = argparse.ArgumentParser(description="Run the extraction pipeline.")
     parser.add_argument("input_file")
+    parser.add_argument("--model", help=f"Ollama model name (default {llm.MODEL})")
     parser.add_argument("--run-id", required=True, help="same id again = resume")
     parser.add_argument("--limit", type=int, help="only the first N products (quick checks)")
     parser.add_argument("--answers-from", help="replay saved model answers from this run id")
     args = parser.parse_args()
+    llm.use_model(args.model)
     try:
         if args.answers_from:
             saved = SavedAnswers(args.answers_from)

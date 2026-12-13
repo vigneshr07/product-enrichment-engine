@@ -21,5 +21,25 @@ class TestContextGuard(unittest.TestCase):
             self.assertEqual(llm.ask("prompt")["answer"], {})
 
 
+class TestModelChoice(unittest.TestCase):
+    def sent(self):
+        reply = {"message": {"content": "{}"}, "prompt_eval_count": 1, "eval_count": 1}
+        with mock.patch.object(llm, "_post", return_value=reply) as post:
+            llm.ask("prompt")
+        return post.call_args[0][1]   # the payload sent to Ollama
+
+    def test_default_model_and_thinking_off(self):
+        payload = self.sent()
+        self.assertEqual(payload["model"], "qwen3:4b-instruct-2507-q4_K_M")
+        self.assertIs(payload["think"], False)
+
+    def test_use_model_changes_the_model_for_the_run(self):
+        with mock.patch.object(llm, "MODEL", llm.MODEL):   # restored after the test
+            llm.use_model("qwen3:8b-q4_K_M")
+            self.assertEqual(self.sent()["model"], "qwen3:8b-q4_K_M")
+            llm.use_model(None)                              # no --model: unchanged
+            self.assertEqual(self.sent()["model"], "qwen3:8b-q4_K_M")
+
+
 if __name__ == "__main__":
     unittest.main()

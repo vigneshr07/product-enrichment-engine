@@ -17,9 +17,16 @@ import urllib.request
 from enrichment.prompt import SCHEMA
 
 OLLAMA_URL = "http://localhost:11434"
-MODEL = "qwen3:4b-instruct-2507-q4_K_M"   # Phase 1 model (see decisions)
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"   # Phase 1 model (see decisions); --model on a run changes it
 TIMEOUT_SECONDS = 120   # VR: safe to change. Longer than any normal answer.
 CONTEXT_TOKENS = 8192   # longest dev prompt is about 1,900 tokens; Ollama's default is 4,096
+
+
+def use_model(name):
+    """Pick the model for this whole run (the --model option). Default: MODEL above."""
+    global MODEL
+    if name:
+        MODEL = name
 
 
 class LLMError(Exception):
@@ -45,8 +52,9 @@ def _post(path, payload, timeout):
         return json.loads(response.read())
 
 
-def model_id(model=MODEL):
+def model_id(model=None):
     """The exact model ID (first 12 characters of its digest), like `ollama list` shows."""
+    model = model or MODEL
     try:
         tags = _post_get("/api/tags")
     except OSError as error:
@@ -62,9 +70,10 @@ def _post_get(path):
         return json.loads(response.read())
 
 
-def ask(prompt, model=MODEL, timeout=TIMEOUT_SECONDS):
+def ask(prompt, model=None, timeout=TIMEOUT_SECONDS):
     payload = {
-        "model": model,
+        "model": model or MODEL,
+        "think": False,            # Phase 4 (D52): no thinking, so a model comparison changes size only
         "messages": [{"role": "user", "content": prompt}],
         "format": SCHEMA,          # structured output: force the answer shape
         "stream": False,           # wait for the whole answer
