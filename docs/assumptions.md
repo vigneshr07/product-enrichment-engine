@@ -32,7 +32,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 | 27 | An LLM judge can stand in for a person when grading | Phase 4 | medium | **To check** against VR's D51 hand-check, if the judge experiment runs. |
 | 8 | Scoring test once per phase keeps it unbiased | Phase 0 | medium | **Wears out** over phases: decisions slowly adapt to test. A fresh holdout is needed before Phase 7. |
 | 9 | Icecat text generated from spec fields is the only leak to exclude | Phase 0 | high | Holds so far (leakage rule in the spec). |
-| 10 | The manufacturer's page is the most trusted source | Phase 2 | medium | **Weakened** by break-it 2026-12-08: a page can carry another model's spec row, and high confidence trusted it. Cross-field check added; model-scoped extraction parked. |
+| 10 | The manufacturer's page is the most trusted source | Phase 2 | medium | **Weakened** by break-it 2026-12-08: a page can carry another model's spec row, and high confidence trusted it. Cross-field check added; model-scoped extraction parked. **Still unmeasured** (raised 2026-12-13): when the text and page tiers disagree, the page wins and the conflict is logged, but how often the page is actually right was never checked (D12's Phase 1 check was not run). To check: hand-check or LLM-judge the logged conflicts. |
 | 11 | Pages are fetched once and don't change | Phase 2 | low | Holds for a frozen library. Live search (Phase 6 and 7) breaks it. |
 | 12 | A page fits in the model's context (8,192 tokens) | Phase 2 | medium | **Partly broke**: 5 dev pages are too long and go to review. Chunking parked. |
 
