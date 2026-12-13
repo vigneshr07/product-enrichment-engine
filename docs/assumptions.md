@@ -44,6 +44,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 | 14 | At temperature 0 the same prompt gives the same answer, so saved answers can be replayed | Phase 1 | medium | Holds; every rule change is measured by replay. |
 | 15 | A small local model (4B) is good enough | Phase 1 | medium | **To check** in Phase 4 (8B and 4B Thinking first; D50). |
 | 26 | Prompt p4 is fair to every model | Phase 4 | high | **Leans to the 4B Instruct** (tuned on its dev mistakes). Accepted as a caveat (D52). |
+| 28 | Coverage is limited by the model, so a better model fills more fields | Phase 4 (never written down) | high | **Broke** 2026-12-13: coverage is limited by the page library. With a usable manufacturer page about 69% of dev fields are filled (56% on test), without one about 25%, and only 38 of 100 dev (34 of 100 test) products get one. Four models on the same 20 dev products all landed at 54% to 55% coverage. A "coverage ceiling estimate" was noted on 2026-12-06 and never done. Next: raise page coverage before comparing models again; the model decision waits. |
 | 16 | A quote found word for word in the source means the value is supported | Phase 0 | high | Holds for invention. Does not catch a real quote about the wrong product (sibling rows). |
 | 17 | Product name is more trustworthy than description | Phase 0 | low | Provisional; the conflict log was meant to measure it. |
 
