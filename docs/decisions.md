@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D57](#d57-2026-12-13-video-ports-count-inputs-only-outputs-are-their-own-type-vr) | 2026-12-13 | Video ports (DP, HDMI) count inputs only; an output such as DisplayPort Out is its own type. Replaces D26's ports line | Field rules | Medium | Decided, not built | Build after the Phase 4 model decision: prompt p5, answer key checked for 4 dev and 5 test products, chosen model rerun. |
 | [D56](#d56-2026-12-13-gemma-3-12b-as-a-third-extraction-model-20-dev-products-first-vr) | 2026-12-13 | Gemma 3 12B (Google) added as a third extraction model, on the same 20 dev products first; never judges its own answers | Model | Medium | In force | To do. Downloaded (`gemma3:12b`, 8.2 GB). |
 | [D55](#d55-2026-12-13-llm-as-judge-is-in-phase-4-as-a-check-on-disagreements-vr) | 2026-12-13 | LLM-as-judge is in Phase 4: a local model sorts each disagreement into model wrong, answer key wrong, or same value written differently; its calls are compared with VR's hand-check | Measurement | Medium | In force | To do. Judge model still open. |
 | [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | Installed: Promptfoo 0.126.0 in `toys/promptfoo/` (0.128 needs a newer Node than 24.7). Toy run to do. |
@@ -99,6 +100,15 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D57. 2026-12-13: Video ports count inputs only; outputs are their own type (VR)
+- **Found in the D51 hand-check:** the ViewSonic VG2757V-2K datasheet lists "DisplayPort 1" and "DisplayPort Out 1". Under D26 (inputs and outputs both count) that is DP 2, and the models said 2; Icecat said 1. So Icecat does not follow D26 consistently either.
+- **Options:** (a) keep D26, every socket counts; (b) inputs only, and an output (DisplayPort Out, HDMI Out) is its own type, as the upstream USB port already is.
+- **Picked (b):** a DP Out is for daisy-chaining a second monitor, not for plugging in a computer, and only some (mostly business) monitors have one. A shopper asking "how many DisplayPorts?" means how many sources they can connect; counting the output would inflate that.
+- **Size:** 4 dev and 5 test products mention a video output in the seller text or on the page.
+- **Build (later):** a new type for outputs and new wording in `enrichment/categories/monitors/settings.toml` = prompt p5; check those 9 products' pages and correct the answer key in `corrections.csv`; scorer and tests for the new type; rerun.
+- **When:** after the Phase 4 model decision, so the model comparison stays on one prompt (D52). Then only the chosen model is rerun on p5.
+- **Hand-check effect:** row 1 (ViewSonic DP) is 1 under this rule: the answer key was right and the models were wrong.
 
 ## D56. 2026-12-13: Gemma 3 12B as a third extraction model, 20 dev products first (VR)
 - **Problem:** the 8B tied the 4B on accuracy but, when a product's text had no screen size, often put another value there (aspect ratio, resolution, curvature: 35 screen-size rejections against the 4B's few). Every model tried so far is Qwen, so it is unclear whether that is a Qwen habit or a hard task.
@@ -366,7 +376,7 @@ Decided by VR after the two embedding toys.
 ## D26. 2026-12-02: Refresh rate definition, Dell correction, DP Out
 - **Refresh rate (VR):** one number: the highest refresh rate at the native resolution, without overclock. Dual-mode monitors give the native-resolution value (AOC U32G4: 160, not 320 at Full HD). Other modes and overclock values stay in the raw text and evidence. Options considered: store both values in the field (not scorable, breaks the one-number format and filters); count overclock (Dell would be 155); a separate "other modes" field (parked, new schema).
 - **Dell S2719DGF correction (VR checked Dell's spec page):** Icecat says 60 Hz; correct is 144 Hz (HDMI 2 and DP at 2560x1440; 155 Hz is overclock on DP only; 60 Hz is HDMI 1). Added to `corrections.csv`.
-- **Ports (VR):** inputs and outputs both count ("1 x DP 1.4, DP Out" = DP: 2), matching Icecat.
+- **Ports (VR):** inputs and outputs both count ("1 x DP 1.4, DP Out" = DP: 2), matching Icecat. **Superseded by D57 (2026-12-13): inputs only; outputs are their own type.**
 - **Prompt p3:** refresh rate and ports lines reworded to match. Needs a real dev run.
 - **Not changed: the strict port count rule.** Tested by replaying the p2 answers with a looser rule (a named port with no number counts as 1, repeated types added up): ports coverage 3.7% to 10.7%, but ports hallucination 0.7% to 2.6% and accuracy 80% to 76%. A plain "HDMI" mention is often 2 ports, not 1 (5 of the 7 new wrong values). So "DP Out" stays a known miss rather than loosening the rule for all ports.
 
