@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D56](#d56-2026-12-13-gemma-3-12b-as-a-third-extraction-model-20-dev-products-first-vr) | 2026-12-13 | Gemma 3 12B (Google) added as a third extraction model, on the same 20 dev products first; never judges its own answers | Model | Medium | In force | To do. Downloaded (`gemma3:12b`, 8.2 GB). |
 | [D55](#d55-2026-12-13-llm-as-judge-is-in-phase-4-as-a-check-on-disagreements-vr) | 2026-12-13 | LLM-as-judge is in Phase 4: a local model sorts each disagreement into model wrong, answer key wrong, or same value written differently; its calls are compared with VR's hand-check | Measurement | Medium | In force | To do. Judge model still open. |
 | [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | Installed: Promptfoo 0.126.0 in `toys/promptfoo/` (0.128 needs a newer Node than 24.7). Toy run to do. |
 | [D53](#d53-2026-12-13-phase-4-done-criteria-vr) | 2026-12-13 | Phase 4 done criteria (7 items) | Measurement | Medium | In force | |
@@ -98,6 +99,14 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D56. 2026-12-13: Gemma 3 12B as a third extraction model, 20 dev products first (VR)
+- **Problem:** the 8B tied the 4B on accuracy but, when a product's text had no screen size, often put another value there (aspect ratio, resolution, curvature: 35 screen-size rejections against the 4B's few). Every model tried so far is Qwen, so it is unclear whether that is a Qwen habit or a hard task.
+- **Options:** stop at Qwen; Gemma 3 12B (Google, another family, larger than the 8B, fits 16 GB when run alone); Llama 3.1 8B; Granite (IBM).
+- **Picked:** Gemma 3 12B, under D52's rules (prompt p4 unchanged, thinking off). A 2-product smoke test first, then the same 20 dev products as the 4B, 8B and 4B Thinking; all 100 dev products only if it looks promising. Runs alone: no other model loaded at the same time.
+- **Judge (D55):** Gemma never judges its own answers. If Gemma turns out to be a good extractor, a different model judges its values.
+- **VR's prediction (before the run, 20 products):** accuracy about 97%, hallucination under 1%, coverage 60 to 65%, rejected under 8%, at least 10 to 15 minutes.
+- **Why:** it separates family from size, and is the only option larger than the 8B that fits the Mac.
 
 ## D55. 2026-12-13: LLM-as-judge is in Phase 4, as a check on disagreements (VR)
 - **Problem:** D53 left LLM-as-judge out. Our scorer marks a value wrong whenever it differs from the answer key, but about 20% of hand-checked dev products had an answer-key error, and some "wrong" values are the same value written differently. A person can't check every disagreement by hand, and assumption #27 (an LLM judge can stand in for a person) is untested.
