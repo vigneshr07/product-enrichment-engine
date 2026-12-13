@@ -22,11 +22,15 @@ TIMEOUT_SECONDS = 120   # VR: safe to change. Longer than any normal answer.
 CONTEXT_TOKENS = 8192   # longest dev prompt is about 1,900 tokens; Ollama's default is 4,096
 
 
-def use_model(name):
-    """Pick the model for this whole run (the --model option). Default: MODEL above."""
-    global MODEL
+THINK = False   # Phase 4 (D52): thinking off, except in the run that tests thinking (--think)
+
+
+def use_model(name, think=False):
+    """Pick the model for this whole run (--model, --think). Default: MODEL above, no thinking."""
+    global MODEL, THINK
     if name:
         MODEL = name
+    THINK = think
 
 
 class LLMError(Exception):
@@ -70,10 +74,11 @@ def _post_get(path):
         return json.loads(response.read())
 
 
-def ask(prompt, model=None, timeout=TIMEOUT_SECONDS):
+def ask(prompt, model=None, timeout=None):
+    timeout = timeout or TIMEOUT_SECONDS
     payload = {
         "model": model or MODEL,
-        "think": False,            # Phase 4 (D52): no thinking, so a model comparison changes size only
+        "think": THINK,            # Phase 4 (D52): off unless the run tests thinking
         "messages": [{"role": "user", "content": prompt}],
         "format": SCHEMA,          # structured output: force the answer shape
         "stream": False,           # wait for the whole answer

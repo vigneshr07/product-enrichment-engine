@@ -40,6 +40,13 @@ class TestModelChoice(unittest.TestCase):
             llm.use_model(None)                              # no --model: unchanged
             self.assertEqual(self.sent()["model"], "qwen3:8b-q4_K_M")
 
+    def test_think_only_when_asked(self):
+        with mock.patch.object(llm, "THINK", False):
+            llm.use_model(None, think=True)
+            self.assertIs(self.sent()["think"], True)
+            llm.use_model(None)
+            self.assertIs(self.sent()["think"], False)
+
 
 if __name__ == "__main__":
     unittest.main()
