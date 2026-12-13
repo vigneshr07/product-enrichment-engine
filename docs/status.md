@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** Phase 4 (model benchmark) on monitors, started 2026-12-13 (D50 to D54). Decided 2026-12-09 (D49). The second category is deferred until after Phase 4 or 5, before Phase 6; which category is still open. Phase 4 starts with the assumptions check (CLAUDE.md rule 10) and agreeing done criteria.
+**Current phase:** Phase 4 (model benchmark) on monitors, **paused 2026-12-13 for Phase 4b: page coverage.** The model runs showed coverage is capped by the page library, not the model (assumption #28), so the model decision waits until more products have a usable page. Kickoff done (handoff below); building not started. Second category still deferred (D49).
 
 **Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).
 
@@ -33,13 +33,82 @@
 
 **Read first in a new session:** the newest handoff note below.
 
-## Handoff note (2026-12-13): read this first in a new session
+## Handoff note (end of session 2026-12-13): read this first in a new session
 
-**Phase 4 (model benchmark), in progress.** Decisions D50 to D54 (2026-12-13): Qwen3 8B and the 4B Thinking first, 8-bit and hosted parked, no paid models (D50); a gap under about 3 points is a tie and disagreements are hand-checked (D51); prompt p4 unchanged, thinking off except in the thinking run (D52); done criteria (D53); Promptfoo as a toy (D54).
-- Built: `--model` on `enrichment.run` and `enrichment.page_tier`, `"think": False` by default (commit ab1e1ab). Smoke test: 4B answers unchanged.
-- 8B downloaded (`qwen3:8b-q4_K_M`). Dev run done: `dev-8b-text` then `dev-8b-page` (19.2 min text pass, 10.4 s per product, 1 timeout: ic-118598281). Scored in `data/runs/dev-8b-page-score.txt`, not yet read with VR.
-- VR's prediction is in the private learning log.
-- Next: 4B Thinking dev run; read dev results with VR against the prediction; test runs; D51 hand-check; Promptfoo toy (needs OK for the npx download).
+**In one line:** four models compared on dev; all tie on accuracy and hallucination and none moves coverage, because only 38 of 100 dev products get a usable manufacturer page. Model decision on hold. Next: raise page coverage (Phase 4b), starting with the steps below.
+
+### 1. Where Phase 4 stands
+- Decisions D50 to D57 (all 2026-12-13): scope (D50), tie rule under about 3 points plus hand-check (D51), same prompt p4 and thinking off (D52), done criteria (D53), Promptfoo toy (D54), LLM-as-judge on disagreements (D55), Gemma 3 12B as a third extraction model (D56), video ports count inputs only with outputs as their own type (D57, decided, not built).
+- Assumptions: #26 (p4 leans to the 4B), #27 (LLM judge can stand in for a person, to check), #28 (coverage is limited by the model: **broke**), #10 note (page-wins rule never measured).
+- Results, same 20 dev products (`--only-present`):
+
+| | 4B Instruct | 8B | 4B Thinking | Gemma 3 12B |
+|---|---|---|---|---|
+| Accuracy | 97.4% | 94.9% | 97.0% | 97.3% |
+| Hallucination | 1.2% | 1.9% | 1.2% | 1.2% |
+| Coverage | 54.9% | 55.0% | 54.0% | 53.8% |
+| Rejected | 9.9% | 24.0% | 6.8% | 17.8% |
+| To review (of 20) | 12 | 14 | 12 | 14 |
+| Text tier, s per product | about 8.5 | about 10 | about 173 | about 22.5 |
+
+- 8B on all 100 dev: accuracy 96.3% (4B 97.9%), hallucination 1.0% (same), coverage 46.7% (47.2%), rejected 25.8% (9.6%), 74 to review (63), 1 timeout (ic-118598281).
+- Finding: bigger models put the wrong kind of value into empty fields. The 8B puts resolution, aspect ratio or curvature into screen size ("QHD", "1500R"); Gemma works the size out from the model name (GS27FA = 27) and once invented a quote. The 4B leaves it empty. Code checks caught every case; the cost is more review.
+- Thinking: no gain at about 20 times the time.
+- **Model decision (D58) on hold.** Claude's recommendation if decided today: keep the 4B Instruct (ties on quality, fastest, fewest to review, only one proven on test). Note: at 97.9% dev accuracy no model can beat it by 3 points, so the tie rule makes it nearly unbeatable on accuracy; coverage is where a model could win, once pages allow it.
+- VR's predictions and their outcomes are in the private learning log.
+
+### 2. Hand-check (D51) and judge (D55)
+- Sheet (private): `data/runs/handcheck-dev20.csv`, 7 values on 3 products (ViewSonic VG2757V-2K ports, MSI Optix MAG271C ports, Acer Nitro XZ2 resolution), model names hidden; mapping in `handcheck-dev20-key.csv` (don't show VR before scoring). VR filled it 2026-12-13.
+- Settled: ViewSonic USB-A answer key wrong (page 3, key 1); Acer resolution model wrong (key right); MSI rows match the key; ViewSonic DP = 1 under D57 (key right, models wrong).
+- Open: ViewSonic USB-C. The datasheet says "USB Type C 2" without up/down; one is the 90 W laptop port (upstream), so probably 1 under D32. Claude suggested marking it unclear; VR has not decided.
+- Gemma added no new disagreements on the 20 products.
+- Not done: score the hand-check per model; run Gemma 3 12B as judge on these 7 values (D55; Gemma never judges its own answers) and compare with VR.
+
+### 3. Phase 4b kickoff (rule 10), done 2026-12-13, building not started
+**Bottleneck:** with a usable page about 69% of dev fields are filled (56% on test), without one about 25%. 38 of 100 dev and 34 of 100 test products get one.
+
+| Why no usable page | Dev | Test | Main brands | Fix | Network | Risk |
+|---|---|---|---|---|---|---|
+| Used (exact match) | 38 | 34 | Philips, Lenovo, iiyama | | | |
+| Not saved: timeout | 20 | 12 | Acer 29, HP 3 | D: polite retry probe; if Acer blocks bots, off-limits | yes | unknown, biggest swing |
+| Saved, wrong page (ASUS "All series", Samsung category pages, support homes, another product) | about 10 | about 8 | ASUS, Samsung, BenQ, Lenovo, NEC | C: find the real product URL | yes | low |
+| Not saved: 403 or 401 | 12 | 12 | LG, Fujitsu, MSI | off-limits (Phase 2 rule: never get around a block) | | |
+| Saved, family manual (name not on page 1) | about 5 | about 5 | BenQ, EIZO, HP | B: look beyond page 1, model-scoped | no | medium; manuals are long, no chunking (8,192-token guard) |
+| Saved, several models on one page | 4 (+1 ambiguous) | 4 | Dell, HP, Lenovo | B: model-scoped extraction (D45) | no | medium to high |
+| Saved, name variant (iiyama -W1 vs -1, Philips 241B4LPCB vs 241B4LPC, Samsung code vs marketing name, EIZO -BK) | about 3 | about 6 | iiyama, Philips, Samsung, EIZO | A: smarter name matching | no | medium, needs break-it |
+| Not saved: 404 or not found | 2 | 20 | Samsung, Lenovo, NEC, HP | C: search again | yes | low |
+| Not saved: HP certificate error | 4 | 2 | HP | E: other HP URLs; never switch off certificate checks | yes | low |
+
+- **Ceiling (dev):** 14 off-limits (blocked or no page), so the theoretical max is about 86. Realistic about 55 to 65, mostly depending on Acer. Cheap and safe fixes only: about 45 to 55.
+- **Pointless if:** Acer is a deliberate bot block and searching finds few real URLs (ceiling about 50); or any loosening creates a wrong-product match (target stays 0).
+- **New assumption to log (#29):** the input's `model_number` is the model code. Often it is a part or SKU code (BenQ 9H.LCGLB.QPL, Acer UM.KX1EE.F01); matching works because the name comes from the title.
+- **Proposed order (VR to confirm):** (1) A, matching fixes on pages already saved, designed on dev, with break-it; (2) D, retry 2 or 3 Acer URLs once, politely (ask VR first, network); (3) C, search again for real URLs (ask first); (4) B, model-scoped extraction for multi-model pages and manuals; (5) rerun the 4B on dev, measure page share and coverage, then decide on rerunning the model comparison. Rule changes are designed on dev only; test is scored once at the end.
+- **Open questions for VR:** (a) start with A and the Acer probe? (b) is about 50 products with a page enough to rerun the model comparison? (c) retailer pages as a second source (open since Phase 1): in or out?
+- The 60 to 70% figure is not a target: measure the ceiling first, then decide.
+
+### 4. Process change (VR, 2026-12-13)
+- Second big miss after the generic engine (D46): a costly assumption nobody wrote down. A "coverage ceiling estimate" carry-over from 2026-12-06 was never done.
+- CLAUDE.md rule 10 (local) now adds, at every phase start: a measured bottleneck question (does this phase move it, what result makes it pointless) and a review of every carry-over in this file. Claude's memory says the same.
+
+### 5. Setup and tools
+- **Worktrees:** this session ran in `.claude/worktrees/status-handoff-review-b84f88` on branch `claude/status-handoff-review-b84f88`; private files live only in the main folder, and the worktree's `data/library`, `data/runs`, `data/raw` and golden CSVs were symlinks to it. That confused the file tree and Obsidian. **Start the next session in the main folder without a worktree**, if the app offers it. All of today's commits are on `main` and pushed (413897a), except this handoff note (see below).
+- Models in Ollama: `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:8b-q4_K_M`, `qwen3:4b` (Thinking), `gemma3:12b` (8.2 GB), `nomic-embed-text`. 16 GB RAM: one model at a time.
+- Run options: `--model NAME`, `--think` (600 s timeout and 32k context, thinking runs only), `--limit N` on both tiers, `--only-present` on the scorer.
+- Run files (private, `data/runs/`): `dev-8b-text`, `dev-8b-page`, `dev20-4bt-*`, `dev20-gemma-*`, `dev20-4b-page`, `dev20-8b-page` (subsets), score files `*-score.txt`.
+- Promptfoo 0.126.0 installed in `toys/promptfoo/` (0.128 needs Node 24.15+; Mac has 24.7). Telemetry off via `PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1`. Toy run (D54) not done.
+- Numbers saves `.csv` files as `.numbers`; use File, Export To, CSV.
+
+### 6. First in the new session
+1. Quiz per rule 11 (revisit items due 2026-12-16; random questions any time).
+2. Read this note, `docs/assumptions.md` (#26 to #28), `docs/decisions.md` (D50 to D57), the learning log's 2026-12-13 entries.
+3. Ask VR the three Phase 4b questions above, one at a time; then log #29 and start step A.
+
+### 7. Later (not blocking Phase 4b)
+- Settle hand-check row 3; score the hand-check; Gemma judge (D55) against VR.
+- Build D57 (prompt p5, answer key for 4 dev and 5 test products) after the model decision.
+- Model decision (D58) after the page coverage rerun; test set once with VR for the finalists.
+- Phase 4 results doc (`docs/phase4-results.md`), written once at the end.
+- Promptfoo toy (D54). VR's coverage questions (parked). Is the quote rule too strict for screen size (Gemma's "27" from a model name was right but unstated)?
 
 ## Handoff note (end of session 2026-12-09): older
 
