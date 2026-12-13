@@ -16,7 +16,8 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
-| [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | To do. |
+| [D55](#d55-2026-12-13-llm-as-judge-is-in-phase-4-as-a-check-on-disagreements-vr) | 2026-12-13 | LLM-as-judge is in Phase 4: a local model sorts each disagreement into model wrong, answer key wrong, or same value written differently; its calls are compared with VR's hand-check | Measurement | Medium | In force | To do. Judge model still open. |
+| [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | Installed: Promptfoo 0.126.0 in `toys/promptfoo/` (0.128 needs a newer Node than 24.7). Toy run to do. |
 | [D53](#d53-2026-12-13-phase-4-done-criteria-vr) | 2026-12-13 | Phase 4 done criteria (7 items) | Measurement | Medium | In force | |
 | [D52](#d52-2026-12-13-same-prompt-thinking-off-vr) | 2026-12-13 | Model comparisons run on prompt p4 unchanged; thinking off except in the thinking run: one change at a time | Model | Medium | In force | `--model` option and `think: false` added; 4B answers unchanged by it (smoke test). |
 | [D51](#d51-2026-12-13-when-is-one-model-better-vr-option-c) | 2026-12-13 | Comparing models: a gap under about 3 points is a tie; values where the two models disagree are hand-checked | Measurement | High | In force | |
@@ -98,6 +99,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 ## Entries, newest first
 
+## D55. 2026-12-13: LLM-as-judge is in Phase 4, as a check on disagreements (VR)
+- **Problem:** D53 left LLM-as-judge out. Our scorer marks a value wrong whenever it differs from the answer key, but about 20% of hand-checked dev products had an answer-key error, and some "wrong" values are the same value written differently. A person can't check every disagreement by hand, and assumption #27 (an LLM judge can stand in for a person) is untested.
+- **Options:** leave it out; judge every field; judge only the fields where the model and the answer key disagree.
+- **Picked:** judge only the disagreements. For each one, a local model reads the source text, the model's value and the answer key's value, and says which case it is: the model is wrong, the answer key is wrong, or the two are the same value written differently. Its calls are then compared with VR's D51 hand-check on the same values. Local and free only (D50). Our scorer stays the source of truth (D54); the judge's calls are a second opinion, not the score.
+- **Why:** it tests #27 directly, and it shows how far the headline accuracy is held down by answer-key errors and format differences rather than model mistakes.
+- **Open:** which model judges. Every local model so far is Qwen, and a judge from the same family as the model it grades tends to favour it (self-preference bias). A free local model from another family (Llama or Gemma, about 5 GB) is the fairer option.
+
 ## D54. 2026-12-13: Try Promptfoo as a toy; our scorer stays the source of truth (VR)
 - **Problem:** Phase 4 listed "one eval tool (Promptfoo or DeepEval)". Our scorer already does the job, so a tool adds little to the numbers. VR wants to see how a real tool works and how its scoring differs from ours.
 - **Options:** skip; Promptfoo (Node, YAML config, model and prompt comparison, works with Ollama, no account); DeepEval (Python, LLM-as-judge metrics, nudges toward a paid dashboard); RAGAS and Inspect AI (fit less); LangSmith and Braintrust (hosted, need an account, data leaves the Mac: out).
@@ -112,7 +120,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 5. VR's prediction compared with the result, with why it differed.
 6. A decision: which model the pipeline uses from now on, and why.
 7. A decision on the parked runs (8-bit, hosted): run or close.
-- **Left out:** LLM-as-judge (open; proposed as a check on the D51 hand-check values).
+- **Left out:** LLM-as-judge (open; proposed as a check on the D51 hand-check values). Moved into Phase 4 by D55.
 
 ## D52. 2026-12-13: Same prompt, thinking off (VR)
 - **Problem:** prompt p4 was tuned on the 4B's dev mistakes, so it may suit the 4B better (assumption #26). The Qwen3 8B thinks by default; the 4B Instruct does not.
