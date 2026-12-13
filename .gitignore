@@ -30,3 +30,6 @@ data/runs/
 
 # Reference library pages (manufacturer content, keep local)
 data/library/
+
+# Node packages (Promptfoo toy)
+node_modules/
