@@ -16,6 +16,9 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D62](#d62-2026-12-14-screen-size-stays-strict-445-is-not-45-vr) | 2026-12-14 | Screen size stays strict: 44.5 vs "45-inch" is a near miss, shown separately, not right | Field rules | Low | In force | Reaffirms the requirements rule; no rescoring. |
+| [D61](#d61-2026-12-14-dimensions-are-sorted-into-width-x-height-x-depth-in-code-vr) | 2026-12-14 | Dimensions are put in standard order in code: largest = width, smallest = depth, middle = height | Field rules | Medium | Decided, not built | Phase 4b cheap part. |
+| [D60](#d60-2026-12-14-a-resolution-quoted-from-an-up-to-claim-is-rejected-in-code-vr) | 2026-12-14 | A resolution whose quote says "up to" is rejected in code, not left to the prompt | Field rules | Low | Decided, not built | Phase 4b cheap part. |
 | [D59](#d59-2026-12-14-parked-runs-8-bit-closed-hosted-model-moved-to-phase-6-vr) | 2026-12-14 | Parked Phase 4 runs: the 8-bit 4B is closed; the hosted model moves to Phase 6 | Scope | Low | In force | Phase 4 criterion 7 met. |
 | [D58](#d58-2026-12-14-the-pipeline-keeps-the-4b-instruct-decided-without-waiting-for-phase-4b-vr) | 2026-12-14 | The pipeline keeps the Qwen3 4B Instruct; decided now, not after Phase 4b | Model | High | In force | All four models tie, with and without a page (#30); the 4B is fastest and sends the fewest to review. Confirmed on test: 8B 91.0% vs 4B 93.0% accuracy, 83 vs 63 to review. |
 | [D57](#d57-2026-12-13-video-ports-count-inputs-only-outputs-are-their-own-type-vr) | 2026-12-13 | Video ports (DP, HDMI) count inputs only; an output such as DisplayPort Out is its own type. Replaces D26's ports line | Field rules | Medium | Decided, not built | Unblocked by D58: prompt p5, answer key checked for 4 dev and 5 test products, 4B rerun. |
@@ -102,6 +105,21 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+All three below came from reading the Gemma judge's reasoning and VR's hand-check notes (D55), 2026-12-14. Build: Phase 4b cheap part, together with D57, then one 4B dev rerun; test once at the end of 4b.
+
+## D62. 2026-12-14: Screen size stays strict; 44.5 is not 45 (VR)
+- **Raised by VR:** accept "45-inch" for a 44.5-inch monitor (marketing rounding).
+- **Picked:** keep the requirements rule: accuracy stays strict, near misses (within 0.5 inch) are shown in their own column. About one value per run; loosening would shift every Phase 1 to 4 number. A catalog showing "45-inch" to shoppers is a display choice, not a data error.
+
+## D61. 2026-12-14: Dimensions are sorted into width x height x depth in code (VR)
+- **Problem:** pages list dimensions in different orders (Philips "806.1 x 114.7 x 356.5 mm" is width x depth x height). Models and the judge kept the page's order, so right numbers scored wrong.
+- **Picked:** the size3d normalizer sorts the three numbers: largest = width, smallest = depth, middle = height. True for any landscape monitor without its stand. Applies to pipeline and scorer alike. Edge case: a portrait monitor (none in the golden set).
+
+## D60. 2026-12-14: A resolution quoted from an "up to" claim is rejected in code (VR)
+- **Problem:** the prompt says to ignore "up to" claims, but the 4B filled 3840x2160 from an Acer seller text "up to 4K" (truth 1920x1080). Confidence was low and the product went to review, so nothing wrong was published, but the rule leaked.
+- **Picked:** a value check rejects a resolution whose quote contains "up to". A prompt instruction is a request; the check in code is the guarantee. The real fix for this product is its manufacturer page (Phase 4b).
+- **Also (D57 note, VR):** outputs get explicit types, "DP out" and "HDMI out"; USB stays split into downstream and upstream.
 
 ## D59. 2026-12-14: Parked runs: 8-bit closed, hosted model moved to Phase 6 (VR)
 - **Problem:** D50 parked two runs; D53 criterion 7 asks to run or close each.
