@@ -2,7 +2,7 @@
 
 **Current phase:** Phase 4 (model benchmark) on monitors, **paused 2026-12-13 for Phase 4b: page coverage.** The model runs showed coverage is capped by the page library, not the model (assumption #28), so the model decision waits until more products have a usable page. Kickoff done (handoff below); building not started. Second category still deferred (D49).
 
-**Current phase:** Phase 3 (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).
+**Phase 3** (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).
 
 **Spec docs done (2026-12-08):** `docs/functional-spec.md` (users and use cases, behavior in each situation, constraints, impact areas, requirements vs what is built). `spec.md` renamed to `docs/requirements.md`, `extraction-spec.md` to `docs/phase1-extraction-design.md` (history). Decisions numbered D1 to D47 with an index (type, impact, status, result). Phase 1 write-up has a summary opening. README has a Stack section and a docs map.
 
@@ -30,6 +30,24 @@
 - Page vs Icecat disagreements (iiyama 75 vs 60 Hz, ViewSonic ports) may be Icecat errors, not ours.
 - Later, once there are more errors: cross-field checks; whether one failed port entry should lower the whole ports field (ViewSonic quirk).
  Phase 2 signed off by VR 2026-12-07. All 7 done criteria met; results in `docs/phase2-results.md`. Test (scored once): coverage 30.5% to 42.3%, hallucination 1.1% to 2.0%, accuracy 90.9% to 90.4%, wrong-product page matches 0. The 6 items "To do before Phase 3" are done (2026-12-07, prompt p4, dev page tier 1.0% hallucination, 97.9% accuracy, 47.2% coverage, 72 to review). Phase 3 opens with whether a rejected field should send a product to review. Phase 1 signed off 2026-12-02 (`docs/phase1-baseline.md`).
+
+## Phase 4b design list (VR, 2026-12-14)
+Built in the Phase 4b cheap part, after Phase 4 closes. Each open item is decided by VR one at a time when that field is built (rule 1); then one 4B dev rerun measures them all, and test is scored once at the end of 4b.
+
+**Decided, to build:** D57 (ports: video inputs only; "DP out" and "HDMI out" as their own types; prompt p5; answer key for 9 products), D60 (reject a resolution quoted from "up to"), D61 (sort dimensions into width x height x depth).
+
+**Code fixes (small, VR to confirm each):**
+- Screen size: read "23.8-in" (hyphen); read Chinese units ("19 吋", "25 英寸"); iiyama "Diagonal 21.5" with the unit only in the table heading; range check, reject a monitor size over about 60 inches (8B wrote 102, cm read as inches).
+- Color: reject color depth ("16.7M", "1.07 billion") as a color; find why "Raven black" was blocked although right.
+
+**Definitions (VR to decide):**
+- Resolution: "Ultrawide 4K" mapping (parked since Phase 2).
+- Refresh rate: a page that states another model's rate once still gets through (12-08 break-it); fix or accept.
+- Color: two-tone and multi-color products (first color or main color; "Black/Blue").
+- Ports: does a mini DisplayPort count as DP (VR's hand-check says yes); Thunderbolt as DisplayPort; USB-C with no stated direction (unclear?).
+- All fields: are quotes from non-English pages allowed when number and unit are clear (assumption #3)?
+
+**Pages:** name matching (iiyama -W1, Philips 241B4LPCB, Samsung codes), Acer probe (network: ask first), then URL search and multi-model pages (the rest of 4b).
 
 **Read first in a new session:** the newest handoff note below.
 
