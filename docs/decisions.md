@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D59](#d59-2026-12-14-parked-runs-8-bit-closed-hosted-model-moved-to-phase-6-vr) | 2026-12-14 | Parked Phase 4 runs: the 8-bit 4B is closed; the hosted model moves to Phase 6 | Scope | Low | In force | Phase 4 criterion 7 met. |
 | [D58](#d58-2026-12-14-the-pipeline-keeps-the-4b-instruct-decided-without-waiting-for-phase-4b-vr) | 2026-12-14 | The pipeline keeps the Qwen3 4B Instruct; decided now, not after Phase 4b | Model | High | In force | All four models tie, with and without a page (#30); the 4B is fastest and sends the fewest to review. |
 | [D57](#d57-2026-12-13-video-ports-count-inputs-only-outputs-are-their-own-type-vr) | 2026-12-13 | Video ports (DP, HDMI) count inputs only; an output such as DisplayPort Out is its own type. Replaces D26's ports line | Field rules | Medium | Decided, not built | Unblocked by D58: prompt p5, answer key checked for 4 dev and 5 test products, 4B rerun. |
 | [D56](#d56-2026-12-13-gemma-3-12b-as-a-third-extraction-model-20-dev-products-first-vr) | 2026-12-13 | Gemma 3 12B (Google) added as a third extraction model, on the same 20 dev products first; never judges its own answers | Model | Medium | Done | Run on 20 dev: ties with the 4B on accuracy and coverage, more rejected values, about 2.5 times slower (D58). |
@@ -101,6 +102,11 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D59. 2026-12-14: Parked runs: 8-bit closed, hosted model moved to Phase 6 (VR)
+- **Problem:** D50 parked two runs; D53 criterion 7 asks to run or close each.
+- **8-bit 4B (Q8): closed.** Every comparison so far tied (D58, #30), so a tie is the likely result; a 4.5 GB download and a dev run would add little.
+- **Hosted model (Gemini Flash or Groq free tier): moved to Phase 6**, not dropped. It needs an account and API key and sends product text to an outside service; Phase 6 already covers API keys, rate limits and token metering. The comparison to make there: local vs hosted on quality, cost per product and speed.
 
 ## D58. 2026-12-14: The pipeline keeps the 4B Instruct; decided without waiting for Phase 4b (VR)
 - **Problem:** pick the extraction model (D53, criterion 6). On 2026-12-13 the decision was held until page coverage improved, on the idea that models could only differ once more products had a page.
