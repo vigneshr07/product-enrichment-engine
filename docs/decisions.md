@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D66](#d66-2026-12-14-search-service-for-the-page-finder-tavily-free-plan-claude) | 2026-12-14 | Search service for the page finder: Tavily free plan (1,000 searches a month, no card); not Brave (card needed now), not DuckDuckGo (no official API) | Tools, repo and docs | Medium | In force | Key not created yet (VR). |
 | [D65](#d65-2026-12-14-page-finder-checks-generic-spec-count-and-icecat-copy-check-on-every-page-claude) | 2026-12-14 | Page finder checks (Claude): a generic number-plus-unit count decides whether a page has specs; an Icecat-copy check runs on every page, manufacturer sites included | Matching and search | Medium | In force | Built and tested offline: `enrichment/page_checks.py`. Ernitec's own site scores 0.82 (shows Icecat's table). |
 | [D64](#d64-2026-12-14-phase-4b-source-priority-manufacturer-first-then-the-best-regional-source-vr) | 2026-12-14 | Page sources in priority order: manufacturer page or spec PDF (any country site), then the most relevant other source for that model where it is sold; Icecat copies excluded; VPN not used to get past blocks | Matching and search | High | In force | Answers Q11. Replaces D29's "manufacturer only" for 4b. |
 | [D63](#d63-2026-12-14-phase-4b-pages-first-then-one-extraction-run-no-stop-rule-vr) | 2026-12-14 | Phase 4b: get every page we can first, then one extraction run; no stop rule, no page-count floor | Scope | High | In force | Source rules for the search (retailers, regional sites) still open (Q11). |
@@ -108,6 +109,12 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D66. 2026-12-14: Search service for the page finder: Tavily free plan (Claude)
+- **Need:** the page finder must search on its own, so a person can run the tool with no manual work. Our own Claude web search can't be shipped with it. About 200 to 600 searches for the golden set.
+- **Checked 2026-12-14 (web search):** Brave Search API dropped its free tier; it now gives a $5 monthly credit (about 1,000 searches) with a card on file, and bills above that. Tavily's free plan gives 1,000 credits a month with no card. DuckDuckGo has no official search API; code use means scraping its results page, which it rate-limits and does not allow (same line as D30). Bing's search API was retired in 2025.
+- **Picked:** Tavily. Fits our volume, no card, so no surprise bill. The key is read from an environment variable or a local file that git ignores, never committed. VR creates the account.
+- **Change if:** Tavily results miss manufacturer pages that a normal search finds; then compare with Brave on 20 products.
 
 ## D65. 2026-12-14: Page finder checks: generic spec count, and Icecat copy check on every page (Claude)
 Technical calls made by Claude under VR's direction (2026-12-14) that the tool must run with no manual work and for any category. VR can veto.
