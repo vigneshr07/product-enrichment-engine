@@ -36,6 +36,10 @@ Things the project takes as true without having proved them. Each one is cheap t
 | 11 | Pages are fetched once and don't change | Phase 2 | low | Holds for a frozen library. Live search (Phase 6 and 7) breaks it. |
 | 12 | A page fits in the model's context (8,192 tokens) | Phase 2 | medium | **Partly broke**: 5 dev pages are too long and go to review. Chunking parked. |
 | 29 | The input's `model_number` is the model code | Phase 0 (never written down) | medium | **Often false** (raised 2026-12-13): it is frequently a part or SKU code (BenQ 9H.LCGLB.QPL, Acer UM.KX1EE.F01). Matching still works because the model name is taken from the title. Matters for Phase 4b name-matching fixes. |
+| 31 | Acer's timeouts mean a slow or overloaded site, not a deliberate bot block | Phase 4b | medium | To check: Acer probe (step 3). Acer is the biggest lever (20 dev, 12 test products). |
+| 32 | A name variant (iiyama -1 vs -W1, Philips 241B4LPCB vs 241B4LPC, EIZO -BK) has the same specs except perhaps color | Phase 4b | high | To check per pattern, with break-it against siblings. Wrong would create wrong-product fills. |
+| 33 | Dev and test fail to get pages for the same reasons | Phase 4b | medium | **Already doubtful:** 404s are 2 on dev but 20 on test (test URLs never searched again, D36). Expect the two sets to move differently. |
+| 34 | A non-manufacturer page whose text differs from Icecat's is not an Icecat copy | Phase 4b (D64) | high | To check: a copy test on every non-manufacturer page before it is used. Wrong would leak the answer key into the score (#9). |
 
 ## Model and pipeline
 

@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D64](#d64-2026-12-14-phase-4b-source-priority-manufacturer-first-then-the-best-regional-source-vr) | 2026-12-14 | Page sources in priority order: manufacturer page or spec PDF (any country site), then the most relevant other source for that model where it is sold; Icecat copies excluded; VPN not used to get past blocks | Matching and search | High | In force | Answers Q11. Replaces D29's "manufacturer only" for 4b. |
 | [D63](#d63-2026-12-14-phase-4b-pages-first-then-one-extraction-run-no-stop-rule-vr) | 2026-12-14 | Phase 4b: get every page we can first, then one extraction run; no stop rule, no page-count floor | Scope | High | In force | Source rules for the search (retailers, regional sites) still open (Q11). |
 | [D62](#d62-2026-12-14-screen-size-stays-strict-445-is-not-45-vr) | 2026-12-14 | Screen size stays strict: 44.5 vs "45-inch" is a near miss, shown separately, not right | Field rules | Low | In force | Reaffirms the requirements rule; no rescoring. |
 | [D61](#d61-2026-12-14-dimensions-are-sorted-into-width-x-height-x-depth-in-code-vr) | 2026-12-14 | Dimensions are put in standard order in code: largest = width, smallest = depth, middle = height | Field rules | Medium | Decided, not built | Phase 4b cheap part. |
@@ -106,6 +107,18 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D64. 2026-12-14: Phase 4b source priority: manufacturer first, then the best regional source (VR)
+- **Problem (Q11):** D29 allowed manufacturer pages only, because retailers often copy Icecat (our answer key). Under that rule the dev ceiling is about 86 products; VR's aim is a source for 95 to 98%.
+- **Raised by VR:** many retailer and regional pages are clearly not Icecat copies. The goal is getting a real product page. Some models are sold only in certain countries (US, China), so the best page may be on a regional site.
+- **Picked (VR):** per product, in order: (1) the manufacturer's product page or spec PDF, on any of its country sites; (2) if none, the most relevant other source for that model in a country where it is sold.
+- **Guards (Claude, recorded with the decision):**
+  - Same identity check on every page (D31): full model name in the page title or main heading. Wrong-product matches stay 0.
+  - A non-manufacturer page is tested for being an Icecat copy before use and dropped if it is (#9, #34).
+  - Each value keeps its source type (manufacturer or other). Scores are reported both ways, so the manufacturer-only number stays comparable with Phases 2 to 4.
+  - Manufacturer wins any conflict. How much confidence a non-manufacturer value may get is decided when extraction is built (Claude's proposal: medium at most).
+  - Same search method on dev and test; test scored once at the end.
+- **VPN (offered by VR):** not used to get past a 403 or a bot block (D30 stands: a block is the site saying no, and a VPN rarely beats bot detection anyway). A region wall that every visitor from a country sees can be discussed case by case when one turns up.
 
 ## D63. 2026-12-14: Phase 4b: pages first, then one extraction run; no stop rule (VR)
 - **Problem:** the 4b plan (`docs/phase4b-plan.md`) built the cheap extraction fixes first, ran the 4B on dev, then did the page work and ran again. It also proposed a floor of 48 dev products with a page and a stop rule (close 4b if the projection is under 45).
