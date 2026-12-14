@@ -51,9 +51,56 @@ Built in the Phase 4b cheap part, after Phase 4 closes. Each open item is decide
 
 **Pages:** name matching (iiyama -W1, Philips 241B4LPCB, Samsung codes), Acer probe (network: ask first), then URL search and multi-model pages (the rest of 4b).
 
-**Read first in a new session:** the newest handoff note below.
+**Read first in a new session:** the newest handoff note below (2026-12-14).
 
-## Handoff note (end of session 2026-12-13): read this first in a new session
+## Handoff note (end of session 2026-12-14): read this first in a new session
+
+**In one line:** Phase 4 is signed off (4B Instruct stays, D58). Phase 4b starts with **pages first, then one extraction run** (D63). Nothing in 4b is built yet. The first job is VR's decision on sources (Q11, below).
+
+### 1. Done on 2026-12-14
+- Weekly review (private log). CLAUDE.md rules updated by VR: 2, 3, 11, 12, 14, 15.
+- 8B on test, scored once: a tie, D58 stands. Parked runs closed (D59: 8-bit closed, hosted model to Phase 6).
+- Judge (D55): Gemma 3 12B agreed with VR on 12 of 32; #27 broke. Promptfoo toy (D54) done.
+- Field rules decided from the judge's reasoning: D60 ("up to" resolution rejected), D61 (dimensions sorted W x H x D), D62 (screen size stays strict). D57 note: "DP out", "HDMI out".
+- `docs/phase4-results.md` written; VR's story told; **Phase 4 signed off by VR**.
+- `docs/phase4b-plan.md` written by a side session and reviewed with VR; D63 changes its order (note at its top).
+- Hand-check row 3 (ViewSonic USB-C) settled as unclear. Row 24 of the judge sheet (dimension order) no longer matters once D61 sorts dimensions.
+
+### 2. Open decisions for VR, in this order (one at a time, rule 15)
+1. **Q11, sources for the page search.** VR's direction (2026-12-14): manufacturer pages and spec PDFs first; if none, the most relevant source for that model, including regional sites (some models sell only in certain countries). VR's aim: a source for 95 to 98% of products. Claude's pick, to put to VR: retailer pages **in as a tagged, lower-trust source**:
+   - fill medium or low only, never high;
+   - manufacturer wins any conflict;
+   - scored and reported separately from manufacturer values;
+   - pages that copy Icecat excluded. Retailers often syndicate Icecat, our answer key, so a copied page would raise the score without the pipeline getting better (#9).
+2. **VPN** (offered by VR). Claude's position, to put to VR:
+   - not for 403 bot blocks (LG, Fujitsu, MSI): that is getting around a block (D30), and a VPN rarely beats bot detection anyway;
+   - acceptable to discuss only for a genuine region wall that every visitor from a country sees;
+   - decided case by case, when one turns up.
+3. **How URL search is done:** a web search tool from the session, or VR searching by hand for some brands. Every fetch is announced first and needs VR's OK (network).
+4. Then the plan's Q1 to Q10 at build time; screen size limit **100 inches, not 60** (a real 65-inch Ernitec is in the dev key).
+
+### 3. Claude's comments on VR's 4b direction (given 2026-12-14)
+- **Right:** pages first and one run (D63); a source priority (manufacturer, spec PDF, then others) is how real catalog teams work; regional manufacturer sites stay within D29 and are low risk.
+- **Risky:** the VPN (above); 95 to 98% "full data" is not reachable from pages alone. Even with a page about 75% of fields fill, so manufacturer pages for all 86 reachable dev products give about 68% coverage. Products with a source and fields filled are different numbers; report both.
+- **Missing, to build with any new source:**
+  - an identity check on every new page, and break-it against siblings; wrong-product matches must stay 0;
+  - the source stored with each value;
+  - the same search method on dev and test, with test scored once at the end;
+  - time: Part 2 grows if retailers come in.
+
+### 4. Setup
+- Work in the main folder, no worktree. Promptfoo's `node_modules` was copied into `toys/promptfoo/` (gitignored).
+- Ollama models as in the 2026-12-13 note; one model at a time on 16 GB.
+- All commits through this note are on `main` and pushed.
+
+### 5. First in the new session
+1. Read this note, `docs/phase4b-plan.md` (with the D63 note at its top), D57 to D63, assumptions #28 to #30.
+2. The daily quiz was done 2026-12-14 (rule 11). The next working day's quiz takes at most 5 revisit items, oldest due first.
+3. A pending question from 2026-12-14 on one revisit item (private checklist): ask VR.
+4. Add assumptions #31 to #33 from the plan to `docs/assumptions.md` once VR agrees.
+5. Ask Q11.
+
+## Handoff note (end of session 2026-12-13): older
 
 **In one line:** four models compared on dev; all tie on accuracy and hallucination and none moves coverage, because only 38 of 100 dev products get a usable manufacturer page. Model decision on hold. Next: raise page coverage (Phase 4b), starting with the steps below.
 
