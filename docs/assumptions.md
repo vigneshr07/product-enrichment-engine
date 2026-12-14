@@ -35,6 +35,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 | 10 | The manufacturer's page is the most trusted source | Phase 2 | medium | **Weakened** by break-it 2026-12-08: a page can carry another model's spec row, and high confidence trusted it. Cross-field check added; model-scoped extraction parked. **Still unmeasured** (raised 2026-12-13): when the text and page tiers disagree, the page wins and the conflict is logged, but how often the page is actually right was never checked (D12's Phase 1 check was not run). To check: hand-check or LLM-judge the logged conflicts. |
 | 11 | Pages are fetched once and don't change | Phase 2 | low | Holds for a frozen library. Live search (Phase 6 and 7) breaks it. |
 | 12 | A page fits in the model's context (8,192 tokens) | Phase 2 | medium | **Partly broke**: 5 dev pages are too long and go to review. Chunking parked. |
+| 29 | The input's `model_number` is the model code | Phase 0 (never written down) | medium | **Often false** (raised 2026-12-13): it is frequently a part or SKU code (BenQ 9H.LCGLB.QPL, Acer UM.KX1EE.F01). Matching still works because the model name is taken from the title. Matters for Phase 4b name-matching fixes. |
 
 ## Model and pipeline
 
@@ -45,6 +46,7 @@ Things the project takes as true without having proved them. Each one is cheap t
 | 15 | A small local model (4B) is good enough | Phase 1 | medium | **To check** in Phase 4 (8B and 4B Thinking first; D50). |
 | 26 | Prompt p4 is fair to every model | Phase 4 | high | **Leans to the 4B Instruct** (tuned on its dev mistakes). Accepted as a caveat (D52). |
 | 28 | Coverage is limited by the model, so a better model fills more fields | Phase 4 (never written down) | high | **Broke** 2026-12-13: coverage is limited by the page library. With a usable manufacturer page about 69% of dev fields are filled (56% on test), without one about 25%, and only 38 of 100 dev (34 of 100 test) products get one. Four models on the same 20 dev products all landed at 54% to 55% coverage. A "coverage ceiling estimate" was noted on 2026-12-06 and never done. Next: raise page coverage before comparing models again; the model decision waits. |
+| 30 | With a page, a bigger model fills more fields, so more pages would let models differ | Phase 4b (never written down) | medium | **Does not hold** (checked 2026-12-14 on saved runs, no new calls): on the 38 dev products with a page, 4B 74.7% coverage and 98.2% accuracy, 8B 72.6% and 96.6%; on the 9 page products of the 20-product runs all four models land at 78.7% to 80.5%. All within the 3-point tie rule (D51). Without a page all sit at 27% to 29%. More pages lift every model about equally. |
 | 16 | A quote found word for word in the source means the value is supported | Phase 0 | high | Holds for invention. Does not catch a real quote about the wrong product (sibling rows). |
 | 17 | Product name is more trustworthy than description | Phase 0 | low | Provisional; the conflict log was meant to measure it. |
 
