@@ -16,8 +16,9 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
-| [D57](#d57-2026-12-13-video-ports-count-inputs-only-outputs-are-their-own-type-vr) | 2026-12-13 | Video ports (DP, HDMI) count inputs only; an output such as DisplayPort Out is its own type. Replaces D26's ports line | Field rules | Medium | Decided, not built | Build after the Phase 4 model decision: prompt p5, answer key checked for 4 dev and 5 test products, chosen model rerun. |
-| [D56](#d56-2026-12-13-gemma-3-12b-as-a-third-extraction-model-20-dev-products-first-vr) | 2026-12-13 | Gemma 3 12B (Google) added as a third extraction model, on the same 20 dev products first; never judges its own answers | Model | Medium | In force | To do. Downloaded (`gemma3:12b`, 8.2 GB). |
+| [D58](#d58-2026-12-14-the-pipeline-keeps-the-4b-instruct-decided-without-waiting-for-phase-4b-vr) | 2026-12-14 | The pipeline keeps the Qwen3 4B Instruct; decided now, not after Phase 4b | Model | High | In force | All four models tie, with and without a page (#30); the 4B is fastest and sends the fewest to review. |
+| [D57](#d57-2026-12-13-video-ports-count-inputs-only-outputs-are-their-own-type-vr) | 2026-12-13 | Video ports (DP, HDMI) count inputs only; an output such as DisplayPort Out is its own type. Replaces D26's ports line | Field rules | Medium | Decided, not built | Unblocked by D58: prompt p5, answer key checked for 4 dev and 5 test products, 4B rerun. |
+| [D56](#d56-2026-12-13-gemma-3-12b-as-a-third-extraction-model-20-dev-products-first-vr) | 2026-12-13 | Gemma 3 12B (Google) added as a third extraction model, on the same 20 dev products first; never judges its own answers | Model | Medium | Done | Run on 20 dev: ties with the 4B on accuracy and coverage, more rejected values, about 2.5 times slower (D58). |
 | [D55](#d55-2026-12-13-llm-as-judge-is-in-phase-4-as-a-check-on-disagreements-vr) | 2026-12-13 | LLM-as-judge is in Phase 4: a local model sorts each disagreement into model wrong, answer key wrong, or same value written differently; its calls are compared with VR's hand-check | Measurement | Medium | In force | To do. Judge model still open. |
 | [D54](#d54-2026-12-13-try-promptfoo-as-a-toy-our-scorer-stays-the-source-of-truth-vr) | 2026-12-13 | Try one eval tool, Promptfoo, as a toy on about 10 dev products; our own scorer stays the source of truth | Tools | Low | In force | Installed: Promptfoo 0.126.0 in `toys/promptfoo/` (0.128 needs a newer Node than 24.7). Toy run to do. |
 | [D53](#d53-2026-12-13-phase-4-done-criteria-vr) | 2026-12-13 | Phase 4 done criteria (7 items) | Measurement | Medium | In force | |
@@ -100,6 +101,15 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D58. 2026-12-14: The pipeline keeps the 4B Instruct; decided without waiting for Phase 4b (VR)
+- **Problem:** pick the extraction model (D53, criterion 6). On 2026-12-13 the decision was held until page coverage improved, on the idea that models could only differ once more products had a page.
+- **Check first (2026-12-14, saved runs, no new calls):** split by page vs no page, the models tie in both groups. With a page (38 dev products): 4B 74.7% coverage, 98.2% accuracy; 8B 72.6%, 96.6%. On the 20-product runs all four land at 78.7% to 80.5% with a page. Without a page all sit at 27% to 29%. Assumption #30 does not hold, so waiting for Phase 4b would not change the answer.
+- **Options:** Qwen3 4B Instruct (current), Qwen3 8B, Qwen3 4B Thinking, Gemma 3 12B; or wait for Phase 4b.
+- **Picked:** keep `qwen3:4b-instruct-2507-q4_K_M`.
+- **Why:** ties on accuracy, hallucination and coverage (D51); fastest (text tier about 8.5 s per product, against about 10 for the 8B, 22.5 for Gemma, 173 for Thinking); fewest products to review (63 of 100 dev, 74 for the 8B); the only model scored on test. The bigger models' extra review work comes from guessing wrong-type values on thin seller text (8B rejects 30.8% of no-page fields, the 4B 4.4%).
+- **Caveats:** prompt p4 was tuned on the 4B's mistakes (#26), and at 97.9% dev accuracy no model can beat it by 3 points, so the tie rule favours the incumbent.
+- **Effect:** Phase 4b is justified by coverage alone; no model rerun is planned after it. D57 (prompt p5) is unblocked.
 
 ## D57. 2026-12-13: Video ports count inputs only; outputs are their own type (VR)
 - **Found in the D51 hand-check:** the ViewSonic VG2757V-2K datasheet lists "DisplayPort 1" and "DisplayPort Out 1". Under D26 (inputs and outputs both count) that is DP 2, and the models said 2; Icecat said 1. So Icecat does not follow D26 consistently either.
