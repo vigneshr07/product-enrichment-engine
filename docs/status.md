@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** Phase 4b (page coverage) on monitors, not started. Plan drafted in `docs/phase4b-plan.md` (VR to review); design list below. Second category still deferred (D49).
+**Current phase:** Phase 4b (page coverage) on monitors, started 2026-12-14 (page search; see the evening handoff note). Plan drafted in `docs/phase4b-plan.md` (VR to review); design list below. Second category still deferred (D49).
 
 **Phase 4** (model benchmark) **signed off by VR 2026-12-14**. All 7 done criteria met (D53); results in `docs/phase4-results.md`. Four models tie (D51); the Qwen3 4B Instruct stays (D58), confirmed on test (8B 91.0% vs 4B 93.0% accuracy, 83 vs 63 to review). Coverage is capped by manufacturer pages, not the model (#28 broke, #30 does not hold). Promptfoo toy done (D54); Gemma judge agreed with VR on 12 of 32, not used (D55). 8-bit closed, hosted model moved to Phase 6 (D59).
 
@@ -53,7 +53,31 @@ Built in the Phase 4b cheap part, after Phase 4 closes. Each open item is decide
 
 **Read first in a new session:** the newest handoff note below (2026-12-14).
 
-## Handoff note (end of session 2026-12-14): read this first in a new session
+## Handoff note (evening 2026-12-14, Phase 4b page search): read this first
+
+**In one line:** Phase 4b started. Sources decided (D64), Acer probed (blocked on purpose, #31 broke), sitemaps tried and dropped, search service down to Exa vs Tavily. Next: the search test, after VR's usage limit resets. **Do not open with side questions; pick up here.**
+
+### Done this evening
+- **D64** source priority: manufacturer page or spec PDF (any country), then the best other source where the model is sold; Icecat copies out; no VPN past blocks.
+- **D65** page checks built and tested (`enrichment/page_checks.py`): generic spec count (number plus unit), Icecat copy score on every page (Ernitec's own site scores 0.82).
+- **Acer:** server (Akamai) drops non-browser clients, robots.txt included. acer.com is off-limits (D30); Acer products need other sources.
+- **Sitemaps (D66 note):** run on 17 brands without a one-brand test. ASUS lists 14,000+ sitemap files of about 30 MB. Stopped at 1.7 GB, brand 7 of 17. Dropped. Code kept (`enrichment/sitemaps.py`) but not used; cache in `data/sitemaps/` (gitignored, 1.7 GB, delete on VR's OK).
+- **Step 2 built** (`enrichment/page_verify.py`): download each candidate, check identity, specs, Icecat copy; new pages go to `data/library_4b/`, apart from the baseline.
+- **Products without a usable page:** 128 (62 dev, 66 test), from the identity check, wrong pages included.
+- **New working rule (CLAUDE.md rule 17, VR):** state constraints, compare options in one table (cost now and at scale, time, data, reliability, rules, setup), test ONE item with numbers before scaling, no "want me to" until VR chooses.
+
+### Next, in order
+1. **Search service:** shortlist Exa (about 2,500 free searches a month, no card) and Tavily (1,000, no card). VR's Tavily key is in `.env` as `TAVILY_API_KEY`. D66 still says Tavily; change only when VR decides. Confirm both official pricing pages first.
+2. **Search test plan for VR to approve (rule 17):** same 10 products (mixed brands, Acer included) through Tavily (and Exa if VR adds a key); count right page, wrong page, nothing; requests and time; cap stated up front.
+3. Search step in the page finder (query: brand + model code, own site first, then others), then step 2 on the candidates; Firefox via Playwright for "needs browser" pages (install needs VR's OK).
+4. Extraction fixes (D57, D60, D61, screen size 100-inch limit, color, Q1 to Q10), then ONE 4B dev run, then test once.
+
+### Open, not blocking
+- Revisit item rewording ("Phase 4 story" to test lessons): not answered.
+- `docs/now.md` appeared untracked; not created by Claude; left alone.
+- Two revisit items added 2026-12-14 (page checks explain-back, sitemap decision).
+
+## Handoff note (end of session 2026-12-14): older
 
 **In one line:** Phase 4 is signed off (4B Instruct stays, D58). Phase 4b starts with **pages first, then one extraction run** (D63). Nothing in 4b is built yet. The first job is VR's decision on sources (Q11, below).
 
