@@ -2,6 +2,8 @@
 
 Phase 4 asked one question: **does a different local model make the pipeline better?** Better means more right values, fewer invented ones, more fields filled, or less work for the reviewer, at a speed the Mac can live with. Two side questions: what does a real eval tool add over our own scorer, and can a second model grade the first one's answers?
 
+**Signed off by VR 2026-12-14.**
+
 Decisions: `docs/decisions.md` D50 to D62. Assumptions checked here: `docs/assumptions.md` #26 to #30, and the #10 note.
 
 **In one line:** four models tie on accuracy, hallucination and coverage; the 4B Instruct stays (D58). Coverage is held down by missing manufacturer pages, not by the model, so the next step is page coverage (Phase 4b), not a bigger model.
@@ -129,7 +131,7 @@ Why it missed, from its own reasoning on 4 rows:
 
 The pattern: predictions on accuracy were good; predictions that a bigger or smarter model would fill more fields were wrong every time, for the same reason (Finding 2).
 
-## Done criteria (D53, agreed at the start of Phase 4)
+## Done criteria (D53, agreed at the start of Phase 4; all met, signed off by VR 2026-12-14)
 1. Each model run and scored like the 4B, dev first, then test once: **met for the 8B.** Thinking and Gemma stopped at 20 dev products, as agreed (D56: all 100 only if promising); neither was.
 2. Side-by-side table: **met** (above).
 3. Confidence levels hold for a new model: **met** (8B on test: high 98.2%).
