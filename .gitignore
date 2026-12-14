@@ -33,3 +33,7 @@ data/library/
 
 # Node packages (Promptfoo toy)
 node_modules/
+
+# Promptfoo toy: generated config and results hold private golden data
+toys/promptfoo/promptfooconfig.yaml
+toys/promptfoo/results*
