@@ -1,6 +1,7 @@
 import unittest
 
-from enrichment.judge import blind_order, build_items, field_definition, judge_meaning, show_value, vr_meaning
+from enrichment.judge import (_is_checked, blind_order, build_items, field_definition, judge_meaning,
+                              show_value, vr_meaning)
 
 
 def sheet_row(ok, true, **extra):
@@ -32,7 +33,8 @@ class Meanings(unittest.TestCase):
         self.assertEqual(vr_meaning(sheet_row("no", "24.0"), "24"), "model right")
         self.assertEqual(vr_meaning(sheet_row("no", "5"), "3"), "neither")
         self.assertEqual(vr_meaning(sheet_row("unclear", "unclear"), "2"), "cant_tell")
-        self.assertEqual(vr_meaning(sheet_row("", ""), "2"), "cant_tell")   # not filled in
+        self.assertFalse(_is_checked(sheet_row("", "")))   # not filled in: skipped by grade, not cant_tell
+        self.assertTrue(_is_checked(sheet_row("unclear", "")))
 
 
 class Prompt(unittest.TestCase):

@@ -200,17 +200,30 @@ def vr_meaning(row, model_value):
     return "neither"
 
 
+def _is_checked(row):
+    """VR filled the row: a true value or an answer-key verdict. Empty rows are skipped, not 'cant_tell'."""
+    return bool(row["true_value"].strip() or row["answer_key_ok (yes/no/unclear)"].strip())
+
+
 def _squash(text):
     return re.sub(r"\.0\b", "", re.sub(r"[\s()]", "", str(text)).lower())   # "24.0" -> "24"
 
 
 def grade():
     with open(SHEET) as f:
-        sheet = {r["row"]: r for r in csv.DictReader(f)}
+        lines = f.read().splitlines()
+    while lines and not lines[0].startswith("row,"):   # Numbers' CSV export can add a title line first
+        lines.pop(0)
+    sheet = {r["row"]: r for r in csv.DictReader(lines)}
     with open(OUT) as f:
         judged = list(csv.DictReader(f))
     agree, total, rows = 0, 0, []
+    unchecked = [j["item"] for j in judged if not _is_checked(sheet[j["row"]])]
+    if unchecked:
+        print(f"Not graded (VR has not filled the row yet): {', '.join(unchecked)}\n")
     for j in judged:
+        if j["item"] in unchecked:
+            continue
         vr = vr_meaning(sheet[j["row"]], j["model_value"])
         match = j["judge_says"] == vr
         agree += match
