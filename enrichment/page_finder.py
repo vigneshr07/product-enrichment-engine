@@ -13,6 +13,7 @@ import argparse
 import csv
 from pathlib import Path
 
+from enrichment.library import build_index, library_page_for
 from enrichment.library_fetch import fetch, ssl_context
 from enrichment.sitemaps import candidates, site_pages
 
@@ -23,12 +24,15 @@ FIELDS = ["product_id", "split", "brand", "source", "url", "matched_code"]
 
 
 def products_without_page():
-    status = {r["product_id"]: r["status"] for r in csv.DictReader(STATUS.open())}
+    """Golden products with no usable page: none saved, or none that passes the identity
+    check (wrong page saved, several models, family manual)."""
+    index = build_index()
     rows = []
     for split in ("dev", "test"):
         for r in csv.DictReader(Path(f"data/golden/{split}_input.csv").open()):
-            if status.get(r["product_id"]) != "found":
-                rows.append({**r, "split": split})
+            text, reason, _ = library_page_for(r, index)
+            if text is None:
+                rows.append({**r, "split": split, "why_no_page": reason})
     return rows
 
 
