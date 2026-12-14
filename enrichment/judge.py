@@ -32,6 +32,8 @@ from pathlib import Path
 from enrichment import llm
 from enrichment.category import CATEGORY
 from enrichment.library import read_page
+from enrichment.normalize import normalize
+from enrichment.score import compare
 
 JUDGE_MODEL = "gemma3:12b"        # D56: Gemma never judges its own values (none are in this set)
 JUDGE_CONTEXT_TOKENS = 16384      # pages run to about 5,000 tokens; the extraction runs use 8,192
@@ -183,30 +185,76 @@ def judge_meaning(verdict, key_is):
     return verdict
 
 
-def vr_meaning(row, model_value):
+def vr_meaning(row, model_value, field):
     """What VR's hand-check says about the key value vs this model value.
 
-    VR fills true_value and answer_key_ok (yes / no / unclear). Values are compared as text
-    after squashing spaces and case, which is enough for the values in this sheet.
+    VR fills true_value (as written on the page, e.g. "75Hz", "806.1 x 114.7 x 356.5 mm")
+    and answer_key_ok (yes / no / unclear, or blank). The true value is read with the
+    project's own normalizer and compared the way the scorer compares, so units and
+    spacing don't matter. Fixed 2026-12-14: the first version compared raw text and
+    ignored the key when answer_key_ok was blank.
     """
     ok = row["answer_key_ok (yes/no/unclear)"].strip().lower()
-    true = _squash(row["true_value"])
-    if ok == "unclear" or true in ("", "unclear"):
+    true_text = row["true_value"].strip()
+    if ok == "unclear" or true_text.lower() == "unclear":
         return "cant_tell"
     if ok == "yes":
         return "key right"
-    if true == _squash(model_value):
+    truth = _true_value(field, true_text)
+    if truth is None:
+        return "cant_tell" if not true_text else "neither"
+    if _same(field, truth, _sheet_value(field, row["answer_key"])):
+        return "key right"
+    if _same(field, truth, _sheet_value(field, model_value)):
         return "model right"
     return "neither"
+
+
+def _numbers(text):
+    return [float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(text))]
+
+
+def _sheet_value(field, text):
+    """A key or model value as the sheet stores it ('24.0', '1920x1080', '(54.0, 32.7, 4.5)', '2')."""
+    base = field.split(":")[0]
+    kind = CATEGORY.type_of(base)
+    nums = _numbers(text)
+    if kind == "counts":
+        return int(nums[0]) if nums else None
+    if kind == "number":
+        return nums[0] if nums else None
+    if kind == "size3d":
+        return tuple(nums) if len(nums) == 3 else None
+    return normalize(base, str(text)) if str(text).strip() not in ("", "None") else None
+
+
+def _true_value(field, text):
+    """VR's true value, read by our normalizer; a bare number is taken as is (e.g. '75')."""
+    if not text:
+        return None
+    base = field.split(":")[0]
+    kind = CATEGORY.type_of(base)
+    if kind == "counts":
+        nums = _numbers(text)
+        return int(nums[0]) if nums else None
+    value = normalize(base, text)
+    if value is None and kind == "number":
+        nums = _numbers(text)
+        value = nums[0] if nums else None
+    return value
+
+
+def _same(field, a, b):
+    if a is None or b is None:
+        return False
+    if CATEGORY.type_of(field.split(":")[0]) == "number":
+        a, b = float(a), float(b)
+    return compare(field, a, b)[0] == "right"
 
 
 def _is_checked(row):
     """VR filled the row: a true value or an answer-key verdict. Empty rows are skipped, not 'cant_tell'."""
     return bool(row["true_value"].strip() or row["answer_key_ok (yes/no/unclear)"].strip())
-
-
-def _squash(text):
-    return re.sub(r"\.0\b", "", re.sub(r"[\s()]", "", str(text)).lower())   # "24.0" -> "24"
 
 
 def grade():
@@ -224,7 +272,7 @@ def grade():
     for j in judged:
         if j["item"] in unchecked:
             continue
-        vr = vr_meaning(sheet[j["row"]], j["model_value"])
+        vr = vr_meaning(sheet[j["row"]], j["model_value"], j["field"])
         match = j["judge_says"] == vr
         agree += match
         total += 1

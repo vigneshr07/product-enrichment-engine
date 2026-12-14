@@ -28,11 +28,22 @@ class Meanings(unittest.TestCase):
         self.assertEqual(judge_meaning("cant_tell", "A"), "cant_tell")
 
     def test_vr_meanings(self):
-        self.assertEqual(vr_meaning(sheet_row("yes", "1"), "2"), "key right")
-        self.assertEqual(vr_meaning(sheet_row("no", "3"), "3"), "model right")
-        self.assertEqual(vr_meaning(sheet_row("no", "24.0"), "24"), "model right")
-        self.assertEqual(vr_meaning(sheet_row("no", "5"), "3"), "neither")
-        self.assertEqual(vr_meaning(sheet_row("unclear", "unclear"), "2"), "cant_tell")
+        key = lambda value: {"answer_key": value}
+        self.assertEqual(vr_meaning(sheet_row("yes", "1", **key("1")), "2", "ports:DP"), "key right")
+        self.assertEqual(vr_meaning(sheet_row("no", "3", **key("1")), "3", "ports:USB-A"), "model right")
+        self.assertEqual(vr_meaning(sheet_row("no", "5", **key("1")), "3", "ports:USB-A"), "neither")
+        self.assertEqual(vr_meaning(sheet_row("unclear", "unclear", **key("1")), "2", "ports:DP"), "cant_tell")
+
+    def test_true_value_read_with_our_normalizer(self):   # the bugs found on 2026-12-14
+        # blank "ok" column: the true value still decides, against the key too
+        self.assertEqual(vr_meaning(sheet_row("", "1920 x 1080", answer_key="1920x1080"),
+                                    "3840x2160", "resolution"), "key right")
+        # a unit on the true value
+        self.assertEqual(vr_meaning(sheet_row("No", "75Hz", answer_key="60"), "75", "refresh_rate"), "model right")
+        # millimetres on the page, centimetres in the sheet
+        self.assertEqual(vr_meaning(sheet_row("", "806.1 x 356.5 x 114.7 mm", answer_key="(80.6, 35.6, 11.5)"),
+                                    "(80.6, 11.5, 35.6)", "dimensions"), "key right")
+        self.assertEqual(vr_meaning(sheet_row("no", "24.0", answer_key="23.8"), "24", "screen_size"), "model right")
         self.assertFalse(_is_checked(sheet_row("", "")))   # not filled in: skipped by grade, not cant_tell
         self.assertTrue(_is_checked(sheet_row("unclear", "")))
 
