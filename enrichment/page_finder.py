@@ -15,7 +15,7 @@ from pathlib import Path
 
 from enrichment.library import build_index, library_page_for
 from enrichment.library_fetch import fetch, ssl_context
-from enrichment.sitemaps import candidates, site_pages
+from enrichment.sitemaps import candidates, set_category_words, site_pages
 
 SITES = Path("data/brand_sites.csv")
 STATUS = Path("data/library_status.csv")
@@ -39,8 +39,10 @@ def products_without_page():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--brands", nargs="*")
-    parser.add_argument("--max-files", type=int, default=60)
+    parser.add_argument("--max-files", type=int, default=15)
+    parser.add_argument("--category-words", nargs="*", default=["monitor", "display"])
     args = parser.parse_args()
+    set_category_words(args.category_words)
 
     sites = {r["brand"]: r["domains"].split() for r in csv.DictReader(SITES.open())}
     todo = products_without_page()

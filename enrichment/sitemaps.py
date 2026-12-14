@@ -27,9 +27,18 @@ from xml.etree import ElementTree
 from enrichment.library import model_names, name_in_head, squash
 
 CACHE = Path("data/sitemaps")
-MAX_FILES = 60
+MAX_FILES = 15
 PAUSE = 2
-PRODUCT_HINT = re.compile(r"product|pdp|model|monitor|display", re.I)
+PRODUCT_HINT = re.compile(r"product|pdp|model", re.I)
+CATEGORY_HINT = re.compile(r"monitor|display", re.I)   # replaced by set_category_words()
+
+
+def set_category_words(words):
+    """The category's own words (from the run, not hard-coded), used to order sitemaps."""
+    global CATEGORY_HINT
+    CATEGORY_HINT = re.compile("|".join(map(re.escape, words)), re.I)
+ENGLISH = re.compile(r"[/_\-.](en|us|uk|gb|global|int|en-[a-z]{2}|[a-z]{2}-en)[/_\-.]", re.I)
+OTHER_LOCALE = re.compile(r"[/_\-.]([a-z]{2}|[a-z]{2}[-_][a-z]{2})[/_\-.]", re.I)
 SKIP_HINT = re.compile(r"blog|news|article|image|video|support/faq|press", re.I)
 
 
@@ -47,9 +56,17 @@ def parse_sitemap(data):
 
 
 def sitemap_order(urls):
-    """Product-looking sitemaps first, blog and image sitemaps last."""
+    """Sitemaps most likely to list our pages first: the category word (monitor, display),
+    product sitemaps, English or global sites; other countries, blogs and images last.
+    Sites split their sitemaps by country, and each file can be 30 MB, so order matters."""
     def rank(u):
-        return (0 if PRODUCT_HINT.search(u) else 1) + (2 if SKIP_HINT.search(u) else 0)
+        score = 0 if CATEGORY_HINT.search(u) else 4
+        score += 0 if PRODUCT_HINT.search(u) else 2
+        if not ENGLISH.search(u) and OTHER_LOCALE.search(u):
+            score += 3
+        if SKIP_HINT.search(u):
+            score += 10
+        return score
     return sorted(urls, key=rank)
 
 
