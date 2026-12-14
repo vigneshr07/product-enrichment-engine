@@ -37,3 +37,6 @@ node_modules/
 # Promptfoo toy: generated config and results hold private golden data
 toys/promptfoo/promptfooconfig.yaml
 toys/promptfoo/results*
+
+# Brand sitemaps (downloaded once, reused)
+data/sitemaps/

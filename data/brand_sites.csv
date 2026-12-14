@@ -1,0 +1,21 @@
+brand,domains,note
+Acer,www.acer.com,
+LG,www.lg.com,403 to plain clients in Phase 2; a blocked robots.txt or sitemap is left alone (D30)
+Samsung,www.samsung.com,
+HP,www.hp.com,
+ASUS,www.asus.com rog.asus.com,
+Fujitsu,www.fujitsu.com,monitor line may be discontinued
+Philips,www.usa.philips.com www.philips.co.uk,
+BenQ,www.benq.com,
+Lenovo,www.lenovo.com,psref.lenovo.com has no sitemap; spec sheets there are found by URL pattern
+NEC,www.sharpnecdisplays.us www.sharpdisplays.eu,
+MSI,www.msi.com,403 to plain clients in Phase 2
+Viewsonic,www.viewsonic.com,
+Ernitec,ernitec.com,
+GIGABYTE,www.gigabyte.com,
+DELL,www.dell.com,
+AOC,www.aoc.com,
+EIZO,www.eizoglobal.com,
+iiyama,iiyama.com,
+Dahua Technology,www.dahuasecurity.com,
+Nilox,www.nilox.com,
