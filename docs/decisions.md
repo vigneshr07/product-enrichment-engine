@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D65](#d65-2026-12-14-page-finder-checks-generic-spec-count-and-icecat-copy-check-on-every-page-claude) | 2026-12-14 | Page finder checks (Claude): a generic number-plus-unit count decides whether a page has specs; an Icecat-copy check runs on every page, manufacturer sites included | Matching and search | Medium | In force | Built and tested offline: `enrichment/page_checks.py`. Ernitec's own site scores 0.82 (shows Icecat's table). |
 | [D64](#d64-2026-12-14-phase-4b-source-priority-manufacturer-first-then-the-best-regional-source-vr) | 2026-12-14 | Page sources in priority order: manufacturer page or spec PDF (any country site), then the most relevant other source for that model where it is sold; Icecat copies excluded; VPN not used to get past blocks | Matching and search | High | In force | Answers Q11. Replaces D29's "manufacturer only" for 4b. |
 | [D63](#d63-2026-12-14-phase-4b-pages-first-then-one-extraction-run-no-stop-rule-vr) | 2026-12-14 | Phase 4b: get every page we can first, then one extraction run; no stop rule, no page-count floor | Scope | High | In force | Source rules for the search (retailers, regional sites) still open (Q11). |
 | [D62](#d62-2026-12-14-screen-size-stays-strict-445-is-not-45-vr) | 2026-12-14 | Screen size stays strict: 44.5 vs "45-inch" is a near miss, shown separately, not right | Field rules | Low | In force | Reaffirms the requirements rule; no rescoring. |
@@ -107,6 +108,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D65. 2026-12-14: Page finder checks: generic spec count, and Icecat copy check on every page (Claude)
+Technical calls made by Claude under VR's direction (2026-12-14) that the tool must run with no manual work and for any category. VR can veto.
+- **Has specs?** Count the different "number + unit" values on the page (27 inch, 144 Hz, 4.5 kg, 1920 x 1080), at least 5. Replaces the monitor word list in `library_fetch.py` for the page finder; the old fetch statuses are left as they are, so Phase 2 to 4 numbers do not move. Measured on the saved library: usable pages 6 to 126 (median 30), JavaScript shells 0 to 7 (median 0). A bare inch mark is not counted (it matches HTML attributes such as `version="1.0"`). A page between 5 and about 15 is thin: kept only if nothing better is found.
+- **Icecat copy?** Share of the product's Icecat spec rows whose feature name is followed, within 80 characters, by Icecat's own way of writing the value ("Display diagonal ... 54.6 cm (21.5")"). Yes/No rows are ignored. A score of 0.25 or more = copy, page not used. Measured: saved manufacturer pages at most 0.13 apart from one; synthetic retailer pages showing 30% of the Icecat table score 0.26 or more, 15% score about 0.14 (a partial copy that small gets through; accepted for now).
+- **Runs on every page, not only retailers** (changes D64's guard). Found while measuring: Ernitec's own product page scores 0.82, so a manufacturer site can show Icecat's table. That page is not used today (its title has no model code).
+- **Why generic matters:** a person running the tool on another category should not need a new word list.
 
 ## D64. 2026-12-14: Phase 4b source priority: manufacturer first, then the best regional source (VR)
 - **Problem (Q11):** D29 allowed manufacturer pages only, because retailers often copy Icecat (our answer key). Under that rule the dev ceiling is about 86 products; VR's aim is a source for 95 to 98%.
