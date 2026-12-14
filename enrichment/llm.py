@@ -79,13 +79,14 @@ def _post_get(path):
         return json.loads(response.read())
 
 
-def ask(prompt, model=None, timeout=None):
+def ask(prompt, model=None, timeout=None, schema=None):
+    """schema: the answer shape to force; default is the extraction answer (the judge passes its own)."""
     timeout = timeout or TIMEOUT_SECONDS
     payload = {
         "model": model or MODEL,
         "think": THINK,            # Phase 4 (D52): off unless the run tests thinking
         "messages": [{"role": "user", "content": prompt}],
-        "format": SCHEMA,          # structured output: force the answer shape
+        "format": schema or SCHEMA,   # structured output: force the answer shape
         "stream": False,           # wait for the whole answer
         "options": {"temperature": 0, "num_ctx": CONTEXT_TOKENS},
     }
