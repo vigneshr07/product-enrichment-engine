@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D63](#d63-2026-12-14-phase-4b-pages-first-then-one-extraction-run-no-stop-rule-vr) | 2026-12-14 | Phase 4b: get every page we can first, then one extraction run; no stop rule, no page-count floor | Scope | High | In force | Source rules for the search (retailers, regional sites) still open (Q11). |
 | [D62](#d62-2026-12-14-screen-size-stays-strict-445-is-not-45-vr) | 2026-12-14 | Screen size stays strict: 44.5 vs "45-inch" is a near miss, shown separately, not right | Field rules | Low | In force | Reaffirms the requirements rule; no rescoring. |
 | [D61](#d61-2026-12-14-dimensions-are-sorted-into-width-x-height-x-depth-in-code-vr) | 2026-12-14 | Dimensions are put in standard order in code: largest = width, smallest = depth, middle = height | Field rules | Medium | Decided, not built | Phase 4b cheap part. |
 | [D60](#d60-2026-12-14-a-resolution-quoted-from-an-up-to-claim-is-rejected-in-code-vr) | 2026-12-14 | A resolution whose quote says "up to" is rejected in code, not left to the prompt | Field rules | Low | Decided, not built | Phase 4b cheap part. |
@@ -105,6 +106,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D63. 2026-12-14: Phase 4b: pages first, then one extraction run; no stop rule (VR)
+- **Problem:** the 4b plan (`docs/phase4b-plan.md`) built the cheap extraction fixes first, ran the 4B on dev, then did the page work and ran again. It also proposed a floor of 48 dev products with a page and a stop rule (close 4b if the projection is under 45).
+- **Raised by VR:** the goal is as many products with a usable page as possible (VR's aim: 95 to 98%), not a floor; get the pages first, then extract.
+- **Picked:** all page work first (Acer probe, URL search, regional manufacturer sites, name matching), then the extraction fixes (D57, D60, D61, screen size, color, definitions), then **one** 4B dev run, then test once. Every product ends 4b with a usable page or a recorded reason why not. The 48 floor and the stop rule are dropped.
+- **Why:** one model run instead of two; code-only fixes can still be measured separately by replay. Pages are the bottleneck (#28), so they come first.
+- **Claude's caveat, recorded:** under the current source rules (manufacturer only, D29; never get around a block, D30) the dev ceiling is about 86 products, and overall coverage about 68% even with all 86, because a page fills about 75% of fields. 95% needs other sources (Q11) or people.
 
 All three below came from reading the Gemma judge's reasoning and VR's hand-check notes (D55), 2026-12-14. Build: Phase 4b cheap part, together with D57, then one 4B dev rerun; test once at the end of 4b.
 
