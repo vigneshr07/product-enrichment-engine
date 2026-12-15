@@ -42,17 +42,1224 @@ ic-118322442,dev,iiyama,search-manufacturer,https://iiyama.com/gb_en/products/pr
 ic-118322442,dev,iiyama,search-manufacturer,https://iiyama.com/es_es/productos/prolite-xub2292hsu-w6,XUB2292HSU-W6
 ic-118322442,dev,iiyama,search-other,https://teksel.si/en/prolite-xub2292hsu-w6-product-10253,XUB2292HSU-W6
 ic-118322442,dev,iiyama,search-other,https://global.microless.com/product/iiyama-prolite-22-fhd-ips-monitor-100-hz-refresh-rate-0-4ms-response-time-blue-light-reduction-technology-borderless-design-xub2292hsu-w6,XUB2292HSU-W6
-ic-44507154,dev,Acer,search-other,https://www.senetic.co.uk/product/UM.QB7EE.001,B247Y
-ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,B247Y
-ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,B247Y
-ic-44507154,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,B247Y
-ic-44507154,dev,Acer,search-other,https://www.ebay.com/itm/298256905519,B247Y
-ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM702UNXGO-LS32BM703UNXZA-LS43BM702UNXZA-LS32BM80GUUXXU/dp/B0CQY2182R,LS32BM80GUUXXU
-ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,192E1SB1
-ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led-v160.pdf,L22T-7
-ic-25072999,dev,Fujitsu,search-other,https://www.lcd-compare.com/moniteur-FUJL22T7LED-FUJITSU-L22T-7-LED.htm,L22T-7
 ic-50765797,dev,HP,search-other,https://www.lwt.com.au/Brochures/3730496.pdf,2SC23AA
 ic-50765797,dev,HP,search-other,https://gzhls.at/blob/ldb/5/b/f/6/81e43cb435e33976657c6b09e66b833b5fa2.pdf,untitled pdf
 ic-50765797,dev,HP,search-other,https://nettbutikk.systemitech.no/pdf/CAB0BB83-EF29-4307-B6EF-60B5A2E52D65.pdf,untitled pdf
 ic-50765797,dev,HP,search-other,https://kcc.ca/wp-content/uploads/2019/01/elite-1000-Commercial-Desktop-Datasheet-2013.pdf,untitled pdf
 ic-50765797,dev,HP,search-other,https://cc.cs.1worldsync.com/vcs/hp/inline-content/GA/4/5/9/7/5/4597586B64C9CF04F3ECB530A8306D8FFB1AFC5C_source.PDF,untitled pdf
+ic-78706606,dev,Acer,search-other,https://www.senetic.it/product/UM.JX2EE.P04,UM.JX2EE.P04
+ic-78706606,dev,Acer,search-other,https://www.senetic.at/product/UM.JX2EE.P04,UM.JX2EE.P04
+ic-78706606,dev,Acer,search-other,https://www.senetic.li/product/UM.JX2EE.P04,UM.JX2EE.P04
+ic-78706606,dev,Acer,search-other,https://e-catalog.co.uk/ACER-NITRO-XZ322QUPBMIIPHX.htm,UM.JX2EE.P04
+ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/en-me/support/downloads-faq/products/monitor/dl2020/manual.html,DL2020
+ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/dl2020/software-driver.html,DL2020
+ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/content/dam/edu/product/interactive-displays/rp05/benq-board-pro-rp05-ebrochure.pdf,untitled pdf
+ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p29.html,DL2020
+ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p24.html,DL2020
+ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p39.html,DL2020
+ic-33417287,dev,BenQ,search-other,https://www.pcel.com/BenQ-BenQ-LED-backlit-LCD-monitor-19-5pulg-1366-x-768-Black-9H-LCGLB-QPL-115374,9H.LCGLB.QPL
+ic-33417287,dev,BenQ,search-other,https://eservicios2.aguascalientes.gob.mx/servicios/sicaf2/Uploads/286621RendiciondecuentasCuentadelaHaciendaPublicaAnualConsolidadaCuentadelaHaciendaPublicaondeBienesMueblesqueComponenelPatrimonio.pdf,DL2020
+ic-39203340,dev,Acer,search-other,https://dataspot.ro/monitoare/123846-monitor-acer-kg251qfbmidpx-umkx1eef01-4713883475563.html,KG251QF
+ic-39203340,dev,Acer,search-other,https://www.pccomponentes.com/acer-kg1-kg251qf-245-led-fullhd-144hz-freesync,KG251QF
+ic-39203340,dev,Acer,search-other,https://icecat.es/en-in/p/acer/um.kx1ee.f01/kg1-computer+monitors-4713883475563-kg251qf-39203340.html,KG251QF
+ic-39203340,dev,Acer,search-other,https://www.desertcart.in/products/61680735-acer-kg251qfbmidpx-24-5-inch-fhd-gaming-monitor-black-tn,KG251QF
+ic-39203340,dev,Acer,search-other,https://www.buyitdirect.ie/p/grade-a1-acer-kg251qf-24.5-144hz-full-hd-gaming-monitor-a1um.kx1ee.f01,KG251QF
+ic-39203340,dev,Acer,search-other,https://www.fcomputer.dk/acer-kg251q-umkx1eef01,KG251QF
+ic-39203340,dev,Acer,search-other,https://laptopmedia.com/review/acer-kg1-kg251qf-review-a-144hz-tn-panel-that-might-surprise-you,KG251QF
+ic-39203340,dev,Acer,search-other,https://www.laptopsdirect.co.uk/-um.kx1ee.f01/version.asp,KG251QF
+ic-145474131,dev,Ernitec,search-manufacturer,https://ernitec.com/wp-content/uploads/Security-monitors-displays_online.pdf,untitled pdf
+ic-9593436,dev,ASUS,search-manufacturer,https://www.asus.com/supportonly/vw226tl-taa/helpdeskhelpdesk_knowledge,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.interpromicro.com/product/27999-asus-vw226tl-taa-22-inch-widescreen-50-000-1-5ms-vga-dvi-lcd-monitor-w-speakers-black,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.amazon.de/-/en/ASUS-VW226TL-TAA-1650x1050-Screen/dp/B0009XNP14,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.newegg.com/asus-vw226tl-p-22-wsxga/p/N82E16824236090,VW226TL
+ic-9593436,dev,ASUS,search-other,https://ithistory.org/hardware/asus-vw226tl,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.bhphotovideo.com/c/product/704660-REG/ASUS_VW226TL_P_VW226TL_P_22_Widescreen_LCD.html,VW226TL
+ic-9593436,dev,ASUS,search-other,https://icecat.cn/p/vendorName/mpn/desc-9593436.html,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.refurbed.at/en-at/p/asus-vw226tl-22,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.ebay.com/itm/277793734356,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.ebay.co.uk/shop/audio-pro-c-10?_nkw=audio+pro+c+10&Type=%21&_dcat=14990&LH_FS=1&_sacat=58058,VW226TL
+ic-9593436,dev,ASUS,search-other,https://www.ebay.de/shop/refurbished-monitor?_nkw=refurbished+monitor&Bildschirmgr%C3%B6%C3%9Fe=31+Zoll-39%2C9+Zoll&Marke=ASUS&_dcat=80053,VW226TL
+ic-108987552,dev,LG,search-manufacturer,https://www.lg.com/pl/monitory/lg-34wp65cp-b,34WP65CP-B
+ic-108987552,dev,LG,search-manufacturer,https://www.lg.com/it/monitor/ultrawide/34wp65cp-b,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://icecat.us/en-in/p/lg/34wp65cp-b.aeu/computer+monitors-8806091970589-34wp65cp-b.aeu-108987552.html,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://www.displayspecifications.com/es/model/2a0133e9,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://www.monitorsfaq.com/en/compare/lg-34wp65cp-baeu-led-display-864-cm-34-3440-x-1440-pixels-quad-hd-black,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://icecat.us/en/p/lg/34wp65cp-b.aeu/computer+monitors-8806091970589-34wp65cp-b.aeu-108987552.html,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://www.buildcores.com/products/Monitor/xka1gx5i3/LG-34WP65CP-B-34%22-3440x1440-160Hz-VA-Curved-Monitor,34WP65CP-B
+ic-108987552,dev,LG,search-manufacturer,https://www.lg.com/uk/monitors/ultrawide/34wp65cp-b,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://www.displayspecifications.com/en/model/2a0133e9,34WP65CP-B
+ic-108987552,dev,LG,search-other,https://www.dateks.lv/en/cenas/lcd-monitori/954125-lg-34wp65cp-b-34-,34WP65CP-B
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2224d/ThinkVision_T2224d_Spec.PDF,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T22v_20/ThinkVision_T22v_20_Spec.PDF,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24v_20/ThinkVision_T24v_20_Spec.pdf,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T22i_20/ThinkVision_T22i_20_Spec.pdf,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24_4v_Monitor/ThinkVision_T24_4v_Monitor_Spec.PDF,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision%20T24m-20_datasheet_EN.pdf,untitled pdf
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T2224z/ThinkVision_T2224z_Spec.PDF,T2224z
+ic-26028947,dev,Lenovo,search-other,https://www.displayspecifications.com/en/model/87c7c98,T2224z
+ic-26028947,dev,Lenovo,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/lenovo-thinkvision-t2224z-led-monitor-full-hd-1080p-21-5/P241693P,T2224z
+ic-26028947,dev,Lenovo,search-other,https://www.manua.ls/lenovo/thinkvision-t2224z/specifications,T2224z
+ic-26028947,dev,Lenovo,search-other,https://icecat.us/en/p/lenovo/60cbmat6uk/thinkvision-computer+monitors-t2224z-26028947.html,T2224z
+ic-26028947,dev,Lenovo,search-other,https://icecat.dk/en-in/p/lenovo/60cbmat6uk/thinkvision-computer+monitors-t2224z-26028947.html,T2224z
+ic-26028947,dev,Lenovo,search-other,https://www.serversdirect.co.uk/PDFs/60CBMAT6UK_ProductDataSheetBrochure1.PDF?v=1,T2224z
+ic-26028947,dev,Lenovo,search-other,https://www.displayspecifications.com/en/model-display/87c7c98,T2224z
+ic-26028947,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/Detail/ThinkVision/ThinkVision_T2224z?M=60F5MAR6US,T2224z
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/us/Monitor/GS27FA/sp,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/Monitor/GS27FA/sp,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/tw/Monitor/GS27FA,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/Comparison/Consumer/Result/11?pids=9767%2C9479,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/jp/Monitor/GS27FA/sp,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/Monitor/GS27FA/support,GS27FA
+ic-121039038,dev,GIGABYTE,search-manufacturer,https://www.gigabyte.com/gr/Monitor/GS27FA/sp,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://techmag.bg/gigabyte-gs27fa-us-computer-monitor-68-6-cm-(27-)-1920-x-1080-pixels-full-hd-led-black,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://e-catalog.com/GIGABYTE-GS27FA.htm,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://www.displayninja.com/gigabyte-gs27fa-review,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://www.displayspecifications.com/en/model/eedb3bbc,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://global.microless.com/product/gigabyte-gs27fa-gaming-monitor-27-ss-ips-display-fhd-resolution-180hz-refresh-rate-1ms-mprt-response-time-amd-freesync-technology-16-7m-color-display-black-gs27fa,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://braintechpc.in/products/gigabyte-gs27fa-27-inch-fhd-180hz-ips-panel-105-srgb-1ms-amd-freesync-gaming-monitor,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://www.topachat.com/pages/detail2_cat_est_peripheriques_puis_rubrique_est_w_moni_puis_ref_est_in20029535.html,GS27FA
+ic-121039038,dev,GIGABYTE,search-other,https://www.flowup.shop/en_GB/shop/gs27fa-gigabyte-27-180hz-fhd-super-speed-ips-flat-pc-monitor-3642,GS27FA
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/en-bg/work/shop/dell-monitors/dell-27-gaming-monitor-s2719dgf/spd/dell-s2719dgf-monitor,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_en-us.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_cs-cz.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_ro-ro.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://downloads.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_ru-rs.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user's-guide_pt-br.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2719dgf-monitor_user%27s-guide_sl-si.pdf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/community/ja/conversations/monitors/s2719dgf-1440p-120hz-with-xbox-series-x-3/647f8dd4f4ccf8a8dee7fc5a,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/community/it/conversations/monitors/s2719dgf-connecting-second-monitor/647f8760f4ccf8a8de692c78,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://downloads.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-s2419hgf-monitor_user's-guide_ja-jp.pdf,S2719DGF
+ic-76514738,dev,DELL,search-other,https://www.monitorsfaq.com/en/compare/dell-s2719dgf-686-cm-27-2560-x-1440-pixels-quad-hd-lcd-silver,S2719DGF
+ic-76514738,dev,DELL,search-other,https://www.displaydb.com/monitor/dell-s2719dgf,S2719DGF
+ic-76514738,dev,DELL,search-other,https://pcmonitors.info/reviews/dell-s2719dgf,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-bg/product/dell-s2719dgf-monitor/overview,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/support/home/en-ae/product-support/product/dell-s2719dgf-monitor/overview,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-vn/product/dell-s2719dgf-monitor/overview,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-ca/product/dell-s2719dgf-monitor/resources/manuals,S2719DGF
+ic-76514738,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-us/product/dell-s2719dgf-monitor/drivers,S2719DGF
+ic-76514738,dev,DELL,search-other,https://www.manualslib.com/manual/2287294/Dell-S2719dgf.html,S2719DGF
+ic-132366955,dev,LG,search-manufacturer,https://www.lg.com/hk_en/monitors/gaming/45gx900a-b,45GX900A-B
+ic-132366955,dev,LG,search-manufacturer,https://www.lg.com/ca_en/monitors/gaming/45gx900a-b,45GX900A-B
+ic-132366955,dev,LG,search-other,https://mimovrste.com/monitorji-69-cm-ali-vec/lg-45gx900a-b-monitor-oled-45gx900a-baeu,45GX900A-B
+ic-132366955,dev,LG,search-other,https://www.amazon.fr/LG-UltragearTM-45GX900A-B-AEU-Ecran-Gaming/dp/B0FG8TCG41,45GX900A-B
+ic-132366955,dev,LG,search-other,https://techplaza.pt/Revenda-LG-45GX900A-B-45INCH-OLED-4K-UHD-HDR10-Pro-Dolby-Atmos-Smart-TV-ThinQ-Revendedor-Portugal-P457144.html,45GX900A-B
+ic-132366955,dev,LG,search-other,https://e-katalog.pl/ek-item.php?idg_=2986972&page_=0&view_=dsc&sab_=0&sam_=1,45GX900A-B
+ic-132366955,dev,LG,search-other,https://www.krefel.be/nl/p/41011970-lg-45-ultragear-45gx900a-b,45GX900A-B
+ic-132366955,dev,LG,search-manufacturer,https://www.lg.com/pt/monitores/gaming/45gx900a-b,45GX900A-B
+ic-132366955,dev,LG,search-other,https://e-katalog.pl/prices/lg-ultragear-45gx900a,45GX900A-B
+ic-132366955,dev,LG,search-other,https://geizhals.de/lg-ultragear-oled-45gx900a-b-a3575809.html,45GX900A-B
+ic-132366955,dev,LG,search-other,https://target.georiot.com/Proxy.ashx?GR_URL=https%3A%2F%2Fwww.amazon.co.uk%2Fdp%2FB0FJNGZ1JG%2Fref%3Dasc_df_B0FJNGZ1JG1775808240000%2F%3Ftag%3Dhawk-future-21%26creative%3D22374%26creativeASIN%3DB0FJNGZ1JG%26linkCode%3Ddf0%26ascsubtag%3Dpcg-gb-8605930371163669828-21,45GX900A-B
+ic-132366955,dev,LG,search-other,https://www.emag.hu/lg-oled-45gx900a-b-ivelt-gaming-monitor-45-3440-x-1440-240-hz-0-03-ms-fekete-45gx900a-b-aeu/pd/DSNJPC3BM,45GX900A-B
+ic-112657201,dev,Dahua Technology,search-manufacturer,https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/DHI-ITC431-RW4F_datasheet_20250811.pdf,untitled pdf
+ic-112657201,dev,Dahua Technology,search-manufacturer,https://materialfile.dahuasecurity.com/uploads/cpq/prm-os-srv-res/smart/datasheetzipfiles/DHI-ITC431-RW4F-G_datasheet_20250811.pdf,untitled pdf
+ic-39639614,dev,BenQ,search-manufacturer,https://www.benq.com/de-at/support/downloads-faq/products/monitor/gw2470hl/manual.html,GW2470HL
+ic-39639614,dev,BenQ,search-manufacturer,https://www.benq.com/en-me/support/downloads-faq/products/monitor/gw2470hl/faq.html,GW2470HL
+ic-39639614,dev,BenQ,search-manufacturer,https://www.benq.com/content/dam/b2c/en-eu/support/repair-service/monitorspareparts.pdf,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.epey.co.uk/monitor/benq-gw2470hl.html,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.coolblue.nl/en/product/811054/benq-gw2470hl.html,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.displayspecifications.com/en/model/a54fdee,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.lcd-compare.com/moniteur-BENGW2470HL-BENQ-GW2470HL.htm,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.displayspecifications.com/en/model-power-consumption/a54fdee,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.easypc.com.ph/products/benq-gw2470hl-23-8-inches-led-monitor,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://easypc.com.ph/products/benq-gw2470hl-23-8-inches-led-monitor,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.benq.eu/en-eu/support/downloads-faq/products/monitor/gw2470hl/faq.html,GW2470HL
+ic-39639614,dev,BenQ,search-other,https://www.benq.eu/en-uk/support/downloads-faq/products/monitor/gw2470hl/faq.html,GW2470HL
+ic-87140807,dev,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-s2721d-monitor_user's-guide_en-us.pdf,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-in/product/dell-s2721d-monitor/resources/regulatory,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-bg/product/dell-s2721d-monitor/overview,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/es-mx/product/dell-s2721d-monitor/drivers?driverid=98WWM,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/es-mx/product/dell-s2721d-monitor/drivers?driverid=177PV,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/pt-br/product/dell-s2721d-monitor/drivers,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-us/product/dell-s2721d-monitor/overview,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/pt-br/product/dell-s2721d-monitor/drivers?driverid=YC3CV,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/es-mx/product/dell-s2721d-monitor/drivers?driverid=V9C51,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-id/product/dell-s2721d-monitor/drivers?driverid=G5CGW,S2721D
+ic-87140807,dev,DELL,search-other,https://www.monitorsfaq.com/en/specifications/dell-s-series-s2721d-686-cm-27-2560-x-1440-pixels-quad-hd-lcd-grey-y93yf,S2721D
+ic-87140807,dev,DELL,search-other,https://www.monitorsfaq.com/en/specifications/dell-s-series-s2721d-686-cm-27-2560-x-1440-pixels-quad-hd-lcd-grey-dell-s2721d,S2721D
+ic-87140807,dev,DELL,search-other,https://www.manua.ls/dell/s2721d/manual,S2721D
+ic-87140807,dev,DELL,search-other,https://manual.nz/dell/s2721d/manual,S2721D
+ic-87140807,dev,DELL,search-other,https://productchart.com/monitors/35589,S2721D
+ic-87140807,dev,DELL,search-manufacturer,https://www.dell.com/en-bg/shop/dell-monitors/dell-27-monitor-s2721d/spd/dell-s2721d-monitor,S2721D
+ic-87140807,dev,DELL,search-other,https://www.displayspecifications.com/en/model/23612132,S2721D
+ic-87140807,dev,DELL,search-other,https://pangoly.com/en/product/dell-s2721d,S2721D
+ic-87140807,dev,DELL,search-other,https://neofiliac.com/product/3829/dell-s2721d,S2721D
+ic-87140807,dev,DELL,search-other,https://geizhals.de/dell-s2721d-210-axkx-a2357762.html,S2721D
+ic-109144955,dev,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-27uq85r-w-4k-uhd-monitor,27UQ85R-W
+ic-109144955,dev,LG,search-manufacturer,https://media.us.lg.com/m/6006209c59134ba5/original/27BP85UK-W-Spec-Sheet.pdf,untitled pdf
+ic-109144955,dev,LG,search-manufacturer,https://media.us.lg.com/m/6602e85112548a04/original/27BP85UN-W-Spec-Sheet.pdf,untitled pdf
+ic-109144955,dev,LG,search-manufacturer,https://media.us.lg.com/m/77993d78883ff733/original/27BN85U-B-Spec-Sheet.pdf,untitled pdf
+ic-109144955,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/27MB85Z_Tech_Spec_1_Dec_14.pdf,untitled pdf
+ic-109144955,dev,LG,search-other,https://www.multitronic.fi/en/products/3892199,27UQ85R-W
+ic-109144955,dev,LG,search-other,https://b2b.crs.al/en/product/mon-lg-27uq85r-w,27UQ85R-W
+ic-109144955,dev,LG,search-other,https://www.bhphotovideo.com/c/compare/LG_27UP850-W_27_4K_HDR_Monitor_vs_LG_UltraFine_27_4K_HDR_Monitor__vs_LG_UltraFine_27_4K_HDR_Monitor_with_Color_Calibration_Sensor_vs_LG_27BP85UN-W_27_4K_HDR_Monitor/BHitems/1710423-REG_1692611-REG_1692612-REG_1705968-REG,27UQ85R-W
+ic-109144955,dev,LG,search-other,https://device.report/lg/27uq85r,27UQ85R-W
+ic-109144955,dev,LG,search-other,https://www.bhphotovideo.com/c/product/1692612-REG/lg_27uq85r_w_aus_27_uhd_4k_3840x2160.html,27UQ85R-W
+ic-19536508,dev,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/gl2023a/software-driver.html,GL2023A
+ic-19536508,dev,BenQ,search-manufacturer,https://www.benq.com/content/dam/edu/product/interactive-displays/rp05/benq-board-pro-rp05-ebrochure.pdf,untitled pdf
+ic-19536508,dev,BenQ,search-other,https://www.displayspecifications.com/en/model/92e7feb,GL2023A
+ic-19536508,dev,BenQ,search-other,https://www.kufar.by/item/1063338247?block_name=main&rank=39&searchId=8b97ada5-4cee-4a0f-99c3-fd1bd9b5ee87&total_rank=39,GL2023A
+ic-19536508,dev,BenQ,search-other,http://kakaku.com/item/K0000739279,GL2023A
+ic-19536508,dev,BenQ,search-other,https://www.ebay.co.uk/b/BenQ-Computer-Monitors/80053/bn_448970,GL2023A
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/pe-es/shop/monitor-hp-fhd-e24u-g5-6n4d0aa.html,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/content/dam/sites/garage-press/press/press-kits/2023/ces-2023/specifications/HP%20E-Series%20G5%20Monitors%20Spec%20Sheet.pdf,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/au-en/shop/hp-e24u-g5-fhd-usb-c-monitor-6n4d0aa.html,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://support.hp.com/it-it/product/product-specs/hp-e24u-g5-fhd-usb-c-monitor/2101407322,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://h20195.www2.hp.com/v2/GetPDF.aspx/c08501059.pdf,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://support.hp.com/gb-en/drivers/hp-e24u-g5-fhd-usb-c-monitor/2101407322,E24u G5
+ic-144585510,dev,HP,search-other,https://global.microless.com/product/hp-e24u-g5-usb-c-monitor-24-ips-display-fhd-display-75hz-refresh-rate-5ms-gtg-with-overdrive-response-time-on-screen-controls-single-power-on-black-silver-6n4d0aa-aba,E24u G5
+ic-144585510,dev,HP,search-other,https://comptechdirect.com/products/hp-e24u-g5-23-8-fhd-usb-c-monitor-16-9-5ms-1000-1-contrast-6n4d0aa-aba-1,E24u G5
+ic-144585510,dev,HP,search-other,https://www.compsource.com/pn/6N4D0AAABA/Hp-195/Hp-E24u-G5-24inch-Class-Full-Hd-Lcd-Monitor--169--Black-Silver--238inch-Viewable--Inplane-Switching-6n4d0aaaba,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/id-id/shop/hp-e24u-g5-fhd-usb-c-monitor-6n4d0aa.html,E24u G5
+ic-144585510,dev,HP,search-other,https://psychologia.uj.edu.pl/dtd/shops.html?id=26893204009,E24u G5
+ic-144585510,dev,HP,search-other,https://www.newegg.com/global/sg-en/hp-24/p/0JC-0019-02H85,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/emea_africa-en/products/monitors/product-details/product-specifications/2101407391,E24u G5
+ic-144585510,dev,HP,search-manufacturer,https://www.hp.com/hk-en/products/monitors/product-details/product-specifications/2101407391,E24u G5
+ic-144585510,dev,HP,search-other,https://pacisoft.com.vn/ma-n-hi-nh-hp-e24u-g5-fhd-usb-c-monitor-6n4d0aa?order=DESC,E24u G5
+ic-144585510,dev,HP,search-other,https://www.hpshowroominchennai.in/Hp-E24u-G5-23-inch-FHD-USB-C-Monitor.html,E24u G5
+ic-118544338,dev,MSI,search-manufacturer,https://ua.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://ru.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://br.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://id.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://ca.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://pl.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://tr.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://fr.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://storage-asset.msi.com/specSheet/de/monitor/MAG%20321UPX%20QD-OLED.pdf,321UPX
+ic-118544338,dev,MSI,search-other,https://www.msi.cn/Monitor/MAG-321UPX-QD-OLED/Specification,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://us.msi.com/Monitor/MAG-321UPX-QD-OLED/Specification,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://mx.msi.com/Monitor/MAG-321UPX-QD-OLED,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/us/MAG-321UPX-QD-OLED.pdf,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/global/MAG-321UPX-QD-OLED.pdf,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://in.msi.com/Monitor/MAG-321UPX-QD-OLED/Specification,321UPX
+ic-118544338,dev,MSI,search-other,https://cosmo-games.com/promo-msi-mag-321upx-qd-oled-4k-avril-2026,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/mx/MAG-321UPX-QD-OLED.pdf,321UPX
+ic-118544338,dev,MSI,search-manufacturer,https://ar.msi.com/Monitor/MAG-321UPX-QD-OLED/Specification,321UPX
+ic-118544338,dev,MSI,search-other,https://www.gadgetbytenepal.com/msi-mag-321upx-price-nepal,321UPX
+ic-10632380,dev,HP,search-manufacturer,https://h10032.www1.hp.com/ctg/Manual/c03108263.pdf,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://h20195.www2.hp.com/v2/default.aspx?cc=emea_africa&lc=en&oid=5229668,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://h10032.www1.hp.com/ctg/Manual/c03108331.pdf,LE2002x
+ic-10632380,dev,HP,search-manufacturer,http://www.hp.com/sbso/mobile/monitors-displays.html,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/product-specs/hp-compaq-le2002xm-20-inch-led-backlit-lcd-monitor/5172992,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/setup-user-guides/hp-compaq-le2002xi-20-inch-lcd-monitor-with-iwc-stand/5168988,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/troubleshooting/hp-compaq-le2002xi-20-inch-lcd-monitor-with-iwc-stand/5168988,LE2002x
+ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/ph-en/product/troubleshooting/hp-compaq-le2002xi-20-inch-lcd-monitor-with-iwc-stand/5168988,LE2002x
+ic-10632380,dev,HP,search-other,https://kakaku.com/item/K0000311529,LE2002x
+ic-10632380,dev,HP,search-other,https://www.amazon.co.jp/%E3%83%92%E3%83%A5%E3%83%BC%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%83%91%E3%83%83%E3%82%AB%E3%83%BC%E3%83%89-20%E3%82%A4%E3%83%B3%E3%83%81%E3%83%AF%E3%82%A4%E3%83%89TFT%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC-LE2002x-LL763AA-ABJ/dp/B005UYWNAQ,LE2002x
+ic-10632380,dev,HP,search-other,https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/Hewlett-Packard/GetPDF.aspx_2Fc041414111449740384669.pdf,LE2002x
+ic-10632380,dev,HP,search-other,https://media.dustin.eu/media/d200001001414581/compaq-le2002x-productdatasheetbrochure.pdf,LE2002x
+ic-10632380,dev,HP,search-other,https://www.ebay.ca/itm/395219097842,LE2002x
+ic-10632380,dev,HP,search-other,https://websosanh.vn/s/m%C3%A0n+h%C3%ACnh+hp+compaq+20.htm,LE2002x
+ic-10632380,dev,HP,search-other,https://www.serverblink.com/ll763at-abu-hp-le2002x-20-0-inch-led-backlit-lcd-monitor-1000-1-250cd-m2-1600x900-dvi-d-vga-black,LE2002x
+ic-10632380,dev,HP,search-other,https://www.serverblink.com/ll763at-hp-le2002x-20-0-inch-led-backlit-lcd-monitor-1000-1-250cd-m2-1600x900-dvi-d-vga-black,LE2002x
+ic-10632380,dev,HP,search-other,https://www.craigslist.org/view/d/jacksonville-hp-ll763a-le2002x-lcd/o54JXrnvozmNpoLFpcPWV5,LE2002x
+ic-10632380,dev,HP,search-other,https://bazar.bg/obiava-45218627/20-monitor-hp-compaq-le2002x,LE2002x
+ic-124447834,dev,Acer,search-other,https://www.techradar.com/computing/monitors/acer-predator-x32-x,X32X
+ic-124447834,dev,Acer,search-other,https://www.youtube.com/watch?v=eXHYvUwGROQ,X32X
+ic-124447834,dev,Acer,search-other,https://www.microcenter.com/product/680741/acer-predator-x32-315-4k-uhd-(3840-x-2160)-240hz-curved-screen-monitor,X32X
+ic-124447834,dev,Acer,search-other,https://pcbuilder.net/component-details/monitor/acer-predator-x32-x-um-jxxaa-x01,X32X
+ic-124447834,dev,Acer,search-other,https://www.pcgamer.com/hardware/gaming-monitors/acer-predator-x32x-qd-oled-review,X32X
+ic-124447834,dev,Acer,search-other,https://www.amazon.com/Acer-Predator-3840x2160-QD-OLED-Monitor/dp/B0D8LFHH4D,X32X
+ic-124447834,dev,Acer,search-other,https://www.youtube.com/watch?v=ecPLR5qdYsY,X32X
+ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,B247Y
+ic-44507154,dev,Acer,search-other,https://www.senetic.co.uk/product/UM.QB7EE.001,B247Y
+ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,B247Y
+ic-44507154,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,B247Y
+ic-44507154,dev,Acer,search-other,https://www.ebay.com/itm/298256905519,B247Y
+ic-79566321,dev,HP,search-manufacturer,https://www.hp.com/co-es/shop/monitor-hp-p19b-g4-9ty83aa.html,P19b G4
+ic-79566321,dev,HP,search-manufacturer,https://www.hp.com/cl-es/shop/monitor-hp-p19b-g4-de-18-5-9ty83aa.html,P19b G4
+ic-79566321,dev,HP,search-manufacturer,https://www.hp.com/mx-es/shop/monitor-hp-p19b-g4-de-18-5-9ty83aa.html,P19b G4
+ic-79566321,dev,HP,search-manufacturer,https://www.hp.com/ar-es/shop/monitor-hp-p19b-g4-de-18-5-9ty83aa.html,P19b G4
+ic-79566321,dev,HP,search-manufacturer,https://h10032.www1.hp.com/ctg/Manual/c07722067.pdf,P19b G4
+ic-79566321,dev,HP,search-other,https://compovine.com/index.php/product/hp-290-g4-microtower-pc-bundle-1c6w5ea-intel-pentium-p19b-g4-monitor-9ty83aa-18-5,P19b G4
+ic-79566321,dev,HP,search-other,https://victorycomputer.pk/hp-p19b-g4-18-5%E2%80%B3-hd-monitor-expert-review,P19b G4
+ic-79566321,dev,HP,search-other,https://www.scribd.com/document/898728702/Monitor-18-5-Pulgadas,P19b G4
+ic-79566321,dev,HP,search-other,https://lenox.co.ke/product-categories/monitors/hp-p19b-g4-wxga-monitor,P19b G4
+ic-79566321,dev,HP,search-other,https://telemart.ua/ua/products/hp-185-p19b-g4-9ty83aa-black,P19b G4
+ic-79566321,dev,HP,search-other,https://premiumstation.pl/files/docs/N1wgNoXEbq/hp-p19b-g4-quick-specs.pdf,P19b G4
+ic-79566321,dev,HP,search-other,https://telemart.ua/products/hp-185-p19b-g4-9ty83aa-black,P19b G4
+ic-79566321,dev,HP,search-other,https://www.stepstrade.com/product/hp-27inch-led-monitor-e27q-g4,P19b G4
+ic-17380106,dev,Fujitsu,search-other,https://media.dustin.eu/media/d200001001271572/b24t-7-progreen-document.pdf,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/fujitsu-b24t-7-led-progreen-led-monitor-full-hd-1080p-24/P207047P,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://www.harlander.com/fujitsu-display-b24t-7-led-61cm-24-tft-monitor-full-hd-1920x1080-pivot-hdmi-dvi-d-vga-sch-gebrauchte-b-ware.html,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://www.multitronic.fi/en/products/28802,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://recondicionados.jans.pt/produto/fujitsu-b24t-7,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://cdn.memo.de/media/71/8b/78/1792610284/DATENBLATT_memolife_E245E_E245D_E245E_fujitsu_display_B24T-7_de.pdf,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://gzhls.at/blob/ldb/c/7/1/5/8948bfa06c2f27efc5e29cea9393ff60ba84.pdf,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://tweakers.net/pricewatch/455485/fujitsu-b24t-7-led-progreen-zwart.html,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://www.refurbed.de/p/fujitsu-b24t-7-led-24,B24T-7
+ic-17380106,dev,Fujitsu,search-other,https://e-catalog.com/FUJITSU-B24T-7.htm,B24T-7
+ic-3413926,dev,iiyama,search-manufacturer,https://cdn.iiyama.com/f/4fc4ef8dd645160daa2ba4dce07fedd4_plb2409-ple2209hds-e.pdf,untitled pdf
+ic-3413926,dev,iiyama,search-other,https://www.amazon.com/Puccy-compatible-PLE2407HDS-W1-PLB2409HDS-W1-PLB2475HDS-B1/dp/B08TX129ZX,B2409HDS-W1
+ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_Tiny_In_One_23/ThinkCentre_Tiny_In_One_23_Spec.PDF,untitled pdf
+ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/TempFile/i_pdf/ThinkCentre/ThinkCentre.pdf,untitled pdf
+ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_TIO24Gen4/ThinkCentre_TIO24Gen4_Spec.pdf,untitled pdf
+ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre_TIO/ThinkCentre_Tiny_In_One_22_Gen_3/ThinkCentre_Tiny_In_One_22_Gen_3_Spec.PDF,untitled pdf
+ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre_TIO/ThinkCentre_Tiny_In_One_24_Gen_3/ThinkCentre_Tiny_In_One_24_Gen_3_Spec.PDF,untitled pdf
+ic-131557944,dev,HP,search-manufacturer,https://www.hp.com/ar-es/shop/monitor-hp-v22v-g5-fhd-65p56aa.html,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://www.hp.com/cl-es/shop/monitor-hp-v22v-g5-fhd-65p56aa.html,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://www.hp.com/co-es/shop/monitor-hp-v22v-g5-fhd-65p56aa.html,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://www.hp.com/ar-es/shop/monitor-hp-v22v-g5-fhd-65p56aa.html?jumpid=in_ar_na_st_hc_x_x_x_prodfocus,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://support.hp.com/gb-en/product/product-specs/hp-v22v-g5-fhd-monitor/2101312757,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-1861ENUC,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://support.hp.com/ee-en/product/product-specs/hp-v22v-g5-fhd-monitor/2101312757,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://support.hp.com/us-en/product/product-specs/hp-v22v-g5-fhd-monitor/2101312757,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/product-specs/hp-v22v-g5-fhd-monitor/2101312757,V22v G5
+ic-131557944,dev,HP,search-manufacturer,https://support.hp.com/us-en/product/details/hp-v22v-g5-fhd-monitor/2101312757,V22v G5
+ic-131557944,dev,HP,search-other,https://www.yoytec.com/shop/mol-hew-061-monitor-hp-v22v-g5-pantalla-22-led-va-full-hd-resolucion-1920x1080-7ms-75hz-16-9-3000-1-250-cd-m2-vga-hdmi-color-negro-65p56aa-aba-47388,V22v G5
+ic-131557944,dev,HP,search-other,https://www.newegg.com/hp-21-5-full-hd/p/0JC-0019-02EX7,V22v G5
+ic-131557944,dev,HP,search-other,https://comptechdirect.com/products/hp-v22v-g5-21-45-fhd-monitor-16-9-5ms-3000-1-contrast-65p56aa-aba,V22v G5
+ic-131557944,dev,HP,search-other,https://assets.grandandtoy.com/assets/Additional-pdf1/10/75/1075777077.pdf,V22v G5
+ic-131557944,dev,HP,search-other,https://www.officedepot.com/a/products/3048983/HP-V22v-G5-214-FHD-Monitor?bvstate=pg%3A2%2Fct%3Ar,V22v G5
+ic-131557944,dev,HP,search-other,https://www.officedepot.com/a/products/3048983/HP-V22v-G5-214-FHD-Monitor,V22v G5
+ic-131557944,dev,HP,search-other,https://www.displaydb.com/monitor/hp-v22v-g5-fhd,V22v G5
+ic-131557944,dev,HP,search-other,http://www.displaydb.com/es/monitor/hp-v22v-g5-fhd,V22v G5
+ic-131557944,dev,HP,search-other,https://www.hpshop.co.za/products/hp-v22v-g5-21-45-inch-1920-x-1080p-fhd-16-9-75hz-5ms-amd-freesync-va-monitor-65p56aa-320635,V22v G5
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/manuals/radiforce/03V22624E1/Manual-CSZH.pdf,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/model/MX240W,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/FlexScan+MX240W,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/press/releases/pdf/pr_en_RadiForceMX-Series.pdf,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/MX240W,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/manuals/radiforce/um_eng_FlexScanMX240W.pdf,MX240W
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/software/search?k=MX240W&x=66&y=12,MX240W
+ic-2252163,dev,EIZO,search-other,https://www.monitorsfaq.com/en/specifications/eizo-mx240w-612-cm-241-1920-x-1200-pixels-black-mx240w-bk,MX240W
+ic-2252163,dev,EIZO,search-other,https://www.medicaldisplaysforless.com/product/2mp-eizo-flexscan-medical-widescreen-color-lcd-mx240w-bk,MX240W
+ic-2252163,dev,EIZO,search-other,https://www.nextwarehouse.com/item?582968_g10e=,MX240W
+ic-2252163,dev,EIZO,search-other,https://www.ebay.com/itm/203402097180,MX240W
+ic-2252163,dev,EIZO,search-other,https://www.eizo.co.jp/support/db/products/model/MX240W,MX240W
+ic-131013464,dev,Acer,search-other,https://mercateo.com/p/CIDE4-131013464/Acer_NITRO_XZ0_XZ340CUR_X0_Computerbildschirm_86_4_cm_34_3440_x_1440_Pixel_UltraWide_Quad_HD_LED_Schwarz.html,XZ340CUR
+ic-131013464,dev,Acer,search-other,https://www.avadirect.com/Nitro-XZ0-XZ340CUR-J0bmiiphx-Curved-34-VA-3440-x-1440-UWQHD-1-ms-120Hz-Gaming-Monitor/Product/19942519,XZ340CUR
+ic-131013464,dev,Acer,search-other,https://e-catalog.co.uk/ACER-NITRO-XZ340CURX0BMIIPHX.htm,XZ340CUR
+ic-131013464,dev,Acer,search-other,https://www.klarna.com/us/shopping/pl/cl25/3450638385/Monitors/Acer-Nitro-XZ340CUR-X0-34-Class-UW-QHD-Gaming-LCD-Monitor,XZ340CUR
+ic-76707209,dev,Acer,search-other,https://www.manua.ls/acer/b247y/manual,B247Y
+ic-76707209,dev,Acer,search-other,https://gzhls.at/blob/ldb/6/c/8/d/e0a9a9089a2f8406ab0c0365f8c61a72ba0c.pdf,B247Y
+ic-76707209,dev,Acer,search-other,https://images.visunextgroup.com/documents/manufacturer-1000034213-pdf-1-en-datasheet.pdf,B247Y
+ic-76707209,dev,Acer,search-other,https://versus.com/en/acer-vero-b7-b247y-e-24-vs-asus-proart-pa248qv-24-1,B247Y
+ic-76707209,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,B247Y
+ic-76707209,dev,Acer,search-other,https://device.report/manual/14207065,B247Y
+ic-21604260,dev,Acer,search-other,https://icecat.us/p/acer/um.qg6ee.006/monitori-G246HYL-21604261.html,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.manual.nz/acer/everyday-g246hyl/manual,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.manuals.ca/acer/everyday-g246hyl/manual,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.nix.ru/autocatalog/lcd_acer/238-ZHK-monitor-Acer-UMQG6EE002-G246HYL-bd-Black-LCD-1920x1080-D-Sub-DVI_161079.html,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.handleidi.ng/acer/everyday-g246hyl/handleiding,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.manua.ls/acer/everyday-g246hyl/manual,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.onlinetrade.ru/catalogue/monitory-c23/acer/fullreviews/monitor_acer_g246hylbd_23.8_black_um.qg6ee.002_001-143190-r53275.html,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.bedienungsanleitu.ng/acer/everyday-g246hyl/anleitung,G246HYL
+ic-21604260,dev,Acer,search-other,https://www.laptopsdirect.co.uk/acer_g246hylbid-_60cm_23.8_wide_6ms_100m_1_acm_250nits_ips_led_hdmi_dvi_w-_um.qg6ee.009/version.asp,G246HYL
+ic-99499301,dev,Samsung,search-other,https://www.albanysupplies.ie/ls32bm80guuxxu--1,LS32BM80GUUXXU
+ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM702UNXGO-LS32BM703UNXZA-LS43BM702UNXZA-LS32BM80GUUXXU/dp/B0CQY2182R,LS32BM80GUUXXU
+ic-99499301,dev,Samsung,search-manufacturer,https://www.samsung.com/ie/support/model/LS32BM80GUUXXU,LS32BM80GUUXXU
+ic-99499301,dev,Samsung,search-other,https://samsungtvbounty.com/post,LS32BM80GUUXXU
+ic-37644455,dev,HP,search-manufacturer,https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/doc/catalog/monitor/jmo09950_22.pdf,E233
+ic-37644455,dev,HP,search-manufacturer,https://h20429.www2.hp.com/HP2B/epl3760/MSEPL3760MonitorsPriceList20210615.pdf,E233
+ic-37644455,dev,HP,search-manufacturer,https://www.hp.com/it-it/shop/products/carepacks/5-anni-di-assistenza-hardware-hp-entro-il-giorno-lavorativo-successivo-con-sostituzione-avanzata-per-display-di-grandi-dimensioni-u0j13e,E233
+ic-37644455,dev,HP,search-manufacturer,https://h20429.www2.hp.com/HP2B/epl3760/MSEPL3760MonitorsPriceList20190715.pdf,E233
+ic-37644455,dev,HP,search-manufacturer,https://h20429.www2.hp.com/HP2B/epl3760/MSEPL3760MonitorsPriceList20211215.pdf,E233
+ic-37644455,dev,HP,search-manufacturer,https://www.hp.com/ca-en/shop/products/carepacks/hp-5y-next-business-day-response-advanced-exchange-large-display-hardware-support-u0j13e,E233
+ic-37644455,dev,HP,search-manufacturer,https://support.hp.com/us-en/product/product-specs/hp-elitedisplay-e233-23-inch-monitor/17210309,E233
+ic-37644455,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/product-specs/hp-elitedisplay-e233-23-inch-monitor/17210309,E233
+ic-37644455,dev,HP,search-manufacturer,https://support.hp.com/us-en/product/product-specs/hp-elitedisplay-e233-23-inch-monitor/model/17210310,E233
+ic-37644455,dev,HP,search-manufacturer,https://support.hp.com/sg-en/product/product-specs/hp-elitedisplay-e233-23-inch-monitor/17210309,E233
+ic-37644455,dev,HP,search-other,"https://erli.pl/produkt/monitor-23-hp-elitedisplay-e233-led-ips-hdmi-vga-dp-pivot-full-hd-kl-b,234769987",E233
+ic-37644455,dev,HP,search-other,https://www.productchart.com/monitors/36293,E233
+ic-37644455,dev,HP,search-other,https://www.stoffel.de/product/110760/HP-EliteDisplay-E233.html,E233
+ic-37644455,dev,HP,search-other,https://www.newegg.com/hp-cto-23/p/0TH-0073-003X8,E233
+ic-37644455,dev,HP,search-other,https://www.productchart.com/monitors/32506,E233
+ic-37644455,dev,HP,search-other,https://microtron.ua/product/monitor-23-8-hp-elitedisplay-e233-1fh46aa-163786-1,E233
+ic-37644455,dev,HP,search-other,https://www.isil.co.il/files/catalog/item/src/E233.pdf,E233
+ic-37644455,dev,HP,search-other,https://www.amazon.com/HP-EliteDisplay-23-Inch-LED-Lit-Monitor/dp/B085LV5CRJ,E233
+ic-37644455,dev,HP,search-other,https://www.afbshop.de/media/8e/17/g0/1738921483/HP-EliteDisplay-E233-1920x1080-Datenblatt.pdf,E233
+ic-37644455,dev,HP,search-other,https://manuals.plus/asin/B075FNG9V7,E233
+ic-145154275,dev,Acer,search-other,https://www.ldlc.com/informatique/peripherique-pc/moniteur-pc/c4623/+fb-C000001041+fv553-6329.html,UM.HP0EE.019
+ic-145154275,dev,Acer,search-other,https://www.ldlc.pro/peripheriques/moniteur-lcd/c5461/+fc587-1.html,UM.HP0EE.019
+ic-69947766,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.pdf?v=aa8685a8-f2d5-4f3a-82b9-b306732fab01,untitled pdf
+ic-69947766,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.PDF,untitled pdf
+ic-69947766,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_X1_datasheet_EN.pdf,untitled pdf
+ic-69947766,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_X1_2nd_Gen/ThinkVision_X1_2nd_Gen_Spec.pdf?v=ea15dd83-a70e-4664-9a39-66d5d0acd745,untitled pdf
+ic-13081150,dev,LG,search-manufacturer,https://www.lg.com/de/monitore/fhd-qhd/e2442v,E2442V-BN
+ic-13081150,dev,LG,search-manufacturer,https://www.lg.com/us/support/products/documents/2012_HE_IT_E42.pdf,untitled pdf
+ic-13081150,dev,LG,search-manufacturer,https://www.lg.com/us/support/product/lg-E2442V-BN.AUS,E2442V-BN
+ic-13081150,dev,LG,search-manufacturer,https://www.lg.com/us/products/documents/LG-LED-Monitor-E2441V-Specification.pdf,untitled pdf
+ic-13081150,dev,LG,search-manufacturer,https://www.lg.com/us/products/documents/LG-LED-Monitor-E2241V-Specification.pdf,untitled pdf
+ic-13081150,dev,LG,search-other,https://www.2ememain.be/v/informatique-logiciels/moniteurs/m2383737822-lg-flatron-e2442v-24-inch-led-monitor,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.prad.de/technische-daten/monitor-datenblatt/lg-flatron-e2442v-bn,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.manual.sv/lg/e2442v-bn/manual?p=24,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.kufar.by/item/1054901903?listName=similar-ads-from-pro,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.kufar.by/item/1054901903?block_name=main&rank=4&searchId=f4831169-7f46-4eba-8591-8ae4708a5cd7&total_rank=4,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.kufar.by/item/1054901903?block_name=allBelarus&rank=31&searchId=dec9af15-55d8-4212-9a1d-3f6ecac0b8a1&total_rank=34,E2442V-BN
+ic-13081150,dev,LG,search-other,http://www.comx-computers.co.za/E2442V-BN-LG-Black-24-WIDE-TFT-LED-Monitor-Buy-p-64992.php,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.kufar.by/item/1054901903?block_name=main&rank=29&searchId=24ef1837-f32e-4538-aa3e-41c7e2a93b8f&total_rank=29,E2442V-BN
+ic-13081150,dev,LG,search-other,https://versus.com/en/hp-omen-32q-32-vs-lg-e2442v-bn,E2442V-BN
+ic-13081150,dev,LG,search-other,https://www.kleinanzeigen.de/s-flatron-e2442/k0,E2442V-BN
+ic-95784094,dev,Samsung,search-other,https://www.scan.co.uk/products/refurbished-27-samsung-odyssey-g32a-gaming-monitor-va1920x1080-165hz-1ms-freesync-premium-dp-hdmi,LS27AG320NUXXU
+ic-95784094,dev,Samsung,search-other,https://shop.hii-life.com/products/samsung-27-g32a-fhd-165hz-odyssey-gaming-monitor-ls27ag320nuxxu,LS27AG320NUXXU
+ic-95784094,dev,Samsung,search-other,https://www.epey.co.uk/monitor/samsung-odyssey-g3-27-s27ag32.html,LS27AG320NUXXU
+ic-87320349,dev,Samsung,search-other,https://www.prad.de/technische-daten/monitor-datenblatt/samsung-s32am704uu,S32AM704UU
+ic-87320349,dev,Samsung,search-other,https://www.schwanthaler-computer.de/uploads/EU_Datenblaetter/LS32AM704URXEN.pdf,S32AM704UU
+ic-87320349,dev,Samsung,search-other,https://www.amazon.ie/Vaxson-Protector-compatible-S32AM704UU-LS32AM704UUXEN/dp/B08ZM5HT8J,S32AM704UU
+ic-87320349,dev,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS32AM704UUXEN,S32AM704UU
+ic-3517391,dev,Acer,search-other,https://www.lcd-compare.com/moniteur-ACEV193HQB-ACER-V193HQb.htm,V193HQb
+ic-3517391,dev,Acer,search-other,https://www.manua.ls/acer/v193hqb/manual,V193HQb
+ic-3517391,dev,Acer,search-other,https://www.nix.ru/autocatalog/lcd_acer/185-ZHK-monitor-Acer-ETXV3HE001-V193HQ-b-Black-LCD-1366x768-D-Sub_83729.html,V193HQb
+ic-21542729,dev,Acer,search-other,https://gambia.desertcart.com/products/2125106-acer-t-272-hul-bmidpcz-27-inch-wqhd-touch-screen-widescreen-monitor,T232HL
+ic-21542729,dev,Acer,search-other,https://www.manuals.ca/acer/t232hl/manual,T232HL
+ic-21542729,dev,Acer,search-other,https://www.productchart.com/monitors/27824,T232HL
+ic-21542729,dev,Acer,search-other,https://www.michaelcrump.net/acer-t232hl-23-inch-touchscreen-monitor-review-for-windows-8,T232HL
+ic-21542729,dev,Acer,search-other,https://www.portkeys.com/page/21-touch-screen-monitor.html,T232HL
+ic-21542729,dev,Acer,search-other,https://hardforum.com/threads/touchscreen-acer-t232hl-and-t272hl.1717047,T232HL
+ic-21542729,dev,Acer,search-other,https://www.pugetsystems.com/parts/Monitor/Acer-T232HL-23-inch-Touch-Screen-Monitor-9004,T232HL
+ic-21542729,dev,Acer,search-other,https://www.manua.ls/acer/t232hl/manual,T232HL
+ic-21542729,dev,Acer,search-other,https://uk.pcmag.com/monitors/8748/acer-t232hl-review,T232HL
+ic-21542729,dev,Acer,search-other,https://amzn.to/1X5eizs,T232HL
+ic-29572497,dev,Acer,search-other,https://www.singular.com.cy/acer-cb241hybmdpr-led-monitor-23.8-1920-x-1080-full-hd-1080p-ips.html,CB241HYbmdpr
+ic-29572497,dev,Acer,search-other,https://www.buyitdirect.ie/p/acer-23.8-cb241hybmdpr-full-hd-monitor-um.qb1ee.001,CB241HYbmdpr
+ic-29572497,dev,Acer,search-other,https://www.amazon.com.be/-/en/Acer-CB241HYbmdpr-Display-inches-Black/dp/B01A3VDDQI,CB241HYbmdpr
+ic-29572497,dev,Acer,search-other,https://www.amazon.nl/-/en/Acer-CB241HYbmdpr-60cm-23-8-Zoll/dp/B01A3VDDQI,CB241HYbmdpr
+ic-29572497,dev,Acer,search-other,https://devicebeast.com/display/acer-gn276hl-27,CB241HYbmdpr
+ic-29572497,dev,Acer,search-other,https://pcshop33.ru/shop/group/926,UM.QB1EE.001
+ic-29572497,dev,Acer,search-other,https://docda.de/de/onscreen-privacy-hybridglas-Blickschutz-folie/onscreen-privacy-hybridglas-monitor/onscreen-privacy-hybridglas-acer-monitor/147885-neoxum-onscreen-privacy-hybridglas-f%C3%BCr-acer-cb241hybmdpr,CB241HYbmdpr
+ic-11747456,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230613/26e8bd77781b480b982cb02000f55a08.pdf,241B4LPCB
+ic-11747456,dev,Philips,search-other,https://www.philips.com.hk/en/c-p/241B4LPCB_69/brilliance-lcd-monitor-led-backlight-with-powersensor,241B4LPCB
+ic-11747456,dev,Philips,search-manufacturer,https://www.usa.philips.com/c-p/241B4LPCB_27/brilliance-lcd-monitor-led-backlight,241B4LPCB
+ic-11747456,dev,Philips,search-other,https://www.philips.co.za/c-p/241B4LPCB_00/brilliance-lcd-monitor-led-backlight-with-powersensor,241B4LPCB
+ic-11747456,dev,Philips,search-manufacturer,https://www.usa.philips.com/c-p/241B4LPCB_27/brilliance-b-line-24-inch-61-cm-full-hd-display/support,241B4LPCB
+ic-30213948,dev,HP,search-manufacturer,https://support.hp.com/in-en/product/product-specs/hp-elitedisplay-e242e-24-inch-monitor/8580110,E242e
+ic-30213948,dev,HP,search-manufacturer,https://support.hp.com/tr-tr/drivers/hp-elitedisplay-e242e-24-inch-monitor/model/8580111?sku=DUMHPE242EPRE,E242e
+ic-30213948,dev,HP,search-other,https://www.pocitace24.cz/user/documents/upload/manuals/HP%20EliteDisplay%20E242%20specs%20pdf.pdf,untitled pdf
+ic-30213948,dev,HP,search-other,https://media.dustin.eu/media/d200001003270465/elitedisplay-e242.pdf,untitled pdf
+ic-30213948,dev,HP,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/hp-elitedisplay-e242-led-monitor-24-smart-buy/P230690P,E242e
+ic-30213948,dev,HP,search-other,https://data.technimax.cz/attach/artilky/hp-elitedisplay-e242-datasheet.pdf,untitled pdf
+ic-120145005,dev,Ernitec,search-manufacturer,https://ernitec.com/wp-content/uploads/Security-monitors-displays_online.pdf,0070-24122-PVMIP
+ic-120145005,dev,Ernitec,search-manufacturer,https://ernitec.com/wp-content/uploads/Ernitec-Professional-Display-Range_brochure-7Oct2025v2_ONLINE.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230609/8ae60d59d414436fac2db01c00ca6a6d.pdf,192E1SB1
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230602/bf0c0fd8d477464794f5b015012843fd.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230609/78054a319f2a4932aa04b01c006c1e13.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230601/9a4ff06796d241e8b198b014012e7a44.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230613/857701d083c74709b5e2b02000bf6b1c.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230602/d08de636891e4d198700b0150091b6e7.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230601/485a14df1f9845a19e84b0140129fa25.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230608/0a53570042cd416197ccb01b01409b33.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230531/935dd143d67440ecae5cb013009865a0.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/2588ad84d58549a9919eb01a013a55bc.pdf,untitled pdf
+ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,192E1SB1
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20240207/b605f480db8645418e56b10f0081a641.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230615/e54da9ce26a54c37ac28b02200c61112.pdf,untitled pdf
+ic-5884207,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230602/e106ec75a4e74afb98afb015004fee19.pdf,untitled pdf
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/de/monitore/monitor-bundles/32u850sa-w-32u8001,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/ae/business/monitors/lg-32u850sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/gr/othones/lg-27u511sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/lt/monitoriai/lg-32u850sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/de/monitore/smarte-monitore/32u850sa-w/buy,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/hr/monitori/lg-32u850sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/uk/monitors/smart-monitors/32u850sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/us/support/product/lg-32U850SA-W.AUS,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/lv/monitori/lg-32u850sa-w,32U850SA-W
+ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-32u850sa-w-4k-uhd-monitor,32U850SA-W
+ic-133017123,dev,LG,search-other,https://www.bhphotovideo.com/c/product/1901493-REG/lg_32u850sa_w_aus_32_4k_uhd_ips.html,32U850SA-W
+ic-133017123,dev,LG,search-other,https://uae.microless.com/product/lg-32u850sa-w-smart-monitor-32-ips-display-4k-uhd-resolution-60hz-refresh-rate-5ms-gtg-response-time-built-in-camera-hdr10-flicker-safe-auto-brightness-webos-white-32u850sa-w-ama,32U850SA-W
+ic-133017123,dev,LG,search-other,https://www.jumbo.ae/lg-32-inch-4k-uhd-ips-smart-monitor-with-webos-webcam-white-lg-32u850sa-w.html,32U850SA-W
+ic-133017123,dev,LG,search-other,https://files.bbystatic.com/U0fxrpwHybgc8tpUnJ1ylg%3D%3D/Specification%2BSheet,32U850SA-W
+ic-133017123,dev,LG,search-other,https://versus.com/en/lg-smart-monitor-32u721sa-w-32-vs-lg-smart-monitor-32u850sa-w-32,32U850SA-W
+ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/uy/displays-desktops/monitors/eye-care/vx228h/review,VX228H
+ic-25021937,dev,ASUS,search-other,https://pcpartpicker.com/product/WBw323/asus-monitor-vx228h,VX228H
+ic-25021937,dev,ASUS,search-other,https://www.ebay.de/p/2254450652,VX228H
+ic-25021937,dev,ASUS,search-other,https://www.displayspecifications.com/en/comparison/ccaa32fd7b,VX228H
+ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/Microsite/display/eye_care_technology/aa/compare/index.html,VX228H
+ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/bt/displays-desktops/monitors/eye-care/vx228h,VX228H
+ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/de/displays-desktops/monitors/eye-care/vx228h,VX228H
+ic-25021937,dev,ASUS,search-other,https://www.a-accessories.com/news/asus-vx228-gaming-monitor-307.htm,VX228H
+ic-25021937,dev,ASUS,search-other,https://www.office-partner.de/asus-vx228h-4576124,VX228H
+ic-25021937,dev,ASUS,search-other,https://www.newegg.com/p/16J-02RJ-000Z7,VX228H
+ic-18288184,dev,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/gl2023a/software-driver.html,GL2023A
+ic-18288184,dev,BenQ,search-other,http://kakaku.com/item/K0000739279,GL2023A
+ic-18288184,dev,BenQ,search-other,https://www.kufar.by/item/1063338247?block_name=main&rank=39&searchId=8b97ada5-4cee-4a0f-99c3-fd1bd9b5ee87&total_rank=39,GL2023A
+ic-18288184,dev,BenQ,search-other,https://teknolojioutlet.com/2-el-urunler/monitor-2-el/19-monitor-2-el,GL2023A
+ic-18288184,dev,BenQ,search-other,https://rankmysetup.com/en/product/monitor/samsung-s24a650s,GL2023A
+ic-18288184,dev,BenQ,search-other,https://www.manua.ls/benq/gl2030/manual,GL2023A
+ic-18288184,dev,BenQ,search-other,https://www.kufar.by/l/r~molodechno/monitory/mn~benq,GL2023A
+ic-94029864,dev,Acer,search-other,https://www.modesdemploi.fr/acer/cp1241yv/mode-d-emploi,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.petunjuk.co.id/acer/cp1241yv/petunjuk,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.manualdeinstructiuni.ro/acer/cp1241yv/manual,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.bruksanvisni.ng/acer/cp1241yv/bruksanvisning,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.instrukcjaobslugipdf.pl/acer/cp1241yv/instrukcja,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.pdfmanualer.dk/acer/cp1241yv/manual,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.bruksanvisningpdf.no/acer/cp1241yv/bruksanvisning,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.manualypdf.cz/acer/cp1241yv/manu%C3%A1l,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.juhend.ee/acer/cp1241yv/juhend,CP1241YV
+ic-94029864,dev,Acer,search-other,https://www.xn--80adah2aybmok5f.bg/acer/cp1241yv/%D1%80%D1%8A%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BD%D0%B0-%D0%BF%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D1%8F,CP1241YV
+ic-118387189,dev,Acer,search-other,https://www.pc21.fr/fiche/um-qx2ee-020-ecran-acer-ka242ye0bi-23-8-60cm-16-i5424587.html,KA242YE0bi
+ic-118387189,dev,Acer,search-other,https://citrus.ua/monitory/igrovoy-monitor-acer-238-ka242ye0bi-umqx2ee020-765382.html,KA242YE0bi
+ic-118387189,dev,Acer,search-other,https://www.messoanuovo.it/en/products/ka242yebi-23-8-ips-1920x1080-vga-hdmi-black,UM.QX2EE.020
+ic-118387189,dev,Acer,search-other,https://www.amazon.de/Acer-MONITOR-KA242YE-UM-QX2EE-020-23-8FHD/dp/B0DVC98NBB,UM.QX2EE.020
+ic-118387189,dev,Acer,search-other,https://multimedia.yeppon.it/products/um.qx2ee.020/um.qx2ee.020-leaflet.pdf,UM.QX2EE.020
+ic-118387189,dev,Acer,search-other,https://www.mondotop.com/sp/0929501,KA242YE0bi
+ic-118387189,dev,Acer,search-other,https://e-catalog.com/ACER-KA242YE0BI.htm,KA242YE0bi
+ic-3427004,dev,LG,search-manufacturer,https://www.lg.com/hk/monitors/w2486l-pf,W2486L-PF
+ic-3427004,dev,LG,search-manufacturer,https://www.lg.com/hk_en/monitors/w2486l-pf,W2486L-PF
+ic-3427004,dev,LG,search-other,https://kunkoku.jp/51764416.html,W2486L-PF
+ic-3427004,dev,LG,search-other,https://www.tusequipos.com/2009/06/22/lg-w2286l-pf-y-lg-w2486l-pf-monitores-led-de-22-y-24-pulgadas,W2486L-PF
+ic-3427004,dev,LG,search-other,https://www.tusequipos.com?p=7340,W2486L-PF
+ic-3427004,dev,LG,search-other,http://signify-documents.s3-eu-west-1.amazonaws.com/archive/Lightolier%20USA/PDF_Archived/LG.PDF,untitled pdf
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/br/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhlmzd,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/ca/monitors/flat/flat-fhd-monitor-with-borderless-design-27-inch-lf27t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/latin_en/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/ie/business/monitors/flat/monitor-t35f-lf27t350fhrxxu,T35F
+ic-88662366,dev,Samsung,search-other,https://www.artnhobby.ie/products/samsung-t35f-27in-fhd-monitor-sam08766,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/ie/monitors/flat/led-monitor-with-ips-panel-and-borderless-design-27-inch-lf27t350fhuxen,T35F
+ic-88662366,dev,Samsung,search-other,https://www.ebay.com/itm/157398763753,T35F
+ic-88662366,dev,Samsung,search-other,https://videoandaudiocenter.com/samsung-lf27t350fhnxza-27-inch-t35f-fhd-ips-75hz-amd-freesync-3-sided-borderless-monitor,T35F
+ic-88662366,dev,Samsung,search-other,https://www.productchart.com/monitors/36296,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/computing/monitors/flat/27--led-monitor-with-borderless-design-lf27t350fhnxza,T35F
+ic-88662366,dev,Samsung,search-other,https://www.rayashop.com/ar/samsung-27-inch-t35f-fhd-led-monitor-75hz-lf27t350fhnxza-lf27t350fhnxza-winnerbrands,T35F
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/uk/monitors/flat/led-monitor-with-ips-panel-and-borderless-design-24-inch-lf24t352fhuxen,T35F
+ic-88662366,dev,Samsung,search-other,https://www.amazon.com/dp/B08FF3JQ28?tag=shunstudent-20,T35F
+ic-89217211,dev,HP,search-manufacturer,https://jp.ext.hp.com/content/dam/jp-ext-hp-com/jp/ja/ec/lib/products/monitors/personal/spec_pdf/hp_m27fq_fd.pdf,M27fq
+ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/nl-nl/shop/products/carepacks/hp-3-jaar-care-pack-haal-en-brengservice-uc758e,M27fq
+ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/be-nl/shop/products/carepacks/hp-3-jaar-haal-en-brengservice-voor-consumenten-monitoren-uc758e,M27fq
+ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/content/dam/sites/garage-press/press/press-kits/2023/ces-2023/specifications/HP%20M-Series%20Monitors%20Spec%20Sheet.pdf,untitled pdf
+ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/us-en/tech-takes/monitors/comparison/difference-between-4k-uhd-hdr.html,M27fq
+ic-89217211,dev,HP,search-other,https://gzhls.at/blob/ldb/a/4/6/9/62608ecf9f768cee723a210a271981081782.pdf,M27fq
+ic-89217211,dev,HP,search-other,https://shop.axume.ng/product/hp-m27fq-qhd-monitor,M27fq
+ic-89217211,dev,HP,search-other,https://www.iconicmicro.com/products/hp-m27fq-27-ips-qhd-2560-x-1440-monitor-75hz-5ms-hdmi-display-port-2h4b5aa,M27fq
+ic-89217211,dev,HP,search-other,https://cdn.multitronic.fi/media/3/f/mmo_122989406_1732161845_5789_2754096.pdf,M27fq
+ic-89217211,dev,HP,search-other,https://devicebeast.com/display/hp-m27fq-27,M27fq
+ic-89217211,dev,HP,search-other,https://www.microcenter.com/product/665418/hp-m27fq-28-2k-qhd-2560-x-1440)-75hz-led-monitor?osfs=true&osfs=true&bvstate=pg%3A3%2Fct%3Ar&storeid=075,M27fq
+ic-89217211,dev,HP,search-other,https://cdn.e-misija.si/pdf/M27fq.pdf,M27fq
+ic-89217211,dev,HP,search-other,https://www.toppreise.ch/preisvergleich/Monitore/HP-M27fq-2H4B5AA-p664010,M27fq
+ic-89217211,dev,HP,search-other,https://www.bhphotovideo.com/c/product/1643507-REG/hp_2h4b5aa_aba_hp_m27fq_27_in_ips.html,M27fq
+ic-89217211,dev,HP,search-other,https://www.bhphotovideo.com/c/product/1643507-REG/hp_2h4b5aa_aba_hp_m27fq_27_in_ips.html/reviews,M27fq
+ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led-v160.pdf,L22T-7
+ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-e20t-7-led-V161.pdf,untitled pdf
+ic-25072999,dev,Fujitsu,search-manufacturer,https://support.ts.fujitsu.com/Search/SWP1202195.asp,L22T-7
+ic-25072999,dev,Fujitsu,search-manufacturer,https://support.ts.fujitsu.com/Search/SWP1171605.asp,L22T-7
+ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-B27-9-TE-FHD.pdf,untitled pdf
+ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-B27-9-TS-QHD.pdf,untitled pdf
+ic-25072999,dev,Fujitsu,search-other,https://www.astinashop.de/wp-content/uploads/2016/03/L22T20909pN0116109.pdf,L22T-7
+ic-25072999,dev,Fujitsu,search-other,https://www.lcd-compare.com/moniteur-FUJL22T7LED-FUJITSU-L22T-7-LED.htm,L22T-7
+ic-25072999,dev,Fujitsu,search-other,https://www.dlanet.it/wp-content/uploads/2014/08/ds-display-e22t-7-led.pdf,untitled pdf
+ic-25072999,dev,Fujitsu,search-other,https://gzhls.at/blob/ldb/5/1/6/e/98b4622605cbc7c206e91560cccda5428e35.pdf,untitled pdf
+ic-25072999,dev,Fujitsu,search-other,https://gzhls.at/blob/ldb/1/d/1/4/dfb92c4212efa50c53740e3693fd3dd67fb0.pdf,L22T-7
+ic-25072999,dev,Fujitsu,search-other,https://gfx3.senetic.com/akeneo-catalog/6/1/2/b/612bb8d3b16d24dca15db3b275f3833acc7b131a_1025151_S26361_K1593_V140_icecat_multimedia_eu_energy_label_1_nb_NO.pdf,untitled pdf
+ic-76544455,dev,Samsung,search-other,https://icecat.dk/p/samsung/ls27r652fdu/computer+monitors-8806090158308-ls27r652fdu-76544455.html,LS27R652FDU
+ic-76544455,dev,Samsung,search-other,https://www.monitorsfaq.com/en/compare/samsung-ls27r652fdu-686-cm-27-1920-x-1080-pixels-full-hd-led-black,LS27R652FDU
+ic-76544455,dev,Samsung,search-other,https://www.amazon.se/-/en/Samsung-LS27R652FDU-S27R652FDU-Monitors-Black/dp/B08237C6S2,LS27R652FDU
+ic-3639419,dev,Fujitsu,search-manufacturer,https://support.ts.fujitsu.com/Search/SWP1078663.asp,E19-9
+ic-3639419,dev,Fujitsu,search-manufacturer,https://www.fujitsu.com/sg/Images/ds-LIFEBOOK%20E458%20%28APAC%29.pdf,untitled pdf
+ic-3639419,dev,Fujitsu,search-manufacturer,https://www.fujitsu.com/tw/Images/ds-LIFEBOOK-E548%20%28APAC%29.pdf,untitled pdf
+ic-3639419,dev,Fujitsu,search-manufacturer,https://www.fujitsu.com/cn/Images/factsheet_p7230.pdf,untitled pdf
+ic-3639419,dev,Fujitsu,search-manufacturer,https://www.fujitsu.com/downloads/IN/brochure_tp2ksc.pdf,untitled pdf
+ic-3639419,dev,Fujitsu,search-manufacturer,https://www.fujitsu.com/ca/en/Images/e754-en.pdf,untitled pdf
+ic-3639419,dev,Fujitsu,search-other,https://www.laptopsdirect.co.uk/fujitsu_e19-9_19_inch__lcd_tft_widescreen_monitor__bun-s2636bun-s26361-k1340-v160-13433/version.asp,E19-9
+ic-3639419,dev,Fujitsu,search-other,https://www.chicagotech.com/products/fujitsu/e19-9/s26361-k1350-v140,E19-9
+ic-8940076,dev,BenQ,search-other,https://ek.ua/BENQ-G2222HDL.htm,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.newegg.com/benq-g2222hdl-21-5/p/N82E16824014240,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.cnet.com/reviews/benq-g2222hdl-review,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.trustedreviews.com/reviews/benq-g2222hdl-21-5in-monitor,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.kufar.by/item/1069010858?listName=kufar-ml,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.adverts.ie/monitors/benq-g2222hdl-21-5-full-hd-led-monitor/22442228,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.kufar.by/item/1069761868,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.drvhub.net/devices/monitors/benq/g2222hdl-d-sub,G2222HDL
+ic-8940076,dev,BenQ,search-other,https://www.drvhub.net/devices/monitors/benq/g2222hdl-dvi,G2222HDL
+ic-70321813,dev,Acer,search-other,https://shop.kz/offer/monitor-31-5-acer-et322qkcbmiipzx-black-silver,ET322QKCbmiipzx
+ic-70321813,dev,Acer,search-other,https://www.displayspecifications.com/en/model/16aa1932,ET322QKCbmiipzx
+ic-70321813,dev,Acer,search-other,https://prtimes.jp/main/html/rd/p/000000577.000000640.html,ET322QKCbmiipzx
+ic-1861658,dev,HP,search-manufacturer,https://h10032.www1.hp.com/ctg/Manual/c01668465.pdf,v185ws
+ic-1861658,dev,HP,search-other,https://www.scribd.com/document/142172415/13164,v185ws
+ic-1861658,dev,HP,search-other,https://www.lcd-compare.com/moniteur-HPV185WS-HEWLETT-PACKARD-HP-v185ws.htm,v185ws
+ic-1861658,dev,HP,search-other,https://pcmall.bg/docs/10894_1.PDF,v185ws
+ic-1861658,dev,HP,search-other,https://icecat.us/sk/p/hp/fy749aa/computer+monitors-0884420635871-v185ws-1861658.html,v185ws
+ic-1861658,dev,HP,search-other,https://discourse.ubuntubudgie.org/t/second-monitor-hp-v185ws-no-vga-signal-on-ubuntu-budgie-24-04-2-lts-works-in-windows-10/7883,v185ws
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/ca_en/support/products/documents/24MB35PY-B%20Spec%20Sheet_English.pdf,untitled pdf
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/24MP48HQ%20Tech%20Spec%20.pdf,untitled pdf
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/24MB35D_Tech_Spec_22_Jan_15.pdf,untitled pdf
+ic-21504871,dev,LG,search-manufacturer,https://media.us.lg.com/asset/a3d1518f-a41e-439c-9071-ea85b09baa8a/24BL450Y-B-Spec-Sheet.pdf,untitled pdf
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/Monitors_Tech_Spec_24MP47HQ_APPROVED_25_May_15.pdf,untitled pdf
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/ca_en/support/products/documents/24MP47HQ-P%20Spec%20Sheet_English.pdf,untitled pdf
+ic-21504871,dev,LG,search-other,https://www.arukereso.hu/monitor-c3126/lg/24m45hq-b-p223269536,24M45HQ-B
+ic-21504871,dev,LG,search-other,https://www.laptop-markt.de/LG-24M45HQ-B-236-Zoll-Monitor-TN-FHD-1920x1080-HDMI-VGA-2ms-schwarz-Gut-Refurbished,24M45HQ-B
+ic-21504871,dev,LG,search-other,https://www.manuals.co.uk/lg/24m45hq-b/manual,24M45HQ-B
+ic-21504871,dev,LG,search-other,https://www.ebay.com/itm/257410825385,24M45HQ-B
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/levant_en/support/product/lg-24M45HQ-B.AMF,24M45HQ-B
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/uk/monitors/led-monitor/24m45hq-b/lgsubscribe-buy,24M45HQ-B
+ic-21504871,dev,LG,search-manufacturer,https://www.lg.com/uk/monitors/24m45hq-b,24M45HQ-B
+ic-13378862,test,Samsung,search-other,https://www.officesupply.com/technology/displays-digital-projectors/monitors/lcd-monitors/samsung-syncmaster-s24b300el-monitor/p221195.html,S24B300EL
+ic-13378862,test,Samsung,search-other,https://pcpartpicker.com/product/hhQypg/samsung-monitor-s24b300el,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.manual.pa/samsung/syncmaster-s24b300el/manual,S24B300EL
+ic-13378862,test,Samsung,search-manufacturer,https://www.samsung.com/us/business/support/owners/product/sb300-series-s24b300el,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.bhphotovideo.com/c/product/854953-REG/Samsung_S24B300EL_S24B300EL_24_Class_LED.html,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.manual.ar/samsung/syncmaster-s24b300el/manual,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.newegg.com/samsung-s24b300el-23-6/p/N82E16824001547,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.newegg.com/samsung-s24b300el-23-6/p/N82E16824001661,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.manual.md/samsung/syncmaster-s20c300bl/manual,S24B300EL
+ic-13378862,test,Samsung,search-other,https://www.manualpdf.es/samsung/syncmaster-s20c300bl/manual,S24B300EL
+ic-1635588,test,Acer,search-other,http://www.deeline.ru/articles/acer/ET.CV3WE.018.pdf,untitled pdf
+ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/bl2211m/warranty.html,BL2211M
+ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/content/dam/edu/en-ap/campaigns/brochure-download/pdf-file/benq-board-pro-rp05-ebrochure.pdf,untitled pdf
+ic-24456652,test,BenQ,search-other,https://www.singular.com.cy/benq-bl2211m-55.88cm-22in-led-9h.latla.rpe.html,BL2211M
+ic-24456652,test,BenQ,search-other,https://www.displayspecifications.com/en/model/a38973f,BL2211M
+ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/bl2211m/software-driver.html,BL2211M
+ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/bl2211m/faq.html,BL2211M
+ic-24456652,test,BenQ,search-other,https://www.ebay.com/itm/186469967336,BL2211M
+ic-24456652,test,BenQ,search-other,https://www.benq.eu/en-uk/support/downloads-faq/products/monitor/bl2211m/manual.html,BL2211M
+ic-24456652,test,BenQ,search-other,https://www.kleinanzeigen.de/s-anzeige/benq-bl2211tm-22-monitor-hoehenverstellbar-drehbar-schwarz/3518050679-225-3887,BL2211M
+ic-24456652,test,BenQ,search-other,https://www.benq.eu/en-cee/support/downloads-faq/products/monitor/bl2211m/warranty.html,BL2211M
+ic-918411,test,Fujitsu,search-manufacturer,https://support.ts.fujitsu.com/Search/SWP1002398.asp,L17-7
+ic-918411,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-Universal-Monitor-Stand.pdf,untitled pdf
+ic-918411,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ca/en/Images/t901-en.pdf,untitled pdf
+ic-918411,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/pt/Images/helpdesklist_international_tcm72-417116.PDF,untitled pdf
+ic-918411,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/uz/Images/EN_Product_Facts_Clients_10_12.pdf,untitled pdf
+ic-918411,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ca/en/Images/u772-en.pdf,untitled pdf
+ic-918411,test,Fujitsu,search-other,http://cdn.cnetcontent.com/e6/f6/e6f6bda1-e1b3-409e-a0d1-3c8fe9a3f6ef.pdf,untitled pdf
+ic-14527716,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230606/824867d6f8564e9aa7c4b0190112d06a.pdf,untitled pdf
+ic-14527716,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230601/83a36c1a01ae48a682bcb01400702c1a.pdf,untitled pdf
+ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/229c4qhsw,229C4QHSW
+ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/id35164,229C4QHSW
+ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Specification,242C
+ic-107907273,test,MSI,search-manufacturer,https://id.msi.com/Monitor/MAG-ARTYMIS-242C,242C
+ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/support,242C
+ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Gallery,242C
+ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Blog?page=5,242C
+ic-107907273,test,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/global/MAG-242C.pdf,242C
+ic-107907273,test,MSI,search-manufacturer,https://download.msi.com/archive/mnu_exe/monitor/ARTYMIS_MAG242C_CPv1.0_English.pdf,242C
+ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-242C,242C
+ic-107907273,test,MSI,search-manufacturer,https://download.msi.com/archive/mnu_exe/monitor/ARTYMIS_MAG242C_242CPv1.0_German.pdf,242C
+ic-107907273,test,MSI,search-manufacturer,https://us.msi.com/Monitor/MAG-242C/Overview,242C
+ic-107907273,test,MSI,search-manufacturer,https://es.msi.com/Monitor/MAG-ARTYMIS-242C/Specification,242C
+ic-107907273,test,MSI,search-manufacturer,https://storage-asset.msi.com/specSheet/it/monitor/MAG%20ARTYMIS%20242C.pdf,242C
+ic-107907273,test,MSI,search-other,https://b2b.crs.al/en/product/mon-msi-9s6-3ba81t-001,242C
+ic-107907273,test,MSI,search-manufacturer,https://th.msi.com/Monitor/MAG-ARTYMIS-242C/Specification,242C
+ic-107907273,test,MSI,search-other,https://www.manua.ls/msi/mag-artymis-242c/manual,242C
+ic-107907273,test,MSI,search-other,https://www.ldlc.com/en/product/PB00438871.html,242C
+ic-107907273,test,MSI,search-manufacturer,https://fr.msi.com/Monitor/MAG-ARTYMIS-242C/Specification,242C
+ic-107907273,test,MSI,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/msi-artymis-mag242c-full-hd-23-6-curved-led-gaming-monitor-black/N747863W,242C
+ic-129672,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/colorbrochures/as_lcd_brochure_0606.pdf,LCD52VM
+ic-129672,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/AccuSyncLCD52VM/ProductManuals/PDF-Manual-AccuSyncLCD52VM%28english%29-Online.pdf?fn=AccuSyncLCD52VM-UserManual-english.pdf,LCD52VM
+ic-129672,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/usermanuals/as527292vmmanual041305.pdf,LCD52VM
+ic-129672,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/colorbrochures/accusync_lcd_series_specbrochure.pdf,LCD52VM
+ic-129672,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/AccuSyncLCD52VM/ProductDrawings/PDF-TechnicalSchema52VM-%28english%29.pdf?fn=ProductDrawing_52VM.pdf,LCD52VM
+ic-129672,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/eeme/en/support/productsupport/rp/accusynclcd52vm.xhtml,LCD52VM
+ic-129672,test,NEC,search-other,https://icecat.sk/en-sg/p/nec/60001310/computer+monitors-accusync+lcd52vm-129672.html,LCD52VM
+ic-129672,test,NEC,search-other,https://icecat.nl/es/p/nec/60001310/computer+monitors-accusync+lcd52vm-129672.html,LCD52VM
+ic-129672,test,NEC,search-other,https://www.artisantg.com/info/NEC_ASLCD52VM_Datasheet_2023213102938.pdf,LCD52VM
+ic-129672,test,NEC,search-other,https://nec.manymanuals.com/led-displays/60001502,LCD52VM
+ic-129672,test,NEC,search-other,https://www.manualslib.com/products/Nec-Lcd52vm-Accusync-15-Lcd-Monitor-115245.html,LCD52VM
+ic-129672,test,NEC,search-other,https://www.manualslib.com/manual/297454/Nec-Accusync-Lcd52v.html,LCD52VM
+ic-129672,test,NEC,search-other,https://www.api2.generalmanual.com/Monitors/NEC-AccuSync-LCD52VM-BK-Flat-Panel-Monitor.htm,LCD52VM
+ic-129672,test,NEC,search-other,https://www.scribd.com/document/360004744/Nec-Accusync-Lcd92vm,LCD52VM
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/2588ad84d58549a9919eb01a013a55bc.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/1d6cef758e83420fbfa5b0110118d3a3.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/b4e1a432225a42b2a192b011011b2f2a.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20240208/bc7cf0a9994a4d5fb098b110008b0f69.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/88aef09078ad47fb9340b011011c2b10.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230602/722fc5f30b7a4d68adefb01500ca04f2.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/77ea533ea6b644c5adfbb0110098485e.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230606/824867d6f8564e9aa7c4b0190112d06a.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/20cadcaf0ebc44e6ab1cb01a0096f48f.pdf,untitled pdf
+ic-16753138,test,Philips,search-manufacturer,https://business.currys.co.uk/catalogue/computing/pc-monitors/philips-brilliance-190s1sb-lcd-monitor-19/P134070P,190S1SB
+ic-16753138,test,Philips,search-other,https://www.manualslib.com/manual/260004/Philips-190s1.html?page=55,190S1SB
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/th-th/products/monitors/product-details/product-specifications/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/emea_middle_east-en/products/monitors/product-details/product-specifications/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/sg-en/products/monitors/product-details/product-specifications/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/emea_africa-en/products/monitors/product-details/product-specifications/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/at-de/products/monitors/product-details/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/au-en/shop/monitors/business-monitors/hp-series-7-pro.html?displayresptime=5ms-gtg-with-overdrive-&interface=thunderbolt,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/th-en/shop/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-8k157ut.html,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/be-nl/products/monitors/product-details/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/bd-en/products/monitors/product-details/2102343416,734pm
+ic-121565609,test,HP,search-manufacturer,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08893149,734pm
+ic-121565609,test,HP,search-other,https://first.batavi.org/hp/computer-monitors/8k157ut-abb/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm,734pm
+ic-121565609,test,HP,search-other,https://www.parkwaynigeria.com/product/hp-series-7-pro-34-inch-wqhd-8k157ut,734pm
+ic-121565609,test,HP,search-other,https://sourceit.com.sg/products/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-8k157ut,734pm
+ic-121565609,test,HP,search-other,https://www.cdw.com/product/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm/8359586,734pm
+ic-121565609,test,HP,search-manufacturer,https://www.hp.com/au-en/shop/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-8k157ut.html,734pm
+ic-121565609,test,HP,search-other,https://acquire.co.nz/p/hp/monitors-screens/hp-series-7-pro-734pm-34-inch-wqhd-conferencing-monitor-8k157ut-exdemo-9992673,734pm
+ic-121565609,test,HP,search-other,https://www.acquire.co.nz/p/hp/monitors-screens/hp-series-7-pro-734pm-34-inch-wqhd-conferencing-monitor-8k157ut-exdemo-9992673,734pm
+ic-139680798,test,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/catalogs/radiforce/bro_en_RadiForce_RX570.pdf,RX570-BK
+ic-139680798,test,EIZO,search-manufacturer,https://www.eizoglobal.com/products/radiforce/rx570/index.html,RX570-BK
+ic-139680798,test,EIZO,search-other,https://www.shi.com/product/51079700/EIZO-RadiForce-RX570-BK,RX570-BK
+ic-139680798,test,EIZO,search-other,https://www.cdw.com/product/eizo-radiforce-rx570-bk-led-monitor-21.3/9060623,RX570-BK
+ic-139680798,test,EIZO,search-other,https://global.channelonline.com/cland/techstore/Products/all?fc1=1002&cn1=Displays+%26+Projectors&mfr=Z00314,RX570-BK
+ic-139680798,test,EIZO,search-other,https://www.eizo.com/prodeizo/media/contentassets/2026/01/06/MyAjsjL_bro_en_RadiForce_RX570.pdf,RX570-BK
+ic-139680798,test,EIZO,search-other,https://www.medicaldisplaysforless.com/product/eizo-rx570-5mp-color-mammo-display,RX570-BK
+ic-139680798,test,EIZO,search-other,https://hiliex.com/product/eizo-rx570-5mp-hd-color-display,RX570-BK
+ic-139680798,test,EIZO,search-other,https://eizovisualsolutions.com/monitors/radiforce/rx570-md,RX570-BK
+ic-65212803,test,Acer,search-other,https://www.usermanuals.au/acer/nitro-xv2-xv272up/manual,XV272UP
+ic-65212803,test,Acer,search-other,https://www.xn--80aaexjatkpdggghih8b1a2yhv.com.ua/acer/nitro-xv2-xv272up/%D1%96%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D1%96%D1%8F-%D0%BA%D0%BE%D1%80%D0%B8%D1%81%D1%82%D1%83%D0%B2%D0%B0%D1%87%D0%B0,XV272UP
+ic-65212803,test,Acer,search-other,https://geizhals.de/acer-nitro-xv2-xv272upbmiiprzx-um-hx2ee-p01-um-hx2ee-p02-a1954774.html,XV272UP
+ic-65212803,test,Acer,search-other,https://www.manual.bo/acer/nitro-xv2-xv272up/manual,XV272UP
+ic-65212803,test,Acer,search-other,https://www.idealo.de/preisvergleich/OffersOfProduct/6418480_-nitro-xv272up-acer.html,XV272UP
+ic-65212803,test,Acer,search-other,https://blog.notebooksbilliger.de/acer-nitro-xv272up-gaming-und-bildbearbeitung-auf-einem-monitor,XV272UP
+ic-65212803,test,Acer,search-other,https://www.manualpdf.es/acer/nitro-xv2-xv272up/manual,XV272UP
+ic-120077292,test,Nilox,search-manufacturer,https://media.nilox.com/files/schede_dett/NSP/SN/SN0/NSP_SN_SN0_1114674_NXSWONAIRBK_7000ddf0-b9d7-4451-85bc-2b081ebdebad.pdf,untitled pdf
+ic-120077292,test,Nilox,search-other,https://www.vieffetrade.com/de_de/nilox-nxm344kd11-34-ultrawide-4k-led-curved-pc-monitor-144-hz-eingebaute-lautsprecher-582990.html,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.niloxtech.com,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.saturn.de/de/product/_nilox-nxm344kd11-34-zoll-full-hd-monitor-1-ms-reaktionszeit-144-hz-nativ-139221255.html,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.pccomponentes.de/nilox-nxm344kd11-34-led-uwqhd-144hz-gebogen,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.mediamarkt.de/de/product/_nilox-nxm344kd11-34-zoll-full-hd-monitor-1-ms-reaktionszeit-144-hz-nativ-139221255.html,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.idealo.de/preisvergleich/OffersOfProduct/203864701_-nxm344kd11-nilox.html,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.hood.de/i/monitor-nilox-nxm344kd11-curved-34-zoll-144hz-127571723.htm,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.amazon.de/-/en/Nilox-NXM344KD11-UWQHD-144Hz-Curva/dp/B0CV42FLGT,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://www.amazon.de/%C3%89cran-Nilox-NXM344KD11-144-Hz/dp/B0CV42FLGT,NXM344KD11
+ic-120077292,test,Nilox,search-other,https://nextdistribucion.com/70-777_gran-formato,NXM344KD11
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/emea_africa-en/products/monitors/product-details/product-specifications/2101951988,727pk
+ic-120243847,test,HP,search-manufacturer,https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08893147,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/pt-pt/products/monitors/product-details/2101951988,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/emea_middle_east-en/products/monitors/product-details/2101951988,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/be-nl/shop/products/monitors/hp-serie-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa-abb,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/de-de/shop/products/monitors/hp-serie-7-pro-727pk-27-zoll-4k-thunderbolt-4-8j9g2aa-abb,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/au-en/shop/reviews/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/hk-zh/shop/reviews/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/hk-en/shop/reviews/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa,727pk
+ic-120243847,test,HP,search-manufacturer,https://www.hp.com/ch-en/shop/products/monitors/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa-uuz,727pk
+ic-120243847,test,HP,search-other,https://www.promisegulf.com/wp-content/uploads/2024/10/HP-Series-7-Pro-27-inch-4K-Thunderbolt-4-Monitor-727pk.pdf,727pk
+ic-120243847,test,HP,search-other,https://cdn.shopify.com/s/files/1/2372/2681/files/HP_Series_7_Pro_27_inch_spec_sheet.pdf?v=1778107817,727pk
+ic-120243847,test,HP,search-other,https://www.idealo.de/preisvergleich/Liste/121513271/hp-series-7-pro-727pk.html,727pk
+ic-120243847,test,HP,search-other,https://bigfoot-it.co.uk/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-8j9g2aa-abb.html,727pk
+ic-120243847,test,HP,search-other,https://manuals.plus/m/74bb271da9f3c00e983c9d8d0db8e1135c42c30ebe2626f97c3fea37df73c910,727pk
+ic-120243847,test,HP,search-other,https://www.zstore.be/products/hp-727pk-4k-display,727pk
+ic-120243847,test,HP,search-other,https://manuals.plus/m/edf7c01aaf9878e93b239afb9bbbdd036c7ec655d02c376706ccf1137bcf9d2d,727pk
+ic-120243847,test,HP,search-other,https://www.hpshop.ie/hp-series-7-pro-27-inch-4k-thunderbolt-4-monitor-727pk-prod.html,727pk
+ic-120243847,test,HP,search-other,https://www.amazon.co.uk/HP-27-Pro-Thunderbolt-Monitor/dp/B0D2DKPRG6,727pk
+ic-120243847,test,HP,search-other,https://reebelo.com/collections/hp-series-7-pro-727pk-4k-thunderbolt-4-monitor-27,727pk
+ic-18639109,test,Acer,search-other,https://www.usermanuals.au/acer/b276hul/manual,B276HUL
+ic-18639109,test,Acer,search-other,https://www.displayspecifications.com/en/model/0655724,B276HUL
+ic-18639109,test,Acer,search-other,https://www.office-partner.de/acer-b276hulcymiidprx-23297182,B276HUL
+ic-18639109,test,Acer,search-other,https://www.manua.ls/acer/b276hul/manual,B276HUL
+ic-18639109,test,Acer,search-other,https://www.2ememain.be/v/informatique-logiciels/moniteurs/m2393157663-moniteur-acer-b276hul-excellent-etat-a-peine-utilise,B276HUL
+ic-18639109,test,Acer,search-other,https://www.bhphotovideo.com/c/product/985545-REG/acer_um_hb6aa_002_b276hul_ymiidprz_27_lcd.html,B276HUL
+ic-18639109,test,Acer,search-other,https://www.it-welt24.de/startseite/56804-acer-b276hul-27-zoll-wqhd-monitor-25601440-ips-led-usb-hub-lautsprecher-hoehenverstellbar-vesa-schwarz.html,B276HUL
+ic-18639109,test,Acer,search-other,https://www.displayspecifications.com/en/comparison/88976a013,B276HUL
+ic-86365883,test,Acer,search-other,https://www.manualypdf.cz/acer/nitro-vg1-vg271u/manu%C3%A1l,VG271U
+ic-86365883,test,Acer,search-other,https://www.instrukcjaobslugipdf.pl/acer/nitro-vg1-vg271u/instrukcja,VG271U
+ic-86365883,test,Acer,search-other,https://www.manual.nz/acer/nitro-vg1-vg271u/manual,VG271U
+ic-86365883,test,Acer,search-other,https://www.manua.ls/acer/nitro-vg1-vg271u/manual,VG271U
+ic-86365883,test,Acer,search-other,https://www.prirucky.sk/acer/nitro-vg1-vg271u/pr%C3%ADru%C4%8Dka,VG271U
+ic-86365883,test,Acer,search-other,https://www.xn--80adah2aybmok5f.bg/acer/nitro-vg1-vg271u/%D1%80%D1%8A%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%BD%D0%B0-%D0%BF%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D0%B8%D1%82%D0%B5%D0%BB%D1%8F,VG271U
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/nl-nl/shop/dell-ultrasharp-34-gebogen-thunderbolthubmonitor-u3425we/apd/210-bmdw/computermonitoren?pr_rd_page=2,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/pt-br/product/u3425we-hf-monitor/overview,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-in/product/u3425we-hf-monitor/resources/advisories,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-us/product/u3425we-hf-monitor/resources/manuals,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/tr-tr/product/u3425we-hf-monitor/resources/articles,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/es-mx/product/u3425we-hf-monitor/drivers?driverid=8PV7R,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-bh/product/u3425we-hf-monitor/drivers,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-in/product/u3425we-hf-monitor/drivers,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-uk/product/u3425we-hf-monitor/resources/articles,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/en-us/000223132/dell-ultrasharp-34-curved-u3425we-monitor-usage-and-troubleshooting-guide,U3425WE
+ic-119532546,test,DELL,search-other,https://www.udhezimet.al/dell/ultrasharp-u3425we/udh%C3%ABzues,U3425WE
+ic-119532546,test,DELL,search-other,https://e-katalog.pl/ua/DELL-ULTRASHARP-U3425WE.htm,U3425WE
+ic-119532546,test,DELL,search-other,https://www.manua.ls/dell/ultrasharp-u3425we/manual,U3425WE
+ic-119532546,test,DELL,search-other,https://www.ballicom.co.uk/dell-u3425we-dell-ultrasharp-u3425we.p1597877.html,U3425WE
+ic-119532546,test,DELL,search-other,https://cdn.iceshop.nl/rest/product-pdf?productId=119532546&lang=en,U3425WE
+ic-119532546,test,DELL,search-other,https://www.gizmochina.com/2024/01/04/dell-unveils-ultrasharp-34-curved-monitor-u3425we-120hz-ips-black-panel,U3425WE
+ic-119532546,test,DELL,search-other,https://www.cdwg.com/product/dell-ultrasharp-34-curved-thunderbolttm-hub-monitor-u3425we/7835414?pfm=srh,U3425WE
+ic-119532546,test,DELL,search-other,https://box.co.uk/dell-u3425we-ultrasharp-u3425we-34-1-curved-monitor,U3425WE
+ic-119532546,test,DELL,search-manufacturer,https://www.dell.com/zh-cn/shop/monitors/apd/dell-ultrasharp-34-thunderbolt-hub-monitor-u3425we/u3425we_monitor/-,U3425WE
+ic-119532546,test,DELL,search-other,https://www.idealo.it/confronta-prezzi/204007821/dell-ultrasharp-u3425we.html,U3425WE
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/be_fr/monitors/curved/curved-cf396-24-inch-lc24f396fhuxen,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/ie/business/monitors/curved/curved-lc27f396fhuxen-lc24f396fhuxen,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/es/monitors/curved/curved-monitor-24-inch-lc24f396fhuxen,LC24F396FHUXEN
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/gr/monitors/curved/essental-curved-monitor-with-the-immersive-viewing-experience-24-inch-lc24f396fhuxen,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/nl/support/model/LC24F396FHUXEN,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/latin_en/support/model/LC24F396FHUXEN,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LC24F396FHUXEN,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://www.samsung.com/pl/support/model/LC24F396FHUXEN,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://eu.community.samsung.com/t5/tv/c24f396fhu-jog-button/td-p/3066093,C24F396FHU
+ic-74262941,test,Samsung,search-manufacturer,https://downloadcenter.samsung.com/content/UM/202103/20210305180250300/BN46-00552H-Eng.pdf,untitled pdf
+ic-74262941,test,Samsung,search-other,https://www.amazon.se/-/en/Samsung-LC24F396FHUXEN-inch-Monitor-Black/dp/B01DMDKZTC,C24F396FHU
+ic-74262941,test,Samsung,search-other,https://www.displayspecifications.com/en/model/80da14f2,C24F396FHU
+ic-74262941,test,Samsung,search-other,https://www.amazon.com.be/-/en/Samsung-C24F396FHU-Curved-Resolution-FreeSync/dp/B01DMDKZTC,C24F396FHU
+ic-74262941,test,Samsung,search-other,https://www.manua.ls/samsung/c24f396fhu/manual,C24F396FHU
+ic-74262941,test,Samsung,search-other,https://www.ebay.com/itm/133771456854,C24F396FHU
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/uk/monitors/fhd-qhd/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/pt/monitores/fhd-qhd/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/es/monitores/monitores-ultragear-gaming/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/tr/monitor/fhd-qhd/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/pl/monitory/full-hd-qhd/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/uk/monitors/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/hu/monitorok/full-hd-es-qhd-monitor/27mp60gp-b,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/fr/moniteurs/fhd-qhd/27mp60gp-b-moniteur-pc1,27MP60GP-B
+ic-108248578,test,LG,search-other,https://ek.ua/LG-27MP60GP.htm,27MP60GP-B
+ic-108248578,test,LG,search-other,https://geni.us/aTtx,27MP60GP-B
+ic-108248578,test,LG,search-other,https://www.amazon.ie/LG-Electronics-Desktop-Monitor-27MP60GP-B/dp/B0C2DL5CS2,27MP60GP-B
+ic-108248578,test,LG,search-other,https://geizhals.de/lg-27mp60gp-b-a2947952.html,27MP60GP-B
+ic-108248578,test,LG,search-other,https://technopolis.bg/bg/Monitori/Monitor-LG-27MP60GP-B/p/504952,27MP60GP-B
+ic-108248578,test,LG,search-other,"https://technopolis.bg/en/Kompyutri-i-periferiya/Monitori/filtar/refresh-rate,REFRESH-RATE:75-00-hz,75.00%20Hz/c/P11010301?query=%3Aprice-asc%3AallCategories%3AP11010301%3AREFRESH-RATE%3A75.00%2BHz%3AREFRESH-RATE%3A60.00%2BHz",27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/fr/lg-experience/conseil-pratiques/-ecrans-ordinateur-pas-chers-,27MP60GP-B
+ic-108248578,test,LG,search-manufacturer,https://www.lg.com/uk/lg-experience/buying-guide/budget-friendly-monitors,27MP60GP-B
+ic-108248578,test,LG,search-other,https://www.youtube.com/watch?v=HWZ1-qNHeyw,27MP60GP-B
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/hu/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuuxen,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/at/business/monitors/business/s60ua-32quot-ls27a600uuuxen,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/africa_en/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuuxen,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/nz/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuexxy,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/27-s60ua-qhd-high-resolution-monitor-with-usb-type-c-sku-ls27a600uunxgo,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/dk/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuuxen,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS27A600UUUXEN,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS27A600UUUXXU,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/dk/support/model/LS27A600UUUXEN,S60UA
+ic-92436584,test,Samsung,search-other,https://www.uk.shi.com/product/41835339/Samsung-S27A600UUU-S60UA-Series,S60UA
+ic-92436584,test,Samsung,search-other,https://www.displayspecifications.com/en/model/c4af255b,S60UA
+ic-92436584,test,Samsung,search-other,https://www.multitronic.fi/en/products/2729733,S60UA
+ic-92436584,test,Samsung,search-other,https://www.amazon.com/Samsung-2540x1440-Computer-Monitor-LS27A600UUNXGO/dp/B08YGQBB69,S60UA
+ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/au/monitors/business/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuexxy,S60UA
+ic-37116253,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-P24-8-WS-Neo.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-cleandesk.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/sg/Images/ds_LIFEBOOK_U937.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://docs.ts.fujitsu.com/dl.aspx?id=df10a0ea-dfa1-4a25-a1d9-c2746f4525a2,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ph/Images/ds-LIFEBOOK%20P728%20%28APAC%29.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/id/Images/ds-LIFEBOOK%20U727.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/hk/Images/ds-CELSIUS-H770.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ph/Images/ds-LIFEBOOK%20U747.pdf,P24-8
+ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/hk/Images/ds-LIFEBOOK%20U537.pdf,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.sk/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://it.senetic.ch/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.si/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.lv/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.pt/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.co.uk/category/fujitsu-monitors-9177,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.co.il/category/fujitsu-monitors-9177,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.nl/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://www.senetic.co.il/product/S26361-K1595-V140,P24-8
+ic-37116253,test,Fujitsu,search-other,https://fr.senetic.be/product/S26361-K1595-V140,P24-8
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/de/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/at/education/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/de/education/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/hu/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/ro/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/eu/education/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/ua/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/eu/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://dev.ap.viewsonic.com/eu/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/pl/products/lcd/VX2779J-HD-PRO,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-other,https://www.epey.co.uk/monitor/viewsonic-vx2779j-hd-pro.html,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-other,https://www.ozone.bg/product/viewsonic-vx2779j-hd-pro-27inch-1920x1080-ips-180hz-1ms-2xhdmi-dp,VX2779J-HD-PRO
+ic-121156586,test,Viewsonic,search-other,https://www.uputstvo.rs/viewsonic/vx2779j-hd-pro/%D1%83%D0%BF%D1%83%D1%82%D1%81%D1%82%D0%B2%D0%BE-%D0%B7%D0%B0-%D1%83%D0%BF%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D1%83,VX2779J-HD-PRO
+ic-3328035,test,Fujitsu,search-other,https://www.2compute.net/product-info3/fuit/pdf/2/s26391-f119-l163.pdf,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.testberichte.de/p/fujitsu-siemens-tests/scenicview-b19-5-testbericht.html,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.kleinanzeigen.de/s-fujitsu-19-zoll-monitor/k0,B19-5
+ic-3328035,test,Fujitsu,search-other,https://allegrolokalnie.pl/oferty/q/monitor%20fujitsu,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.computer-data.gr/refurbished-products/refurbished-othones/fujitsu-used-othoni-b19-5-tn-19-1280x1024-vga-dvi-grade-b,B19-5
+ic-3328035,test,Fujitsu,search-other,http://www.findmyspecs.com/Electronics/Computer_Accessories/Fujitsu,B19-5
+ic-3328035,test,Fujitsu,search-other,https://freshmanuals.com/fujitsu,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.kleinanzeigen.de/s-anzeige/odys-xp32-pro-v3-32-zoll-curved-wqhd-gaming-monitor/3530632465-225-1202,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.ebay.com/p/26016243562,B19-5
+ic-3328035,test,Fujitsu,search-other,https://www.mysoft.hu/docs/Fujitsu/Fujitsu_S26361-K1577-V140.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/ca_en/support/products/documents/24MB35PY-B%20Spec%20Sheet_English.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/22MB35D_Tech_Spec_26_Feb_15.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/29UB55_Tech_Spec_15_Jan_15.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/24MB35D_Tech_Spec_22_Jan_15.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://media.us.lg.com/m/4a06168bb23e6aaf/original/105BM5P-Spec-Sheet.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/19M37D_Tech_Spec_26_Feb_15.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/pdfs/2023_LG_Digital_Signage_e-Catalog_AU_V3.pdf.pdf,untitled pdf
+ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channelbtb/lgcom/in/business/download/resources/ct00025179/19M38AB_ENG_20241003_183144_.pdf,untitled pdf
+ic-21130385,test,LG,search-other,https://www.xn--vg1b14l6tk.xn--3e0b707e/lg/19mb35p-b/%EB%A7%A4%EB%89%B4%EC%96%BC,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.manual.sv/lg/19mb35p-b/manual,19MB35P-B
+ic-21130385,test,LG,search-other,https://search.danawa.com/dsearch.php?query=lg+%ED%84%B0%EC%B9%98+%EB%AA%A8%EB%8B%88%ED%84%B0+19%ED%98%95,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.gys.cn/chukongchanpin/5478459361.html,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=898948,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.manualslib.com/manual/2703127/Lg-24mb35p.html,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.manualslib.com/manual/2698304/Lg-22mb35p.html?page=6,19MB35P-B
+ic-21130385,test,LG,search-other,https://www.manualslib.com/manual/2703127/Lg-24mb35p.html?page=22,19MB35P-B
+ic-111490637,test,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-27gr83q-b-ultragear-monitor,27GR83Q-B
+ic-111490637,test,LG,search-manufacturer,https://www.lg.com/ca_en/monitors/gaming/27gr83q-b,27GR83Q-B
+ic-111490637,test,LG,search-manufacturer,https://www.lg.com/us/support/product/lg-27GR83Q-B.AUS,27GR83Q-B
+ic-111490637,test,LG,search-manufacturer,https://www.lg.com/levant_en/support/product/lg-27GR83Q-B.AMF,27GR83Q-B
+ic-111490637,test,LG,search-other,https://gamer.shop.hu/termekek/monitor/lg-ultragear-27gr83q-b-gamer-monitor-240hz-27-quot-27gr83q-baeu/5876,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.megekko.nl/product/2077/947177/Monitoren/LG-Ultragear-27GR83Q-B-27-Quad-HD-240Hz-IPS-Gaming-monitor,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.expert.nl/lg-ultragear-27gr83q-b-aeu-372634170,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.pcx.hu/lg-gaming-240hz-ips-monitor-27-27gr83q-2560x1440-16-9-400cd-m2-1ms-hdmi-displayport-usb-27gr83q-b-aeu-826428,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.krefel.be/nl/p/41011472-lg-ultragear-27gr83q-b-aeu,27GR83Q-B
+ic-111490637,test,LG,search-other,https://hardwaredealz.com/c/6703-10-6,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.theworkspacecompany.com/en/shop/9814617-lg-ultragear-27gr83q-b-3132/document/442,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.notebook.hu/lg-ultragear-27-qhd-ips-gaming-monitor-27gr83q-b-aeu-358570,27GR83Q-B
+ic-111490637,test,LG,search-other,https://preisvergleich.heise.de/lg-ultragear-27gr83q-b-a3057657.html,27GR83Q-B
+ic-111490637,test,LG,search-other,https://www.klarna.com/it/shopping/pl/cl25/3269441127/Monitor/LG-UltraGear-27GR83Q-B-27,27GR83Q-B
+ic-28495459,test,HP,search-manufacturer,https://www.hp.com/sg-en/shop/tech-takes/post/best-monitors-home-office,24uh
+ic-28495459,test,HP,search-manufacturer,https://www.hp.com/us-en/shop/tech-takes/8-best-hp-pc-monitors,24uh
+ic-28495459,test,HP,search-manufacturer,https://support.hp.com/vn-en/product/product-specs/hp-value-24-inch-displays/model/7485500,24uh
+ic-28495459,test,HP,search-manufacturer,https://www.hp.com/th-en/shop/tech-takes/post/the-7-best-hp-24-inch-monitors,24uh
+ic-28495459,test,HP,search-manufacturer,https://h30434.www3.hp.com/t5/Desktop-Hardware-and-Upgrade-Questions/HP-24uh-Brightness-Grayed-Out/td-p/8544029,24uh
+ic-28495459,test,HP,search-manufacturer,https://store.hp.com/us/en/tech-takes/best-monitors-home-office,24uh
+ic-28495459,test,HP,search-other,https://www.displayspecifications.com/en/model/a12cef2,24uh
+ic-28495459,test,HP,search-other,https://www.productchart.com/monitors/9919,24uh
+ic-28495459,test,HP,search-other,https://devicebeast.com/display/hp-24uh-24,24uh
+ic-28495459,test,HP,search-other,https://www.newegg.com/hp-24uh-24/p/N82E16824276459?Item=N82E16824276459,24uh
+ic-28495459,test,HP,search-other,https://www.staples.com/hp-24uh-refurbished-24-fhd-tn-60hz-led-monitor/product_24700016,24uh
+ic-28495459,test,HP,search-other,https://pcliquidations.com/p105537-hp-24uh-24-widescreen,24uh
+ic-28495459,test,HP,search-other,https://www.pcliquidations.com/p105537-hp-24uh-24-widescreen,24uh
+ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/supportonly/VS229DA-W/HelpDesk_Manual,VS229DA-W
+ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/bt/displays-desktops/monitors/eye-care/vs229daw,VS229DA-W
+ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/tw/displays-desktops/monitors/eye-care/vs229daw,VS229DA-W
+ic-26177451,test,ASUS,search-other,https://www.x-kom.pl/p/226122-monitor-led-21-i-mniejszy-asus-vs229da-w-bialy.html,VS229DA-W
+ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/bn/supportonly/vs229da-w/helpdesk_service,VS229DA-W
+ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/supportonly/vs229da-w/helpdeskhelpdesk_warranty,VS229DA-W
+ic-1923064,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/P221W/Datasheets/Datasheet-%28english%29_cz.pdf?fn=,P221W
+ic-1923064,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/P221W/Datasheets/Datasheet-%28english%29_cz.pdf?fn=NEC_Datasheet_P221W-english.pdf,P221W
+ic-1923064,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/P221W/Datasheets/Datasheet-%28russian%29_ru.pdf?fn=NEC_Datasheet_P221W-russian.pdf,P221W
+ic-1923064,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/eeme/en/support/productsupport/rp/p221w.xhtml,P221W
+ic-1923064,test,NEC,search-other,https://icecat.co.ee/p/nec/60002509/multisync-computer+monitors-p221w-1923064.html,P221W
+ic-1923064,test,NEC,search-other,https://sg.nec.com/en_SG/sites/default/files/MultiSync_P221W_Brochure.pdf,P221W
+ic-1923064,test,NEC,search-other,https://www.cnet.com/reviews/nec-multisync-p221w-review,P221W
+ic-1923064,test,NEC,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/nec-multisync-p221w-lcd-monitor-22/P121741P,P221W
+ic-1923064,test,NEC,search-other,https://www.ecoustics.com/products/nec-multisync-p221w-lcd-monitor,P221W
+ic-1923064,test,NEC,search-other,https://www.manua.ls/nec/multisync-p221w/manual,P221W
+ic-1923064,test,NEC,search-other,https://www.manualslib.com/manual/109788/Nec-Multisync-P221w.html,P221W
+ic-1923064,test,NEC,search-other,https://www.bhphotovideo.com/c/product/612998-REG/NEC_P221W_BK_SV_MultiSync_P221W_BK_22_Widescreen.html,P221W
+ic-144924017,test,Acer,search-other,https://pcpartpicker.com/product/YvcBD3/acer-xv275u-f3biipprx-270-2560-x-1440-320-hz-monitor-umhx5aa302,XV275U
+ic-144924017,test,Acer,search-other,https://www.displayspecifications.com/en/model/048d36c7,XV275U
+ic-144924017,test,Acer,search-other,https://www.amazon.com/dp/B0FKNFHZH9,XV275U
+ic-144924017,test,Acer,search-other,https://www.target.com/p/nitro-xv275u-f3biipprx/-/A-1010729658,XV275U
+ic-121567893,test,Acer,search-other,https://www.nuvolapoint.com/monitor/194210-umqb7ee501-acer-vero-b7-b247w-e5-monitor-pc-61-cm-24-1920-x-1200-pixel-wuxga-led-nero.html,B247W
+ic-121567893,test,Acer,search-other,https://www.axitech.be/nl/acer-vero-b247w-e5bmiprzx-b7-series-led-monitor-24-um-qb7ee-501.html,B247W
+ic-121567893,test,Acer,search-other,https://ek.ua/ua/ACER-VERO-B247WE5BMIPRZX.htm,B247W
+ic-121567893,test,Acer,search-other,https://zizako.pl/p/513/2162212/monitor-led-acer-vero-b247w-e5bmiprzx-seria-b7-61-cm-24-quot-klasa-energetyczna-c-um-qb7ee-501--monitory.html,B247W
+ic-121567893,test,Acer,search-other,https://www.singular.com.cy/24-ips-led-monitor-1920x1200-100hz-300cdm-1000-1-4ms-hdmivgadp-speakers-black.html,B247W
+ic-121567893,test,Acer,search-other,https://www.0815.at/Smartphone-IT/Peripherie/Monitore/Acer-Vero-B247W-E5bmiprzx-B7-Series-LED-Monitor-61-cm-24/656758937,B247W
+ic-121567893,test,Acer,search-other,https://www.item-international.at/en_US/p/um-qb7ee-501-acer-vero-b247w-e5-monitor-24-61cm-1920x1200-led-c/115169,B247W
+ic-121567893,test,Acer,search-other,https://geizhals.de/acer-vero-b7-b247we5bmiprzx-um-qb7ee-501-a3306192.html,B247W
+ic-121567893,test,Acer,search-other,https://images.visunextgroup.com/documents/manufacturer-1000034200-pdf-1-en-datasheet.pdf,B247W
+ic-27084719,test,Samsung,search-other,https://www.displayspecifications.com/en/comparison/bbd217cbed,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.idealo.de/preisvergleich/OffersOfProduct/4822713_-s27e650x-samsung.html,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.laptop-markt.de/Samsung-S27E650X-27-Zoll-Monitor-IPS-FHD-1920x1080-DP-DVI-VGA-USB-4ms-schwarz-ohne-Fuss-Displaykratzer-Gebraucht,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.manual.do/samsung/s27e650x/manual,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.notebookgalerie.de/samsung-27-zoll-business-monitor-s27e650.html,S27E650X
+ic-27084719,test,Samsung,search-other,https://prom.ua/ua/m-3752688402084284219-monitor-samsung-s27e650x.html?p=2903715587,S27E650X
+ic-27084719,test,Samsung,search-other,https://refurbished24.gr/product/monitor-27-led-samsung-s27e650x,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.prad.de/testberichte/test-monitor-samsung-s27e650x,S27E650X
+ic-27084719,test,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS27E65UXS/EN,S27E650X
+ic-27084719,test,Samsung,search-other,https://www.moyo.ua/pub/files/instructions/4294_1566374128.pdf,S27E650X
+ic-93475666,test,Samsung,search-other,https://www.monitorsfaq.com/en/specifications/samsung-ls27h650fduxen-computer-monitor-686-cm-27-1920-x-1080-pixels-full-hd-led-black,LS27H650FDUXEN
+ic-93475666,test,Samsung,search-other,https://www.epey.co.uk/monitor/samsung-s27h650.html,LS27H650FDUXEN
+ic-93475666,test,Samsung,search-other,https://www.hardwareschotte.de/preisvergleich/Samsung-27-Zoll-Full-HD-Business-p22051888,LS27H650FDUXEN
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/hu-hu/work/shop/dell-monitorok/ultrasharp-25-h%C3%BCvelykes-usb-c-monitor-u2520d/spd/dell-u2520d-monitor,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/es-an/shop/monitores-dell/monitor-ultrasharp-25-usb-c-u2520d/spd/dell-u2520d-monitor,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/es-an/work/shop/monitores-dell/monitor-ultrasharp-25-usb-c-u2520d/spd/dell-u2520d-monitor,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_electronics_accessories/esuprt_electronics_accessories_monitors/dell-u2520d-monitor_user's-guide_en-us.pdf,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/en-ne/000131273/using-a-dell-ultrasharp-usb-c-monitor-with-a-mac,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/en-ca/000131273/using-a-dell-ultrasharp-usb-c-monitor-with-a-mac,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/de-at/000131273/verwenden-eines-dell-ultrasharp-usb-c-monitors-mit-einem-mac,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/fr-ch/000131273/utilisation-d-un-%C3%A9cran-dell-ultrasharp-usb-c-avec-un-mac,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/en-us/000131273/bir-mac-sisteminde-dell-ultrasharp-usb-c-monit%C3%B6r-kullanma?lang=de,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/support/kbdoc/en-us/000131273/utilizzo-di-un-monitor-usb-c-dell-ultrasharp-con-un-mac?lang=nl,U2520D
+ic-77816839,test,DELL,search-other,https://www.displayspecifications.com/en/model/b19f1cd6,U2520D
+ic-77816839,test,DELL,search-other,https://hk.shi.com/product/39554217/Dell-UltraSharp-U2520D,U2520D
+ic-77816839,test,DELL,search-other,https://punchout.shidirect.com/product/39554217/Dell-UltraSharp-U2520D,U2520D
+ic-77816839,test,DELL,search-other,https://www.pcmag.com/reviews/dell-ultrasharp-25-usb-c-monitor-u2520d,U2520D
+ic-77816839,test,DELL,search-other,https://www.youtube.com/watch?v=fh7kETUof7E,U2520D
+ic-77816839,test,DELL,search-other,https://www.youtube.com/watch?v=FKDpVFrFRRU,U2520D
+ic-77816839,test,DELL,search-manufacturer,https://www.dell.com/en-us/shop/ultrasharp-25-usb-c-monitor-u2520d/apd/210-avkg/monitors-monitor-accessories?c=us&cs=2236&l=en&s=eep,U2520D
+ic-77816839,test,DELL,search-other,https://www.rtings.com/monitor/reviews/dell/ultrasharp-u2520d,U2520D
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS22C20KBS/EN,S22C200B
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/ru/support/model/LS22C20KBS/CI,S22C200B
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/hk_en/support/model/LS22C20KBS/XK,S22C200B
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/latin_en/support/model/LS22C20KBS/EN,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.citilink.ru/product/monitor-samsung-s22c200b-r-21-5-chernyi-ls22c20kbs-ci-728999,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.digitaldisplaystore.com/samsung-s22c200b.asp,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.digitaldisplaystore.com/Samsung-S22C200B.asp,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.hasznalati-utasitasok.hu/samsung/syncmaster-s22c200b/haszn%C3%A1lati-utasit%C3%A1s,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.manual.pa/samsung/syncmaster-s22c200b/manual,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.manuals.co.uk/samsung/syncmaster-s22c200b/manual,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.manual.nz/samsung/syncmaster-s22c200b/manual,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.modesdemploi.fr/samsung/syncmaster-s22c200b/mode-d-emploi,S22C200B
+ic-20976669,test,Samsung,search-other,https://www.mwongozo.africa/samsung/syncmaster-s22c200b/mwongozo,S22C200B
+ic-12822287,test,Samsung,search-manufacturer,https://image-us.samsung.com/SamsungUS/home/my-assets/a-12-02/B2B_DatasheetS30GDV1specccc.pdf,untitled pdf
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/au/support/product-support/cs-27MP48HQ-P.AAU,27MP48HQ-P
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/jp/monitors/fhd-qhd/27mp48hq-p,27MP48HQ-P
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-27MP48HQ-P-led-monitor,27MP48HQ-P
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/levant_en/support/product/lg-27MP48HQ-P.AMA,27MP48HQ-P
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/us/support/product/lg-27MP48HQ-P.AUS,27MP48HQ-P
+ic-37632281,test,LG,search-manufacturer,https://www.lg.com/ar/monitores/lg-27MP48HQ-P,27MP48HQ-P
+ic-37632281,test,LG,search-other,https://www.officedepot.com/a/products/7712294/LG-Class-27-Full-HD-LED,27MP48HQ-P
+ic-37632281,test,LG,search-other,https://www.monitorsfaq.com/en/specifications/lg-27mp48hq-p-led-display-686-cm-27-1920-x-1080-pixels-full-hd-black,27MP48HQ-P
+ic-37632281,test,LG,search-other,https://www.helptechco.com/content/27MP48HQ-P,27MP48HQ-P
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm702uuxxu,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/au/support/model/LS43FM702UEXXY,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS43FM702UUXXU,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm703unxza,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm702unxza,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS43FM702UNXZA,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/32-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls32fm703unxza,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/32-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls32fm702unxza,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/hk_en/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm702ucxxk,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS32FM702UNXZA,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/it/monitors/smart/smart-monitor-m7-43-inch-smart-tv-apps-4k-uhd-ls43fm702uuxen,M70F
+ic-130536256,test,Samsung,search-other,https://shop.akinformatica.it/prodotto/smart-monitor-samsung-m70f-s43fm702-ls43fm702uuxen-43-flat-va-3840x2160-4ms-60hz,M70F
+ic-130536256,test,Samsung,search-other,https://www.krefel.be/nl/p/41011736-samsung-43-smart-monitor-m7-m70f-zwart-4k-samsung-vision-ai-ls43fm702uuxen,M70F
+ic-130536256,test,Samsung,search-other,https://www.idealo.de/preisvergleich/Liste/123237166/samsung-m70f-43-zoll.html,M70F
+ic-130536256,test,Samsung,search-other,https://hellorse.fr/produits/8806097316022,M70F
+ic-130536256,test,Samsung,search-other,https://pcpartsuk.co.uk/samsung-m7-m70f-43in-4k-uhd-smart-monitor-43-ls43fm702uuxxu-pcp,M70F
+ic-130536256,test,Samsung,search-other,https://www.idealo.de/preisvergleich/Liste/118843077/samsung-smart-monitor-m7-43.html,M70F
+ic-130536256,test,Samsung,search-other,https://www.idealo.de/preisvergleich/Liste/124019338/samsung-m70f-32-zoll-4k-smart-ai-monitor.html,M70F
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/fr/monitors/smart/smart-monitor-m7-43-inch-smart-tv-apps-4k-uhd-ls43fm702uuxen,LS43FM702UUXEN
+ic-130536256,test,Samsung,search-other,https://e-katalog.pl/prices/samsung-smart-monitor-m70f-43,M70F
+ic-33101293,test,Acer,search-other,https://geizhals.at?cmp=1336335&cmp=1523981&cmp=1410128,GF276bmipx
+ic-33101293,test,Acer,search-other,https://gzhls.at/blob/ldb/d/0/f/f/b7ef27f232525fd731bb9e11025b95f71fbb.pdf,untitled pdf
+ic-37350602,test,Samsung,search-other,https://www.monitorsfaq.com/en/specifications/samsung-lc24f390fhl-597-cm-235-1920-x-1080-pixels-full-hd-led-black,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manua.ls/samsung/lc24f390fhl/manual,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manual.bo/samsung/lc24f390fhl/manual,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://target.georiot.com/Proxy.ashx?GR_URL=https%3A%2F%2Famazon.co.uk%2FXG32UCWMG-TrueBlack-heatsink-Proximity-DisplayHDR%2Fdp%2FB0BSH3JKQB%3Ftag%3Dftr-techradar-us-21%26ascsubtag%3Dtrd-us-6416173011234730536-21,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.cyberpuerta.mx/Opiniones-sobre-Monitor-Curvo-Samsung-LC24F390FHL-LED-23-5-Full-HD-FreeSync-HDMI-Negro,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manuales.mx/ordenadores-y-accesorios/monitores,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manualpdf.com.br/monitores/samsung,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manual.pe/monitores/samsung,LC24F390FHL
+ic-37350602,test,Samsung,search-other,https://www.manual.ar/monitores/samsung,LC24F390FHL
+ic-32819032,test,Lenovo,search-manufacturer,https://www.lenovo.com/us/outletus/en/p/accessories-and-software/monitors/office/60fbhar1us,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://pcsupport.lenovo.com/ca/en/solutions/ht037378,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_LT1913p_Square/ThinkVision_LT1913p_Square_Spec.pdf,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/i_pdf/ThinkVision_EMEA.pdf,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://www.lenovo.com/ca/en/p/accessories-and-software/monitors/office/60fbhar1us,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://pcsupport.lenovo.com/my/en/products/monitors-and-projectors/lcd-monitors/thinkvision-lt1913p-19-inch-square-ips-wled-backlit-lcd-monitor/60aa,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://pcsupport.lenovo.com/us/en/products/monitors-and-projectors/lcd-monitors/thinkvision-lt1913p-19-inch-square-ips-wled-backlit-lcd-monitor/60aa/60aaworkstations/videos/ytv104570-how-to-locate-your-bitlocker-recovery-key,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://pcsupport.lenovo.com/us/en/products/monitors-and-projectors/lcd-monitors/thinkvision-lt1913p-19-inch-square-ips-wled-backlit-lcd-monitor/60d2,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://support.lenovo.com/us/en/products/monitors-and-projectors/lcd-monitors/thinkvision-lt1913p-19-inch-square-ips-wled-backlit-lcd-monitor/videos/nvid500140-lenovo-chromebook-how-to-register-your-lenovo-devices,LT1913p
+ic-32819032,test,Lenovo,search-manufacturer,https://support.lenovo.com/us/en/products/monitors-and-projectors/lcd-monitors/thinkvision-lt1913p-19-inch-square-ips-wled-backlit-lcd-monitor/accessories/acc500018-thinkcentre-tiny-vesa-mount-ii,LT1913p
+ic-32819032,test,Lenovo,search-other,https://gfx3.senetic.com/akeneo-catalog/f/c/7/8/fc782a1e6bde5370523fd469fc8dd8d156452fde_1023343_60FBHAT1EU_icecat_multimedia_leaflet_1_en_GB.pdf,LT1913p
+ic-32819032,test,Lenovo,search-other,https://www.cpumedics.com/lenovo-60fbhar1us-thinkvision-lt1913p-19-inch-vga-dvi-1280-x-1024-new-logo-60fb-monitor,LT1913p
+ic-32819032,test,Lenovo,search-other,https://www.displayspecifications.com/en/model/abcac74,LT1913p
+ic-32819032,test,Lenovo,search-other,https://www.displayspecifications.com/en/model-power-consumption/abcac74,LT1913p
+ic-32819032,test,Lenovo,search-other,https://www.cdw.com/product/lenovo-thinkvision-lt1913p-led-monitor-19/3814036,LT1913p
+ic-32819032,test,Lenovo,search-other,https://devicebeast.com/display/lenovo-d22-20-215,LT1913p
+ic-1747905,test,LG,search-manufacturer,https://www.lg.com/us/products/documents/W1942T_spec_sheet.pdf,untitled pdf
+ic-1747905,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/Monitors_Tech_Spec_24M47VQ_APPROVED_11_Feb_15.pdf,untitled pdf
+ic-1747905,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/Monitors_Tech_Spec_23MP47HQ_APPROVED_25_May.pdf,untitled pdf
+ic-1747905,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/24MP48HQ%20Tech%20Spec%20.pdf,untitled pdf
+ic-1747905,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/Monitors_Tech_Spec_24MP47HQ_APPROVED_25_May_15.pdf,untitled pdf
+ic-1747905,test,LG,search-other,https://www.notice-facile.com/en/manual/1560140/lg+w1942p-sf,W1942P
+ic-1747905,test,LG,search-other,https://www.manualslib.com/manual/243262/Lg-W1942p-Sf.html,W1942P
+ic-1747905,test,LG,search-other,https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?R8IOxTWgdpxZADbNCFXPnMSFFQ9ukJre4XkIyMKxil4Fms7vpa_jbmrBDQzh6_fIUm9xNeE1bv1Ugac1wkM67FVBZoIOOka9o54SyFTOsQz4HlJpCE_CSHYz6qQiTemg=,W1942P
+ic-1747905,test,LG,search-other,https://www.emanuals.com/lg-w1942p-monitor-service-manual.html,W1942P
+ic-134233825,test,Acer,search-other,https://e-katalog.pl/ua/ACER-NITRO-VG270UP6BMIIPX.htm,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://e-katalog.kz/ACER-NITRO-VG270UP6BMIIPX.htm,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://ek.ua/ua/ACER-NITRO-VG270UP6BMIIPX.htm,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://www.acershop.hu/acer-laptop-termekek/acer-monitor/acer-nitro-vg270up6bmiipx-monitor-27-quot-umhv0ee609/23129,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://epicentrk.ua/ua/shop/monitor-acer-nitro-vg270up6bmiipx-27-um-hv0ee-609.html,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://e-katalog.pl/ek-item.php?idg_=3030219&page_=0&view_=dsc&sab_=0&sam_=1,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://e-catalog.co.uk/ACER-NITRO-VG270UP6BMIIPX.htm,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://ek.ua/ACER-NITRO-VG270UP6BMIIPX.htm,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://techplaza.pt/Revenda-Acer-Nitro-VG270UP6-monitor-jogos-686-cm-27-polegadas-preto-Revendedor-Portugal-P481688.html,VG270UP6bmiipx
+ic-134233825,test,Acer,search-other,https://moyo.ua/monitor_27_acer_vg270up6bmiipx_um_hv0ee_609/706780.html,VG270UP6bmiipx
+ic-14675147,test,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-p2213_user's%20guide_zh-hk.pdf,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-p1913_user's%20guide_en-us.pdf,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_display_projector/esuprt_display/dell-p1913s_user's%20guide_en-us.pdf,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://dl.dell.com/manuals/all-products/esuprt_electronics/esuprt_display/dell-p1913_user's%20guide_es-mx.pdf,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-us/product/dell-p1913s/overview,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://www.dell.com/support/product-details/en-us/product/dell-p1913s/resources/manuals,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=pkrj0,P1913S
+ic-14675147,test,DELL,search-manufacturer,https://www.dell.com/support/home/en-us/drivers/supportedos/dell-p1913s,P1913S
+ic-14675147,test,DELL,search-other,https://www.shi.com/product/26050210/Dell-Professional-P1913S,P1913S
+ic-14675147,test,DELL,search-other,https://www.manualdeinstructiuni.ro/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.manual.cr/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.manuales.mx/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.manualpdf.com.br/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.rokasgramataspdf.lv/dell/professional-p1913s/rokasgr%C4%81mata,P1913S
+ic-14675147,test,DELL,search-other,https://www.manual.ec/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.manualpdf.es/dell/professional-p1913s/manual,P1913S
+ic-14675147,test,DELL,search-other,https://www.bhphotovideo.com/c/product/880975-REG/Dell_469_3134_P1913S_19_Professional_LED.html,P1913S
+ic-85806,test,Viewsonic,search-other,https://www.ebay.com/itm/162415525246,VG700B
+ic-85806,test,Viewsonic,search-other,https://fitness.manualsonline.com/manuals/mfg/viewsonic/viewsonic_vg700b_vg700b.html?p=7,VG700B
+ic-85806,test,Viewsonic,search-other,https://www.manualslib.com/manual/387093/Viewsonic-Vg700b.html,VG700B
+ic-85806,test,Viewsonic,search-other,https://www.amazon.com/POWER-Adapter-ViewSonic-Monitor-selected/dp/B00AWJRI22,VG700B
+ic-88696494,test,Acer,search-other,https://www.senetic.co.il/product/UM.QB8EE.001,B248Y
+ic-88696494,test,Acer,search-other,https://www.manua.ls/acer/b8-b248y/manual,B248Y
+ic-88696494,test,Acer,search-other,https://www.dateks.lv/en/cenas/lcd-monitori/1164404-acer-vero-b8-b248yebemiqprcuzx-23-8-,B248Y
+ic-88696494,test,Acer,search-other,https://miatlantic.com/um-qb8ee-e01,B248Y
+ic-88696494,test,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b248y-gbemiqprcuzx-b8-series-lcd-monitor-full-hd-1080p-24-hdr/P310179P,B248Y
+ic-88696494,test,Acer,search-other,https://www.ebay.com/itm/298256905521,B248Y
+ic-109203069,test,LG,search-manufacturer,https://www.lg.com/de/support/produkt-hilfe/cs-35BN77CP-B.AEU,35BN77CP-B
+ic-109203069,test,LG,search-manufacturer,https://www.lg.com/de/business/alle-monitore/ultrawide-monitore/35bn77cp-b,35BN77CP-B
+ic-109203069,test,LG,search-other,https://startech24.com/produkti/monitor-lg-35bn77cp-b-aeu-35-quad-hd-va-led-curved-100hz-5ms-usb-chdmidp-zeze,35BN77CP-B
+ic-109203069,test,LG,search-other,https://www.idealo.de/preisvergleich/Liste/123622708/lg-35bn77cp-b-aeu.html,35BN77CP-B
+ic-109203069,test,LG,search-other,https://abo.express/lg-0?o=15,35BN77CP-B
+ic-109203069,test,LG,search-other,https://techplaza.pt/Revenda-Monitor-LG-LCD-35BN77CP-B-35-black-Revendedor-Portugal-P387833.html,35BN77CP-B
+ic-109203069,test,LG,search-other,https://www.bechtle.com/de-en/shop/lg-35bn77cp-b-curved-monitor--4703647--p,35BN77CP-B
+ic-109203069,test,LG,search-other,https://www.senetic.fr/category/lg-moniteurs-lg-9254,35BN77CP-B
+ic-109203069,test,LG,search-other,https://www.pricerunner.dk/pl/25-3696498274/Skaerme/LG-35BN77CP-B.AEU-35-3440-x-1440-Pixel-Quad-HD-Sort-Sammenlign-Priser,35BN77CP-B
+ic-109203069,test,LG,search-other,https://preisvergleich.pcgameshardware.de/lg-35bn77cp-b-a2947860.html,35BN77CP-B
+ic-109203069,test,LG,search-other,https://e-katalog.pl/LG-ULTRAWIDE-35BN77CP.htm,35BN77CP-B
+ic-109203069,test,LG,search-other,https://e-katalog.pl/ua/LG-ULTRAWIDE-35BN77CP.htm,35BN77CP-B
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/hk/displays-desktops/monitors/proart/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/displays-desktops/monitors/proart/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/wa/displays-desktops/monitors/all-series/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/ea/displays-desktops/monitors/proart/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/hk-en/displays-desktops/monitors/proart/proart-display-pa24acrv/techspec,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/cz/displays-desktops/monitors/proart/proart-display-pa24acrv,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/hk/displays-desktops/monitors/proart/proart-display-pa24acrv,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/ru/displays-desktops/monitors/proart/proart-display-pa24acrv,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/es/displays-desktops/monitors/proart/proart-display-pa24acrv,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://technivision.tech/90lm08y0-b01m70.html,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://viascreens.com/screen-protector/asus/proart-display-pa24acrv/vivid,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://e-catalog.com/ASUS-PROART-PA24ACRV.htm,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://www.displayspecifications.com/en/model/b19837c4,PA24ACRV
+ic-119546896,test,ASUS,search-manufacturer,https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa24acrv,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://global.microless.com/product/asus-proart-display-pa24acrv-professional-monitor-24-qhd-ips-display-75hz-refresh-rate-5ms-gtg-response-time-mediasync-display-16-7m-display-colors-silver-90lm08y0-b01m70,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://www.eetgroup.com/cs-cz/90lm08y0-b01m70-asus-proart-pa24acrv-computer-monitor-605-cm-238-2560-x-1440-pixels-quad-hd-lcd-black-wid-w128899710,PA24ACRV
+ic-119546896,test,ASUS,search-other,https://www.balticdata.lv/en/monitori/monitors-asus-proart-pa24acrv-238-ips,PA24ACRV
+ic-39284599,test,Samsung,search-manufacturer,https://www.samsung.com/ie/business/monitors/curved/curved-lc32f391fwuxen,C32F391FWU
+ic-39284599,test,Samsung,search-manufacturer,https://images.samsung.com/is/content/samsung/p5/de/display/pdf/Datenblatt_Curved_Monitor_C32F391FWU.pdf,C32F391FWU
+ic-39284599,test,Samsung,search-manufacturer,https://www.samsung.com/africa_en/support/model/LC32F391FWUXEN,C32F391FWU
+ic-39284599,test,Samsung,search-manufacturer,https://www.samsung.com/latin_en/support/model/LC32F391FWUXEN,C32F391FWU
+ic-39284599,test,Samsung,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/samsung-c32f391fwu-cf391-series-led-monitor-curved-full-hd-1080p-32/P251020P,C32F391FWU
+ic-39284599,test,Samsung,search-other,https://www.senetic.co.il/product/LC32F391FWUXEN,C32F391FWU
+ic-39284599,test,Samsung,search-other,https://www.manua.ls/samsung/c32f391fwu/manual,C32F391FWU
+ic-39284599,test,Samsung,search-other,https://www.ebay.com/itm/406336964550,C32F391FWU
+ic-39284599,test,Samsung,search-other,https://www.amazon.com/PK-Power-Adapter-C32F391FWU-LC32F391FWUXEN/dp/B06XRCY5PN,C32F391FWU
+ic-95268005,test,LG,search-manufacturer,https://www.lg.com/ir/support/product/lg-34WN700-B.APD,34WN700-B
+ic-95268005,test,LG,search-manufacturer,https://media.us.lg.com/m/633cbc12c2d4950a/original/34BN770-B-Series-Spec-Sheet.pdf,untitled pdf
+ic-95268005,test,LG,search-other,https://www.epey.co.uk/monitor/lg-ultrawide-34wn700-b.html,34WN700-B
+ic-95268005,test,LG,search-other,https://www.paradigit.ie/lg-34wn700-b-34/21006609/product,34WN700-B
+ic-95268005,test,LG,search-manufacturer,https://www.lg.com/nl/monitoren/ultrawide-monitoren/34wn700-b-ultrawide-qhd-hdr-ips-monitor,34WN700-B
+ic-95268005,test,LG,search-other,https://www.monitorsfaq.com/en/compare/lg-34wn700-b-864-cm-34-3440-x-1440-pixels-wide-quad-hd-led-black,34WN700-B
+ic-95268005,test,LG,search-manufacturer,https://www.lg.com/pl/monitory/ultrawide/34wn700-b,34WN700-B
+ic-95268005,test,LG,search-other,https://www.manualslib.com/guide/4749664/lg-34wn700-b-led-lcd-monitor-manual.html,34WN700-B
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/faq.html,XL2411T
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-in/news/products/1368729000-31-63.html,XL2411T
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-au/news/products/1374933600-39-126.html,XL2411T
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/software-driver.html,XL2411T
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/warranty.html,XL2411T
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/2c/de/monitor/bl/bl2405ht/Datasheet%20BenQ%20BL2405HT.pdf,untitled pdf
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/2c/de/monitor/bl/gl2460/Datasheet%20BenQ%20GL2460.pdf,untitled pdf
+ic-15699177,test,BenQ,search-other,https://pcmonitors.info/reviews/info/reviews/benq-xl2411t,XL2411T
+ic-15699177,test,BenQ,search-other,https://www.techpowerup.com/173185/benq-unveils-the-xl2411t-24-inch-gaming-monitor,XL2411T
+ic-15699177,test,BenQ,search-other,https://hinta.fi/153188/benq-xl2411t-24-led/tuotetiedot,XL2411T
+ic-15699177,test,BenQ,search-other,https://flatpanelshd.com/news.php?subaction=showfull&id=1349701887,XL2411T
+ic-15699177,test,BenQ,search-other,https://www.techradar.com/reviews/pc-mac/monitors-and-projectors/monitors/benq-xl2411t-1138877/review,XL2411T
+ic-15699177,test,BenQ,search-other,https://www.techpowerup.com/173185/benq-unveils-the-xl2411t-24-inch-gaming-monitor?cp=2,XL2411T
+ic-15699177,test,BenQ,search-other,https://www.esreality.com/post/2344664/benq-xl2411t,XL2411T
+ic-15699177,test,BenQ,search-other,https://www.teamfortress.tv/post/215603/benq-xl2411t-which-cables-for-120hz,XL2411T
+ic-38574762,test,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-eb321qur-led-monitor-31-5/P253307P,EB321QUR
+ic-38574762,test,Acer,search-other,https://www.businessdirect.bt.com/products/acer-eb321qur-31-5--2560x1440-1ms-dvi-dl-hdmi-dp-led-monitor-um-je1ee-009-DB0C.html?cl=1&forcedesktop=true,EB321QUR
+ic-38574762,test,Acer,search-other,https://www.monitorsfaq.com/en/specifications/acer-eb321qur-80-cm-315-2560-x-1440-pixels-quad-hd-led-white,EB321QUR
+ic-38574762,test,Acer,search-other,https://hardware.quest/database/displays/monitors/acer-eb321qur-computer-monitor-80-cm-31-5-2560-x-1440-pixels-quad-hd-led-white-4713883416542,EB321QUR
+ic-38574762,test,Acer,search-other,https://www.cclonline.com/um-je1ee-009-acer-eb321qur-curved-monitor-31-5-inch-2560-x-1440-qhd-tn-panel-white,EB321QUR
+ic-99706999,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_Y25g_30_Monitor/Legion_Y25g_30_Monitor_Spec.pdf,Y25g-30
+ic-99706999,test,Lenovo,search-manufacturer,https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion%20Y25g-30_Datasheet_EN.pdf,Y25g-30
+ic-99706999,test,Lenovo,search-manufacturer,https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Legion_Y25g-30_Datasheet_EN.pdf,Y25g-30
+ic-99706999,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_Y25g_30/Lenovo_Legion_Y25g_30_Spec.html?ver=86120557-dfdc-480f-94d2-31b03a303913,Y25g-30
+ic-99706999,test,Lenovo,search-manufacturer,https://www.lenovo.com/ch/en/p/accessories-and-software/monitors/gaming/66ccgac1ch,Y25g-30
+ic-99706999,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Lenovo_Legion_Y25_30/Lenovo_Legion_Y25_30_Spec.pdf,untitled pdf
+ic-99706999,test,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/Lenovo_Monitors/Legion_Y25_30_Monitor/Legion_Y25_30_Monitor_Spec.pdf,untitled pdf
+ic-99706999,test,Lenovo,search-manufacturer,https://static.lenovo.com/ww/docs/regulatory/eco-declaration/pcf-legion-y25g-30.pdf,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://geizhals.de/lenovo-legion-y25g-25-66ccgac1eu-a2641178.html,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://pangoly.com/en/product/lenovo-legion-y25g-30,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://monitornerds.com/lenovo-legion-y25g-30-review,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://ru.microless.com/product/lenovo-legion-y25g-30-24-5-fhd-nvidia-g-sync-gaming-monitor-360hz-refresh-rate-1ms-response-time-99-srgb-8bit-3wx2-speakers-height-adjust-stand-hdmi-2-0-dp-1-4-usb-c-black-66ccgac1ae,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://pangoly.com/it/prodotto/lenovo-legion-y25g-30,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://www.notebookcheck.net/Lenovo-launches-the-Legion-Y25g-30-gaming-monitor-with-a-refresh-rate-of-360Hz-1ms-response-time-and-more.538629.0.html,Y25g-30
+ic-99706999,test,Lenovo,search-other,https://www.notebookcheck.biz/Lenovo-lance-le-moniteur-de-jeu-Legion-Y25g-30-avec-un-taux-de-rafraichissement-de-360-Hz-un-temps-de-reponse-de-1-ms-etc.539069.0.html,Y25g-30
+ic-33273024,test,Lenovo,search-manufacturer,https://support.lenovo.com/ng/en/solutions/pd104296-thinkvision-t2364t-23-inch-fhd-led-backlit-lcd-touch-overview-and-service-parts,T2364t
+ic-33273024,test,Lenovo,search-manufacturer,https://support.lenovo.com/us/en/solutions/pd104296-thinkvision-t2364t-23-inch-fhd-led-backlit-lcd-touch-overview-and-service-parts,T2364t
+ic-33273024,test,Lenovo,search-other,https://devicebeast.com/display/lenovo-thinkvision-t2364t-23,T2364t
+ic-33273024,test,Lenovo,search-other,https://www.displayspecifications.com/en/model/c31c1485,T2364t
+ic-33273024,test,Lenovo,search-other,https://www.amazon.in/Lenovo-ThinkVision-T2364t-Backlit-Monitor/dp/B078YTV2GB,T2364t
+ic-33273024,test,Lenovo,search-other,https://channelpartners.gehealthcare.com/gehcstorefront/es-lm/shop/p/5488921-177,T2364t
+ic-33273024,test,Lenovo,search-other,https://www.displayspecifications.com/en/model/e763341b,T2364t
+ic-26434941,test,HP,search-manufacturer,https://support.hp.com/us-en/product/details/hp-pavilion-27-inch-displays/model/7383993,27xw
+ic-26434941,test,HP,search-other,https://pcpartpicker.com/product/wCL7YJ/hp-monitor-j7y63aaaba,27xw
+ic-26434941,test,HP,search-other,https://devicebeast.com/display/hp-27xw-27,27xw
+ic-26434941,test,HP,search-other,https://www.displayspecifications.com/en/model/f1a99df,27xw
+ic-26434941,test,HP,search-other,https://www.manuals.ca/hp/pavilion-27/manual,J7Y63AAABA
+ic-26434941,test,HP,search-other,https://www.helptechco.com/files/pdf_files/V0N26AA_PDF.pdf,27xw
+ic-26434941,test,HP,search-other,https://www.amazon.com/HP-Pavilion-27-inch-Backlight-27xw/dp/B0199W9UMS?tag=amazondn01-20,27xw
+ic-26434941,test,HP,search-other,https://bestadvisor.com/monitors/hp-27er-vs-hp-pavilion-27xw,27xw
+ic-26434941,test,HP,search-other,https://www.amazon.com/dp/B0199W9UMS,27xw
+ic-26434941,test,HP,search-other,https://www.electronicscritique.com/hp-pavilion-27xw-ips-led-monitor-22xw-23xw-and-25xw-review,27xw
+ic-26434941,test,HP,search-other,https://www.marktplaats.nl/l/computers-en-software/q/hp+pavilion+27,27xw
+ic-10671181,test,ASUS,search-manufacturer,https://www.asus.com/supportonly/vs229h/helpdesk_download,VS229H
+ic-10671181,test,ASUS,search-other,https://devicebeast.com/display/asus-vs229h-215,VS229H
+ic-10671181,test,ASUS,search-other,https://www.prad.de/testberichte/test-monitor-asus-vs229h,VS229H
+ic-10671181,test,ASUS,search-other,https://devicebeast.com/display/asus-vc239n-23,VS229H
+ic-10671181,test,ASUS,search-other,https://devicebeast.com/display/asus-vs229n-215,VS229H
+ic-10671181,test,ASUS,search-other,https://www.serverbank.com.tw/products/index01_01_detail.asp?page=39729&k1=66&k2=0&k3=0&k4=0&zone=1&brand=&sortby=,VS229H
+ic-38023341,test,HP,search-manufacturer,https://support.hp.com/vn-en/product/product-specs/hp-z23n-g2-23-inch-display/model/17210328,Z23n G2
+ic-38023341,test,HP,search-other,https://www.memoryclearance.com/HP-1JS06AT-LCD-LED-Monitors-911059.html,Z23n G2
+ic-38023341,test,HP,search-other,https://www.epey.co.uk/monitor/hp-z23n-g2.html,Z23n G2
+ic-38023341,test,HP,search-other,https://global.microless.com/product/hp-z23n-g2-23-ips-monitor-60hz-refresh-rate-5ms-gtg-response-time-16-9-aspect-ratio-16-7-million-colors-6-bit-frc-technology-vga-hdmi-displayport-inputs-black-1js06a4,Z23n G2
+ic-38023341,test,HP,search-other,https://www.amazon.co.uk/HP-1JS06AT-ABB-Z23N-Monitor/dp/B076HZPZ52,Z23n G2
+ic-38023341,test,HP,search-other,https://gzhls.at/blob/ldb/0/f/5/b/e25fa206005203a4b03dfb7a832ab880c9c2.pdf,Z23n G2
+ic-38023341,test,HP,search-other,https://gzhls.at/blob/ldb/c/f/6/5/65df3dc4fbb2261f05a8121fc2e64a2acc99.pdf,Z23n G2
+ic-38023341,test,HP,search-other,https://www.coolblue.de/en/product/814933/hp-z23n-g2.html,Z23n G2
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/bt/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,XG27ACMES-W
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/id/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,XG27ACMES-W
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/ua-ua/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,XG27ACMES-W
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/au/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w/helpdesk,XG27ACMES-W
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w/helpdesk,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://www.toppreise.ch/price-comparison/Monitors/ASUS-ROG-Strix-XG27ACMES-W-90LM0C92-B01171-p837045?selsort=rd,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://etekos.lv/prece/asus-90lm0c92-b01171-1460783?lang=en,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://nlcrc.co.uk/shop/NLCRC-110554,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://www.tradeinn.com/techinn/en/asus-90lm0c92-b01171-27-qhd-ips-wled-180hz-gaming-monitor/143087420/p,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://www.ebay.com/itm/257461221632,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://www.computeruniverse.net/en/p/6135-0QJ,XG27ACMES-W
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://imeitech.lv/en/notebooks-pc-amp-accessories/monitors/monitors/90lm0c92-b01171-asus-lcd-monitor-asus-27-2560-x-1440-pixels-wide-quad-hd-native-aspect-ratio-16-9-lcd-flat-90lm0c92-b01171-p51176/51176/2/p,XG27ACMES-W
+ic-139267702,test,ASUS,search-other,https://www.amazon.it/ASUS-XG27ACMES-W-2560x1440-Compatibile-DisplayWidget/dp/B09C3M5P31,XG27ACMES-W
+ic-20091512,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/datasheet/en/datasheet/rp/ea193mi.pdf,untitled pdf
+ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/goveducontracts/mississippi/ms_epl3760_lcd_090117.pdf,EA193MI-BK
+ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/colorbrochures/ea193mi-223-243wm-273wmi_specbrochure.pdf,EA193MI-BK
+ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/usermanuals/ea193mi_usermanual-en.pdf,EA193MI-BK
+ic-20091512,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/v/5f4343e5b6a107c0fa6cc0dd61426087/cp/Products/Options/Options/CurrentOptions/LargeFormatDisplays/Videowall-Options/KTRC2/Downloads/ProductOverview.pdf?fn=Overview.pdf,untitled pdf
+ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/usermanuals/as193i-bk_usermanual.pdf,untitled pdf
+ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/colorbrochures/as172-as193i-as221f-as241f-specbrochure.pdf,untitled pdf
+ic-20091512,test,NEC,search-other,https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/NEC%20Display%20Solutions/NZ_EA193Mi_BK1466059319758.pdf,EA193MI-BK
+ic-20091512,test,NEC,search-other,https://www.officedepot.com/a/products/566760/NEC-MultiSync-EA193Mi-BK-19-LED,EA193MI-BK
+ic-20091512,test,NEC,search-other,https://officewonderland.com/products/nec-ea193mi-19-led-backlit-ips-lcd-monitor,EA193MI-BK
+ic-20091512,test,NEC,search-other,https://itnetworkstrade.co.uk/product/EA193MI-BK-NEC-MultiSync-EA193MI-BK-19-inch-25000-1-6ms-VGA-DVI-DisplayPort-LED-LCD-Monitor-w-Speakers-Black,EA193MI-BK
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/ff8c5e345e48478e9d27b01a00991ba3.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230609/569ff7c9ba9d445cbd92b01c00674277.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/000fbea9d639459bac96b01f00d0ac1b.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230608/cd1d8d4f2b0c4d53882cb01b00679784.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230615/beceff28011a41c49b86b02200c035c5.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/6a2c968675514fbe8f80b01f0126b3e7.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B1TFL.htm,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B9T.htm,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/c0140361aa2240c498a1b01f012c2727.pdf,1280X1024
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230614/f9a6cc79cd8b4f8598c5b02100bff9a7.pdf,1280X1024
+ic-26615,test,Philips,search-other,https://www.redcorp.com/fr/product/lcd-monitor-1x-in-below/philips/desktop-monitor-172b9tl-17in-1280-x-1024-172b9tl00/4370e495,1280X1024
+ic-26615,test,Philips,search-other,https://www.redcorp.com/nl/product/lcd-monitor-1x-in-below/philips/desktop-monitor-172b9tl-17in-1280-x-1024-172b9tl00/4370e495,1280X1024
+ic-26615,test,Philips,search-other,http://www.tamayatech.com/partsindex/philips.htm,1280X1024
+ic-26615,test,Philips,search-other,https://www.gebruikershandleiding.com/merkenPhilips_handleiding.html,1280X1024
+ic-26615,test,Philips,search-other,https://www.redcorp.com/nl/product/lcd-monitor-1x-in-below/ag-neovo/desktop-monitor-x17e-17in-1280x1024-sxga-black-x17e/92942392,1280X1024
+ic-26615,test,Philips,search-other,https://www.redcorp.com/nl/product/lcd-monitor-1x-in-below/ag-neovo/desktop-monitor-sx17g-17in-1280x1024-sxga-black-sx17g/92942477,1280X1024
+ic-26615,test,Philips,search-other,https://www.ebay.com/p/2331046320,1280X1024
+ic-120589481,test,ASUS,search-manufacturer,https://eshop.asus.com/us/90lm0a40-b013b0-rog-strix-xg259cms.html,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/no/monitors/23-to-24-5-inches/rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/23-to-24-5-inches/rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/us/monitors/23-to-24-5-inches/rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/es/monitors/23-to-24-5-inches/rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/23-to-24-5-inches/rog-strix-xg259cms/helpdesk,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/23-to-24-5-inches/rog-strix-xg259cms/award,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/nl/monitors/23-to-24-5-inches/rog-strix-xg259cms/award,XG259CMS
+ic-120589481,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/23-to-24-5-inches/rog-strix-xg259cms/gallery,XG259CMS
+ic-120589481,test,ASUS,search-other,https://www.ldlc.com/en/product/PB00628882.html,XG259CMS
+ic-120589481,test,ASUS,search-other,https://e-katalog.pl/ASUS-ROG-STRIX-XG259CMS.htm,XG259CMS
+ic-120589481,test,ASUS,search-other,https://e-katalog.kz/ASUS-ROG-STRIX-XG259CMS.htm,XG259CMS
+ic-120589481,test,ASUS,search-other,https://techplaza.pt/Revenda-ASUS-ROG-Strix-XG259CMS-monitor-jogos-622-cm-245-polegadas-Revendedor-Portugal-P429454.html,XG259CMS
+ic-120589481,test,ASUS,search-other,https://pangoly.com/en/product/asus-rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-other,https://e-catalog.com/ASUS-ROG-STRIX-XG259CMS.htm,XG259CMS
+ic-120589481,test,ASUS,search-other,https://www.mgmanager.gr/monitors-tvs/othones-ypologiston/monitors/asus-asus-rog-strix-xg259cms-24.5-inch-fhd-fast-ips-hdr-gaming-monitor-1920x1080-310hz-16-9-1ms-1000-1-hdmi-dp-usb-c-black-90lm0a40-b01370-_284675,XG259CMS
+ic-120589481,test,ASUS,search-other,https://kontakt.ge/en/asus-rog-strix-xg259cms-24-5-ips-fhd-310hz-90lm0a40-b01370,XG259CMS
+ic-120589481,test,ASUS,search-other,https://pangoly.com/it/prodotto/asus-rog-strix-xg259cms,XG259CMS
+ic-120589481,test,ASUS,search-other,https://pc-builder.io/monitor/asus-rog-strix-xg259cms-p62122,XG259CMS
+ic-26563940,test,HP,search-manufacturer,https://support.hp.com/hk-en/product/product-specs/hp-z27s-27-inch-ips-uhd-display/7155485,Z27s
+ic-26563940,test,HP,search-manufacturer,https://www.hp.com/h20195/v2/getpdf.aspx/c05527757.pdf?ver=3,Z27s
+ic-26563940,test,HP,search-manufacturer,https://h20195.www2.hp.com/v2/getpdf.aspx/c05527757.pdf?ver=2,Z27s
+ic-26563940,test,HP,search-manufacturer,http://www.hp.com/sbso/hpinfo/newsroom/HP_Mini_Z2/HP_Z2_Mini_Workstation_Datasheet.pdf,Z27s
+ic-26563940,test,HP,search-other,https://www.monitorsfaq.com/en/compare/hp-z27s-686-cm-27-3840-x-2160-pixels-led-black-bj3g07at01,Z27s
+ic-26563940,test,HP,search-other,https://www.displayspecifications.com/en/model/6a86773,Z27s
+ic-26563940,test,HP,search-other,https://devicebeast.com/display/hp-z27s-27,Z27s
+ic-26563940,test,HP,search-other,https://fudzilla.com/hp-z27s-brings-ips-4k-to-professionals-on-a-budget,Z27s
+ic-26563940,test,HP,search-other,https://www.displaydb.com/compare/hp-envy-27-4k/hp-z27s,Z27s
+ic-26563940,test,HP,search-other,https://sasystems.pk/product/hp-z27s-27inch-4k-display-ips-monitor-60hz,Z27s
+ic-26563940,test,HP,search-other,https://rondamo.co.ke/product/hp-z27s-27-inch-uhd-ips-display-uk-monitor,Z27s
+ic-26563940,test,HP,search-other,https://www.driverguide.com/driver/download/HP-Z27s-IPS-UHD-Display,Z27s
+ic-31982624,test,HP,search-manufacturer,https://h30434.www3.hp.com/psg/attachments/psg/Business-PC-Workstation-POS/48649/1/c05497699.pdf,V197
+ic-31982624,test,HP,search-other,https://www.manual.hn/hp/v197/manual,V197
+ic-31982624,test,HP,search-other,https://www.xn--80aweql3c59aea5q.xn--80ao21a/hp/v197/%D0%BD%D2%B1%D1%81%D2%9B%D0%B0%D1%83%D0%BB%D1%8B%D2%9B,V197
+ic-31982624,test,HP,search-other,https://icecat.us/en/p/hp/v5j61aa/computer+monitors-0889899004579-v197-32583860.html,V197
+ic-31982624,test,HP,search-other,https://www.comx-computers.co.za/MNHPV5J61AS-specifications-149171.htm,V197
+ic-31982624,test,HP,search-other,https://www.also.com/ec/cms5/media/documents/2800_1/microsites_7/hp_12/2018_14/juni_3/commercial_displays_interactive_brochure_2018_q3_emea.pdf,V197
+ic-31982624,test,HP,search-other,https://www.cashconverters.com.na/product/hp-v197-monitor,V197
+ic-31982624,test,HP,search-other,https://www.cashconverters.com.na/product/hp-v197-monitor-2,V197
