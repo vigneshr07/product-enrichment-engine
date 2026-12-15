@@ -4,13 +4,11 @@ Read this first. Act on it. Open the big docs only when a step needs them.
 Keep it under 20 lines; rewrite it at the end of every session.
 
 - **Phase:** 4b, page coverage. Goal: a usable page for as many products as possible, fully automatic, 0 wrong-product pages.
-- **Done 2026-12-15:** 10-product Tavily test passed after the sibling check (D67). Keep rule fixed (snippet, untitled PDFs). Sibling check over the 72 library pages: 1 false alarm, 0 real siblings. 128-product search: 256 searches, 1,264 candidates (`data/page_candidates.csv`).
-- **Running / just ran:** stage 1 download (D68, VR's design): `page_verify --staged --products <128 ids>` (ids from `page_finder.products_without_page()`). Resumable: rerun the same command to continue.
-- **Next:** count usable / held / needs browser / nothing per product; hand-check every usable page's title for wrong products; score VR's prediction (about 120 of 128 usable, think so; more than 10 wrong pages, guessing). Then (VR, 2026-12-15) the **extraction fixes** next: D57 video ports, D60 "up to" resolutions, D61 dimension order, screen size and color definitions (core logic: VR describes, Claude builds). Stage 2 and the held-page rule after that.
-- **Open, blocks the extraction run (not the search):** a no-manual-work rule for held pages (D67).
-- **Playwright + its Firefox installed (307 MB):** only for pages that loaded but came back nearly empty, never to get past a block (D30).
+- **Done 2026-12-15:** Tavily search (D66), sibling check (D67), staged download (D68). Stage 1: 76 of 128 products got a usable page (`data/library_4b_status.csv`, pages in `data/library_4b/`). Extraction fixes built: D60 "up to" resolutions, D61 dimension order, screen size units and range, evidence check A (colon/bullet/pipe = space) and B (quote runs on to its unit). Replay of Phase 4 dev answers (`fix-dev-page`): 13 right values gained, 0 wrong let in, 1 right lost to D60.
+- **Blocking, VR designs (rule 1):** stage 1 let 6 wrong-product pages through (5 products), plus 2 multi-model pages and 3 possible variants (D68 notes). Cause: short family codes (T35F, M70F, 242C, P24-8) match other sizes and series; "1280X1024" read as a model code. Claude's proposal: a code of 4 characters or fewer counts only if our part code is also on the page, else held; a resolution is never a model code. Measured on stage 1: removes 5 of the 6 wrong pages and 1 possible variant; 3 right pages also become held (Acer X32X, HP 27xw, HP 24uh). Multi-model pages need their own fix.
+- **Then:** stage 2 for leftovers (VR decides); no-manual-work rule for held pages (D67); D57 video ports (needs a model run); re-score the Phase 4 baseline with the current scorer; one 4B dev run with new pages, scored two ways; test once; close the phase.
 - **Quiz:** moved to the end of 2026-12-15 (VR). Not done yet.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
 - **Requirement (VR):** the tool must run with no manual work and not depend on one category.
-- **Model:** 4B Instruct only (D58).
-- **Later, no rush:** remove `qwen3:4b` Thinking (2.5 GB)? Reword the "Phase 4 story" revisit item to test lessons, not the 38% figure? A tally of prediction labels from the learning log (offered to VR).
+- **Model:** 4B Instruct only (D58). Playwright + Firefox installed, only for pages that load nearly empty, never past a block (D30).
+- **Later, no rush:** remove `qwen3:4b` Thinking (2.5 GB)? Reword the "Phase 4 story" revisit item? A tally of prediction labels.
