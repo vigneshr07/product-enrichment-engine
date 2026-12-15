@@ -5,7 +5,7 @@ Keep it under 20 lines; rewrite it at the end of every session.
 
 - **Phase:** 4b, page coverage. Goal: a usable page for as many products as possible, fully automatic, 0 wrong-product pages.
 - **Done 2026-12-15:** Tavily search (D66), sibling check (D67), staged download (D68). Stage 1: 76 of 128 products got a usable page (`data/library_4b_status.csv`, pages in `data/library_4b/`). Extraction fixes built: D60 "up to" resolutions, D61 dimension order, screen size units and range, evidence check A (colon/bullet/pipe = space) and B (quote runs on to its unit). Replay of Phase 4 dev answers (`fix-dev-page`): 13 right values gained, 0 wrong let in, 1 right lost to D60.
-- **Short-code rule built (VR, 2026-12-15):** a code of 4 characters or fewer needs our part code on the page, else held; a resolution is never a model code. All 6 wrong pages out; usable products 76 -> 68. Explain-back asked, not yet given.
+- **Short-code rule built (VR, 2026-12-15):** a code of 4 characters or fewer needs our part code on the page, else held; a resolution is never a model code. All 6 wrong pages out; usable products 76 -> 68. Explain-back parked (revisit list, due 2026-12-18).
 - **Still open:** 2 multi-model pages (NEC LCD52VM manual, HP M27fq/fd sheet) and 2 possible variants (Lenovo T2224z, Acer VG271U P); the short-code rule is not yet in `library_page_for`, which the pipeline uses.
 - **Then:** stage 2 for leftovers (VR decides); no-manual-work rule for held pages (D67); D57 video ports (needs a model run); re-score the Phase 4 baseline with the current scorer; one 4B dev run with new pages, scored two ways; test once; close the phase.
 - **Quiz:** moved to the end of 2026-12-15 (VR). Not done yet.
