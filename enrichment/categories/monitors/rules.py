@@ -17,6 +17,7 @@ Decisions behind each rule: docs/decisions.md and docs/requirements.md.
 
 import re
 
+from enrichment.category import CATEGORY
 from enrichment.checks import with_quote_unit
 from enrichment.evidence import _squash
 from enrichment.normalize import normalize
@@ -182,6 +183,9 @@ def quote_check(field, value, quote):
 
 
 def value_check(field, value, quote, normalized, source_text):
+    plausible = CATEGORY.fields[field].get("plausible")
+    if plausible and isinstance(normalized, (int, float)) and not plausible[0] <= normalized <= plausible[1]:
+        return "rejected", f"{field}: {normalized} is outside {plausible[0]} to {plausible[1]}"
     if field == "dimensions":
         if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
             return "rejected", "dimensions: quote does not clearly say without stand"

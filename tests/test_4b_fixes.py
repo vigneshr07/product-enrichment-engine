@@ -38,5 +38,31 @@ class UpToResolution(unittest.TestCase):   # D60
         self.assertIsNone(CATEGORY.rules.quote_check("refresh_rate", "165", "up to 165Hz"))
 
 
+
+class ScreenSizeFixes(unittest.TestCase):   # 4b, VR 2026-12-15
+    def test_dash_in(self):
+        self.assertEqual(n.normalize("screen_size", "23.8-in"), 23.8)
+        self.assertEqual(n.normalize("screen_size", "23.8 in"), 23.8)
+
+    def test_chinese_inch_units(self):
+        self.assertEqual(n.normalize("screen_size", "19 吋 / 48.1 公分"), 19.0)
+        self.assertEqual(n.normalize("screen_size", "25 英寸 （63.4 厘米）"), 25.0)
+
+    def test_plausible_range(self):
+        check = CATEGORY.rules.value_check
+        self.assertEqual(check("screen_size", "102", "102 inch", 102.0, "")[0], "rejected")
+        self.assertEqual(check("screen_size", "8", "8 inch", 8.0, "")[0], "rejected")
+        self.assertIsNone(check("screen_size", "65", "65 inch", 65.0, ""))
+
+    def test_inside_a_word_is_not_inches(self):   # "in" must stand alone
+        self.assertIsNone(n.normalize("screen_size", "27 index"))
+
+
+class ColorDepth(unittest.TestCase):   # fix 5: already rejected, kept that way
+    def test_color_depth_is_not_a_color(self):
+        self.assertEqual(CATEGORY.rules.quote_check("color", "16.7M", "Colors: 16.7M")[0], "rejected")
+        self.assertEqual(CATEGORY.rules.quote_check("color", "1.07 billion", "1.07 billion colors")[0], "rejected")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -45,9 +45,11 @@ type = "number"
 decimals = 1
 decimal_comma = true                     # "23,8" is 23.8
 near_miss = 0.5                          # scorer: within 0.5 inch is tagged near_miss (still wrong)
+plausible = [10, 100]                    # 4b (VR, 2026-12-15): outside this, rejected (a 65-inch monitor is real; the 8B once gave 102)
 units = [
   # the inch figure as the manufacturer writes it; cm only when no inch figure (VR, 2026-12-07)
-  { pattern = '''(\d+(?:\.\d+)?)\s*(?:"|''|”|-?\s*inch(?:es)?\b|in\b)''' },
+  # 4b (VR, 2026-12-15): "23.8-in", and the Chinese inch units 吋 and 英寸 (a number with a clear unit)
+  { pattern = '''(\d+(?:\.\d+)?)\s*(?:"|''|”|-?\s*inch(?:es)?\b|-?\s*in\b|吋|英寸)''' },
   { pattern = '(\d+(?:\.\d+)?)\s*cm', divide = 2.54 },
 ]
 prompt = '''the diagonal screen size, with unit (e.g. 27", 68.6 cm).'''
