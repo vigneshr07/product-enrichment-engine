@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 
 from enrichment.category import CATEGORY
 from enrichment.checks import find_source, value_from_quote
+from enrichment.evidence import extended_quote
 from enrichment.llm import LLMError, LLMUnavailable
 from enrichment.normalize import FIELDS, brand, brand_is_known, counts_to_text, not_a_value, size3d_to_text
 from enrichment.prompt import COUNT_FIELDS, TEXT_FIELDS, build_prompt
@@ -85,6 +86,13 @@ def _text_field(out, row, field, item):
         _set(out, field, status=stop[0], source=source)
         return [stop[1]]
     normalized = value_from_quote(field, value, quote)
+    if normalized is None:
+        # 4b (VR, 2026-12-15): a quote cut off just before its unit may run on in the source
+        longer = extended_quote(quote, row.get(source))
+        if longer != quote and value_from_quote(field, value, longer) is not None:
+            quote = longer
+            normalized = value_from_quote(field, value, quote)
+            _set(out, field, evidence=quote)
     if normalized is None:
         _set(out, field, status="rejected", source=source)
         return [f"{field}: value not supported by quote"]

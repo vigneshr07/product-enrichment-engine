@@ -64,5 +64,38 @@ class ColorDepth(unittest.TestCase):   # fix 5: already rejected, kept that way
         self.assertEqual(CATEGORY.rules.quote_check("color", "1.07 billion", "1.07 billion colors")[0], "rejected")
 
 
+class QuoteMatch(unittest.TestCase):   # 4b, VR 2026-12-15: changes A and B
+    def test_colon_counts_as_a_separator(self):
+        from enrichment.evidence import evidence_found
+        self.assertTrue(evidence_found("Case Color: Raven black", "Case Color\nRaven black\nDimensions"))
+        self.assertTrue(evidence_found("• 面板尺寸 : 19 吋", "面板尺寸 19 吋 / 48.1 公分"))
+
+    def test_words_and_numbers_still_must_match(self):
+        from enrichment.evidence import evidence_found
+        self.assertFalse(evidence_found("Case Color: Storm grey", "Case Color\nRaven black"))
+        self.assertFalse(evidence_found("Diagonal 24", "Diagonal 21.5\""))
+
+    def test_inch_mark_is_not_ignored(self):
+        from enrichment.evidence import evidence_found
+        self.assertFalse(evidence_found('27"', "27 inch class"))
+
+    def test_quote_runs_on_to_its_unit(self):
+        from enrichment.evidence import extended_quote
+        page = 'Design 3-side borderless Diagonal 21.5", 54.6cm Panel IPS'
+        self.assertEqual(extended_quote("Diagonal 21.5", page), 'Diagonal 21.5"')
+
+    def test_run_on_stops_at_line_break_and_length(self):
+        from enrichment.evidence import extended_quote
+        self.assertEqual(extended_quote("Diagonal 21.5", "Diagonal 21.5\n54.6 cm"), "Diagonal 21.5")
+        self.assertEqual(len(extended_quote("Size 27", "Size 27 " + "x" * 40)), len("Size 27") + 12)
+
+    def test_iiyama_value_now_supported(self):
+        from enrichment.checks import value_from_quote
+        from enrichment.evidence import extended_quote
+        page = 'Diagonal 21.5", 54.6cm Panel IPS'
+        self.assertIsNone(value_from_quote("screen_size", '21.5"', "Diagonal 21.5"))
+        self.assertEqual(value_from_quote("screen_size", '21.5"', extended_quote("Diagonal 21.5", page)), 21.5)
+
+
 if __name__ == "__main__":
     unittest.main()

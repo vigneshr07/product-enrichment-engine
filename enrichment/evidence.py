@@ -3,6 +3,12 @@
 Spec rule 1. Loosened only for spaces/line breaks, upper or lower case, and
 typographic look-alikes (curly vs straight quotes, long vs short dashes),
 which models routinely swap. Words and numbers must still match exactly.
+
+4b (VR, 2026-12-15): label separators (colon, bullet, pipe) count as a space. A spec
+table cell break becomes a line break in the text, and models write "Case Color: Raven
+black" for "Case Color / Raven black". Quote marks are NOT ignored: an inch mark carries
+meaning. extended_quote(): a quote cut off just before its unit ("Diagonal 21.5" on a page
+saying 'Diagonal 21.5", 54.6cm') may run on to the next comma, semicolon or line break.
 """
 
 import re
@@ -16,8 +22,29 @@ def _squash(text):
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+SEPARATORS = r"[\s:•|]+"   # spaces and label separators
+RUN_ON = 12                 # extended_quote: at most this many characters after the quote
+
+
+def locate(quote, source_text):
+    """The match of the quote in the source text (separators loosened), or None."""
+    parts = [p for p in re.split(SEPARATORS, (quote or "").translate(LOOK_ALIKES)) if p]
+    if not parts:
+        return None   # no quote means no evidence
+    pattern = SEPARATORS.join(map(re.escape, parts))
+    return re.search(pattern, (source_text or "").translate(LOOK_ALIKES), re.I)
+
+
 def evidence_found(quote, source_text):
-    quote = _squash(quote)
-    if not quote:
-        return False   # no quote means no evidence
-    return quote in _squash(source_text)
+    return locate(quote, source_text) is not None
+
+
+def extended_quote(quote, source_text):
+    """The quote as written in the source, run on to the next comma, semicolon or line break
+    (at most RUN_ON characters). The quote itself if it is not found."""
+    match = locate(quote, source_text)
+    if not match:
+        return quote
+    text = (source_text or "").translate(LOOK_ALIKES)
+    tail = re.split(r"[,;\n]", text[match.end(): match.end() + RUN_ON], maxsplit=1)[0]
+    return text[match.start(): match.end()] + tail
