@@ -2,6 +2,8 @@
 
 **Current phase:** Phase 4b (page coverage) on monitors, started 2026-12-14 (page search; see the evening handoff note). Plan drafted in `docs/phase4b-plan.md` (VR to review); design list below. Second category still deferred (D49).
 
+**Phase 4b update 2026-12-15 (late):** pages for 98 of 129 products that had none (D68 to D70); dev run with them: accuracy 97.1%, coverage 66.2% (baseline 98.4%, 48.5%). Test not scored yet. Next: VR reviews D70, then the open rules, D57, test once.
+
 **Phase 4** (model benchmark) **signed off by VR 2026-12-14**. All 7 done criteria met (D53); results in `docs/phase4-results.md`. Four models tie (D51); the Qwen3 4B Instruct stays (D58), confirmed on test (8B 91.0% vs 4B 93.0% accuracy, 83 vs 63 to review). Coverage is capped by manufacturer pages, not the model (#28 broke, #30 does not hold). Promptfoo toy done (D54); Gemma judge agreed with VR on 12 of 32, not used (D55). 8-bit closed, hosted model moved to Phase 6 (D59).
 
 **Phase 3** (confidence scoring and calibration) **signed off by VR 2026-12-08**. All 6 done criteria met; results in `docs/phase3-results.md`. Test (scored once, prompt p4): high 98.7%, medium 92.2%, low 84.6% right, order holds; hallucination 1.2% (Phase 2: 2.0%), accuracy 93.0%, coverage 41.3%; review 63 of 100, 12 of 13 wrong values in review. Pushed to GitHub after sign-off. **Next:** Phase 4 (D49).

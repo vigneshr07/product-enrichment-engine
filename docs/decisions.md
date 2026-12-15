@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D70](#d70-2026-12-15-dev-run-with-the-phase-4b-pages-claudes-calls-handed-over-by-vr) | 2026-12-15 | Dev run with 4b pages: library page first, else best 4b page (manufacturer, then most specs); other-source values capped at medium; pages only, prompt unchanged (D57 later) | Matching and search | Medium | In force | Dev: accuracy 98.4% -> 97.1%, coverage 48.5% -> 66.2%, wrong values 0.7% -> 1.7%; 84 of 100 dev products with a page. |
 | [D69](#d69-2026-12-15-page-check-fixes-and-a-second-looser-search-vr) | 2026-12-15 | Page-head code match skips dots (not between two digits); "needs browser" only for nearly empty pages, else "too few specs"; a second search with brand + model code only; browser parked | Matching and search | Medium | In force | Offline re-check: usable products 82 -> 84 of 129, none lost. Loose search, one-product test: 2 credits, 0 new candidates. |
 | [D68](#d68-2026-12-15-staged-download-manufacturer-first-capped-fallback-vr) | 2026-12-15 | Staged download: stage 1 = manufacturer pages first, stop at the first usable one, else at most 3 other downloads; skip blocked sites. Stage 2 only for products left with nothing, decided after stage 1 | Matching and search | Medium | In force | 128-product search kept 1,264 candidates (about double the estimate); downloading all was 70 to 100 min and about 1 million downloads at 100k products. |
 | [D67](#d67-2026-12-15-sibling-pages-are-held-not-used-vr) | 2026-12-15 | A page whose head shows another part code or version tag of our model's family is held (kept apart, not used), not thrown away | Matching and search | Medium | In force | Re-check of the 52 test pages: only the Acer sibling moved (usable to held); 0 wrong pages, known 4 of 5. Built on the same 10 it is measured on. |
@@ -112,6 +113,30 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D70. 2026-12-15: Dev run with the Phase 4b pages (Claude's calls, handed over by VR)
+- **Asked (VR, before a break):** after the loose search, take the decisions the run needs and run the 4B on all 100 dev products with the new pages.
+- **Loose search result (D69 design):** 44 products, 88 credits, 243 new addresses, 176 downloads; **14 more products usable** (VR predicted at least 10, think so: right; Claude 2 to 4: wrong). Usable 84 -> **98 of 129** (dev 47, test 51 from 4b). Hand-check of the 14 titles: 12 right; 2 doubtful (Acer B247Y: a Tom's Hardware review of the Vero B247Y, and a generic "Acer B247Y" spec page).
+- **Calls made (each on VR's revisit list):**
+  1. **Page choice:** the Phase 2 library page when the library lookup finds one; otherwise the product's best usable 4b page: manufacturer source first, then the most specs. Held pages are never used.
+  2. **Other-source cap:** a value read from a non-manufacturer page is at most "medium" (D64's proposal). Manufacturer 4b pages keep the normal levels.
+  3. **Pages only:** prompt p4 and the Phase 4 text answers unchanged (replayed: `fix-dev-text`, saved page answers replayed where the page is the same); D57 and other prompt changes not built first. Why: D57 needs answer-key corrections that VR should see, and one change at a time keeps the page effect measurable. Costs D63's "one run": D57 needs its own run later.
+  4. **Doubtful pages kept**, scored both ways, not removed by hand (the tool must run with no manual work). A rule for them is VR's to design.
+  5. **Pages too long for the model** stay page errors (flagged for review, text answer kept), as in the baseline.
+- **Result, dev, same scorer** (`dev-4b-pages`, baseline `fix-dev-page` re-scored today):
+
+| | Baseline | All pages | Manufacturer pages only | All, without the 2 doubtful |
+|---|---|---|---|---|
+| Dev products with a page | 37 | 84 (3 page errors) | 47 | 82 |
+| Accuracy | 98.4% | **97.1%** | 97.9% | 97.5% |
+| Coverage | 48.5% | **66.2%** | 52.7% | 64.7% |
+| Wrong values (halluc.) | 0.7% | 1.7% | 1.0% | 1.4% |
+| To review | 55 | 69 | | |
+| High / medium / low accuracy | 99.7 / 94.7 / 89.5% | 99.1 / 94.9 / 95.7% | | |
+
+- **Accuracy drop is within the 3-point tie (D51); coverage +17.7 points.** Most of the gain comes from non-manufacturer pages (52.7% with manufacturer pages only).
+- **The 9 new wrong values (all hand-read):** 2 from a wrong-product page, the doubtful Acer B247Y review (24" and 120 Hz: it is the Vero B247Y, not our B7 B247Y bmiprx). 4 color, where the page and the answer key disagree (Dell S2721D, HP E233 and Dahua pages say silver, Samsung T35F says dark blue gray; the key says black or grey: possibly key errors, #6). 1 refresh rate read from a range ("121-165 Hz", Dahua; key 144). 1 HDMI count (LG E2442V). 1 screen size from marketing class "19 in" for an 18.5-inch Philips (manufacturer page, "high"). 7 of the 9 are "medium", so the cap did its job.
+- **Open for VR:** a rule that catches the B247Y kind of page automatically (match only on a family code, our version tag and part code absent); whether the color disagreements are key errors; the 19 vs 18.5 case under D62.
 
 ## D69. 2026-12-15: Page check fixes and a second, looser search (VR)
 - **Found (Claude, on saved pages, no downloads):** (1) the page-head code match ignored spaces and hyphens but not dots, so part codes with dots (Acer UM.JX2EE.P04, BenQ 9H.LCGLB.QPL) never matched a page head, even a title naming our exact code; (2) "needs browser" meant "fewer than 5 specs", not "empty page": most such pages were full support pages, blogs or videos; (3) 34 of 180 "not our product" pages are bot checks or empty (all 15 from displayspecifications.com say "Verify you are human" with status 200); (4) Icecat's own sites are not off-limits. Assumption #35 broke.
