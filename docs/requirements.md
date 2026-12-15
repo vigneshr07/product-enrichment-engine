@@ -21,6 +21,7 @@ Success is measured per field on the golden set:
 |---|---|---|
 | 1 | Only the input text (name, description) | How much can we get from the input alone? (baseline) |
 | 2 | Input text plus a saved local library of web pages (RAG) | How much does outside data add, and how often do we match the wrong product? |
+| 4b | Input text plus pages found by web search (Tavily), downloaded and checked once, then saved | How many more products get a page, with no wrong-product pages? (built 2026-12-15) |
 | 6 and 7 | Live web search, possibly run by an agent | Does live search beat the fixed pipeline, and at what cost? |
 
 Most real input has no barcode, so matching relies on model numbers found in the text. Strict GTIN matching covers only the rows that have one.
@@ -183,7 +184,7 @@ Icecat is excluded (answer key).
 1. Brand's own product page (Phase 2+)
 2. Product name
 3. Product description
-4. Other web pages, e.g. retailers (Phase 2+)
+4. Other web pages, e.g. retailers and spec databases (built in Phase 4b; values capped at medium confidence; reviews, blogs and forums not used)
 
 The order of name vs description is provisional. Titles can be keyword-stuffed; descriptions can be vague. The conflict log in Phase 1 measures which is right more often.
 

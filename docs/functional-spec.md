@@ -21,8 +21,9 @@ Today there is no user interface: everything runs from the command line, CSV in 
 ## 2. How a run flows
 
 1. **Text tier:** `python -m enrichment.run <input.csv> --run-id <name>`. One model call per product on the seller text. Writes `data/runs/<name>.csv` and a run report next to it.
-2. **Page tier:** `python -m enrichment.page_tier --from <text run> --run-id <name> --lookup library`. For each product, searches the saved manufacturer page library, extracts from the page with the same checks, merges with the text answers, gives each value a confidence level and decides review.
-3. **Scoring** (golden set only): `python -m enrichment.score <output.csv> --split dev`. Compares against the hidden answer key.
+2. **Finding pages (Phase 4b, run once before the page tier, not per run):** `python -m enrichment.page_search` (two Tavily searches per product: the brand's own sites, then the open web; a looser second search with `--loose` for products still without a page) writes candidate addresses; `python -m enrichment.page_verify --staged` downloads them (manufacturer first, stop at the first usable page, else at most 3 other pages) and checks each one. Pages are saved in `data/library_4b/`, results in `data/library_4b_status.csv`.
+3. **Page tier:** `python -m enrichment.page_tier --from <text run> --run-id <name> --lookup library --with-4b`. For each product, takes the manufacturer library page; if there is none, the best checked 4b page (manufacturer first, then most specs); if there is none, a held short-code page as a last resort. Extracts from the page with the same checks, merges with the text answers, gives each value a confidence level and decides review.
+4. **Scoring** (golden set only): `python -m enrichment.score <output.csv> --split dev`. Compares against the hidden answer key.
 
 `--answers-from <run>` replays saved model answers through the current code: no model calls, results in seconds. Every rule change is measured this way (D20).
 
@@ -78,6 +79,19 @@ Today there is no user interface: everything runs from the command line, CSV in 
 | The page heading lists several models | Nothing filled from that page | Review: "several models on page" |
 | Page too long for the model, or the page call times out | Seller text values kept | Review: "page error" |
 | Exact page found, but silent on a field | Seller text value used, level low | Review (low always goes to review) |
+
+### Web pages found by search (Phase 4b)
+
+| Situation | What the engine does | What the user sees |
+|---|---|---|
+| A search result names none of the product's codes (address, title, snippet) | Not downloaded, except an untitled PDF | Nothing |
+| Bot check ("verify you are human") | Counted as a block; the site is skipped for the rest of the run (D72) | Product may have no page |
+| Search-results page, review, blog, forum or comparison page (not on the brand's own site) | Rejected (D74) | Same |
+| Page head lacks our code, lists several models, has under 5 specs, or copies Icecat | Rejected | Same |
+| Page head shows another part code or version of the same family | Held, never used (D69) | Same |
+| Our code is 4 characters or fewer and the part code is not on the page | Held; used only as a last resort, every value low (D74) | Review |
+| Page from a site other than the brand's | Used; values capped at medium (D64, D70) | More medium values, more sampled for review |
+| A page for a whole model family (code shared by several models, D71) | **Not detected**; known risk #36 (1 page of 92 on test, its wrong value went to review) | Possibly a wrong value at medium |
 
 ### Confidence and review
 
@@ -142,12 +156,13 @@ Requirements from `docs/requirements.md`, where they are built, and which tests 
 | Not found, zero and not applicable are different (rule 3) | `extract.py` | `test_extract` | **Partly:** nothing ever sets `not_applicable`; no monitor field needs it. Food may (for example, drained weight on a product not packed in liquid) |
 | Conflicts: higher-trust source wins and is logged (rule 9) | `page_tier.merge` | `test_page_tier` | Built. Whether the higher-trust source is right more often is not measured (D12, #17) |
 | Bad rows are skipped and logged, never a crash | `run.check_rows`, `extract.skipped_row` | `test_extract` | **Partly:** non-English rows are not detected or skipped |
-| Never the wrong product's specs | `library.py`, `page_tier.py`, wrong-product check in the scorer | `test_library_search`, `break_it.py` | Built: 0 wrong-product matches on dev and test |
+| Never the wrong product's specs | `library.py`, `page_checks.py`, `page_verify.py`, `page_tier.py`, wrong-product check in the scorer | `test_library_search`, `test_page_checks`, `test_4b_fixes`, `break_it.py` | **Partly:** library 0 wrong-product matches on dev and test; 4b pages 1 family page of 92 in use (known risk #36) |
 | Hallucination, accuracy and coverage per field | `score.py` | `test_score` | Built |
 | Confidence checked against measured accuracy | `confidence.py`, calibration table in `score.py` | `test_confidence`, `test_score` | Built |
 | Review rule, plus a random 10% | `confidence.review_by_level`, `run.random_review` | `test_confidence`, `test_extract` | Built |
 | Save as you go and resume | `run.py` | `test_extract` | Built |
 | Unknown category stops with a clear message | `category.py` | none | Built, not tested |
+| A page longer than the model's context is still read | | | **Not built:** the page is sent whole and fails (7 test, 3 dev products lose their page); Phase 5 |
 | Pause on a network drop; retries | | | Not built (Phase 5) |
 | A simple UI | | | Not built (parked) |
 
