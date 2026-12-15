@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D68](#d68-2026-12-15-staged-download-manufacturer-first-capped-fallback-vr) | 2026-12-15 | Staged download: stage 1 = manufacturer pages first, stop at the first usable one, else at most 3 other downloads; skip blocked sites. Stage 2 only for products left with nothing, decided after stage 1 | Matching and search | Medium | In force | 128-product search kept 1,264 candidates (about double the estimate); downloading all was 70 to 100 min and about 1 million downloads at 100k products. |
 | [D67](#d67-2026-12-15-sibling-pages-are-held-not-used-vr) | 2026-12-15 | A page whose head shows another part code or version tag of our model's family is held (kept apart, not used), not thrown away | Matching and search | Medium | In force | Re-check of the 52 test pages: only the Acer sibling moved (usable to held); 0 wrong pages, known 4 of 5. Built on the same 10 it is measured on. |
 | [D66](#d66-2026-12-14-search-service-for-the-page-finder-tavily-free-plan-claude) | 2026-12-14 | Page finder search: Tavily free plan only; Firefox (Playwright) for JavaScript pages. Sitemaps tried and dropped (too big for large brands); not Brave (card), Claude API search (paid), DuckDuckGo or SearXNG (scraping) | Tools, repo and docs | Medium | In force | Sitemap run stopped at 1.7 GB, brand 7 of 17. Tavily key not created yet. |
 | [D65](#d65-2026-12-14-page-finder-checks-generic-spec-count-and-icecat-copy-check-on-every-page-claude) | 2026-12-14 | Page finder checks (Claude): a generic number-plus-unit count decides whether a page has specs; an Icecat-copy check runs on every page, manufacturer sites included | Matching and search | Medium | In force | Built and tested offline: `enrichment/page_checks.py`. Ernitec's own site scores 0.82 (shows Icecat's table). |
@@ -110,6 +111,15 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D68. 2026-12-15: Staged download: manufacturer first, capped fallback (VR)
+- **Problem:** the 128-product search kept 1,264 candidates, 1,207 to download (median 10 per product): 70 to 100 minutes now, about 1 million downloads at 100,000 products.
+- **Options (Claude):** A download all; B stop at the first usable page, manufacturer first (no ceiling per product); C top 5 per product in search order.
+- **Picked (VR's design):** manufacturer candidates first, stop at the first usable page; if none, at most 3 other pages; skip a site that blocks us. A hard ceiling per product (manufacturer candidates + 3), so cost is predictable at scale. Then a **stage 2** only for products left with nothing, chosen after seeing stage 1 (next fallback pages, browser for "needs browser" pages, better search text for generic titles).
+- **Fixes Claude raised, agreed:** only a fully usable page stops the search (held and needs-browser pages don't); a thin page (under 15 specs) is kept but the manufacturer search goes on; fallback counts real downloads, skipped sites don't count; a site is skipped after a refusal (401, 403, 429) or 2 timeouts.
+- **Not allowed in stage 2:** a browser to get past a site that blocks plain downloads (D30). The browser is only for pages that loaded but came back nearly empty (JavaScript).
+- **Given up:** how often retailer pages are siblings for products that already have a manufacturer page; a product whose only good page is 4th or lower among other results.
+- **Later idea (Claude):** a per-site pass rate, to skip sites whose pages never pass (displayspecifications.com failed every time in the 10-product test).
 
 ## D67. 2026-12-15: Sibling pages are held, not used (VR)
 - **Problem:** the identity check (our model code in the page title or main heading) passes a sibling version of the same family. Tavily test: Currys page for "Acer Vero B247Y Gbmiprzx" (UM.QB7EE.G14) accepted for our "B247Y bmiprx" (UM.QB7EE.001).
