@@ -334,3 +334,31 @@ class SamePageReplayTest(unittest.TestCase):
         self.assertTrue(same_page(Saved, "p1", "p1__abc.html"))
         self.assertFalse(same_page(Saved, "p1", "p1__xyz.html"))   # another page: ask the model
         self.assertFalse(same_page(Saved, "p2", "p2__abc.html"))
+
+
+class FieldFixesTest(unittest.TestCase):
+    """Four small field fixes (Claude's rules, handed over by VR 2026-12-15)."""
+
+    def test_ultrawide_4k(self):
+        from enrichment.normalize import normalize
+        self.assertEqual(normalize("resolution", "Ultrawide 4K"), "5120x2160")
+        self.assertEqual(normalize("resolution", "4K UHD"), "3840x2160")
+
+    def test_two_colors_joined(self):
+        from enrichment.categories.monitors.rules import two_colors
+        self.assertTrue(two_colors("Black/Blue"))
+        self.assertTrue(two_colors("Cabinet colour (backside) Black, Red"))
+        self.assertFalse(two_colors("dark blue gray"))   # one shade
+        self.assertFalse(two_colors("Raven black"))
+
+    def test_page_names_other_refresh_rates(self):
+        from enrichment.categories.monitors.rules import page_doubt
+        self.assertTrue(page_doubt("refresh_rate", 144, "144Hz on DP, 60 Hz over HDMI"))
+        self.assertIsNone(page_doubt("refresh_rate", 144, "Refresh 144Hz. Power 100-240V 50/60Hz"))
+        self.assertIsNone(page_doubt("refresh_rate", 75, "Vertical 48 bis 75 Hz; 75Hz"))   # a range
+
+    def test_unitless_diagonal(self):
+        from enrichment.categories.monitors.rules import unitless_value
+        self.assertEqual(unitless_value("screen_size", "21.5", "Diagonal 21.5", 'Screen 21.5" ... Diagonal 21.5'), 21.5)
+        self.assertIsNone(unitless_value("screen_size", "54.6", "Diagonal 54.6", "Diagonal 54.6 cm, 21.5 inch"))
+        self.assertIsNone(unitless_value("screen_size", "21.5", "Diagonal 21.5", "no unit anywhere"))

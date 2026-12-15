@@ -72,6 +72,7 @@ names = [   # checked in this order; ultrawide before plain WQHD
   { pattern = '\buwqhd\b|ultra\s*-?wide\s*wqhd', value = "3440x1440" },
   { pattern = '\b(full[\s-]*hd|fhd|1080p)\b', value = "1920x1080" },
   { pattern = '\b(wqhd|qhd|quad[\s-]*hd|1440p)\b', value = "2560x1440" },
+  { pattern = '\b(wuhd|5k2k)\b|ultra\s*-?wide\s*(4k|uhd)', value = "5120x2160" },   # before plain 4K (2026-12-15)
   { pattern = '\b(4k|uhd)\b', value = "3840x2160" },
 ]
 prompt = '''the native (maximum) resolution of THIS model in pixels (e.g. 2560 x 1440), or its name if no pixels are given (e.g. Full HD, 4K). Ignore "up to" claims and other display modes.'''

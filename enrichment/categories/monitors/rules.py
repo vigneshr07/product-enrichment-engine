@@ -38,6 +38,20 @@ def names_a_color(value):
     return bool(re.search(COLOR_WORDS, value or "", re.I))
 
 
+def two_colors(text):
+    """True if the text joins two different colors: "Black/Blue", "black and red", "Black & Silver".
+
+    A shade written as one name ("dark blue gray", "Raven black") is one color, so only
+    colors joined by a separator count (Claude's rule, handed over by VR 2026-12-15).
+    """
+    joined = COLOR_WORDS + r"\s*(?:/|,|&|\+|\band\b|\bwith\b)\s*(?:\w+\s+)?" + COLOR_WORDS
+    for m in re.finditer(joined, text or "", re.I):
+        a, b = m.group(1).lower().replace("gray", "grey"), m.group(m.lastindex).lower().replace("gray", "grey")
+        if a != b:
+            return True
+    return False
+
+
 def base_colors(text):
     """The base colors a text names: "Black ...; White ..." -> {"black", "white"}."""
     found = re.findall(r"\b(black|white|silver|grey|gray)\b", text or "", re.I)
@@ -162,6 +176,61 @@ def port_from_quote(port_type, count, quote):
     return count in numbers   # "HDMI and DP inputs" states no count: the model should say none
 
 
+# ---------- page doubt and unitless sizes (Claude's rules, handed over by VR 2026-12-15) ----------
+
+DOUBT = "page also names"   # start of the conflict note that makes a value "low" (confidence.py)
+HZ = r"(?<![\d.\-/])(\d{2,3})\s*hz\b(?!\s*[-/–]\s*\d)"   # a single rate, not a range ("48-75 Hz") or "50/60Hz"
+
+
+RANGE_HZ = r"\d{2,3}\s*(?:hz)?\s*(?:-|–|~|\bto\b|\ba\b|\bbis\b|\bdo\b)\s*\d{2,3}\s*hz"
+
+
+def page_doubt(field, value, source_text):
+    """A note when the page states other refresh rates than the one taken (D45 option 2).
+
+    Honest pages are caught too (dual mode, 60 Hz on HDMI and 144 Hz on DP): the value is
+    kept but made "low", so the product goes to review. Mains frequency (50, 60 Hz in a
+    "50/60Hz" power line) and ranges are not counted.
+    """
+    if field != "refresh_rate" or not source_text:
+        return None
+    text = re.sub(RANGE_HZ, " ", source_text, flags=re.I)   # "56 - 76 Hz", "48 bis 75 Hz", "50 a 75 Hz"
+    rates = {int(n) for n in re.findall(HZ, text, re.I)} - {50}
+    try:
+        ours = int(float(value))
+    except (TypeError, ValueError):
+        return None
+    others = sorted(r for r in rates if r != ours and r >= 48)
+    return f"{DOUBT} {', '.join(str(r) for r in others)} Hz" if others else None
+
+
+SIZE_WORDS = r"(?:diagonal|screen\s*size|display\s*size|viewable\s*size)"
+
+
+def unitless_value(field, value, quote, source_text):
+    """iiyama "Diagonal 21.5" with the unit only in the table heading: read as inches, if safe.
+
+    Only when the quote is a size word plus the number, the page writes other sizes in
+    inches, and the page never gives the screen size in cm (54.6 cm read as inches would
+    be wrong).
+    """
+    if field != "screen_size":
+        return None
+    m = re.search(SIZE_WORDS + r"[^\d]{0,15}?(\d{2}(?:[.,]\d)?)\s*$", (quote or "").strip(), re.I)
+    if not m:
+        return None
+    number = float(m.group(1).replace(",", "."))
+    try:
+        if abs(number - float(value)) > 0.05:
+            return None
+    except (TypeError, ValueError):
+        return None
+    page = source_text or ""
+    inches_elsewhere = re.search(r"\d\s*(?:\"|”|inch|-in\b|\bin\b)", page, re.I)
+    size_in_cm = re.search(SIZE_WORDS + r"[^\n]{0,30}?\d\s*cm\b", page, re.I)
+    return number if inches_elsewhere and not size_in_cm else None
+
+
 # ---------- the hooks ----------
 
 UP_TO = r"\bup\s*to\b"
@@ -179,6 +248,9 @@ def quote_check(field, value, quote):
         # VR, 2026-12-06/07: the quote names several colors (versions on one page, or two-tone).
         # The text can't say which one this product is: fill nothing, send to review.
         return "partial", "color: quote names several colors"
+    if field == "color" and two_colors(quote):
+        # two-tone ("Black/Blue"): which color is the product's? fill nothing, send to review
+        return "partial", "color: quote names two colors"
     return None
 
 

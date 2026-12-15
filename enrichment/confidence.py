@@ -71,6 +71,8 @@ def level(field, out, page_found):
     kind = CATEGORY.type_of(field)
     if kind == "brand":
         return "high"
+    if out.get(f"{field}_conflict", "").startswith(getattr(CATEGORY.rules, "DOUBT", "\0")):
+        return "low"                                                # the page names other values (2026-12-15)
     source = out.get(f"{field}_source", "")
     quote = out.get(f"{field}_evidence", "")
     if source != "page":

@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D76](#d76-2026-12-15-four-small-field-fixes-claudes-rules-handed-over-by-vr) | 2026-12-15 | Unitless "Diagonal 21.5" read as inches when safe; Ultrawide 4K = 5120x2160; a page naming other refresh rates makes the value "low"; two joined colors = partial | Field rules | Low | In force | Dev replay: accuracy 97.5% -> 97.4%, coverage 64.9% -> 64.7%; both wrong refresh rates now "low"; high accuracy 99.1% -> 99.4%; review 67 -> 69. |
 | [D75](#d75-2026-12-15-a-0-port-entry-in-the-answer-key-is-not-scored-vr) | 2026-12-15 | A port type the key lists with count 0 ("DVI: 0") is not scored: the monitor has none, so there is nothing to extract | Scoring | Low | In force | Dev ports values 283 -> 251. Overall coverage up about half a point on every run (D74 run 64.4% -> 64.9%); accuracy unchanged. |
 | [D74](#d74-2026-12-15-held-pages-as-a-last-resort-reviews-and-search-results-rejected-vr) | 2026-12-15 | A held page (short code only) is a last resort at low confidence if its head names our brand and the page has the type word; reviews, blogs, forums and comparisons rejected; search-results pages rejected; root() fix for co.uk domains | Matching and search | Medium | In force | Dev: accuracy 97.1% -> 97.5%, coverage 66.2% -> 64.4%, wrong values 1.7% -> 1.4% (both within the tie); usable products 102 -> 97. |
 | [D73](#d73-2026-12-15-every-web-search-names-the-product-type-vr) | 2026-12-15 | Every web search names brand, model code and the product type word ("monitor", from the category settings); the part code stays in the first search only | Matching and search | Low | In force | One-product test (Fujitsu L17-7, 2 credits): postcode pages gone; no usable page (results were other Fujitsu monitors). No rerun of the earlier searches. |
@@ -118,6 +119,20 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D76. 2026-12-15: Four small field fixes (Claude's rules, handed over by VR)
+- **Why:** carry-over check before closing 4b (rule 10b). Of the 4b design list's leftovers, 5 were already built (hyphen and Chinese inch units, 10 to 100 inch range, color depth not a color, "Raven black"). VR chose to fix 4 of the 6 open ones and handed the rules to Claude; none caused any of the 12 wrong dev values.
+- **Rules:** (1) a screen size quote with a size word and a bare number ("Diagonal 21.5", unit only in the table heading) is read as inches only if the page writes other sizes in inches and never gives the screen size in cm; (2) "Ultrawide 4K", "WUHD", "5K2K" = 5120x2160, before plain 4K; (3) D45 option 2: if the page states other single refresh rates than the one taken (ranges and the 50/60 Hz mains line ignored), the value stays but is "low", so the product goes to review (honest dual-mode pages are caught too); (4) a color quote joining two colors ("Black/Blue", "Black, Red") is partial and goes to review; a shade written as one name ("dark blue gray") is one color.
+- **Measured (dev replay, no model calls; `dev-fix4-page-b` against `dev-4b-pages-b`):** (1) 4 screen sizes now read from the page (were text answers at "low", now "high"; all right); (2) no golden product has 5120x2160; (3) 11 refresh rates made "low": both wrong ones (Dahua 165, LG 75) plus 5 right and 4 unscored; a first version also caught ranges written with spaces or words ("56 - 76 Hz", "48 bis 75 Hz") and was tightened; (4) 2 colors made partial, both right before (a black-and-red monitor, a "choose white, pink, blue or green" page).
+
+| | Before | After |
+|---|---|---|
+| Accuracy | 97.5% | 97.4% |
+| Coverage | 64.9% | 64.7% |
+| High / medium / low accuracy | 99.1 / 95.5 / 96.0% | **99.4 / 96.0 / 88.9%** |
+| To review | 67 | 69 |
+
+- **Read:** within the tie on accuracy and coverage; the confidence levels now order the way they should (low is the least accurate). Items not fixed, recorded as known limits: mini DisplayPort, Thunderbolt and USB-C direction (a prompt change, goes with D57); non-English quotes (assumption #3 holds in practice).
 
 ## D75. 2026-12-15: A 0-port entry in the answer key is not scored (VR)
 - **Found (VR's question: do monitors without some ports pull coverage down?):** no for missing types, since only the port types the key lists are scored. But the key also lists ports a monitor does not have, with count 0: on dev 31 "DVI: 0" and 1 "HDMI: 0" (32 of 283 port values). The prompt says never to write 0 for an unmentioned port (it was a source of made-up values), so these could never be filled and always counted as misses.

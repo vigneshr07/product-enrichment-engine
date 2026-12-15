@@ -93,6 +93,8 @@ def _text_field(out, row, field, item):
             quote = longer
             normalized = value_from_quote(field, value, quote)
             _set(out, field, evidence=quote)
+    if normalized is None and hasattr(RULES, "unitless_value"):
+        normalized = RULES.unitless_value(field, value, quote, row.get(source))   # e.g. "Diagonal 21.5"
     if normalized is None:
         _set(out, field, status="rejected", source=source)
         return [f"{field}: value not supported by quote"]
@@ -104,6 +106,10 @@ def _text_field(out, row, field, item):
     if CATEGORY.type_of(field) == "size3d":
         normalized = size3d_to_text(normalized)
     _set(out, field, value=str(normalized), status="found", source=source)
+    doubt = RULES.page_doubt(field, normalized, row.get(source)) if hasattr(RULES, "page_doubt") else None
+    if doubt:   # the value stays; confidence.level makes it "low" (D45 option 2, 2026-12-15)
+        _set(out, field, conflict=doubt)
+        return [f"{field}: {doubt}"]
     return []
 
 
