@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D73](#d73-2026-12-15-every-web-search-names-the-product-type-vr) | 2026-12-15 | Every web search names brand, model code and the product type word ("monitor", from the category settings); the part code stays in the first search only | Matching and search | Low | In force | One-product test (Fujitsu L17-7, 2 credits): postcode pages gone; no usable page (results were other Fujitsu monitors). No rerun of the earlier searches. |
 | [D72](#d72-2026-12-15-a-bot-check-page-is-a-block-vr) | 2026-12-15 | A short "Verify you are human" page sent with HTTP 200 counts as a block ("blocked: bot check") and its site is skipped for the rest of the run | Matching and search | Low | In force | Offline re-check: 28 pages relabelled from "not our product" (displayspecifications.com 16, Icecat sites 7, newegg 2, buyitdirect.ie 2, laptopsdirect 1); usable products unchanged (102). |
 | [D71](#d71-2026-12-15-no-rule-for-family-code-only-pages-known-risk-every-icecat-site-off-limits-vr) | 2026-12-15 | No rule for pages that match only on a shared family code (Acer B247Y review): logged as a known risk; every Icecat site is off-limits | Matching and search | Low | In force | Rules measured on 123 usable pages: the cheapest one that catches the review costs 1 likely-right page; the wider ones cost 25 to 40 products. The 7 Icecat country pages already downloaded were all rejected, so no number changes. |
 | [D70](#d70-2026-12-15-dev-run-with-the-phase-4b-pages-claudes-calls-handed-over-by-vr) | 2026-12-15 | Dev run with 4b pages: library page first, else best 4b page (manufacturer, then most specs); other-source values capped at medium; pages only, prompt unchanged (D57 later) | Matching and search | Medium | In force | Dev: accuracy 98.4% -> 97.1%, coverage 48.5% -> 66.2%, wrong values 0.7% -> 1.7%; 84 of 100 dev products with a page. |
@@ -115,6 +116,12 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D73. 2026-12-15: Every web search names the product type (VR)
+- **Found (VR, reading the held pages):** the Fujitsu L17-7's only held page was a Liverpool postcode page ("L17 7"). The loose search (D69) sent "Fujitsu L17-7" with no product type: 0 of 90 loose queries and 26 of 278 first queries had "monitor". Claude's miss when designing the loose search; the page checks hid it (assumption #37).
+- **Picked (VR's rule):** every query names the product, its model code, its brand and what kind of product it is. The type word comes from the category settings (`search_word = "monitor"`), so the tool stays category-neutral; it is not added when the title already has it. **Claude settled the open point:** "model number" = the title's model code in both searches; the part code stays in the first search only (in the loose search it would undo the loosening).
+- **Ruled out:** a fixed list of electronics sites (category-specific, needs upkeep, misses the small shops that gave usable pages).
+- **One-product test (ic-918411, 2 credits, VR predicted both "sure"):** "Fujitsu L17-7 monitor" brought no postcode pages (right). It found no usable page (wrong): the results were data sheets of other Fujitsu monitors and generic "Fujitsu monitors" listings; 4 downloads, all not our product. With a rare code the type word pulls results toward the brand's monitors in general. Earlier searches are not rerun: their junk was already caught by the checks.
 
 ## D72. 2026-12-15: A bot-check page is a block (VR)
 - **Problem:** some sites answer an automated client with a "Verify you are human" page and HTTP 200. The identity check found no code in it and labelled it "not our product", which overstated wrong-product pages and kept us asking sites that had said no (D30).

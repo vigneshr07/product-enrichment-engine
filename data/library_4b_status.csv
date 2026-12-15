@@ -891,3 +891,7 @@ ic-7015219,test,AOC,search-other,https://www.enaa.com/monitorji/aoc-2241sga-22-l
 ic-7015219,test,AOC,search-other,https://www.videotesty.pl/produkt/6994,ic-7015219__4187cf15c8.html,200,3,,match 2241Sga,too few specs
 ic-7015219,test,AOC,search-other,https://www.nix.ru/autocatalog/lcd_aoc/22-ZHK-monitor-AOC-2241Sga-Dark-Grey-LCD-1680x1050-D-Sub-USB20-port_111492.html,ic-7015219__bafe17e17a.html,200,4,,match 2241Sga,too few specs
 ic-7015219,test,AOC,search-other,https://zoom.cnews.ru/goods_card/item/2149352/aoc-2241sga,ic-7015219__83ee892af7.html,200,7,0.00,match 2241Sga,usable
+ic-918411,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-B27-9-TE-FHD.pdf,ic-918411__8e51d3e5c2.pdf,200,47,,no code in head,rejected: not our product
+ic-918411,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-P27-9_TE_QHD.pdf,ic-918411__8451377c49.pdf,200,50,,no code in head,rejected: not our product
+ic-918411,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-e20t-7-led-V161.pdf,ic-918411__106d6302c8.pdf,200,45,,no code in head,rejected: not our product
+ic-918411,test,Fujitsu,search-other,https://gzhls.at/blob/ldb/a/3/f/9/a25084e76a81203833ebbfdfbc29b84d5dc9.pdf,ic-918411__85ff77525c.pdf,200,17,,no code in head,rejected: not our product

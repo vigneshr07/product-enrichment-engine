@@ -10,10 +10,11 @@ Keep it under 20 lines; rewrite it at the end of every session.
 - **19 vs 18.5 inch:** D62 stays strict (VR, on the call); nothing changes.
 - **Colors:** keep as is (VR); shop-page colors stay medium, no key correction.
 - **Bot-check pages:** counted as blocks (D72, VR); 28 relabelled offline, no score change.
-- **Discussing now, one at a time (VR):** held pages; then the 5 D70 calls.
+- **Search queries:** brand + model code + "monitor" (D73, VR); L17-7 test: postcode pages gone, no usable page. No rerun.
+- **Discussing now, one at a time (VR):** held pages (asked: never use, or last resort at low; 6 products, 1 dev); then the 5 D70 calls.
 - **After that:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
 - **Requirement (VR):** the tool must run with no manual work and not depend on one category.
-- **Model:** 4B Instruct only (D58). Tavily: 368 of 1,000 credits used this month. Browser parked (D69).
+- **Model:** 4B Instruct only (D58). Tavily: 370 of 1,000 credits used this month. Browser parked (D69).
 - **Later, no rush:** remove `qwen3:4b` Thinking (2.5 GB)? HP datasheet server certificate (D69). A tally of prediction labels.
