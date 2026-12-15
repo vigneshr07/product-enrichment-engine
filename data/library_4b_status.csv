@@ -1,0 +1,53 @@
+product_id,split,brand,source,url,file,http,specs,copy_score,identity,result
+ic-30634147,dev,Philips,search-other,https://www.monitorsfaq.com/en/compare/philips-257e7qdsw61-led-display-635-cm-25-1920-x-1080-pixels-full-hd-white,ic-30634147__1.html,200,5,0.02,match 257E7QDSW,usable
+ic-30634147,dev,Philips,search-other,https://www.bedienungsanleitu.ng/philips/257e7qdsw/anleitung,ic-30634147__2.html,200,28,0.02,match 257E7QDSW,usable
+ic-30634147,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/947a807d4fd146f0a279b01a00c78b11.pdf,ic-30634147__3.pdf,200,28,0.07,match 257E7QDSW,usable
+ic-30634147,dev,Philips,search-other,https://www.philips.com.eg/c-p/257E7QDSW_00/lcd-monitor,ic-30634147__4.html,200,3,,match 257E7QDSW,needs browser
+ic-30634147,dev,Philips,search-other,https://www.philips.com.vn/c-p/257E7QDSW_00/lcd-monitor,ic-30634147__5.html,200,0,,match 257E7QDSW,needs browser
+ic-109199049,dev,Lenovo,search-manufacturer,https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_T24v-30_datasheet_EN.pdf,ic-109199049__1.pdf,200,45,0.03,match T24v-30,usable
+ic-109199049,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/Detail/ThinkVision_T24v_30_Monitor?M=63D8MAR3WW,ic-109199049__2.html,200,0,,no code in head,rejected: not our product
+ic-109199049,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/PDF/ThinkVision/ThinkVision_T24v_30/ThinkVision_T24v_30_Spec.pdf,ic-109199049__3.pdf,200,60,0.03,match T24v-30,usable
+ic-109199049,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/Product/ThinkVision/ThinkVision_T24v_30_Monitor?MT=63D8,ic-109199049__4.html,200,0,,no code in head,rejected: not our product
+ic-109199049,dev,Lenovo,search-manufacturer,https://support.lenovo.com/us/en/solutions/pd500658-thinkvision-t24v-30-overview,,403,,,,blocked
+ic-109199049,dev,Lenovo,search-other,https://www.shi.com/product/45719832/Lenovo-ThinkVision-T24v-30,,403,,,,blocked
+ic-109199049,dev,Lenovo,search-other,https://www.displayspecifications.com/en/model/bdb02f60,ic-109199049__7.html,200,0,,no code in head,rejected: not our product
+ic-109199049,dev,Lenovo,search-other,https://www.bestbuy.com/product/lenovo-thinkvision-t24v-30-23-8-fhd-ips-webcam-speakers-monitor-win-hello-black/JJG8C9RJST,,failed: The read operation timed out,,,,blocked
+ic-109199049,dev,Lenovo,search-other,https://www.staples.com/lenovo-thinkvision-t24v-30-23-8-75-hz-led-monitor-black-63d8mar3us/product_IM108TY65,,403,,,,blocked
+ic-135239964,dev,AOC,search-manufacturer,https://saas.aoc.com/product/U32G4,,500,,,,no content (500)
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/us/gaming/monitors/u32g4,ic-135239964__2.html,200,13,0.07,match U32G4,usable
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/au/gaming/monitors/u32g4,ic-135239964__3.html,200,14,0.05,match U32G4,usable
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/hk/gaming/monitors/u32g4,ic-135239964__4.html,200,13,0.07,match U32G4,usable
+ic-135239964,dev,AOC,search-manufacturer,https://sgstore.aoc.com/products/aoc-u32g4-31-5-uhd-dual-refresh-mode-fast-ips-0-3ms-uhd-160hz-fhd-320hz-adaptive-sync-with-height-adjustable-gaming-monitor,,429,,,,blocked
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/my/gaming/monitors/u32g4,ic-135239964__6.html,200,14,0.05,match U32G4,usable
+ic-135239964,dev,AOC,search-manufacturer,https://aoc.com/lt/gaming/monitors/u32g4u,ic-135239964__7.html,200,16,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-manufacturer,https://aoc.com/bg/gaming/monitors/u32g4u,ic-135239964__8.html,200,16,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/ca-en/gaming/monitors/u32g4,ic-135239964__9.html,200,13,0.07,match U32G4,usable
+ic-135239964,dev,AOC,search-manufacturer,https://www.aoc.com/kg/gaming/monitors/u32g4u,ic-135239964__10.html,200,16,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-other,https://mmd-aoc2.oss-cn-hongkong.aliyuncs.com/Products/Monitors/G%20Line/G4/U32G4/U32G4_leaflet.pdf,ic-135239964__11.pdf,200,15,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-other,https://www.displayspecifications.com/en/model/ba9f42dd,ic-135239964__12.html,200,0,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-other,https://pcworx.ph/products/aoc-u32g4-32-fast-ips-320hz-uhd-5ms-gtg-adaptive-sync-gaming-monitor,,429,,,,blocked
+ic-135239964,dev,AOC,search-other,https://www.instagram.com/p/DfLxJOClR-D,ic-135239964__14.html,200,0,,no code in head,rejected: not our product
+ic-135239964,dev,AOC,search-other,https://www.tomshardware.com/monitors/gaming-monitors/aoc-u32g4-32-inch-4k-dual-refresh-gaming-monitor-review,ic-135239964__15.html,200,37,0.00,match U32G4,usable
+ic-135239964,dev,AOC,search-other,https://www.youtube.com/watch?v=Y3NHQ8y2Hr4,ic-135239964__16.html,200,2,,match U32G4,needs browser
+ic-135239964,dev,AOC,search-other,https://www.facebook.com/agonbyaocmy/videos/-dont-let-the-dark-fool-you-the-aoc-u32g4-helps-you-see-what-others-cantfeaturin/1307859424199961,ic-135239964__17.html,200,0,,match U32G4,needs browser
+ic-135239964,dev,AOC,search-other,https://www.amazon.com/AOC-Gaming-Monitor-Compati-U32G4/dp/B0GS7QHQXX,ic-135239964__18.html,200,0,,no code in head,rejected: not our product
+ic-99962262,dev,MSI,search-manufacturer,https://de.msi.com/Monitor/MPG-ARTYMIS-273CQRX-QD/Specification,,403,,,,blocked
+ic-99962262,dev,MSI,search-manufacturer,https://de.msi.com/Monitor/MPG-ARTYMIS-273CQRX-QD,,403,,,,blocked
+ic-99962262,dev,MSI,search-manufacturer,https://de.msi.com/Monitor/MPG-ARTYMIS-273CQRX-QD/shopnow,,403,,,,blocked
+ic-99962262,dev,MSI,search-other,https://www.euronics.de/computer-und-buero/monitore/monitore-27-zoll/mpg-artymis-273cqrxde-qd-69-cm-27-gaming-monitor-schwarz-f-4065327760682,,403,,,,blocked
+ic-99962262,dev,MSI,search-other,https://www.notebooksbilliger.de/msi+mpg+artymis+273cqrxde+qd+gaming+monitor+curved+qhd+240+765330,,403,,,,blocked
+ic-99962262,dev,MSI,search-other,https://www.mediamarkt.de/de/product/_msi-mpg-artymis-273cqrxde-qd-27-zoll-1000r-curved-gaming-monitor-2560x1440-wqhd-240-hz-1ms-amd-freesync-premium-va-hdr-400-quantum-dot-2804098.html,,403,,,,blocked
+ic-99962262,dev,MSI,search-other,https://www.refurbed.at/p/msi-mpg-artymis-273cqrxde-qd,,403,,,,blocked
+ic-118322442,dev,iiyama,search-manufacturer,https://iiyama.com/gb_en/products/prolite-xub2292hsu-w6,ic-118322442__1.html,200,26,0.00,match XUB2292HSU-W6,usable
+ic-118322442,dev,iiyama,search-manufacturer,https://iiyama.com/es_es/productos/prolite-xub2292hsu-w6,ic-118322442__2.html,200,26,0.00,match XUB2292HSU-W6,usable
+ic-118322442,dev,iiyama,search-other,https://teksel.si/en/prolite-xub2292hsu-w6-product-10253,ic-118322442__3.html,200,15,0.01,match XUB2292HSU-W6,usable
+ic-118322442,dev,iiyama,search-other,https://global.microless.com/product/iiyama-prolite-22-fhd-ips-monitor-100-hz-refresh-rate-0-4ms-response-time-blue-light-reduction-technology-borderless-design-xub2292hsu-w6,ic-118322442__4.html,200,29,0.03,match XUB2292HSU-W6,usable
+ic-44507154,dev,Acer,search-other,https://www.senetic.co.uk/product/UM.QB7EE.001,ic-44507154__1.html,200,24,0.62,match B247Y,rejected: Icecat copy
+ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,ic-44507154__2.html,200,4,,match B247Y,needs browser
+ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,ic-44507154__3.html,200,9,0.03,match B247Y,usable
+ic-44507154,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,ic-44507154__4.html,200,0,,no code in head,rejected: not our product
+ic-44507154,dev,Acer,search-other,https://www.ebay.com/itm/298256905519,,403,,,,blocked
+ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM702UNXGO-LS32BM703UNXZA-LS43BM702UNXZA-LS32BM80GUUXXU/dp/B0CQY2182R,ic-99499301__1.html,200,0,,no code in head,rejected: not our product
+ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,ic-5884207__1.html,200,4,,match 192E1SB1,needs browser
+ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led-v160.pdf,ic-25072999__1.pdf,200,44,0.05,match L22T-7,usable
+ic-25072999,dev,Fujitsu,search-other,https://www.lcd-compare.com/moniteur-FUJL22T7LED-FUJITSU-L22T-7-LED.htm,,403,,,,blocked
