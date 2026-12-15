@@ -3,10 +3,10 @@
 Read this first. Act on it. Open the big docs only when a step needs them.
 **Template, rewritten (never appended) at the end of every session; at most 15 lines.** Finished work moves to the phase results doc or `decisions.md`; open items to the carry-over list in `docs/status.md`.
 
-- **Phase:** between 4b (signed off 2026-12-15, `docs/phase4b-results.md`) and 5 (hardening, not started).
-- **Last result:** 4b test: accuracy 94.4%, coverage 61.9%; 1 wrong-product page of 92.
-- **Now:** Phase 5 kickoff: rule 6 fundamentals block, rule 10 assumptions with undo cost, the bottleneck question, and the carry-over review in `docs/status.md`.
-- **Done 2026-12-15:** repo cleanup (status.md 360 -> 35 lines, this template, specs updated for 4b, dead sitemap and pilot code removed, shared settings in one place, README). Replays before and after: 0 differences; 235 tests pass (239 before; 9 sitemap tests removed, 5 code tests added).
-- **Waiting on VR:** the Phase 5 kickoff choices. Quiz due at the next first session of a day (rule 11), including revisit items due 2026-12-18 (D69 threshold, D70 calls, D76 field fixes, 4b break-it choice, cleanup choices; list in the private checklist).
-- **Carry-overs:** listed in `docs/status.md` (page too long for the model, rejection reasons not logged, D77 field misses, D57).
+- **Phase:** 5 (hardening), kickoff presented 2026-12-15; nothing built. Plan draft: `docs/phase5-plan.md`.
+- **Last result:** 4b test: accuracy 94.4%, coverage 61.9%. Measured at kickoff (saved runs, no model calls): products without a page fill about 1.9 of 8 fields, with a page 5.5; the 7 test products that lose a too-long page fill 1.7 (fix worth about 3 coverage points). Ports rejected on 63 of 100 test products, dimensions 46, color 22; no reasons recorded.
+- **Now:** VR answers the kickoff questions one at a time: (1) scope and time-box (parts A to H, about 3 working days); then (2) assumptions 21 and 38 to 41; (3) done criteria. Then the fundamentals readings and the toy (`toys/retry_toy.py`, prediction first), then part A (break-it baseline before building).
+- **Waiting on VR:** question 1, the scope and time-box.
+- **Quiz:** today's (2026-12-15) moved to the end of the day by VR; no revisit item due today, so random questions only. Tomorrow 2026-12-16: 13 revisit items due, 5 per quiz (oldest first). Weekly review next due 2026-12-21.
+- **Carry-overs:** reviewed at kickoff; long pages, rejection reasons and the replay marker are in Phase 5 scope; D77, D57, open definitions, answer-key hand-check and housekeeping stay in `docs/status.md`, not blocking.
 - **Standing:** fully automatic, free, within site rules, not category-specific (VR). Rule 17 before any long run. Model 4B Instruct only (D58). Tavily 370 of 1,000 credits this month.
