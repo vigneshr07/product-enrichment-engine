@@ -51,3 +51,8 @@ ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM70
 ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,ic-5884207__1.html,200,4,,match 192E1SB1,needs browser
 ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led-v160.pdf,ic-25072999__1.pdf,200,44,0.05,match L22T-7,usable
 ic-25072999,dev,Fujitsu,search-other,https://www.lcd-compare.com/moniteur-FUJL22T7LED-FUJITSU-L22T-7-LED.htm,,403,,,,blocked
+ic-50765797,dev,HP,search-other,https://www.lwt.com.au/Brochures/3730496.pdf,ic-50765797__1.pdf,200,30,,no code in head,rejected: not our product
+ic-50765797,dev,HP,search-other,https://gzhls.at/blob/ldb/5/b/f/6/81e43cb435e33976657c6b09e66b833b5fa2.pdf,ic-50765797__2.pdf,200,201,,no code in head,rejected: not our product
+ic-50765797,dev,HP,search-other,https://nettbutikk.systemitech.no/pdf/CAB0BB83-EF29-4307-B6EF-60B5A2E52D65.pdf,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
+ic-50765797,dev,HP,search-other,https://kcc.ca/wp-content/uploads/2019/01/elite-1000-Commercial-Desktop-Datasheet-2013.pdf,,404,,,,no content (404)
+ic-50765797,dev,HP,search-other,https://cc.cs.1worldsync.com/vcs/hp/inline-content/GA/4/5/9/7/5/4597586B64C9CF04F3ECB530A8306D8FFB1AFC5C_source.PDF,ic-50765797__5.pdf,200,41,,no code in head,rejected: not our product
