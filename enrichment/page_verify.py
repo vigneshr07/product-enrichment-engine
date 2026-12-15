@@ -14,7 +14,8 @@ Checks, in order (D64, D65):
   4. Icecat copy: score below COPY_THRESHOLD, else rejected
   0. bot check: a short "Verify you are human" page counts as a block, and its site is
      skipped for the rest of the run (D30, VR 2026-12-15)
-     A search-results page ("1-16 of 34 results for ...") is rejected (VR, 2026-12-15).
+     A search-results page ("1-16 of 34 results for ...") is rejected (VR, 2026-12-15),
+     and so is a review, blog, forum or comparison page from a non-manufacturer site.
   5. sibling: a usable page whose head shows another part code or version tag of the same
      family is held, not used (VR, 2026-12-15; page_checks.sibling_sign)
 A product's best page = first source in priority order (manufacturer before others), then
@@ -47,7 +48,8 @@ from enrichment.library import (html_parts, models_listed, name_in_head, other_m
                                strong_match)
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
 from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score,
-                                    is_bot_check, is_search_results, load_icecat, sibling_sign, spec_count)
+                                    is_bot_check, is_review_page, is_search_results,
+                                    load_icecat, sibling_sign, spec_count)
 from enrichment.page_search import off_limits
 from enrichment.sitemaps import codes_for
 
@@ -72,13 +74,15 @@ def parts(body):
     return html_parts(body.decode("utf-8", "replace"))
 
 
-def check(row, body, icecat):
+def check(row, body, icecat, url="", source=""):
     """(identity, specs, copy, result) for one downloaded page."""
     head, text = parts(body)
     if is_bot_check(head, text):
         return "bot check", "", "", "blocked: bot check"
     if is_search_results(head):
         return "search results", spec_count(text), "", "rejected: search results"
+    if source not in MANUFACTURER and is_review_page(head, url):
+        return "review, blog or comparison", spec_count(text), "", "rejected: review or blog"
     codes = codes_for(row)
     matched = [c for c in codes if name_in_head(c, head)]
     if not matched:
@@ -112,7 +116,8 @@ def recheck(inputs, icecat_ids):
         if r.get("file"):
             body = (OUT / r["file"]).read_bytes()
             identity, specs, copy, result = check(inputs[r["product_id"]], body,
-                                                  load_icecat(icecat_ids[r["product_id"]]))
+                                                  load_icecat(icecat_ids[r["product_id"]]),
+                                                  r["url"], r["source"])
             if result != r["result"]:
                 print(f"{r['product_id']:14} {r['result'][:22]:22} -> {result}: {identity}")
             r.update(specs=specs, copy_score=copy, identity=identity, result=result)
@@ -142,7 +147,8 @@ def download(cand, n, done, inputs, icecat_ids, context):
         kind = "pdf" if body[:5] == b"%PDF-" else "html"
         path = OUT / f"{pid}__{hashlib.sha1(url.encode()).hexdigest()[:10]}.{kind}"   # never reuses a name
         path.write_bytes(body)
-        identity, specs, copy, result = check(inputs[pid], body, load_icecat(icecat_ids[pid]))
+        identity, specs, copy, result = check(inputs[pid], body, load_icecat(icecat_ids[pid]),
+                                              url, cand["source"])
         out.update(file=path.name, http=http, specs=specs, copy_score=copy,
                    identity=identity, result=result)
     done[(pid, url)] = out

@@ -53,6 +53,19 @@ BOT_PAGE_MAX = 6000      # characters of head plus text
 SEARCH_RESULTS = re.compile(r"\bresults for\b|search results|\d+\s*-\s*\d+ of \d+ results", re.I)
 
 
+# Reviews, blogs, forums and comparison pages are not used (VR, 2026-12-15): one review was
+# of another model (Acer Vero B247Y) and they mix opinion, other markets and other models.
+# Read from the page head and the address; manufacturer pages are exempt (an ASUS page and a
+# Fujitsu data sheet have such words). On saved pages: 13 of 15 review-type pages caught.
+REVIEW_WORDS = re.compile(r"\breview(s|ed)?\b|\bvs\.?\b|\bversus\b|\bblog\b|\bforum\b|"
+                          r"\btest(bericht|berichte|s)?\b|\bhands[- ]on\b|\bdiscourse\b", re.I)
+
+
+def is_review_page(head, url):
+    path = re.sub(r"[-_/.]+", " ", url or "")
+    return REVIEW_WORDS.search(head or "") is not None or REVIEW_WORDS.search(path) is not None
+
+
 def is_search_results(head):
     return SEARCH_RESULTS.search(head or "") is not None
 

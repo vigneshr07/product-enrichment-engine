@@ -303,3 +303,34 @@ class RootDomainTest(unittest.TestCase):
         self.assertEqual(root("www.dell.com.au"), "dell.com.au")
         self.assertEqual(root("rog.asus.com"), "asus.com")
         self.assertEqual(root("www.acer.com"), "acer.com")
+
+
+class ReviewPageTest(unittest.TestCase):
+    """VR, 2026-12-15: reviews, blogs, forums and comparisons are not used."""
+
+    def test_reviews_and_comparisons(self):
+        from enrichment.page_checks import is_review_page
+        self.assertTrue(is_review_page("Acer Vero B247Y 24-inch FHD IPS 120 Hz gaming monitor review",
+                                       "https://www.tomshardware.com/monitors/x"))
+        self.assertTrue(is_review_page("HP 27er vs HP 27xw. Which is the Best?", "https://bestadvisor.com/x"))
+        self.assertTrue(is_review_page("Second Monitor (HP v185ws)", "https://discourse.ubuntubudgie.org/t/x"))
+        self.assertTrue(is_review_page("Scenicview B19-5", "https://www.testberichte.de/p/fujitsu-siemens-tests/x"))
+
+    def test_shops_and_spec_pages_kept(self):
+        from enrichment.page_checks import is_review_page
+        self.assertFalse(is_review_page("HP 24uh - 24-inch Monitor Specifications | DeviceBeast.com",
+                                        "https://devicebeast.com/display/hp-24uh-24"))
+        self.assertFalse(is_review_page("Philips Brilliance 190S1SB - LCD monitor", "https://business.currys.co.uk/catalogue/x"))
+        self.assertFalse(is_review_page("Contest shop monitors", "https://www.contest-shop.com/latest"))
+
+
+class SamePageReplayTest(unittest.TestCase):
+    def test_replay_only_for_the_same_4b_file(self):
+        from enrichment.page_tier import same_page
+
+        class Saved:
+            stored = {"p1": {"review_reason": "page: 4b search-other match A1: p1__abc.html (library: none)"}}
+        self.assertTrue(same_page(Saved, "p1", "p1"))
+        self.assertTrue(same_page(Saved, "p1", "p1__abc.html"))
+        self.assertFalse(same_page(Saved, "p1", "p1__xyz.html"))   # another page: ask the model
+        self.assertFalse(same_page(Saved, "p2", "p2__abc.html"))

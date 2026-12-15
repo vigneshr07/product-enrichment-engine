@@ -175,6 +175,14 @@ def flag(out, notes):
     return out
 
 
+def same_page(saved, pid, page_id):
+    """The saved run read this same page: its own library page, or the same 4b file
+    (named in the saved row's review reason). Only then is its answer replayed."""
+    if page_id == pid:
+        return True
+    return bool(page_id) and f": {page_id} " in saved.stored.get(pid, {}).get("review_reason", "")
+
+
 def saved_page_error(saved, pid):
     """The page error stored in a saved page-tier row, or "" (replay must repeat it)."""
     reason = saved.stored.get(pid, {}).get("review_reason", "")
@@ -246,8 +254,9 @@ def main():
         else:
             page_row = {"product_id": pid, "brand": row["brand"],
                         "model_number": row["model_number"], "page": page_text}
-            ask = saved.for_row(page_row) if saved and page_id == pid else llm.ask
-            saved_error = saved_page_error(saved, pid) if saved and page_id == pid else ""
+            same = saved is not None and same_page(saved, pid, page_id)
+            ask = saved.for_row(page_row) if same else llm.ask
+            saved_error = saved_page_error(saved, pid) if same else ""
             if saved_error:
                 ask = _raise(saved_error)   # the saved row holds the text answer, not a page answer
             page_out = process_row(page_row, ask, run_info)
