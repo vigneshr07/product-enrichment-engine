@@ -67,8 +67,8 @@ Built in the Phase 4b cheap part, after Phase 4 closes. Each open item is decide
 - **New working rule (CLAUDE.md rule 17, VR):** state constraints, compare options in one table (cost now and at scale, time, data, reliability, rules, setup), test ONE item with numbers before scaling, no "want me to" until VR chooses.
 
 ### Next, in order
-1. **Search service:** shortlist Exa (about 2,500 free searches a month, no card) and Tavily (1,000, no card). VR's Tavily key is in `.env` as `TAVILY_API_KEY`. D66 still says Tavily; change only when VR decides. Confirm both official pricing pages first.
-2. **Search test plan for VR to approve (rule 17):** same 10 products (mixed brands, Acer included) through Tavily (and Exa if VR adds a key); count right page, wrong page, nothing; requests and time; cap stated up front.
+1. **Search service: Tavily only (VR, 2026-12-15, D66).** Key in `.env` as `TAVILY_API_KEY`. Exa is the fallback only if the test fails.
+2. **10-product Tavily test (plan agreed, run after VR's limit resets and VR says go):** 5 with a known right page, 5 without (Acer included). Pass = right page for at least 4 of 5 known, 0 wrong-product pages. Then the 128 products; cap 15 minutes or 300 searches.
 3. Search step in the page finder (query: brand + model code, own site first, then others), then step 2 on the candidates; Firefox via Playwright for "needs browser" pages (install needs VR's OK).
 4. Extraction fixes (D57, D60, D61, screen size 100-inch limit, color, Q1 to Q10), then ONE 4B dev run, then test once.
 
