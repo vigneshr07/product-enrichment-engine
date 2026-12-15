@@ -34,8 +34,8 @@ Phase 4b pages (--with-4b, D70, Claude's design handed over by VR 2026-12-15): w
 lookup finds no page, the product's best usable page from data/library_4b/ is used
 (page_verify's status file: manufacturer source first, then the most specs). A value read
 from a non-manufacturer page is never "high": it is capped at "medium" (D64 proposal).
-Last resort (VR, 2026-12-15): a product with no usable page may use a held page (short code
-or possible sibling, never several models) whose head names our brand and whose text has
+Last resort (VR, 2026-12-15): a product with no usable page may use a page held for a short
+code (never a sibling with another part code, never several models) whose head names our brand and whose text has
 the category's type word; every value read from it is "low", so the product goes to review.
 
 Run:     uv run python -m enrichment.page_tier --from dev-p3-fix2 --run-id dev-page-c
@@ -87,7 +87,7 @@ def page_4b_text(r):
     return page_4b_parts(r)[1]
 
 
-HELD_LAST_RESORT = {"held: short code", "held: possible sibling"}   # never "several models"
+HELD_LAST_RESORT = {"held: short code"}   # never a sibling (another part code) or several models (VR)
 
 
 def held_ok(r, brand):
