@@ -13,6 +13,8 @@
 [category]
 name = "monitors"
 product = "a computer monitor"          # used in the prompt: "specifications for <product>"
+search_word = "monitor"                 # added to every web search query, so a model code that
+                                        # means something else (a postcode) is not searched alone (VR, 2026-12-15)
 
 [prompt]
 version = "p4"   # bump after any wording change, so runs can be compared

@@ -154,12 +154,26 @@ class LooseQueryTest(unittest.TestCase):
     def test_model_code_only(self):
         from enrichment.page_search import loose_query
         row = {"brand": "Acer", "name": "Acer V7 V247YABIV", "model_number": "UM.QV7EE.A11"}
-        self.assertEqual(loose_query(row), "Acer V247YABIV")
+        self.assertEqual(loose_query(row), "Acer V247YABIV monitor")
 
     def test_part_code_when_title_has_no_model_code(self):
         from enrichment.page_search import loose_query
         row = {"brand": "EIZO", "name": "EIZO FlexScan® 19 inch LCD", "model_number": "S1921SH-BK"}
-        self.assertEqual(loose_query(row), "EIZO S1921SH-BK")
+        self.assertEqual(loose_query(row), "EIZO S1921SH-BK monitor")
+
+    def test_type_word_in_every_query(self):
+        # VR, 2026-12-15: a bare code can mean something else (L17-7 is a Liverpool postcode)
+        from enrichment.page_search import first_query, loose_query
+        row = {"brand": "Fujitsu", "name": "Fujitsu SCALEOVIEW Series SCALEOVIEW L17-7",
+               "model_number": "S26361-K1206-V202"}
+        self.assertEqual(loose_query(row), "Fujitsu L17-7 monitor")
+        self.assertEqual(first_query(row),
+                         "Fujitsu SCALEOVIEW Series SCALEOVIEW L17-7 S26361-K1206-V202 monitor specifications")
+
+    def test_type_word_not_added_twice(self):
+        from enrichment.page_search import first_query
+        row = {"brand": "Samsung", "name": "Samsung Smart Monitor M70F", "model_number": "LS43FM702UUXEN"}
+        self.assertEqual(first_query(row), "Samsung Smart Monitor M70F LS43FM702UUXEN specifications")
 
 
 class Pages4bTest(unittest.TestCase):

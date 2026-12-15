@@ -30,6 +30,7 @@ class Category:
             self.settings = tomllib.load(f)
         self.name = name
         self.product = self.settings["category"]["product"]
+        self.search_word = self.settings["category"].get("search_word", "")
         self.fields = {f["name"]: f for f in self.settings["fields"]}   # in output column order
         self.brands = self.settings.get("brands", {})
         self._rules = None

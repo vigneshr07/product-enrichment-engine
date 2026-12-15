@@ -20,6 +20,9 @@ product whose title has no model code uses its part code. New results are added 
 product's candidates; its earlier candidates are kept (pages already tried are not
 downloaded again).
 
+Every query also names the product type, from the category settings (search_word,
+"monitor"), unless the title already has it (VR, 2026-12-15, assumption #37).
+
 Run:  uv run python -m enrichment.page_search --products ic-1 ic-2 ... [--loose]
 The key is read from TAVILY_API_KEY (environment or .env); it is never printed or saved.
 """
@@ -33,6 +36,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
+from enrichment.category import CATEGORY
 from enrichment.library import model_names
 from enrichment.library_fetch import ssl_context
 from enrichment.sitemaps import code_in_url, codes_for, squash
@@ -105,10 +109,34 @@ def matched_code(row, result):
     return "untitled pdf" if untitled_pdf(result) else None
 
 
+def with_type(words):
+    """Add the category's product type word ("monitor") unless the words already have it.
+
+    VR's rule (2026-12-15): every web search names the product, its model code, its brand
+    and what kind of product it is; a bare code can mean something else (Fujitsu "L17-7"
+    found Liverpool postcode pages, assumption #37). The word comes from the category
+    settings, so the search stays category-neutral.
+    """
+    word = CATEGORY.search_word
+    if word and word.lower() not in words.lower():
+        words = f"{words} {word}"
+    return words
+
+
+def first_query(row):
+    """The product title (brand added if missing), its part code, the type word, "specifications"."""
+    name, part = row["name"].strip(), (row.get("model_number") or "").strip()
+    if row["brand"].lower() not in name.lower():
+        name = f'{row["brand"]} {name}'
+    if part and squash(part) not in squash(name):
+        name = f"{name} {part}"
+    return f"{with_type(name)} specifications"
+
+
 def loose_query(row):
-    """Brand plus the title's model code(s); the part code when the title has none."""
+    """Brand plus the title's model code(s) (the part code when the title has none), plus the type word."""
     codes = model_names(row["name"]) or [(row.get("model_number") or "").strip()]
-    return " ".join([row["brand"]] + [c for c in codes if c])
+    return with_type(" ".join([row["brand"]] + [c for c in codes if c]))
 
 
 def main():
@@ -131,14 +159,7 @@ def main():
     for pid in args.products:
         row = rows[pid]
         roots = sorted({root(d) for d in sites.get(row["brand"], [])})
-        name, part = row["name"].strip(), (row.get("model_number") or "").strip()
-        if row["brand"].lower() not in name.lower():
-            name = f'{row["brand"]} {name}'
-        if part and squash(part) not in squash(name):
-            name = f"{name} {part}"
-        query = f"{name} specifications"   # the product title, plus the part code
-        if args.loose:
-            query = loose_query(row)
+        query = loose_query(row) if args.loose else first_query(row)
         seen = set()
         for kind, include in (("manufacturer", roots), ("open", None)):
             if searches >= args.max_searches or time.time() - start > args.max_minutes * 60:
