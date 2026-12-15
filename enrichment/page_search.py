@@ -37,9 +37,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from enrichment.category import CATEGORY
-from enrichment.library import model_names
+from enrichment.codes import code_in_url, codes_for
+from enrichment.library import model_names, squash
 from enrichment.library_fetch import ssl_context
-from enrichment.sitemaps import code_in_url, codes_for, squash
 
 API = "https://api.tavily.com/search"
 SITES = Path("data/brand_sites.csv")

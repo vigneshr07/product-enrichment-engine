@@ -33,11 +33,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from enrichment.library import html_parts, pdf_parts
+from enrichment.library import LIBRARY_DIR, STATUS_FILE, html_parts, pdf_parts
 
 URLS = Path("data/library_urls.csv")
-STATUS = Path("data/library_status.csv")
-OUT = Path("data/library")
+STATUS = STATUS_FILE
+OUT = LIBRARY_DIR
 CLIENT = "enrichment-rebuild/0.2 (learning project; one request every 2 s)"
 SPEC_HINTS = ["hz", "hdmi", "1920", "2560", "3840", "1366", "1440", "mm", "cd/m"]
 MIN_HINTS = 3

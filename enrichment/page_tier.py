@@ -51,7 +51,8 @@ from enrichment.category import CATEGORY
 from enrichment.confidence import add_levels, review_by_level
 from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.fuzzy import FuzzyIndex, suggestion
-from enrichment.library import build_index, html_parts, library_page_for, page_for, pdf_parts
+from enrichment.library import (LIBRARY_4B_DIR, LIBRARY_4B_STATUS, MANUFACTURER_SOURCES, build_index, html_parts,
+                                library_page_for, page_for, pdf_parts)
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
 from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, write_rows
@@ -59,9 +60,9 @@ from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, wri
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
 FLAG_STATUSES = {"partial", "conflict"}   # rejected: see confidence.review_by_level (VR, 2026-12-08)
 NO_MATCH = ("model name", "no model name")   # strict tier found no page: the fuzzy tier may suggest one
-STATUS_4B = Path("data/library_4b_status.csv")
-DIR_4B = Path("data/library_4b")
-MANUFACTURER_4B = {"sitemap", "manufacturer", "search-manufacturer"}
+STATUS_4B = LIBRARY_4B_STATUS   # module names kept: tests point them at temporary files
+DIR_4B = LIBRARY_4B_DIR
+MANUFACTURER_4B = MANUFACTURER_SOURCES
 
 
 def pages_4b():

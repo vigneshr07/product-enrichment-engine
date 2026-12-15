@@ -44,20 +44,20 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
-from enrichment.library import (html_parts, models_listed, name_in_head, other_models, pdf_parts,
+from enrichment.library import (LIBRARY_4B_DIR, LIBRARY_4B_STATUS, MANUFACTURER_SOURCES, html_parts, models_listed, name_in_head, other_models, pdf_parts,
                                strong_match)
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
 from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score,
                                     is_bot_check, is_review_page, is_search_results,
                                     load_icecat, sibling_sign, spec_count)
 from enrichment.page_search import off_limits
-from enrichment.sitemaps import codes_for
+from enrichment.codes import codes_for
 
 CANDIDATES = Path("data/page_candidates.csv")
-STATUS = Path("data/library_4b_status.csv")
-OUT = Path("data/library_4b")
+STATUS = LIBRARY_4B_STATUS
+OUT = LIBRARY_4B_DIR
 SOURCE_RANK = {"sitemap": 0, "manufacturer": 0, "search-manufacturer": 1, "search-other": 2}
-MANUFACTURER = {"sitemap", "manufacturer", "search-manufacturer"}
+MANUFACTURER = MANUFACTURER_SOURCES
 FULL_SPECS = 15            # a usable page with fewer specs is thin (D65): kept, search goes on
 FALLBACK_DOWNLOADS = 3     # other pages downloaded when no manufacturer page is usable
 TIMEOUTS_TO_SKIP = 2

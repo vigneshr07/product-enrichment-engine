@@ -19,7 +19,11 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-LIBRARY_DIR = Path("data/library")
+LIBRARY_DIR = Path("data/library")                 # Phase 2 manufacturer pages
+STATUS_FILE = Path("data/library_status.csv")
+LIBRARY_4B_DIR = Path("data/library_4b")           # Phase 4b pages found by web search
+LIBRARY_4B_STATUS = Path("data/library_4b_status.csv")
+MANUFACTURER_SOURCES = {"sitemap", "manufacturer", "search-manufacturer"}   # a brand's own site
 UNIT_LIKE = re.compile(r"^\d+(\.\d+)?(hz|in|cm|mm|k|w|ms|nits)?$|^qd-?oled$"
                        r"|^\d{3,4}[x×]\d{3,4}$", re.I)   # a resolution is never a model code (VR, 2026-12-15)
 
@@ -108,7 +112,6 @@ def page_for(row, library_dir=LIBRARY_DIR):
 import csv
 import hashlib
 
-STATUS_FILE = Path("data/library_status.csv")
 REGION_TAIL = re.compile(r"\.[A-Za-z]{2,4}$")
 GENERATION = re.compile(r"^G\d{1,2}$", re.I)
 
