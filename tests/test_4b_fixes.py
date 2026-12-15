@@ -99,3 +99,30 @@ class QuoteMatch(unittest.TestCase):   # 4b, VR 2026-12-15: changes A and B
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ShortCodes(unittest.TestCase):
+    """Short family codes need our part code on the page; a resolution is never a model code."""
+
+    def test_resolution_is_not_a_model_code(self):
+        from enrichment.library import model_names
+        self.assertEqual(model_names("Philips 17IN 26MM 1280X1024"), [])
+        self.assertEqual(model_names("LG 27UQ85R-W"), ["27UQ85R-W"])
+
+    def test_short_code_without_part_code_is_weak(self):
+        from enrichment.page_verify import strong_match
+        row = {"model_number": "LF27T350FHRXXU"}
+        self.assertFalse(strong_match(row, ["T35F"], "22 inch T35F LF22T350FHNXZA"))
+
+    def test_short_code_with_part_code_is_strong(self):
+        from enrichment.page_verify import strong_match
+        row = {"model_number": "LF27T350FHRXXU"}
+        self.assertTrue(strong_match(row, ["T35F"], "27 inch T35F LF27T350FHRXXU"))
+
+    def test_part_code_hash_suffix_ignored(self):
+        from enrichment.page_verify import strong_match
+        self.assertTrue(strong_match({"model_number": "V5J61AA#ABB"}, ["V197"], "HP V197 V5J61AA"))
+
+    def test_long_code_is_strong_on_its_own(self):
+        from enrichment.page_verify import strong_match
+        self.assertTrue(strong_match({"model_number": "469-3134"}, ["P1913S"], "Dell P1913S"))

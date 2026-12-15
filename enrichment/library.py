@@ -20,7 +20,8 @@ from pathlib import Path
 from pypdf import PdfReader
 
 LIBRARY_DIR = Path("data/library")
-UNIT_LIKE = re.compile(r"^\d+(\.\d+)?(hz|in|cm|mm|k|w|ms|nits)?$|^qd-?oled$", re.I)
+UNIT_LIKE = re.compile(r"^\d+(\.\d+)?(hz|in|cm|mm|k|w|ms|nits)?$|^qd-?oled$"
+                       r"|^\d{3,4}[x×]\d{3,4}$", re.I)   # a resolution is never a model code (VR, 2026-12-15)
 
 
 def squash(text):

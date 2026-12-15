@@ -172,7 +172,7 @@ ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/setu
 ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/au-en/product/troubleshooting/hp-compaq-le2002xi-20-inch-lcd-monitor-with-iwc-stand/5168988,,,,,,skipped: site blocked earlier
 ic-10632380,dev,HP,search-manufacturer,https://support.hp.com/ph-en/product/troubleshooting/hp-compaq-le2002xi-20-inch-lcd-monitor-with-iwc-stand/5168988,,,,,,skipped: site blocked earlier
 ic-10632380,dev,HP,search-other,https://kakaku.com/item/K0000311529,ic-10632380__6686f84ef8.html,200,9,0.00,match LE2002x,usable
-ic-124447834,dev,Acer,search-other,https://www.techradar.com/computing/monitors/acer-predator-x32-x,ic-124447834__8c8cfe8ef3.html,200,11,0.00,match X32X,usable
+ic-124447834,dev,Acer,search-other,https://www.techradar.com/computing/monitors/acer-predator-x32-x,ic-124447834__8c8cfe8ef3.html,200,11,0.00,"match X32X; short code, part code not on page",held: short code
 ic-79566321,dev,HP,search-manufacturer,https://www.hp.com/co-es/shop/monitor-hp-p19b-g4-9ty83aa.html,ic-79566321__b3822a7bc2.html,200,26,0.00,match P19b G4,usable
 ic-17380106,dev,Fujitsu,search-other,https://media.dustin.eu/media/d200001001271572/b24t-7-progreen-document.pdf,ic-17380106__63fdfb5cc9.pdf,200,44,0.04,match B24T-7,usable
 ic-3413926,dev,iiyama,search-manufacturer,https://cdn.iiyama.com/f/4fc4ef8dd645160daa2ba4dce07fedd4_plb2409-ple2209hds-e.pdf,ic-3413926__a7c6afcdf6.pdf,200,116,,no code in head,rejected: not our product
@@ -277,10 +277,10 @@ ic-3427004,dev,LG,search-other,https://kunkoku.jp/51764416.html,ic-3427004__ee30
 ic-3427004,dev,LG,search-other,https://www.tusequipos.com/2009/06/22/lg-w2286l-pf-y-lg-w2486l-pf-monitores-led-de-22-y-24-pulgadas,ic-3427004__aa12524fbe.html,200,1,,match W2486L-PF,needs browser
 ic-3427004,dev,LG,search-other,https://www.tusequipos.com?p=7340,ic-3427004__797dabd43f.html,200,1,,match W2486L-PF,needs browser
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/br/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhlmzd,ic-88662366__03b213653c.html,200,28,,no code in head,rejected: not our product
-ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__fa0d8085c5.html,200,7,0.00,match T35F,usable
-ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__1add5adb3d.html,200,8,0.00,match T35F,usable
-ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,ic-88662366__a3d0f2eef9.html,200,7,0.00,match T35F,usable
-ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,ic-88662366__146d098b06.html,200,7,0.00,match T35F,usable
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__fa0d8085c5.html,200,7,0.00,"match T35F; short code, part code not on page",held: short code
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__1add5adb3d.html,200,8,0.00,"match T35F; short code, part code not on page",held: short code
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,ic-88662366__a3d0f2eef9.html,200,7,0.00,"match T35F; short code, part code not on page",held: short code
+ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/22-led-monitor-with-borderless-design-sku-lf22t350fhnxza,ic-88662366__146d098b06.html,200,7,0.00,"match T35F; short code, part code not on page",held: short code
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/ca/monitors/flat/flat-fhd-monitor-with-borderless-design-27-inch-lf27t350fhnxza,ic-88662366__8507c8c61a.html,200,32,,no code in head,rejected: not our product
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/latin_en/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhnxza,ic-88662366__d475222ec7.html,200,19,,no code in head,rejected: not our product
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/ie/business/monitors/flat/monitor-t35f-lf27t350fhrxxu,ic-88662366__c0a87940a9.html,200,19,0.07,match T35F,usable
@@ -348,7 +348,7 @@ ic-107907273,test,MSI,search-manufacturer,https://id.msi.com/Monitor/MAG-ARTYMIS
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/support,,,,,,skipped: site blocked earlier
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Gallery,,,,,,skipped: site blocked earlier
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Blog?page=5,,,,,,skipped: site blocked earlier
-ic-107907273,test,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/global/MAG-242C.pdf,ic-107907273__a4ad70be11.pdf,200,26,0.02,match 242C,usable
+ic-107907273,test,MSI,search-manufacturer,https://storage-asset.msi.com/datasheet/monitor/global/MAG-242C.pdf,ic-107907273__a4ad70be11.pdf,200,26,0.02,"match 242C; short code, part code not on page",held: short code
 ic-129672,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/documents/colorbrochures/as_lcd_brochure_0606.pdf,,404,,,,no content (404)
 ic-129672,test,NEC,search-manufacturer,https://www.sharpdisplays.eu/p/download/cp/Products/DesktopLCDs/Products/SupportedProducts/AccuSyncLCD52VM/ProductManuals/PDF-Manual-AccuSyncLCD52VM%28english%29-Online.pdf?fn=AccuSyncLCD52VM-UserManual-english.pdf,ic-129672__003eba5f19.pdf,200,75,0.00,match LCD52VM,usable
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/2588ad84d58549a9919eb01a013a55bc.pdf,ic-16753138__b771e59dbc.pdf,200,30,,no code in head,rejected: not our product
@@ -410,10 +410,10 @@ ic-108248578,test,LG,search-other,https://ek.ua/LG-27MP60GP.htm,,,,,,skipped: si
 ic-108248578,test,LG,search-other,https://geni.us/aTtx,ic-108248578__6599e86339.html,200,78,,no code in head,rejected: not our product
 ic-108248578,test,LG,search-other,https://www.amazon.ie/LG-Electronics-Desktop-Monitor-27MP60GP-B/dp/B0C2DL5CS2,ic-108248578__80885aa462.html,200,15,0.02,match 27MP60GP-B,usable
 ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/hu/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuuxen,ic-92436584__a43089aafc.html,200,48,0.00,match S60UA,usable
-ic-37116253,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-P24-8-WS-Neo.pdf,ic-37116253__99c95d3f50.pdf,200,47,0.02,match P24-8,usable
+ic-37116253,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-P24-8-WS-Neo.pdf,ic-37116253__99c95d3f50.pdf,200,47,0.02,"match P24-8; short code, part code not on page",held: short code
 ic-121156586,test,Viewsonic,search-manufacturer,https://www.viewsonic.com/de/products/lcd/VX2779J-HD-PRO,ic-121156586__43d20ca80b.html,200,30,0.00,match VX2779J-HD-PRO,usable
 ic-3328035,test,Fujitsu,search-other,https://www.2compute.net/product-info3/fuit/pdf/2/s26391-f119-l163.pdf,ic-3328035__af789de24f.pdf,200,157,,no code in head,rejected: not our product
-ic-3328035,test,Fujitsu,search-other,https://www.testberichte.de/p/fujitsu-siemens-tests/scenicview-b19-5-testbericht.html,ic-3328035__884740062c.html,200,11,0.00,match B19-5,usable
+ic-3328035,test,Fujitsu,search-other,https://www.testberichte.de/p/fujitsu-siemens-tests/scenicview-b19-5-testbericht.html,ic-3328035__884740062c.html,200,11,0.00,"match B19-5; short code, part code not on page",held: short code
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/ca_en/support/products/documents/24MB35PY-B%20Spec%20Sheet_English.pdf,,,,,,skipped: site blocked earlier
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/22MB35D_Tech_Spec_26_Feb_15.pdf,,,,,,skipped: site blocked earlier
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/29UB55_Tech_Spec_15_Jan_15.pdf,,,,,,skipped: site blocked earlier
@@ -438,7 +438,7 @@ ic-28495459,test,HP,search-manufacturer,https://www.hp.com/th-en/shop/tech-takes
 ic-28495459,test,HP,search-manufacturer,https://h30434.www3.hp.com/t5/Desktop-Hardware-and-Upgrade-Questions/HP-24uh-Brightness-Grayed-Out/td-p/8544029,ic-28495459__e1d4c8b3b5.html,200,0,,match 24uh,needs browser
 ic-28495459,test,HP,search-manufacturer,https://store.hp.com/us/en/tech-takes/best-monitors-home-office,,failed: The read operation timed out,,,,blocked
 ic-28495459,test,HP,search-other,https://www.displayspecifications.com/en/model/a12cef2,ic-28495459__b9fcdf6d9d.html,200,0,,no code in head,rejected: not our product
-ic-28495459,test,HP,search-other,https://www.productchart.com/monitors/9919,ic-28495459__1587a424fc.html,200,9,0.02,match 24uh,usable
+ic-28495459,test,HP,search-other,https://www.productchart.com/monitors/9919,ic-28495459__1587a424fc.html,200,9,0.02,"match 24uh; short code, part code not on page",held: short code
 ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/supportonly/VS229DA-W/HelpDesk_Manual,ic-26177451__74f0aa8b54.html,200,14,0.00,match VS229DA-W,usable
 ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/bt/displays-desktops/monitors/eye-care/vs229daw,ic-26177451__5eb380d6e2.html,200,5,0.00,match VS229DA-W,usable
 ic-26177451,test,ASUS,search-manufacturer,https://www.asus.com/tw/displays-desktops/monitors/eye-care/vs229daw,ic-26177451__ea659e3f70.html,200,4,,match VS229DA-W,needs browser
@@ -490,7 +490,7 @@ ic-37632281,test,LG,search-manufacturer,https://www.lg.com/ar/monitores/lg-27MP4
 ic-37632281,test,LG,search-other,https://www.officedepot.com/a/products/7712294/LG-Class-27-Full-HD-LED,,301,,,,no content (301)
 ic-37632281,test,LG,search-other,https://www.monitorsfaq.com/en/specifications/lg-27mp48hq-p-led-display-686-cm-27-1920-x-1080-pixels-full-hd-black,ic-37632281__cc43893981.html,200,25,0.70,match 27MP48HQ-P,rejected: Icecat copy
 ic-37632281,test,LG,search-other,https://www.helptechco.com/content/27MP48HQ-P,ic-37632281__1669df0fb8.html,200,29,0.03,"match 27MP48HQ-P; part code 27MP48HQ-P.BLACK, ours 27MP48HQ-P.AAU",held: possible sibling
-ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm702uuxxu,ic-130536256__5167a5bceb.html,200,35,0.07,match M70F,usable
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm702uuxxu,ic-130536256__5167a5bceb.html,200,35,0.07,"match M70F; short code, part code not on page",held: short code
 ic-33101293,test,Acer,search-other,https://geizhals.at?cmp=1336335&cmp=1523981&cmp=1410128,ic-33101293__b40514ce0d.html,200,0,,match GF276bmipx,needs browser
 ic-33101293,test,Acer,search-other,https://gzhls.at/blob/ldb/d/0/f/f/b7ef27f232525fd731bb9e11025b95f71fbb.pdf,ic-33101293__5bf04bf648.pdf,200,35,,no code in head,rejected: not our product
 ic-37350602,test,Samsung,search-other,https://www.monitorsfaq.com/en/specifications/samsung-lc24f390fhl-597-cm-235-1920-x-1080-pixels-full-hd-led-black,ic-37350602__1e6f861de4.html,200,41,0.93,match LC24F390FHL,rejected: Icecat copy
@@ -562,7 +562,7 @@ ic-33273024,test,Lenovo,search-manufacturer,https://support.lenovo.com/us/en/sol
 ic-33273024,test,Lenovo,search-other,https://devicebeast.com/display/lenovo-thinkvision-t2364t-23,ic-33273024__baf83d20a6.html,200,44,0.08,match T2364t,usable
 ic-26434941,test,HP,search-manufacturer,https://support.hp.com/us-en/product/details/hp-pavilion-27-inch-displays/model/7383993,,,,,,skipped: site blocked earlier
 ic-26434941,test,HP,search-other,https://pcpartpicker.com/product/wCL7YJ/hp-monitor-j7y63aaaba,,,,,,skipped: site blocked earlier
-ic-26434941,test,HP,search-other,https://devicebeast.com/display/hp-27xw-27,ic-26434941__b20fc95bf4.html,200,39,0.07,match 27xw,usable
+ic-26434941,test,HP,search-other,https://devicebeast.com/display/hp-27xw-27,ic-26434941__b20fc95bf4.html,200,39,0.07,"match 27xw; short code, part code not on page",held: short code
 ic-10671181,test,ASUS,search-manufacturer,https://www.asus.com/supportonly/vs229h/helpdesk_download,ic-10671181__c993fead21.html,200,0,,match VS229H,needs browser
 ic-10671181,test,ASUS,search-other,https://devicebeast.com/display/asus-vs229h-215,ic-10671181__c261f6e4a2.html,200,39,0.03,match VS229H,usable
 ic-38023341,test,HP,search-manufacturer,https://support.hp.com/vn-en/product/product-specs/hp-z23n-g2-23-inch-display/model/17210328,,,,,,skipped: site blocked earlier
@@ -583,7 +583,7 @@ ic-20091512,test,NEC,search-manufacturer,https://assets.sharpnecdisplays.us/docu
 ic-20091512,test,NEC,search-other,https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/NEC%20Display%20Solutions/NZ_EA193Mi_BK1466059319758.pdf,ic-20091512__1c090baa97.pdf,200,22,0.03,match EA193MI-BK,usable
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/ff8c5e345e48478e9d27b01a00991ba3.pdf,ic-26615__af07bbe568.pdf,200,45,,no code in head,rejected: not our product
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230609/569ff7c9ba9d445cbd92b01c00674277.pdf,ic-26615__05b9c14aa2.pdf,200,41,,no code in head,rejected: not our product
-ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/000fbea9d639459bac96b01f00d0ac1b.pdf,ic-26615__d04da3bb61.pdf,200,32,0.06,match 1280X1024,usable
+ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/000fbea9d639459bac96b01f00d0ac1b.pdf,ic-26615__d04da3bb61.pdf,200,32,,no code in head,rejected: not our product
 ic-120589481,test,ASUS,search-manufacturer,https://eshop.asus.com/us/90lm0a40-b013b0-rog-strix-xg259cms.html,ic-120589481__cde8901d27.html,200,25,0.00,match XG259CMS,usable
 ic-26563940,test,HP,search-manufacturer,https://support.hp.com/hk-en/product/product-specs/hp-z27s-27-inch-ips-uhd-display/7155485,,,,,,skipped: site blocked earlier
 ic-26563940,test,HP,search-manufacturer,https://www.hp.com/h20195/v2/getpdf.aspx/c05527757.pdf?ver=3,ic-26563940__4f167e2bb7.pdf,200,204,,no code in head,rejected: not our product

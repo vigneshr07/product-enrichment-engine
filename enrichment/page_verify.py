@@ -38,7 +38,7 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
-from enrichment.library import html_parts, models_listed, name_in_head, pdf_parts
+from enrichment.library import html_parts, models_listed, name_in_head, pdf_parts, squash
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
 from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, icecat_copy_score, load_icecat,
                                     sibling_sign, spec_count)
@@ -50,6 +50,7 @@ OUT = Path("data/library_4b")
 SOURCE_RANK = {"sitemap": 0, "manufacturer": 0, "search-manufacturer": 1, "search-other": 2}
 MANUFACTURER = {"sitemap", "manufacturer", "search-manufacturer"}
 FULL_SPECS = 15            # a usable page with fewer specs is thin (D65): kept, search goes on
+SHORT_CODE = 4             # a matched code this short needs our part code on the page too (VR, 2026-12-15)
 FALLBACK_DOWNLOADS = 3     # other pages downloaded when no manufacturer page is usable
 TIMEOUTS_TO_SKIP = 2
 FIELDS = ["product_id", "split", "brand", "source", "url", "file", "http", "specs",
@@ -63,6 +64,17 @@ def parts(body):
         except Exception:
             return "", ""
     return html_parts(body.decode("utf-8", "replace"))
+
+
+def strong_match(row, matched, page):
+    """A page matched only on a short code (T35F, 242C) is ours only if our part code is on it too.
+
+    Short family codes are shared by every size and series in the family (VR, 2026-12-15).
+    """
+    if any(len(squash(c)) > SHORT_CODE for c in matched):
+        return True
+    part = squash(row.get("model_number", "").split("#")[0])
+    return len(part) > SHORT_CODE and part in squash(page)
 
 
 def check(row, body, icecat):
@@ -80,6 +92,9 @@ def check(row, body, icecat):
     copy = icecat_copy_score(text, icecat)
     if copy >= COPY_THRESHOLD:
         return f"match {matched[0]}", specs, f"{copy:.2f}", "rejected: Icecat copy"
+    if not strong_match(row, matched, head + " " + text):
+        return f"match {matched[0]}; short code, part code not on page", specs, f"{copy:.2f}", \
+            "held: short code"
     sibling = sibling_sign(row, head)
     if sibling:
         return f"match {matched[0]}; {sibling}", specs, f"{copy:.2f}", "held: possible sibling"
