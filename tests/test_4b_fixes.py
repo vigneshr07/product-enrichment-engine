@@ -110,19 +110,40 @@ class ShortCodes(unittest.TestCase):
         self.assertEqual(model_names("LG 27UQ85R-W"), ["27UQ85R-W"])
 
     def test_short_code_without_part_code_is_weak(self):
-        from enrichment.page_verify import strong_match
+        from enrichment.library import strong_match
         row = {"model_number": "LF27T350FHRXXU"}
         self.assertFalse(strong_match(row, ["T35F"], "22 inch T35F LF22T350FHNXZA"))
 
     def test_short_code_with_part_code_is_strong(self):
-        from enrichment.page_verify import strong_match
+        from enrichment.library import strong_match
         row = {"model_number": "LF27T350FHRXXU"}
         self.assertTrue(strong_match(row, ["T35F"], "27 inch T35F LF27T350FHRXXU"))
 
     def test_part_code_hash_suffix_ignored(self):
-        from enrichment.page_verify import strong_match
+        from enrichment.library import strong_match
         self.assertTrue(strong_match({"model_number": "V5J61AA#ABB"}, ["V197"], "HP V197 V5J61AA"))
 
     def test_long_code_is_strong_on_its_own(self):
-        from enrichment.page_verify import strong_match
+        from enrichment.library import strong_match
         self.assertTrue(strong_match({"model_number": "469-3134"}, ["P1913S"], "Dell P1913S"))
+
+
+class OtherModels(unittest.TestCase):
+    """A page head naming another code of our family is several models."""
+
+    def test_family_manual(self):
+        from enrichment.library import other_models
+        row = {"name": "NEC AccuSync LCD52VM", "model_number": "60001310"}
+        head = "AccuSync LCD52VM AccuSync LCD72VM AccuSync LCD92VM User's Manual"
+        self.assertEqual(other_models(row, ["LCD52VM"], head), ["lcd72vm", "lcd92vm"])
+
+    def test_our_longer_code_is_not_another_model(self):
+        from enrichment.library import other_models
+        row = {"name": "LG 27GR83Q-B", "model_number": "27GR83Q-B.AEU"}
+        head = "LG UltraGear 27GR83Q-B Gamer Monitor - 27GR83Q-B.AEU"
+        self.assertEqual(other_models(row, ["27GR83Q-B"], head), [])
+
+    def test_unrelated_code_is_ignored(self):
+        from enrichment.library import other_models
+        row = {"name": "HP M27fq", "model_number": "2H4B5AA"}
+        self.assertEqual(other_models(row, ["M27fq"], "HP M27fq QHD 2560x1440 USB3"), [])

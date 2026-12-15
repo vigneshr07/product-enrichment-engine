@@ -175,6 +175,45 @@ def models_listed(head):
     return []
 
 
+SHORT_CODE = 4   # a matched code this short needs our part code on the page too (VR, 2026-12-15)
+
+
+def our_codes(row):
+    """Our model names and part code, squashed."""
+    part = squash((row.get("model_number") or "").split("#")[0])
+    return {squash(n) for n in model_names(row.get("name"))} | ({part} if part else set())
+
+
+def strong_match(row, matched, page):
+    """A page matched only on a short code (T35F, 242C) is ours only if our part code is on it too.
+
+    Short family codes are shared by every size and series in the family (VR, 2026-12-15).
+    """
+    if any(len(squash(c)) > SHORT_CODE for c in matched):
+        return True
+    part = squash((row.get("model_number") or "").split("#")[0])
+    return len(part) > SHORT_CODE and part in squash(page)
+
+
+def other_models(row, matched, head):
+    """Other codes of our family named in the page head: LCD72VM on our LCD52VM's page.
+
+    A family code here starts with the same 3 characters as the code we matched and is at
+    most 1 character longer or shorter. Our own codes, and longer or shorter forms of them
+    (27GR83Q-B.AEU for 27GR83Q-B), don't count (Claude's design, handed over by VR 2026-12-15).
+    """
+    ours = our_codes(row)
+    found = set()
+    for m in map(squash, matched):
+        for word in model_candidates(head):
+            c = squash(word)
+            if PIXELS.match(word) or any(c in o or o in c for o in ours):
+                continue
+            if c[:3] == m[:3] and abs(len(c) - len(m)) <= 1:
+                found.add(c)
+    return sorted(found)
+
+
 def library_page_for(row, index):
     """(page_text, reason, page_id). page_text is None unless exactly one page matches.
 
@@ -195,7 +234,9 @@ def library_page_for(row, index):
         return None, f"ambiguous: {len(hits)} pages carry the name ({', '.join(sorted(hits))})", None
     (page_id, (name, text)), = hits.items()
     head = next(h for p, h, _ in index if p == page_id)
-    listed = models_listed(head)
+    listed = models_listed(head) or other_models(row, [name], head)
     if listed:
         return None, f"several models on page {page_id} ({'/'.join(listed)})", None
+    if not strong_match(row, [name], head + " " + text):
+        return None, f"short code {name} on page {page_id}, part code not on page", None
     return text, f"library match on {name}: {page_id}", page_id

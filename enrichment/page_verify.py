@@ -38,7 +38,8 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
-from enrichment.library import html_parts, models_listed, name_in_head, pdf_parts, squash
+from enrichment.library import (html_parts, models_listed, name_in_head, other_models, pdf_parts,
+                               strong_match)
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
 from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, icecat_copy_score, load_icecat,
                                     sibling_sign, spec_count)
@@ -50,7 +51,6 @@ OUT = Path("data/library_4b")
 SOURCE_RANK = {"sitemap": 0, "manufacturer": 0, "search-manufacturer": 1, "search-other": 2}
 MANUFACTURER = {"sitemap", "manufacturer", "search-manufacturer"}
 FULL_SPECS = 15            # a usable page with fewer specs is thin (D65): kept, search goes on
-SHORT_CODE = 4             # a matched code this short needs our part code on the page too (VR, 2026-12-15)
 FALLBACK_DOWNLOADS = 3     # other pages downloaded when no manufacturer page is usable
 TIMEOUTS_TO_SKIP = 2
 FIELDS = ["product_id", "split", "brand", "source", "url", "file", "http", "specs",
@@ -66,17 +66,6 @@ def parts(body):
     return html_parts(body.decode("utf-8", "replace"))
 
 
-def strong_match(row, matched, page):
-    """A page matched only on a short code (T35F, 242C) is ours only if our part code is on it too.
-
-    Short family codes are shared by every size and series in the family (VR, 2026-12-15).
-    """
-    if any(len(squash(c)) > SHORT_CODE for c in matched):
-        return True
-    part = squash(row.get("model_number", "").split("#")[0])
-    return len(part) > SHORT_CODE and part in squash(page)
-
-
 def check(row, body, icecat):
     """(identity, specs, copy, result) for one downloaded page."""
     head, text = parts(body)
@@ -86,6 +75,10 @@ def check(row, body, icecat):
         return "no code in head", spec_count(text), "", "rejected: not our product"
     if models_listed(head):
         return f"several models: {'/'.join(models_listed(head))}", spec_count(text), "", "rejected: several models"
+    others = other_models(row, matched, head)
+    if others:
+        return f"match {matched[0]}; other models: {'/'.join(others)}", spec_count(text), "", \
+            "held: several models"
     specs = spec_count(text)
     if specs < MIN_SPECS:
         return f"match {matched[0]}", specs, "", "needs browser"
@@ -155,8 +148,8 @@ def refused(row):
     return str(row.get("http")) in {str(c) for c in BLOCKED_CODES}
 
 
-def staged(candidates, done, inputs, icecat_ids, context):
-    """Stage 1 of the staged download (see the module notes)."""
+def staged(candidates, done, inputs, icecat_ids, context, fallback=FALLBACK_DOWNLOADS):
+    """Staged download (see the module notes). Stage 2 = the same with a higher fallback cap."""
     skip, timeouts = set(), {}
 
     def note(row):
@@ -193,7 +186,7 @@ def staged(candidates, done, inputs, icecat_ids, context):
             continue
         downloads = 0
         for n, cand in [c for c in cands if c[1]["source"] not in MANUFACTURER]:
-            if downloads >= FALLBACK_DOWNLOADS:
+            if downloads >= fallback:
                 break
             row = done.get((pid, cand["url"]))
             if row is None:
@@ -215,6 +208,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--recheck", action="store_true")
     parser.add_argument("--staged", action="store_true")
+    parser.add_argument("--fallback", type=int, default=FALLBACK_DOWNLOADS,
+                        help="other pages to try when no manufacturer page is usable (stage 2: 20, i.e. all open results)")
     parser.add_argument("--products", nargs="*")
     args = parser.parse_args()
     inputs = {}
@@ -234,7 +229,7 @@ def main():
     if args.products:
         candidates = [c for c in candidates if c["product_id"] in set(args.products)]
     if args.staged:
-        staged(candidates, done, inputs, icecat_ids, context)
+        staged(candidates, done, inputs, icecat_ids, context, args.fallback)
     else:
         counter = {}
         for cand in candidates:
