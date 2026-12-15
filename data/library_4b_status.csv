@@ -2,7 +2,7 @@ product_id,split,brand,source,url,file,http,specs,copy_score,identity,result
 ic-30634147,dev,Philips,search-other,https://www.monitorsfaq.com/en/compare/philips-257e7qdsw61-led-display-635-cm-25-1920-x-1080-pixels-full-hd-white,ic-30634147__1.html,200,5,0.02,match 257E7QDSW,usable
 ic-30634147,dev,Philips,search-other,https://www.bedienungsanleitu.ng/philips/257e7qdsw/anleitung,ic-30634147__2.html,200,28,0.02,match 257E7QDSW,usable
 ic-30634147,dev,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/947a807d4fd146f0a279b01a00c78b11.pdf,ic-30634147__3.pdf,200,28,0.07,match 257E7QDSW,usable
-ic-30634147,dev,Philips,search-other,https://www.philips.com.eg/c-p/257E7QDSW_00/lcd-monitor,ic-30634147__4.html,200,3,,match 257E7QDSW,needs browser
+ic-30634147,dev,Philips,search-other,https://www.philips.com.eg/c-p/257E7QDSW_00/lcd-monitor,ic-30634147__4.html,200,3,,match 257E7QDSW,too few specs
 ic-30634147,dev,Philips,search-other,https://www.philips.com.vn/c-p/257E7QDSW_00/lcd-monitor,ic-30634147__5.html,200,0,,match 257E7QDSW,needs browser
 ic-109199049,dev,Lenovo,search-manufacturer,https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/ThinkVision_T24v-30_datasheet_EN.pdf,ic-109199049__1.pdf,200,45,0.03,match T24v-30,usable
 ic-109199049,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/Detail/ThinkVision_T24v_30_Monitor?M=63D8MAR3WW,ic-109199049__2.html,200,0,,no code in head,rejected: not our product
@@ -43,12 +43,12 @@ ic-118322442,dev,iiyama,search-manufacturer,https://iiyama.com/es_es/productos/p
 ic-118322442,dev,iiyama,search-other,https://teksel.si/en/prolite-xub2292hsu-w6-product-10253,ic-118322442__3.html,200,15,0.01,match XUB2292HSU-W6,usable
 ic-118322442,dev,iiyama,search-other,https://global.microless.com/product/iiyama-prolite-22-fhd-ips-monitor-100-hz-refresh-rate-0-4ms-response-time-blue-light-reduction-technology-borderless-design-xub2292hsu-w6,ic-118322442__4.html,200,29,0.03,match XUB2292HSU-W6,usable
 ic-44507154,dev,Acer,search-other,https://www.senetic.co.uk/product/UM.QB7EE.001,ic-44507154__1.html,200,24,0.62,match B247Y,rejected: Icecat copy
-ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,ic-44507154__2.html,200,4,,match B247Y,needs browser
+ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,ic-44507154__2.html,200,4,,match B247Y,too few specs
 ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,ic-44507154__3.html,200,9,0.03,"match B247Y; part code UM.QB7EE.G14, ours UM.QB7EE.001",held: possible sibling
 ic-44507154,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,ic-44507154__4.html,200,0,,no code in head,rejected: not our product
 ic-44507154,dev,Acer,search-other,https://www.ebay.com/itm/298256905519,,403,,,,blocked
 ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM702UNXGO-LS32BM703UNXZA-LS43BM702UNXZA-LS32BM80GUUXXU/dp/B0CQY2182R,ic-99499301__1.html,200,0,,no code in head,rejected: not our product
-ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,ic-5884207__1.html,200,4,,match 192E1SB1,needs browser
+ic-5884207,dev,Philips,search-other,https://www.philips.co.in/c-p/192E1SB1_94/lcd-widescreen-monitor,ic-5884207__1.html,200,4,,match 192E1SB1,too few specs
 ic-25072999,dev,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-l22t-7-led-v160.pdf,ic-25072999__1.pdf,200,44,0.05,match L22T-7,usable
 ic-25072999,dev,Fujitsu,search-other,https://www.lcd-compare.com/moniteur-FUJL22T7LED-FUJITSU-L22T-7-LED.htm,,403,,,,blocked
 ic-50765797,dev,HP,search-other,https://www.lwt.com.au/Brochures/3730496.pdf,ic-50765797__1.pdf,200,30,,no code in head,rejected: not our product
@@ -56,16 +56,16 @@ ic-50765797,dev,HP,search-other,https://gzhls.at/blob/ldb/5/b/f/6/81e43cb435e339
 ic-50765797,dev,HP,search-other,https://nettbutikk.systemitech.no/pdf/CAB0BB83-EF29-4307-B6EF-60B5A2E52D65.pdf,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
 ic-50765797,dev,HP,search-other,https://kcc.ca/wp-content/uploads/2019/01/elite-1000-Commercial-Desktop-Datasheet-2013.pdf,,404,,,,no content (404)
 ic-50765797,dev,HP,search-other,https://cc.cs.1worldsync.com/vcs/hp/inline-content/GA/4/5/9/7/5/4597586B64C9CF04F3ECB530A8306D8FFB1AFC5C_source.PDF,ic-50765797__5.pdf,200,41,,no code in head,rejected: not our product
-ic-78706606,dev,Acer,search-other,https://www.senetic.it/product/UM.JX2EE.P04,ic-78706606__4cbca8a651.html,200,14,,no code in head,rejected: not our product
-ic-78706606,dev,Acer,search-other,https://www.senetic.at/product/UM.JX2EE.P04,ic-78706606__2ea53b8a5d.html,200,14,,no code in head,rejected: not our product
-ic-78706606,dev,Acer,search-other,https://www.senetic.li/product/UM.JX2EE.P04,ic-78706606__63f8c8abfb.html,200,14,,no code in head,rejected: not our product
+ic-78706606,dev,Acer,search-other,https://www.senetic.it/product/UM.JX2EE.P04,ic-78706606__4cbca8a651.html,200,14,0.00,match UM.JX2EE.P04,usable
+ic-78706606,dev,Acer,search-other,https://www.senetic.at/product/UM.JX2EE.P04,ic-78706606__2ea53b8a5d.html,200,14,0.00,match UM.JX2EE.P04,usable
+ic-78706606,dev,Acer,search-other,https://www.senetic.li/product/UM.JX2EE.P04,ic-78706606__63f8c8abfb.html,200,14,0.00,match UM.JX2EE.P04,usable
 ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/en-me/support/downloads-faq/products/monitor/dl2020/manual.html,ic-33417287__4dd33ce4e9.html,200,0,,match DL2020,needs browser
 ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/dl2020/software-driver.html,ic-33417287__3d2f44b6d3.html,200,0,,match DL2020,needs browser
 ic-33417287,dev,BenQ,search-manufacturer,https://www.benq.com/content/dam/edu/product/interactive-displays/rp05/benq-board-pro-rp05-ebrochure.pdf,ic-33417287__3060db3226.pdf,200,0,,no code in head,rejected: not our product
 ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p29.html,ic-33417287__42a542a31e.html,200,0,,no code in head,rejected: not our product
 ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p24.html,ic-33417287__c6680c7e80.html,200,0,,no code in head,rejected: not our product
 ic-33417287,dev,BenQ,search-other,https://imports319.rssing.com/chan-34600625/all_p39.html,ic-33417287__9fe2a7dd2a.html,200,0,,no code in head,rejected: not our product
-ic-39203340,dev,Acer,search-other,https://dataspot.ro/monitoare/123846-monitor-acer-kg251qfbmidpx-umkx1eef01-4713883475563.html,ic-39203340__fd45f0427f.html,200,10,,no code in head,rejected: not our product
+ic-39203340,dev,Acer,search-other,https://dataspot.ro/monitoare/123846-monitor-acer-kg251qfbmidpx-umkx1eef01-4713883475563.html,ic-39203340__fd45f0427f.html,200,10,0.00,match UM.KX1EE.F01,usable
 ic-39203340,dev,Acer,search-other,https://www.pccomponentes.com/acer-kg1-kg251qf-245-led-fullhd-144hz-freesync,,403,,,,blocked
 ic-39203340,dev,Acer,search-other,https://icecat.es/en-in/p/acer/um.kx1ee.f01/kg1-computer+monitors-4713883475563-kg251qf-39203340.html,ic-39203340__fff264e254.html,200,0,,no code in head,rejected: not our product
 ic-145474131,dev,Ernitec,search-manufacturer,https://ernitec.com/wp-content/uploads/Security-monitors-displays_online.pdf,ic-145474131__57666a7220.pdf,200,7,,no code in head,rejected: not our product
@@ -185,7 +185,7 @@ ic-26348155,dev,Lenovo,search-manufacturer,https://psref.lenovo.com/syspool/Sys/
 ic-131557944,dev,HP,search-manufacturer,https://www.hp.com/ar-es/shop/monitor-hp-v22v-g5-fhd-65p56aa.html,ic-131557944__1db146be00.html,200,33,0.00,match V22v G5,usable
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/manuals/radiforce/03V22624E1/Manual-CSZH.pdf,ic-2252163__ef84eae652.pdf,200,96,,no code in head,rejected: not our product
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/model/MX240W,ic-2252163__25d624d586.html,200,10,0.00,match MX240W,usable
-ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/FlexScan+MX240W,ic-2252163__f3cdf6b8e3.html,200,4,,match MX240W,needs browser
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/FlexScan+MX240W,ic-2252163__f3cdf6b8e3.html,200,4,,match MX240W,too few specs
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/press/releases/pdf/pr_en_RadiForceMX-Series.pdf,ic-2252163__a50646bcf3.pdf,200,8,,several models: mx240w/mx241w,rejected: several models
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/MX240W,ic-2252163__905333a779.html,200,10,0.00,match MX240W,usable
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/manuals/radiforce/um_eng_FlexScanMX240W.pdf,ic-2252163__149d2cc72c.pdf,200,94,,no code in head,rejected: not our product
@@ -230,7 +230,7 @@ ic-13081150,dev,LG,search-other,https://www.prad.de/technische-daten/monitor-dat
 ic-95784094,dev,Samsung,search-other,https://www.scan.co.uk/products/refurbished-27-samsung-odyssey-g32a-gaming-monitor-va1920x1080-165hz-1ms-freesync-premium-dp-hdmi,,403,,,,blocked
 ic-95784094,dev,Samsung,search-other,https://shop.hii-life.com/products/samsung-27-g32a-fhd-165hz-odyssey-gaming-monitor-ls27ag320nuxxu,,429,,,,blocked
 ic-95784094,dev,Samsung,search-other,https://www.epey.co.uk/monitor/samsung-odyssey-g3-27-s27ag32.html,ic-95784094__715152e10b.html,200,28,0.14,match LS27AG320NUXXU,usable
-ic-87320349,dev,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS32AM704UUXEN,ic-87320349__e54ef3a676.html,200,0,,match S32AM704UU,needs browser
+ic-87320349,dev,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS32AM704UUXEN,ic-87320349__e54ef3a676.html,200,0,,match S32AM704UU,too few specs
 ic-87320349,dev,Samsung,search-other,https://www.prad.de/technische-daten/monitor-datenblatt/samsung-s32am704uu,ic-87320349__ae7c77e985.html,200,8,0.00,match S32AM704UU,usable
 ic-3517391,dev,Acer,search-other,https://www.lcd-compare.com/moniteur-ACEV193HQB-ACER-V193HQb.htm,,,,,,skipped: site blocked earlier
 ic-3517391,dev,Acer,search-other,https://www.manua.ls/acer/v193hqb/manual,ic-3517391__40300b25b2.html,200,17,0.58,match V193HQb,rejected: Icecat copy
@@ -263,7 +263,7 @@ ic-133017123,dev,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-32u850
 ic-133017123,dev,LG,search-other,https://www.bhphotovideo.com/c/product/1901493-REG/lg_32u850sa_w_aus_32_4k_uhd_ips.html,ic-133017123__5498ec9c3a.html,200,13,0.03,match 32U850SA-W,usable
 ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/uy/displays-desktops/monitors/eye-care/vx228h/review,ic-25021937__d57f0ae429.html,200,12,0.00,match VX228H,usable
 ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/Microsite/display/eye_care_technology/aa/compare/index.html,ic-25021937__fa9b626d56.html,200,58,,no code in head,rejected: not our product
-ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/bt/displays-desktops/monitors/eye-care/vx228h,ic-25021937__aa140cfda6.html,200,3,,match VX228H,needs browser
+ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/bt/displays-desktops/monitors/eye-care/vx228h,ic-25021937__aa140cfda6.html,200,3,,match VX228H,too few specs
 ic-25021937,dev,ASUS,search-manufacturer,https://www.asus.com/de/displays-desktops/monitors/eye-care/vx228h,ic-25021937__1e4fd80c6f.html,200,10,0.00,match VX228H,usable
 ic-18288184,dev,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/gl2023a/software-driver.html,ic-18288184__3a43aba9aa.html,200,0,,match GL2023A,needs browser
 ic-18288184,dev,BenQ,search-other,http://kakaku.com/item/K0000739279,ic-18288184__a61452d46a.html,200,9,0.00,match GL2023A,usable
@@ -274,8 +274,8 @@ ic-118387189,dev,Acer,search-other,https://www.messoanuovo.it/en/products/ka242y
 ic-3427004,dev,LG,search-manufacturer,https://www.lg.com/hk/monitors/w2486l-pf,,,,,,skipped: site blocked earlier
 ic-3427004,dev,LG,search-manufacturer,https://www.lg.com/hk_en/monitors/w2486l-pf,,,,,,skipped: site blocked earlier
 ic-3427004,dev,LG,search-other,https://kunkoku.jp/51764416.html,ic-3427004__ee30d0e2a9.html,200,2,,no code in head,rejected: not our product
-ic-3427004,dev,LG,search-other,https://www.tusequipos.com/2009/06/22/lg-w2286l-pf-y-lg-w2486l-pf-monitores-led-de-22-y-24-pulgadas,ic-3427004__aa12524fbe.html,200,1,,match W2486L-PF,needs browser
-ic-3427004,dev,LG,search-other,https://www.tusequipos.com?p=7340,ic-3427004__797dabd43f.html,200,1,,match W2486L-PF,needs browser
+ic-3427004,dev,LG,search-other,https://www.tusequipos.com/2009/06/22/lg-w2286l-pf-y-lg-w2486l-pf-monitores-led-de-22-y-24-pulgadas,ic-3427004__aa12524fbe.html,200,1,,match W2486L-PF,too few specs
+ic-3427004,dev,LG,search-other,https://www.tusequipos.com?p=7340,ic-3427004__797dabd43f.html,200,1,,match W2486L-PF,too few specs
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/br/monitors/flat/t35f-27-inch-ips-fhd-1080p-freesync-lf27t350fhlmzd,ic-88662366__03b213653c.html,200,28,,no code in head,rejected: not our product
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/business/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__fa0d8085c5.html,200,7,0.00,"match T35F; short code, part code not on page",held: short code
 ic-88662366,dev,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/flat/27-led-monitor-with-borderless-design-sku-lf27t350fhnxza,ic-88662366__1add5adb3d.html,200,8,0.00,"match T35F; short code, part code not on page",held: short code
@@ -298,9 +298,9 @@ ic-3639419,dev,Fujitsu,search-other,https://www.chicagotech.com/products/fujitsu
 ic-8940076,dev,BenQ,search-other,https://ek.ua/BENQ-G2222HDL.htm,,403,,,,blocked
 ic-8940076,dev,BenQ,search-other,https://www.newegg.com/benq-g2222hdl-21-5/p/N82E16824014240,ic-8940076__ed2ef5145a.html,200,0,,no code in head,rejected: not our product
 ic-8940076,dev,BenQ,search-other,https://www.cnet.com/reviews/benq-g2222hdl-review,ic-8940076__6ed8edd6eb.html,200,20,0.00,match G2222HDL,usable
-ic-70321813,dev,Acer,search-other,https://shop.kz/offer/monitor-31-5-acer-et322qkcbmiipzx-black-silver,ic-70321813__9afaf65f5c.html,200,3,,match ET322QKCbmiipzx,needs browser
+ic-70321813,dev,Acer,search-other,https://shop.kz/offer/monitor-31-5-acer-et322qkcbmiipzx-black-silver,ic-70321813__9afaf65f5c.html,200,3,,match ET322QKCbmiipzx,too few specs
 ic-70321813,dev,Acer,search-other,https://www.displayspecifications.com/en/model/16aa1932,ic-70321813__1039a11269.html,200,0,,no code in head,rejected: not our product
-ic-70321813,dev,Acer,search-other,https://prtimes.jp/main/html/rd/p/000000577.000000640.html,ic-70321813__283e58af50.html,200,3,,match ET322QKCbmiipzx,needs browser
+ic-70321813,dev,Acer,search-other,https://prtimes.jp/main/html/rd/p/000000577.000000640.html,ic-70321813__283e58af50.html,200,3,,match ET322QKCbmiipzx,too few specs
 ic-1861658,dev,HP,search-manufacturer,https://h10032.www1.hp.com/ctg/Manual/c01668465.pdf,ic-1861658__514f3aff06.pdf,200,31,,several models: v185w/v185ws/w185,rejected: several models
 ic-1861658,dev,HP,search-other,https://www.scribd.com/document/142172415/13164,ic-1861658__d108c05624.html,200,46,,no code in head,rejected: not our product
 ic-1861658,dev,HP,search-other,https://www.lcd-compare.com/moniteur-HPV185WS-HEWLETT-PACKARD-HP-v185ws.htm,,,,,,skipped: site blocked earlier
@@ -323,7 +323,7 @@ ic-13378862,test,Samsung,search-other,https://www.officesupply.com/technology/di
 ic-13378862,test,Samsung,search-other,https://pcpartpicker.com/product/hhQypg/samsung-monitor-s24b300el,,403,,,,blocked
 ic-13378862,test,Samsung,search-other,https://www.manual.pa/samsung/syncmaster-s24b300el/manual,ic-13378862__1551159ec5.html,200,14,0.00,match S24B300EL,usable
 ic-1635588,test,Acer,search-other,http://www.deeline.ru/articles/acer/ET.CV3WE.018.pdf,,failed: timed out,,,,blocked
-ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/bl2211m/warranty.html,ic-24456652__51c8f37c72.html,200,0,,match BL2211M,needs browser
+ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/bl2211m/warranty.html,ic-24456652__51c8f37c72.html,200,0,,match BL2211M,too few specs
 ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/content/dam/edu/en-ap/campaigns/brochure-download/pdf-file/benq-board-pro-rp05-ebrochure.pdf,ic-24456652__0716dc6d15.pdf,200,0,,no code in head,rejected: not our product
 ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-ap/support/downloads-faq/products/monitor/bl2211m/software-driver.html,ic-24456652__8203f6ffd0.html,200,0,,match BL2211M,needs browser
 ic-24456652,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/bl2211m/faq.html,ic-24456652__fab38957ec.html,200,0,,match BL2211M,needs browser
@@ -341,8 +341,8 @@ ic-918411,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ca/en/Images/
 ic-918411,test,Fujitsu,search-other,http://cdn.cnetcontent.com/e6/f6/e6f6bda1-e1b3-409e-a0d1-3c8fe9a3f6ef.pdf,,404,,,,no content (404)
 ic-14527716,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230606/824867d6f8564e9aa7c4b0190112d06a.pdf,ic-14527716__a58af85abe.pdf,200,36,,no code in head,rejected: not our product
 ic-14527716,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230601/83a36c1a01ae48a682bcb01400702c1a.pdf,ic-14527716__4b1308da02.pdf,200,35,,no code in head,rejected: not our product
-ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/229c4qhsw,ic-14527716__feb6b5cd6a.html,200,0,,match 229C4QHSW,needs browser
-ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/id35164,ic-14527716__30d3d5893a.html,200,0,,match 229C4QHSW,needs browser
+ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/229c4qhsw,ic-14527716__feb6b5cd6a.html,200,0,,match 229C4QHSW,too few specs
+ic-14527716,test,Philips,search-other,https://txtdoc.ru/computers/monitors/philips/id35164,ic-14527716__30d3d5893a.html,200,0,,match 229C4QHSW,too few specs
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/Specification,,,,,,skipped: site blocked earlier
 ic-107907273,test,MSI,search-manufacturer,https://id.msi.com/Monitor/MAG-ARTYMIS-242C,,,,,,skipped: site blocked earlier
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-ARTYMIS-242C/support,,,,,,skipped: site blocked earlier
@@ -422,20 +422,20 @@ ic-21130385,test,LG,search-manufacturer,https://media.us.lg.com/m/4a06168bb23e6a
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/support/products/documents/19M37D_Tech_Spec_26_Feb_15.pdf,,,,,,skipped: site blocked earlier
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wcms/au/pdfs/2023_LG_Digital_Signage_e-Catalog_AU_V3.pdf.pdf,,,,,,skipped: site blocked earlier
 ic-21130385,test,LG,search-manufacturer,https://www.lg.com/content/dam/channelbtb/lgcom/in/business/download/resources/ct00025179/19M38AB_ENG_20241003_183144_.pdf,,,,,,skipped: site blocked earlier
-ic-21130385,test,LG,search-other,https://www.xn--vg1b14l6tk.xn--3e0b707e/lg/19mb35p-b/%EB%A7%A4%EB%89%B4%EC%96%BC,ic-21130385__247cda1226.html,200,2,,match 19MB35P-B,needs browser
+ic-21130385,test,LG,search-other,https://www.xn--vg1b14l6tk.xn--3e0b707e/lg/19mb35p-b/%EB%A7%A4%EB%89%B4%EC%96%BC,ic-21130385__247cda1226.html,200,2,,match 19MB35P-B,too few specs
 ic-21130385,test,LG,search-other,https://www.manual.sv/lg/19mb35p-b/manual,ic-21130385__6e97414579.html,200,20,0.00,match 19MB35P-B,usable
 ic-111490637,test,LG,search-manufacturer,https://www.lg.com/us/monitors/lg-27gr83q-b-ultragear-monitor,,,,,,skipped: site blocked earlier
 ic-111490637,test,LG,search-manufacturer,https://www.lg.com/ca_en/monitors/gaming/27gr83q-b,,,,,,skipped: site blocked earlier
 ic-111490637,test,LG,search-manufacturer,https://www.lg.com/us/support/product/lg-27GR83Q-B.AUS,,,,,,skipped: site blocked earlier
 ic-111490637,test,LG,search-manufacturer,https://www.lg.com/levant_en/support/product/lg-27GR83Q-B.AMF,,,,,,skipped: site blocked earlier
-ic-111490637,test,LG,search-other,https://gamer.shop.hu/termekek/monitor/lg-ultragear-27gr83q-b-gamer-monitor-240hz-27-quot-27gr83q-baeu/5876,ic-111490637__322552cb5f.html,200,17,0.00,"match 27GR83Q-B; part code 27GR83Q-B.GAMER, ours 27GR83Q-B.AEU",held: possible sibling
+ic-111490637,test,LG,search-other,https://gamer.shop.hu/termekek/monitor/lg-ultragear-27gr83q-b-gamer-monitor-240hz-27-quot-27gr83q-baeu/5876,ic-111490637__322552cb5f.html,200,17,0.00,match 27GR83Q-B,usable
 ic-111490637,test,LG,search-other,https://www.megekko.nl/product/2077/947177/Monitoren/LG-Ultragear-27GR83Q-B-27-Quad-HD-240Hz-IPS-Gaming-monitor,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
 ic-111490637,test,LG,search-other,https://www.expert.nl/lg-ultragear-27gr83q-b-aeu-372634170,,403,,,,blocked
 ic-28495459,test,HP,search-manufacturer,https://www.hp.com/sg-en/shop/tech-takes/post/best-monitors-home-office,ic-28495459__9787a5336a.html,200,30,,no code in head,rejected: not our product
 ic-28495459,test,HP,search-manufacturer,https://www.hp.com/us-en/shop/tech-takes/8-best-hp-pc-monitors,,failed: The read operation timed out,,,,blocked
 ic-28495459,test,HP,search-manufacturer,https://support.hp.com/vn-en/product/product-specs/hp-value-24-inch-displays/model/7485500,,,,,,skipped: site blocked earlier
 ic-28495459,test,HP,search-manufacturer,https://www.hp.com/th-en/shop/tech-takes/post/the-7-best-hp-24-inch-monitors,ic-28495459__5e2ee0d197.html,200,13,,no code in head,rejected: not our product
-ic-28495459,test,HP,search-manufacturer,https://h30434.www3.hp.com/t5/Desktop-Hardware-and-Upgrade-Questions/HP-24uh-Brightness-Grayed-Out/td-p/8544029,ic-28495459__e1d4c8b3b5.html,200,0,,match 24uh,needs browser
+ic-28495459,test,HP,search-manufacturer,https://h30434.www3.hp.com/t5/Desktop-Hardware-and-Upgrade-Questions/HP-24uh-Brightness-Grayed-Out/td-p/8544029,ic-28495459__e1d4c8b3b5.html,200,0,,match 24uh,too few specs
 ic-28495459,test,HP,search-manufacturer,https://store.hp.com/us/en/tech-takes/best-monitors-home-office,,failed: The read operation timed out,,,,blocked
 ic-28495459,test,HP,search-other,https://www.displayspecifications.com/en/model/a12cef2,ic-28495459__b9fcdf6d9d.html,200,0,,no code in head,rejected: not our product
 ic-28495459,test,HP,search-other,https://www.productchart.com/monitors/9919,ic-28495459__1587a424fc.html,200,9,0.02,"match 24uh; short code, part code not on page",held: short code
@@ -453,7 +453,7 @@ ic-121567893,test,Acer,search-other,https://www.nuvolapoint.com/monitor/194210-u
 ic-121567893,test,Acer,search-other,https://www.axitech.be/nl/acer-vero-b247w-e5bmiprzx-b7-series-led-monitor-24-um-qb7ee-501.html,,403,,,,blocked
 ic-121567893,test,Acer,search-other,https://ek.ua/ua/ACER-VERO-B247WE5BMIPRZX.htm,,,,,,skipped: site blocked earlier
 ic-121567893,test,Acer,search-other,https://zizako.pl/p/513/2162212/monitor-led-acer-vero-b247w-e5bmiprzx-seria-b7-61-cm-24-quot-klasa-energetyczna-c-um-qb7ee-501--monitory.html,ic-121567893__a223571ffc.html,200,31,0.00,match B247W,usable
-ic-27084719,test,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS27E65UXS/EN,ic-27084719__c9b9801420.html,200,0,,match S27E650X,needs browser
+ic-27084719,test,Samsung,search-manufacturer,https://www.samsung.com/de/support/model/LS27E65UXS/EN,ic-27084719__c9b9801420.html,200,0,,match S27E650X,too few specs
 ic-27084719,test,Samsung,search-other,https://www.displayspecifications.com/en/comparison/bbd217cbed,ic-27084719__243d31f063.html,200,0,,no code in head,rejected: not our product
 ic-27084719,test,Samsung,search-other,https://www.idealo.de/preisvergleich/OffersOfProduct/4822713_-s27e650x-samsung.html,,403,,,,blocked
 ic-27084719,test,Samsung,search-other,https://www.laptop-markt.de/Samsung-S27E650X-27-Zoll-Monitor-IPS-FHD-1920x1080-DP-DVI-VGA-USB-4ms-schwarz-ohne-Fuss-Displaykratzer-Gebraucht,,,,,,skipped: site blocked earlier
@@ -475,9 +475,9 @@ ic-77816839,test,DELL,search-other,https://www.displayspecifications.com/en/mode
 ic-77816839,test,DELL,search-other,https://hk.shi.com/product/39554217/Dell-UltraSharp-U2520D,,403,,,,blocked
 ic-77816839,test,DELL,search-other,https://punchout.shidirect.com/product/39554217/Dell-UltraSharp-U2520D,,403,,,,blocked
 ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS22C20KBS/EN,ic-20976669__ab0988b023.html,200,1,,no code in head,rejected: not our product
-ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/ru/support/model/LS22C20KBS/CI,ic-20976669__ee9a64ba98.html,200,0,,match S22C200B,needs browser
-ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/hk_en/support/model/LS22C20KBS/XK,ic-20976669__9cfd3a7cf3.html,200,0,,match S22C200B,needs browser
-ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/latin_en/support/model/LS22C20KBS/EN,ic-20976669__9c07e92cc0.html,200,0,,match S22C200B,needs browser
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/ru/support/model/LS22C20KBS/CI,ic-20976669__ee9a64ba98.html,200,0,,match S22C200B,too few specs
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/hk_en/support/model/LS22C20KBS/XK,ic-20976669__9cfd3a7cf3.html,200,0,,match S22C200B,too few specs
+ic-20976669,test,Samsung,search-manufacturer,https://www.samsung.com/latin_en/support/model/LS22C20KBS/EN,ic-20976669__9c07e92cc0.html,200,0,,match S22C200B,too few specs
 ic-20976669,test,Samsung,search-other,https://www.citilink.ru/product/monitor-samsung-s22c200b-r-21-5-chernyi-ls22c20kbs-ci-728999,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
 ic-20976669,test,Samsung,search-other,https://www.digitaldisplaystore.com/samsung-s22c200b.asp,ic-20976669__65ab0f0295.html,200,18,0.02,match S22C200B,usable
 ic-12822287,test,Samsung,search-manufacturer,https://image-us.samsung.com/SamsungUS/home/my-assets/a-12-02/B2B_DatasheetS30GDV1specccc.pdf,ic-12822287__d6de8cb6bd.pdf,200,41,,no code in head,rejected: not our product
@@ -514,7 +514,7 @@ ic-1747905,test,LG,search-manufacturer,https://www.lg.com/content/dam/channel/wc
 ic-1747905,test,LG,search-other,https://www.notice-facile.com/en/manual/1560140/lg+w1942p-sf,,403,,,,blocked
 ic-1747905,test,LG,search-other,https://www.manualslib.com/manual/243262/Lg-W1942p-Sf.html,,,,,,skipped: site blocked earlier
 ic-1747905,test,LG,search-other,https://diariooficial.prefeitura.sp.gov.br/md_epubli_visualizar.php?R8IOxTWgdpxZADbNCFXPnMSFFQ9ukJre4XkIyMKxil4Fms7vpa_jbmrBDQzh6_fIUm9xNeE1bv1Ugac1wkM67FVBZoIOOka9o54SyFTOsQz4HlJpCE_CSHYz6qQiTemg=,,403,,,,blocked
-ic-1747905,test,LG,search-other,https://www.emanuals.com/lg-w1942p-monitor-service-manual.html,ic-1747905__32b5595473.html,200,2,,match W1942P,needs browser
+ic-1747905,test,LG,search-other,https://www.emanuals.com/lg-w1942p-monitor-service-manual.html,ic-1747905__32b5595473.html,200,2,,match W1942P,too few specs
 ic-134233825,test,Acer,search-other,https://e-katalog.pl/ua/ACER-NITRO-VG270UP6BMIIPX.htm,,,,,,skipped: site blocked earlier
 ic-134233825,test,Acer,search-other,https://e-katalog.kz/ACER-NITRO-VG270UP6BMIIPX.htm,,403,,,,blocked
 ic-134233825,test,Acer,search-other,https://ek.ua/ua/ACER-NITRO-VG270UP6BMIIPX.htm,,,,,,skipped: site blocked earlier
@@ -548,10 +548,10 @@ ic-95268005,test,LG,search-manufacturer,https://www.lg.com/nl/monitoren/ultrawid
 ic-95268005,test,LG,search-manufacturer,https://www.lg.com/pl/monitory/ultrawide/34wn700-b,,,,,,skipped: site blocked earlier
 ic-95268005,test,LG,search-other,https://www.epey.co.uk/monitor/lg-ultrawide-34wn700-b.html,ic-95268005__d45a786e85.html,200,28,0.20,match 34WN700-B,usable
 ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/faq.html,ic-15699177__d5318e5e7a.html,200,0,,match XL2411T,needs browser
-ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-in/news/products/1368729000-31-63.html,ic-15699177__83bc2f8305.html,200,4,,match XL2411T,needs browser
-ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-au/news/products/1374933600-39-126.html,ic-15699177__06497058ef.html,200,2,,match XL2411T,needs browser
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-in/news/products/1368729000-31-63.html,ic-15699177__83bc2f8305.html,200,4,,match XL2411T,too few specs
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-au/news/products/1374933600-39-126.html,ic-15699177__06497058ef.html,200,2,,match XL2411T,too few specs
 ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/software-driver.html,ic-15699177__6051da8883.html,200,0,,match XL2411T,needs browser
-ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/warranty.html,ic-15699177__1f8b4f80ee.html,200,4,,match XL2411T,needs browser
+ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/en-us/support/downloads-faq/products/monitor/xl2411t/warranty.html,ic-15699177__1f8b4f80ee.html,200,4,,match XL2411T,too few specs
 ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/2c/de/monitor/bl/bl2405ht/Datasheet%20BenQ%20BL2405HT.pdf,ic-15699177__887d067c86.pdf,200,25,,no code in head,rejected: not our product
 ic-15699177,test,BenQ,search-manufacturer,https://www.benq.com/2c/de/monitor/bl/gl2460/Datasheet%20BenQ%20GL2460.pdf,ic-15699177__ada18b1007.pdf,200,25,,no code in head,rejected: not our product
 ic-15699177,test,BenQ,search-other,https://pcmonitors.info/reviews/info/reviews/benq-xl2411t,ic-15699177__4420e2d84e.html,200,31,0.00,match XL2411T,usable
@@ -569,7 +569,7 @@ ic-38023341,test,HP,search-manufacturer,https://support.hp.com/vn-en/product/pro
 ic-38023341,test,HP,search-other,https://www.memoryclearance.com/HP-1JS06AT-LCD-LED-Monitors-911059.html,ic-38023341__2923a8fc2e.html,200,9,0.00,match Z23n G2,usable
 ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/bt/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,ic-139267702__bc4a146a02.html,200,11,0.00,match XG27ACMES-W,usable
 ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/id/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,,504,,,,no content (504)
-ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/ua-ua/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,ic-139267702__2ffe38e413.html,200,4,,match XG27ACMES-W,needs browser
+ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/ua-ua/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,ic-139267702__2ffe38e413.html,200,4,,match XG27ACMES-W,too few specs
 ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/au/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w/helpdesk,ic-139267702__a614713c1e.html,200,0,,match XG27ACMES-W,needs browser
 ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w/helpdesk,,502,,,,no content (502)
 ic-139267702,test,ASUS,search-manufacturer,https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg27acmes-w,ic-139267702__718ceea2f9.html,200,13,0.00,match XG27ACMES-W,usable
@@ -602,7 +602,7 @@ ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/ph/Images/d
 ic-37116253,test,Fujitsu,search-manufacturer,https://www.fujitsu.com/hk/Images/ds-LIFEBOOK%20U537.pdf,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
 ic-37116253,test,Fujitsu,search-other,https://www.senetic.sk/product/S26361-K1595-V140,ic-37116253__6822864677.html,200,28,0.00,match P24-8,usable
 ic-78706606,dev,Acer,search-other,https://e-catalog.co.uk/ACER-NITRO-XZ322QUPBMIIPHX.htm,,,,,,skipped: site blocked earlier
-ic-33417287,dev,BenQ,search-other,https://www.pcel.com/BenQ-BenQ-LED-backlit-LCD-monitor-19-5pulg-1366-x-768-Black-9H-LCGLB-QPL-115374,ic-33417287__fd23ea5395.html,200,7,,no code in head,rejected: not our product
+ic-33417287,dev,BenQ,search-other,https://www.pcel.com/BenQ-BenQ-LED-backlit-LCD-monitor-19-5pulg-1366-x-768-Black-9H-LCGLB-QPL-115374,ic-33417287__fd23ea5395.html,200,7,0.00,match 9H.LCGLB.QPL,usable
 ic-33417287,dev,BenQ,search-other,https://eservicios2.aguascalientes.gob.mx/servicios/sicaf2/Uploads/286621RendiciondecuentasCuentadelaHaciendaPublicaAnualConsolidadaCuentadelaHaciendaPublicaondeBienesMueblesqueComponenelPatrimonio.pdf,,403,,,,blocked
 ic-39203340,dev,Acer,search-other,https://www.desertcart.in/products/61680735-acer-kg251qfbmidpx-24-5-inch-fhd-gaming-monitor-black-tn,ic-39203340__68cb206033.html,200,7,,no code in head,rejected: not our product
 ic-39203340,dev,Acer,search-other,https://www.buyitdirect.ie/p/grade-a1-acer-kg251qf-24.5-144hz-full-hd-gaming-monitor-a1um.kx1ee.f01,ic-39203340__66a8187386.html,200,0,,no code in head,rejected: not our product
@@ -626,7 +626,7 @@ ic-21542729,dev,Acer,search-other,https://www.portkeys.com/page/21-touch-screen-
 ic-21542729,dev,Acer,search-other,https://hardforum.com/threads/touchscreen-acer-t232hl-and-t272hl.1717047,,403,,,,blocked
 ic-21542729,dev,Acer,search-other,https://www.pugetsystems.com/parts/Monitor/Acer-T232HL-23-inch-Touch-Screen-Monitor-9004,ic-21542729__f3a6f69273.html,200,8,0.06,match T232HL,usable
 ic-30213948,dev,HP,search-other,https://data.technimax.cz/attach/artilky/hp-elitedisplay-e242-datasheet.pdf,,403,,,,blocked
-ic-118387189,dev,Acer,search-other,https://www.amazon.de/Acer-MONITOR-KA242YE-UM-QX2EE-020-23-8FHD/dp/B0DVC98NBB,ic-118387189__06a7dd0e97.html,200,27,,no code in head,rejected: not our product
+ic-118387189,dev,Acer,search-other,https://www.amazon.de/Acer-MONITOR-KA242YE-UM-QX2EE-020-23-8FHD/dp/B0DVC98NBB,ic-118387189__06a7dd0e97.html,200,27,0.00,match UM.QX2EE.020,usable
 ic-118387189,dev,Acer,search-other,https://multimedia.yeppon.it/products/um.qx2ee.020/um.qx2ee.020-leaflet.pdf,ic-118387189__5c9ad8946d.pdf,200,21,0.03,match KA242YE0bi,usable
 ic-3427004,dev,LG,search-other,http://signify-documents.s3-eu-west-1.amazonaws.com/archive/Lightolier%20USA/PDF_Archived/LG.PDF,ic-3427004__38259ff64f.pdf,200,22,,no code in head,rejected: not our product
 ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/nl-nl/shop/products/carepacks/hp-3-jaar-care-pack-haal-en-brengservice-uc758e,ic-89217211__f169894fe1.html,200,19,,no code in head,rejected: not our product
@@ -636,7 +636,7 @@ ic-89217211,dev,HP,search-manufacturer,https://www.hp.com/us-en/tech-takes/monit
 ic-89217211,dev,HP,search-other,https://gzhls.at/blob/ldb/a/4/6/9/62608ecf9f768cee723a210a271981081782.pdf,ic-89217211__4f1594a318.pdf,200,36,0.00,match M27fq,usable
 ic-1861658,dev,HP,search-other,https://discourse.ubuntubudgie.org/t/second-monitor-hp-v185ws-no-vga-signal-on-ubuntu-budgie-24-04-2-lts-works-in-windows-10/7883,ic-1861658__98a55af735.html,200,5,0.00,match v185ws,usable
 ic-21504871,dev,LG,search-other,https://www.ebay.com/itm/257410825385,,,,,,skipped: site blocked earlier
-ic-24456652,test,BenQ,search-other,https://www.benq.eu/en-cee/support/downloads-faq/products/monitor/bl2211m/warranty.html,ic-24456652__dc6fa9f252.html,200,0,,match BL2211M,needs browser
+ic-24456652,test,BenQ,search-other,https://www.benq.eu/en-cee/support/downloads-faq/products/monitor/bl2211m/warranty.html,ic-24456652__dc6fa9f252.html,200,0,,match BL2211M,too few specs
 ic-107907273,test,MSI,search-manufacturer,https://download.msi.com/archive/mnu_exe/monitor/ARTYMIS_MAG242C_CPv1.0_English.pdf,ic-107907273__5e058be4cc.pdf,200,45,0.02,"match 242C; short code, part code not on page",held: short code
 ic-107907273,test,MSI,search-manufacturer,https://www.msi.com/Monitor/MAG-242C,,,,,,skipped: site blocked earlier
 ic-107907273,test,MSI,search-manufacturer,https://download.msi.com/archive/mnu_exe/monitor/ARTYMIS_MAG242C_242CPv1.0_German.pdf,ic-107907273__9139232256.pdf,200,41,0.00,"match 242C; short code, part code not on page",held: short code
@@ -680,15 +680,15 @@ ic-77816839,test,DELL,search-other,https://www.pcmag.com/reviews/dell-ultrasharp
 ic-77816839,test,DELL,search-other,https://www.youtube.com/watch?v=fh7kETUof7E,ic-77816839__966fbe34a1.html,200,0,,match U2520D,needs browser
 ic-77816839,test,DELL,search-other,https://www.youtube.com/watch?v=FKDpVFrFRRU,ic-77816839__e78dc7eaa1.html,200,1,,match U2520D,needs browser
 ic-77816839,test,DELL,search-other,https://www.rtings.com/monitor/reviews/dell/ultrasharp-u2520d,ic-77816839__116b253d31.html,200,0,,match U2520D,needs browser
-ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/au/support/model/LS43FM702UEXXY,ic-130536256__b60a3a1865.html,200,0,,match M70F,needs browser
-ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS43FM702UUXXU,ic-130536256__e0911a3312.html,200,0,,match M70F,needs browser
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/au/support/model/LS43FM702UEXXY,ic-130536256__b60a3a1865.html,200,0,,match M70F,too few specs
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/uk/support/model/LS43FM702UUXXU,ic-130536256__e0911a3312.html,200,0,,match M70F,too few specs
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm703unxza,ic-130536256__c6dbeb2c51.html,200,8,0.00,"match M70F; short code, part code not on page",held: short code
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/43-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls43fm702unxza,ic-130536256__7180debbbb.html,200,9,0.00,"match M70F; short code, part code not on page",held: short code
-ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS43FM702UNXZA,ic-130536256__e5089a9b32.html,200,0,,match M70F,needs browser
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS43FM702UNXZA,ic-130536256__e5089a9b32.html,200,0,,match M70F,too few specs
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/32-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls32fm703unxza,ic-130536256__ed97a65514.html,200,9,0.00,"match M70F; short code, part code not on page",held: short code
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/us/monitors/smart/32-inch-smart-monitor-m70f-4k-uhd-vision-ai-monitor-sku-ls32fm702unxza,ic-130536256__2142892c30.html,200,9,0.00,"match M70F; short code, part code not on page",held: short code
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/hk_en/monitors/smart/smart-monitor-m7-32-inch-smart-tv-apps-4k-uhd-ls32fm702ucxxk,ic-130536256__a0f3ea5558.html,200,22,0.07,"match M70F; short code, part code not on page",held: short code
-ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS32FM702UNXZA,ic-130536256__2987da3cba.html,200,0,,match M70F,needs browser
+ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/ca/support/model/LS32FM702UNXZA,ic-130536256__2987da3cba.html,200,0,,match M70F,too few specs
 ic-130536256,test,Samsung,search-manufacturer,https://www.samsung.com/it/monitors/smart/smart-monitor-m7-43-inch-smart-tv-apps-4k-uhd-ls43fm702uuxen,ic-130536256__b1122bbb70.html,200,30,0.04,match M70F,usable
 ic-88696494,test,Acer,search-other,https://miatlantic.com/um-qb8ee-e01,,403,,,,blocked
 ic-88696494,test,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b248y-gbemiqprcuzx-b8-series-lcd-monitor-full-hd-1080p-24-hdr/P310179P,ic-88696494__39351017e3.html,200,5,0.03,"match B248Y; part code UM.QB8EE.G04, ours UM.QB8EE.001",held: possible sibling

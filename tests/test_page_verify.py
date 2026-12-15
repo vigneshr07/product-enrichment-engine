@@ -26,6 +26,11 @@ class VerifyTest(unittest.TestCase):
     def test_javascript_shell_needs_browser(self):
         self.assertEqual(check(ROW, page("VA279HAE | ASUS", "Loading..."), ICECAT)[3], "needs browser")
 
+    def test_full_page_without_specs_is_too_few_specs(self):
+        # a support or download page: lots of text, no spec table (2026-12-15)
+        text = "Download the driver and the user manual for your monitor. " * 80
+        self.assertEqual(check(ROW, page("VA279HAE | ASUS", text), ICECAT)[3], "too few specs")
+
     def test_icecat_copy_rejected(self):
         body = SPECS + ' Display diagonal: 68.6 cm (27") Refresh rate: 60 Hz'
         self.assertEqual(check(ROW, page("VA279HAE | shop", body), ICECAT)[3], "rejected: Icecat copy")

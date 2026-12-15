@@ -8,7 +8,9 @@ Checks, in order (D64, D65):
   1. download (plain, honest client name, 30 s, 2 s apart; a block is final, D30)
   2. identity: one of the product's codes in the page head (title, h1, PDF page 1), whole
      code, and the head does not list several models (same rules as the Phase 2 library)
-  3. specs: at least MIN_SPECS number-plus-unit values, else "needs browser" (JavaScript page)
+  3. specs: at least MIN_SPECS number-plus-unit values, else "needs browser" when the page
+     has under NEARLY_EMPTY readable characters (likely a JavaScript page), or
+     "too few specs" when it is a full page without a spec table (support page, blog, video)
   4. Icecat copy: score below COPY_THRESHOLD, else rejected
   5. sibling: a usable page whose head shows another part code or version tag of the same
      family is held, not used (VR, 2026-12-15; page_checks.sibling_sign)
@@ -41,7 +43,7 @@ from urllib.parse import urlparse
 from enrichment.library import (html_parts, models_listed, name_in_head, other_models, pdf_parts,
                                strong_match)
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
-from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, icecat_copy_score, load_icecat,
+from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score, load_icecat,
                                     sibling_sign, spec_count)
 from enrichment.sitemaps import codes_for
 
@@ -81,7 +83,8 @@ def check(row, body, icecat):
             "held: several models"
     specs = spec_count(text)
     if specs < MIN_SPECS:
-        return f"match {matched[0]}", specs, "", "needs browser"
+        label = "needs browser" if len(text.strip()) < NEARLY_EMPTY else "too few specs"
+        return f"match {matched[0]}", specs, "", label
     copy = icecat_copy_score(text, icecat)
     if copy >= COPY_THRESHOLD:
         return f"match {matched[0]}", specs, f"{copy:.2f}", "rejected: Icecat copy"

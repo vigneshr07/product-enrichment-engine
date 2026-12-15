@@ -33,6 +33,8 @@ NUM_UNIT = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?\s?" + UNITS + r"(?![a-z0-9])",
 PAIR = re.compile(r"\b\d{2,5}\s?[x×]\s?\d{2,5}\b", re.I)
 
 MIN_SPECS = 5            # below this the page counts as having no specs
+NEARLY_EMPTY = 3000      # readable characters; a page with fewer specs and less text
+                         # than this is "needs browser", else "too few specs" (2026-12-15)
 COPY_THRESHOLD = 0.25    # at or above this the page counts as an Icecat copy
 COPY_WINDOW = 80         # value must follow the feature name within this many characters
 

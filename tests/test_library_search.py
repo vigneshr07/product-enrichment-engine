@@ -46,6 +46,19 @@ class WholeCodeTest(unittest.TestCase):
     def test_suffix_differs(self):
         self.assertFalse(name_in_head("XUB2292HSU-W6", "ProLite XUB2292HSU-B6"))
 
+    # dots (2026-12-15): part codes keep their dots in page heads
+    def test_part_code_with_dots_matches(self):
+        self.assertTrue(name_in_head("UM.JX2EE.P04", 'Acer Nitro XZ2 80 cm (31.5") Quad HD (UM.JX2EE.P04)'))
+        self.assertTrue(name_in_head("9H.LCGLB.QPL", "BenQ - LED monitor - 19.5pulg - Black - 9H.LCGLB.QPL"))
+
+    def test_dotted_part_code_other_ending_still_differs(self):
+        self.assertFalse(name_in_head("UM.QB8EE.001", "Acer Vero B8 B248YEbemiqprcuzx (UM.QB8EE.E01)"))
+
+    def test_dot_between_digits_is_not_skipped(self):
+        # break-it: a screen size must never read as a code
+        self.assertFalse(name_in_head("E238", "Monitor E23.8 inch"))
+        self.assertFalse(name_in_head("X238H", "Acer 23.8 X23.8H"))
+
 
 class LibrarySearchTest(unittest.TestCase):
     def setUp(self):
