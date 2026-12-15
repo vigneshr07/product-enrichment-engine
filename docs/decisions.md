@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D74](#d74-2026-12-15-held-pages-as-a-last-resort-reviews-and-search-results-rejected-vr) | 2026-12-15 | A held page (short code only) is a last resort at low confidence if its head names our brand and the page has the type word; reviews, blogs, forums and comparisons rejected; search-results pages rejected; root() fix for co.uk domains | Matching and search | Medium | In force | Dev: accuracy 97.1% -> 97.5%, coverage 66.2% -> 64.4%, wrong values 1.7% -> 1.4% (both within the tie); usable products 102 -> 97. |
 | [D73](#d73-2026-12-15-every-web-search-names-the-product-type-vr) | 2026-12-15 | Every web search names brand, model code and the product type word ("monitor", from the category settings); the part code stays in the first search only | Matching and search | Low | In force | One-product test (Fujitsu L17-7, 2 credits): postcode pages gone; no usable page (results were other Fujitsu monitors). No rerun of the earlier searches. |
 | [D72](#d72-2026-12-15-a-bot-check-page-is-a-block-vr) | 2026-12-15 | A short "Verify you are human" page sent with HTTP 200 counts as a block ("blocked: bot check") and its site is skipped for the rest of the run | Matching and search | Low | In force | Offline re-check: 28 pages relabelled from "not our product" (displayspecifications.com 16, Icecat sites 7, newegg 2, buyitdirect.ie 2, laptopsdirect 1); usable products unchanged (102). |
 | [D71](#d71-2026-12-15-no-rule-for-family-code-only-pages-known-risk-every-icecat-site-off-limits-vr) | 2026-12-15 | No rule for pages that match only on a shared family code (Acer B247Y review): logged as a known risk; every Icecat site is off-limits | Matching and search | Low | In force | Rules measured on 123 usable pages: the cheapest one that catches the review costs 1 likely-right page; the wider ones cost 25 to 40 products. The 7 Icecat country pages already downloaded were all rejected, so no number changes. |
@@ -116,6 +117,23 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D74. 2026-12-15: Held pages as a last resort; reviews and search results rejected (VR)
+- **Held pages (VR):** 6 products had only held pages; VR read them: 5 named our monitor, 1 was a Liverpool postcode page. **Picked (VR's stricter test):** a product with no usable page may use a held page whose head names our brand and whose text has the type word (category settings); every value read from it is "low", so the product goes to review. **Claude found two gaps, VR agreed:** comparison pages ("several models") are never a last resort; a search-results page (Amazon "1-16 of 34 results for ...") is rejected everywhere (offline: 0 usable, 1 held, 2 rejected pages hit). **Then a third:** after reviews were rejected, our Acer B7 B247Y fell back to a held Currys page for the Vero B247Y (another part code). **Picked (VR):** short-code held pages only, never a sibling with another part code. Cost: the Philips 190S1SB (test) keeps no page.
+- **Site types (VR asked why we read review sites):** usable non-manufacturer pages by kind, with dev values right / wrong: shops 42 pages, 36 products, 55 / 2; spec databases 20, 19, 36 / 2 (colors); reviews, blogs, forums 8, 6, 9 / 2 (the Vero wrong-product page); manual sites 11, 10, 7 / 0. **Picked (VR):** reject reviews, blogs, forums and comparisons; keep shops, spec databases and manual sites. **Ruled out:** famous retailers only (most right shop pages are regional sellers; a list needs upkeep and favours some countries). Rule: a word check on the page head and address ("review", "vs", "blog", "forum", "test" ...), manufacturer pages exempt; caught 13 of 15 review-type pages on the saved pages, no other page hit. Offline: usable products 102 -> 97 (dev 51 -> 47).
+- **Bug found (Claude):** `root("www.philips.co.uk")` gave "co.uk", so every .co.uk site counted as a Philips manufacturer page (Currys Business) and Philips "manufacturer" searches were not limited to Philips. Fixed; 3 rows relabelled; no usable page affected.
+- **Replay:** the page tier now replays a saved answer when the same 4b file is read again (named in the saved row), so a dev rerun asks the model only about changed pages (this one: 1 call, 39 s).
+- **Dev run (dev-4b-pages-b; VR skipped the prediction):**
+
+| | D70 (dev-4b-pages) | D74 (dev-4b-pages-b) |
+|---|---|---|
+| Accuracy | 97.1% | **97.5%** |
+| Coverage | 66.2% | **64.4%** |
+| Wrong values (halluc.) | 1.7% | **1.4%** |
+| To review | 69 | 67 |
+| High / medium / low accuracy | 99.1 / 94.9 / 95.7% | 99.1 / 95.5 / 96.0% |
+
+- Both changes are within the 3-point tie (D51). The last resort gave 1 dev product (Acer X32X, pcbuilder.net page): 4 values, all right, all "low".
 
 ## D73. 2026-12-15: Every web search names the product type (VR)
 - **Found (VR, reading the held pages):** the Fujitsu L17-7's only held page was a Liverpool postcode page ("L17 7"). The loose search (D69) sent "Fujitsu L17-7" with no product type: 0 of 90 loose queries and 26 of 278 first queries had "monitor". Claude's miss when designing the loose search; the page checks hid it (assumption #37).

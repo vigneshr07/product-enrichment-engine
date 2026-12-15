@@ -11,7 +11,8 @@ Keep it under 20 lines; rewrite it at the end of every session.
 - **Colors:** keep as is (VR); shop-page colors stay medium, no key correction.
 - **Bot-check pages:** counted as blocks (D72, VR); 28 relabelled offline, no score change.
 - **Search queries:** brand + model code + "monitor" (D73, VR); L17-7 test: postcode pages gone, no usable page. No rerun.
-- **Discussing now, one at a time (VR):** held pages (asked: never use, or last resort at low; 6 products, 1 dev); then the 5 D70 calls.
+- **Held pages, review sites (D74, VR):** short-code held page = last resort at low; reviews, blogs, forums, comparisons and search-results pages rejected; co.uk bug fixed. Dev: **accuracy 97.5%, coverage 64.4%**, wrong 1.4% (run dev-4b-pages-b).
+- **Next with VR:** the 5 D70 calls (revisit list).
 - **After that:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
