@@ -16,6 +16,7 @@ Keep it under 20 lines; rewrite it at the end of every session.
 - **Carry-overs:** 4b design list checked; 4 small fixes built (D76); dev now **97.4% accuracy, 64.7% coverage** (run dev-fix4-page-b, text run dev-fix4-text). Known limits: mini DP / Thunderbolt / USB-C direction (with D57), non-English quotes.
 - **Test scored once 2026-12-15 (`test-4b-pages`):** accuracy 93.0% -> 94.4%, coverage 41.4% -> 61.9%, wrong 1.3% -> 2.3%, levels in order, 0 wrong-product pages; write-up `docs/phase4b-results.md` (draft). VR's prediction (96-98%, 68-70%, think so) missed both.
 - **Next:** break-it rerun on every matched page, dev and test (criterion 4; plan in `docs/phase4b-plan.md`), prediction first; then sign-off and the phase story (rule 13). Criterion 3 field miss accepted by VR (D77).
+- **After sign-off, before Phase 5 (VR asked 2026-12-15, slot proposed by Claude):** repo cleanup, 2 sessions: docs (old handoff notes in status.md, plan files), then code (dead files like sitemaps.py, library_pilot.py, page_finder.py to be checked; repeated logic). No number may move: replay dev runs and diff outputs, 241 tests. Every deletion listed for VR's OK first.
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
 - **Requirement (VR):** the tool must run with no manual work and not depend on one category.
