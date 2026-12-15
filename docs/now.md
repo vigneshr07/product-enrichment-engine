@@ -8,7 +8,8 @@ Keep it under 20 lines; rewrite it at the end of every session.
 - **First for VR:** read the D70 note: 5 calls Claude made (page choice, medium cap, pages-only run, doubtful pages kept, long pages) are on the revisit list.
 - **Decided 2026-12-15 (D71):** no rule for the Acer B247Y kind of page, known risk (#36); every Icecat site off-limits (no result changes).
 - **19 vs 18.5 inch:** D62 stays strict (VR, on the call); nothing changes.
-- **Discussing now, one at a time (VR):** color disagreements (asked: options in chat, color from shop pages 10 right / 3 wrong on dev); then bot-check pages as blocks; held pages.
+- **Colors:** keep as is (VR); shop-page colors stay medium, no key correction.
+- **Discussing now, one at a time (VR):** bot-check pages as blocks; then held pages.
 - **After that:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
