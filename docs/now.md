@@ -5,15 +5,14 @@ Keep it under 20 lines; rewrite it at the end of every session.
 
 - **Phase:** 4b, page coverage. Goal: a usable page for as many products as possible, fully automatic, 0 wrong-product pages.
 - **Done 2026-12-15 (late, VR on a break, D69, D70):** dot fix (82 -> 84), loose search (84 -> **98 of 129** products usable), 4B dev run with the new pages: **accuracy 98.4% -> 97.1%, coverage 48.5% -> 66.2%**, wrong values 0.7% -> 1.7% (full table and the 9 new wrong values in D70). VR's predictions were close (details in the learning log).
-- **First for VR:** read the D70 note: 5 calls Claude made (page choice, medium cap, pages-only run, doubtful pages kept, long pages) are on the revisit list.
 - **Decided 2026-12-15 (D71):** no rule for the Acer B247Y kind of page, known risk (#36); every Icecat site off-limits (no result changes).
 - **19 vs 18.5 inch:** D62 stays strict (VR, on the call); nothing changes.
 - **Colors:** keep as is (VR); shop-page colors stay medium, no key correction.
 - **Bot-check pages:** counted as blocks (D72, VR); 28 relabelled offline, no score change.
 - **Search queries:** brand + model code + "monitor" (D73, VR); L17-7 test: postcode pages gone, no usable page. No rerun.
 - **Held pages, review sites (D74, VR):** short-code held page = last resort at low; reviews, blogs, forums, comparisons and search-results pages rejected; co.uk bug fixed. Dev: **accuracy 97.5%, coverage 64.4%**, wrong 1.4% (run dev-4b-pages-b).
-- **Next with VR:** the 5 D70 calls (revisit list).
-- **After that:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
+- **D70 calls:** reviewed and kept by VR (still on the revisit list for 2026-12-18, explain-backs).
+- **Next:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
 - **Requirement (VR):** the tool must run with no manual work and not depend on one category.
