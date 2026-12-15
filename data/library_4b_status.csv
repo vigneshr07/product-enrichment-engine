@@ -44,7 +44,7 @@ ic-118322442,dev,iiyama,search-other,https://teksel.si/en/prolite-xub2292hsu-w6-
 ic-118322442,dev,iiyama,search-other,https://global.microless.com/product/iiyama-prolite-22-fhd-ips-monitor-100-hz-refresh-rate-0-4ms-response-time-blue-light-reduction-technology-borderless-design-xub2292hsu-w6,ic-118322442__4.html,200,29,0.03,match XUB2292HSU-W6,usable
 ic-44507154,dev,Acer,search-other,https://www.senetic.co.uk/product/UM.QB7EE.001,ic-44507154__1.html,200,24,0.62,match B247Y,rejected: Icecat copy
 ic-44507154,dev,Acer,search-other,https://itnetworkstrade.co.uk/product/Acer-B7-B247Y-bmiprx-238-Full-HD-LED-Matt-Flat-Black-computer-monitor,ic-44507154__2.html,200,4,,match B247Y,needs browser
-ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,ic-44507154__3.html,200,9,0.03,match B247Y,usable
+ic-44507154,dev,Acer,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/acer-vero-b247y-gbmiprzx-b7-series-lcd-monitor-full-hd-1080p-24/P310178P,ic-44507154__3.html,200,9,0.03,"match B247Y; part code UM.QB7EE.G14, ours UM.QB7EE.001",held: possible sibling
 ic-44507154,dev,Acer,search-other,https://www.displayspecifications.com/en/model/51d33e80,ic-44507154__4.html,200,0,,no code in head,rejected: not our product
 ic-44507154,dev,Acer,search-other,https://www.ebay.com/itm/298256905519,,403,,,,blocked
 ic-99499301,dev,Samsung,search-other,https://www.amazon.com/BP59-00149A-LS32BM702UNXGO-LS32BM703UNXZA-LS43BM702UNXZA-LS32BM80GUUXXU/dp/B0CQY2182R,ic-99499301__1.html,200,0,,no code in head,rejected: not our product
