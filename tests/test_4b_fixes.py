@@ -147,3 +147,16 @@ class OtherModels(unittest.TestCase):
         from enrichment.library import other_models
         row = {"name": "HP M27fq", "model_number": "2H4B5AA"}
         self.assertEqual(other_models(row, ["M27fq"], "HP M27fq QHD 2560x1440 USB3"), [])
+
+
+class LooseQueryTest(unittest.TestCase):
+    # second, looser search (VR, 2026-12-15): brand + model code only
+    def test_model_code_only(self):
+        from enrichment.page_search import loose_query
+        row = {"brand": "Acer", "name": "Acer V7 V247YABIV", "model_number": "UM.QV7EE.A11"}
+        self.assertEqual(loose_query(row), "Acer V247YABIV")
+
+    def test_part_code_when_title_has_no_model_code(self):
+        from enrichment.page_search import loose_query
+        row = {"brand": "EIZO", "name": "EIZO FlexScan® 19 inch LCD", "model_number": "S1921SH-BK"}
+        self.assertEqual(loose_query(row), "EIZO S1921SH-BK")

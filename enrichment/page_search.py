@@ -14,7 +14,13 @@ Writes candidates to data/page_candidates.csv (source search-manufacturer or sea
 and every raw result to data/runs/tavily_results.jsonl (local) for review.
 Then run enrichment.page_verify to download and check them.
 
-Run:  uv run python -m enrichment.page_search --products ic-1 ic-2 ...
+Second, looser search (VR, 2026-12-15), --loose: the query is the brand plus the model
+code(s) from the title only, no part code, no other title words, no "specifications"; a
+product whose title has no model code uses its part code. New results are added to the
+product's candidates; its earlier candidates are kept (pages already tried are not
+downloaded again).
+
+Run:  uv run python -m enrichment.page_search --products ic-1 ic-2 ... [--loose]
 The key is read from TAVILY_API_KEY (environment or .env); it is never printed or saved.
 """
 
@@ -27,6 +33,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
+from enrichment.library import model_names
 from enrichment.library_fetch import ssl_context
 from enrichment.sitemaps import code_in_url, codes_for, squash
 
@@ -88,11 +95,18 @@ def matched_code(row, result):
     return "untitled pdf" if untitled_pdf(result) else None
 
 
+def loose_query(row):
+    """Brand plus the title's model code(s); the part code when the title has none."""
+    codes = model_names(row["name"]) or [(row.get("model_number") or "").strip()]
+    return " ".join([row["brand"]] + [c for c in codes if c])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--products", nargs="+", required=True)
     parser.add_argument("--max-searches", type=int, default=300)
     parser.add_argument("--max-minutes", type=float, default=15)
+    parser.add_argument("--loose", action="store_true", help="second search: brand + model code only")
     args = parser.parse_args()
 
     rows = {}
@@ -113,6 +127,8 @@ def main():
         if part and squash(part) not in squash(name):
             name = f"{name} {part}"
         query = f"{name} specifications"   # the product title, plus the part code
+        if args.loose:
+            query = loose_query(row)
         seen = set()
         for kind, include in (("manufacturer", roots), ("open", None)):
             if searches >= args.max_searches or time.time() - start > args.max_minutes * 60:
@@ -147,9 +163,13 @@ def main():
                             "source": source, "url": url, "matched_code": code})
             print(f"{pid:14} {row['brand'][:10]:10} {kind:12} {len(results):2} results, {kept} kept")
 
-    if CANDIDATES.exists():   # keep candidates of other products
-        keep = [r for r in csv.DictReader(CANDIDATES.open()) if r["product_id"] not in args.products]
-        out = keep + out
+    if CANDIDATES.exists():   # keep candidates of other products (and, with --loose, of these too)
+        existing = list(csv.DictReader(CANDIDATES.open()))
+        if args.loose:
+            known = {(r["product_id"], r["url"]) for r in existing}
+            out = existing + [r for r in out if (r["product_id"], r["url"]) not in known]
+        else:
+            out = [r for r in existing if r["product_id"] not in args.products] + out
     with CANDIDATES.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
