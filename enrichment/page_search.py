@@ -3,9 +3,11 @@
 Per product, two searches (1 credit each on Tavily's basic search):
   1. manufacturer: limited to the brand's own domains (data/brand_sites.csv), any country site
   2. open: the whole web, Icecat and its mirrors left out
-A result becomes a candidate only if one of the product's codes is in its address or title
-(the identity check on the downloaded page needs the code in the page head anyway, so a
-result without it would only cost a download). acer.com is skipped: Acer blocks
+A result becomes a candidate if one of the product's codes is in its address, its title or
+Tavily's text snippet (the identity check on the downloaded page decides; a result with
+none of these would only cost a download), or if it is a PDF with no real title (search
+services often give a PDF its address as its title, so the code can't be seen until the
+file is read; the HP EliteOne 1000 data sheets were dropped this way, 2026-12-15). acer.com is skipped: Acer blocks
 non-browser clients on purpose (D30, #31).
 
 Writes candidates to data/page_candidates.csv (source search-manufacturer or search-other),
@@ -68,12 +70,22 @@ def on_domain(url, roots):
     return any(host == r or host.endswith("." + r) for r in roots)
 
 
+def untitled_pdf(result):
+    """A PDF whose title is empty or just its address."""
+    url, title = result["url"], (result.get("title") or "").strip()
+    is_pdf = urlparse(url).path.lower().endswith(".pdf") or title.upper().startswith("[PDF]")
+    return is_pdf and (not title or title.lower().startswith("http"))
+
+
 def matched_code(row, result):
-    title = squash(result.get("title", ""))
+    """The code that made the result a candidate, 'untitled pdf', or None."""
+    title = squash(result.get("title") or "")
+    snippet = squash(result.get("content") or "")
     for code in codes_for(row):
-        if code_in_url(code, result["url"]) or (squash(code) and squash(code) in title):
+        flat = squash(code)
+        if code_in_url(code, result["url"]) or (flat and (flat in title or flat in snippet)):
             return code
-    return None
+    return "untitled pdf" if untitled_pdf(result) else None
 
 
 def main():
@@ -116,7 +128,9 @@ def main():
             searches += 1
             with RAW.open("a") as f:
                 f.write(json.dumps({"product_id": pid, "kind": kind, "query": query,
-                                    "results": [{k: r.get(k) for k in ("url", "title", "score")}
+                                    "results": [{"url": r.get("url"), "title": r.get("title"),
+                                                 "score": r.get("score"),
+                                                 "content": (r.get("content") or "")[:400]}
                                                 for r in results]}) + "\n")
             kept = 0
             for r in results:
