@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D77](#d77-2026-12-15-per-field-wrong-value-cap-missed-on-dev-accepted-break-it-rerun-next) | 2026-12-15 | Phase 4b done criterion 3: color 4.1% and refresh rate 3.5% wrong values on dev (cap 3%) accepted, not fixed after test; break-it rerun on every matched page runs before sign-off | Measurement | Medium | In force | Overall dev 1.4% (cap 1.5%) met; test already scored once. |
 | [D76](#d76-2026-12-15-four-small-field-fixes-claudes-rules-handed-over-by-vr) | 2026-12-15 | Unitless "Diagonal 21.5" read as inches when safe; Ultrawide 4K = 5120x2160; a page naming other refresh rates makes the value "low"; two joined colors = partial | Field rules | Low | In force | Dev replay: accuracy 97.5% -> 97.4%, coverage 64.9% -> 64.7%; both wrong refresh rates now "low"; high accuracy 99.1% -> 99.4%; review 67 -> 69. |
 | [D75](#d75-2026-12-15-a-0-port-entry-in-the-answer-key-is-not-scored-vr) | 2026-12-15 | A port type the key lists with count 0 ("DVI: 0") is not scored: the monitor has none, so there is nothing to extract | Scoring | Low | In force | Dev ports values 283 -> 251. Overall coverage up about half a point on every run (D74 run 64.4% -> 64.9%); accuracy unchanged. |
 | [D74](#d74-2026-12-15-held-pages-as-a-last-resort-reviews-and-search-results-rejected-vr) | 2026-12-15 | A held page (short code only) is a last resort at low confidence if its head names our brand and the page has the type word; reviews, blogs, forums and comparisons rejected; search-results pages rejected; root() fix for co.uk domains | Matching and search | Medium | In force | Dev: accuracy 97.1% -> 97.5%, coverage 66.2% -> 64.4%, wrong values 1.7% -> 1.4% (both within the tie); usable products 102 -> 97. |
@@ -119,6 +120,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D77. 2026-12-15: Per-field wrong-value cap missed on dev, accepted; break-it rerun next
+- **Problem:** Phase 4b done criterion 3 said no field above 3% wrong values on dev. After test was scored once: color 4.1%, refresh rate 3.5%. Overall 1.4% (cap 1.5%) and accuracy 97.4% (within 3 points of 97.9%) are met. Criterion 4's break-it rerun on every matched page was not done (the hand-check of all 23 wrong test values found 0 wrong-product pages).
+- **Options:** (a) accept the field miss with reasons and run the break-it check before sign-off; (b) fix color and refresh rules first, then re-measure dev.
+- **Picked (VR):** (a).
+- **Why:** test is already scored; fixing fields now would be tuned with test in view and test could not be scored again fairly. The misses have known causes: colors from shop pages (kept as is, VR earlier today) and refresh rates from family pages (#36; D76 already sends other-rate pages to "low"). The break-it rerun is local and free.
+- **Result:** criterion 3 logged as missed on two fields, carried to the next phase; sign-off waits on the break-it rerun and the phase story.
 
 ## D76. 2026-12-15: Four small field fixes (Claude's rules, handed over by VR)
 - **Why:** carry-over check before closing 4b (rule 10b). Of the 4b design list's leftovers, 5 were already built (hyphen and Chinese inch units, 10 to 100 inch range, color depth not a color, "Raven black"). VR chose to fix 4 of the 6 open ones and handed the rules to Claude; none caused any of the 12 wrong dev values.

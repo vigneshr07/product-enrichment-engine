@@ -1,6 +1,6 @@
 # Phase 4b results: page coverage (2026-12-14 to 2026-12-15)
 
-**Draft, not signed off yet.** Two done criteria are open (see the end).
+**Draft, not signed off yet.** Waiting on the break-it rerun (criterion 4) and the phase story (D77).
 
 Phase 4b asked one question: **if more products get a real spec page, fully automatic and with no wrong-product pages, how much do the numbers move?** Phase 4 had shown that coverage was held down by missing pages, not by the model.
 
@@ -49,7 +49,7 @@ Runs: dev `dev-fix4-page-b` (text `dev-fix4-text`); test `test-4b-pages` (text `
 ## Done criteria (from `docs/phase4b-plan.md`)
 1. Page share on dev at least 48: **met** (81 of 100).
 2. Coverage on dev reported: **met** (48.5% to 64.7%).
-3. Dev hallucination at most 1.5% overall and no field above 3%; accuracy within 3 points of 97.9%: **overall met (1.4%), accuracy met (97.4%); per field NOT met:** color 4.1%, refresh rate 3.5%.
+3. Dev hallucination at most 1.5% overall and no field above 3%; accuracy within 3 points of 97.9%: **overall met (1.4%), accuracy met (97.4%); per field NOT met:** color 4.1%, refresh rate 3.5%. Accepted by VR (D77): not fixed after test; causes known (shop-page colors, family-page refresh rates); carried to the next phase.
 4. Wrong-product matches 0 on dev and test: **0 found in the hand-check**; the break-it rerun on every matched page is **not done**.
 5. Test scored once, compared with Phases 3 and 4, levels in order: **met.**
 6. Products to review reported with the reason for the rise: test 63 to 79, because shop and spec-database values are capped at medium and held pages are low.
