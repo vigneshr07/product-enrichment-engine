@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D75](#d75-2026-12-15-a-0-port-entry-in-the-answer-key-is-not-scored-vr) | 2026-12-15 | A port type the key lists with count 0 ("DVI: 0") is not scored: the monitor has none, so there is nothing to extract | Scoring | Low | In force | Dev ports values 283 -> 251. Overall coverage up about half a point on every run (D74 run 64.4% -> 64.9%); accuracy unchanged. |
 | [D74](#d74-2026-12-15-held-pages-as-a-last-resort-reviews-and-search-results-rejected-vr) | 2026-12-15 | A held page (short code only) is a last resort at low confidence if its head names our brand and the page has the type word; reviews, blogs, forums and comparisons rejected; search-results pages rejected; root() fix for co.uk domains | Matching and search | Medium | In force | Dev: accuracy 97.1% -> 97.5%, coverage 66.2% -> 64.4%, wrong values 1.7% -> 1.4% (both within the tie); usable products 102 -> 97. |
 | [D73](#d73-2026-12-15-every-web-search-names-the-product-type-vr) | 2026-12-15 | Every web search names brand, model code and the product type word ("monitor", from the category settings); the part code stays in the first search only | Matching and search | Low | In force | One-product test (Fujitsu L17-7, 2 credits): postcode pages gone; no usable page (results were other Fujitsu monitors). No rerun of the earlier searches. |
 | [D72](#d72-2026-12-15-a-bot-check-page-is-a-block-vr) | 2026-12-15 | A short "Verify you are human" page sent with HTTP 200 counts as a block ("blocked: bot check") and its site is skipped for the rest of the run | Matching and search | Low | In force | Offline re-check: 28 pages relabelled from "not our product" (displayspecifications.com 16, Icecat sites 7, newegg 2, buyitdirect.ie 2, laptopsdirect 1); usable products unchanged (102). |
@@ -117,6 +118,17 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D75. 2026-12-15: A 0-port entry in the answer key is not scored (VR)
+- **Found (VR's question: do monitors without some ports pull coverage down?):** no for missing types, since only the port types the key lists are scored. But the key also lists ports a monitor does not have, with count 0: on dev 31 "DVI: 0" and 1 "HDMI: 0" (32 of 283 port values). The prompt says never to write 0 for an unmentioned port (it was a source of made-up values), so these could never be filled and always counted as misses.
+- **Picked (VR, Claude's pick):** skip count-0 entries when scoring. Option not taken: keep scoring them (ports coverage understated by design).
+- **Re-scored offline (overall, dev):**
+
+| Run | Coverage before | Coverage after | Accuracy |
+|---|---|---|---|
+| Baseline fix-dev-page | 48.5% | 48.9% | 98.4% (same) |
+| D70 dev-4b-pages | 66.2% | 66.8% | 97.1% (same) |
+| D74 dev-4b-pages-b | 64.4% | **64.9%** | 97.5% (same) |
 
 ## D74. 2026-12-15: Held pages as a last resort; reviews and search results rejected (VR)
 - **Held pages (VR):** 6 products had only held pages; VR read them: 5 named our monitor, 1 was a Liverpool postcode page. **Picked (VR's stricter test):** a product with no usable page may use a held page whose head names our brand and whose text has the type word (category settings); every value read from it is "low", so the product goes to review. **Claude found two gaps, VR agreed:** comparison pages ("several models") are never a last resort; a search-results page (Amazon "1-16 of 34 results for ...") is rejected everywhere (offline: 0 usable, 1 held, 2 rejected pages hit). **Then a third:** after reviews were rejected, our Acer B7 B247Y fell back to a held Currys page for the Vero B247Y (another part code). **Picked (VR):** short-code held pages only, never a sibling with another part code. Cost: the Philips 190S1SB (test) keeps no page.

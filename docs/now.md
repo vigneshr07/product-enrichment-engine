@@ -10,9 +10,9 @@ Keep it under 20 lines; rewrite it at the end of every session.
 - **Colors:** keep as is (VR); shop-page colors stay medium, no key correction.
 - **Bot-check pages:** counted as blocks (D72, VR); 28 relabelled offline, no score change.
 - **Search queries:** brand + model code + "monitor" (D73, VR); L17-7 test: postcode pages gone, no usable page. No rerun.
-- **Held pages, review sites (D74, VR):** short-code held page = last resort at low; reviews, blogs, forums, comparisons and search-results pages rejected; co.uk bug fixed. Dev: **accuracy 97.5%, coverage 64.4%**, wrong 1.4% (run dev-4b-pages-b).
+- **Held pages, review sites (D74, VR):** short-code held page = last resort at low; reviews, blogs, forums, comparisons and search-results pages rejected; co.uk bug fixed. Dev: **accuracy 97.5%, coverage 64.9%** (after D75: 0-port entries not scored), wrong 1.4% (run dev-4b-pages-b).
 - **D70 calls:** reviewed and kept by VR (still on the revisit list for 2026-12-18, explain-backs).
-- **Next:** D57 video ports (prompt p5 + key corrections, its own run); test once; close the phase; phase story (rule 13).
+- **Next:** D57 video ports: VR to choose park / slim / full (measured: Icecat already has DP out, key needs no hand fixes; 1 dev value affected; slim and full need a ~30 min full dev rerun); test once; close the phase; phase story (rule 13).
 - **Quiz:** not done 2026-12-15 (VR moved it). Due at the next first session of a day.
 - **Rule 17:** constraints first, options compared on cost, test one item before scaling, no "want me to" until VR chooses.
 - **Requirement (VR):** the tool must run with no manual work and not depend on one category.

@@ -96,6 +96,8 @@ def score(output_rows, answers):
             if CATEGORY.type_of(field) == "counts":   # scored per kind
                 got_ports = normalize(field, text) if text.strip() else None
                 for port_type, count in expected.items():
+                    if count == 0:
+                        continue   # "DVI: 0" = the monitor has none: not a value to extract (VR, 2026-12-15)
                     unit = f"ports:{port_type}"
                     if got_ports is None:            # ports field left empty
                         outcome, err = empty_outcome(status), ""

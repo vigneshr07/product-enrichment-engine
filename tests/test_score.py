@@ -47,7 +47,7 @@ class Scorer(unittest.TestCase):
     def test_ports_scored_per_type(self):
         got = self.outcomes(output("p1", ports=("HDMI:2", "found")))
         self.assertEqual(got["ports:HDMI"][0], "right")
-        self.assertEqual(got["ports:DVI"][0], "not_found")  # DVI:0 not stated
+        self.assertNotIn("ports:DVI", got)  # DVI:0 = has none: not scored (VR, 2026-12-15)
 
     def test_skipped_when_answer_key_empty(self):
         fields = {d["field"] for d in score([output("p1")], self.answers)}
