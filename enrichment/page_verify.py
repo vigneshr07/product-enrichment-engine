@@ -16,15 +16,27 @@ A product's best page = first source in priority order (manufacturer before othe
 the most specs. New pages are kept apart from data/library/ until the one extraction run,
 so the Phase 2 to 4 baseline stays as it was.
 
-Run:  uv run python -m enrichment.page_verify
-      uv run python -m enrichment.page_verify --recheck   (re-run the checks on saved pages,
-                                                           no downloads)
+Run:  uv run python -m enrichment.page_verify --staged [--products ic-1 ic-2]
+      uv run python -m enrichment.page_verify            (every candidate, the old way)
+      uv run python -m enrichment.page_verify --recheck  (re-run the checks on saved pages,
+                                                          no downloads)
+
+Staged download, stage 1 (VR's design, 2026-12-15; fixes from Claude agreed by VR):
+  per product, manufacturer candidates first, in search order; stop at the first page that
+  is usable with at least FULL_SPECS specs (a thin usable page is kept, the search goes
+  on through the manufacturer candidates). Held and needs-browser pages never stop it.
+  No usable manufacturer page: up to FALLBACK_DOWNLOADS real downloads of other pages,
+  stopping at the first usable one. A site that refused us (401, 403, 429) or timed out
+  twice is skipped for the rest of the run; skipped pages don't count as downloads.
+  Candidates not tried stay untried, for stage 2 (decided after stage 1's results).
 """
 
 import argparse
 import csv
+import hashlib
 import time
 from pathlib import Path
+from urllib.parse import urlparse
 
 from enrichment.library import html_parts, models_listed, name_in_head, pdf_parts
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
@@ -36,6 +48,10 @@ CANDIDATES = Path("data/page_candidates.csv")
 STATUS = Path("data/library_4b_status.csv")
 OUT = Path("data/library_4b")
 SOURCE_RANK = {"sitemap": 0, "manufacturer": 0, "search-manufacturer": 1, "search-other": 2}
+MANUFACTURER = {"sitemap", "manufacturer", "search-manufacturer"}
+FULL_SPECS = 15            # a usable page with fewer specs is thin (D65): kept, search goes on
+FALLBACK_DOWNLOADS = 3     # other pages downloaded when no manufacturer page is usable
+TIMEOUTS_TO_SKIP = 2
 FIELDS = ["product_id", "split", "brand", "source", "url", "file", "http", "specs",
           "copy_score", "identity", "result"]
 
@@ -87,9 +103,104 @@ def recheck(inputs, icecat_ids):
         writer.writerows(rows)
 
 
+def save(done):
+    with STATUS.open("w", newline="") as f:   # after every page: a stopped run loses nothing
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(done.values())
+
+
+def download(cand, n, done, inputs, icecat_ids, context):
+    """Download one candidate, check it, record it. Returns the status row."""
+    pid, url = cand["product_id"], cand["url"]
+    http, final_url, body = fetch(url, context)
+    time.sleep(2)
+    out = {k: cand[k] for k in ("product_id", "split", "brand", "source", "url")}
+    if not body:
+        blocked = http in BLOCKED_CODES or "timed out" in str(http)
+        out.update(http=http, result="blocked" if blocked else f"no content ({http})")
+    else:
+        kind = "pdf" if body[:5] == b"%PDF-" else "html"
+        path = OUT / f"{pid}__{hashlib.sha1(url.encode()).hexdigest()[:10]}.{kind}"   # never reuses a name
+        path.write_bytes(body)
+        identity, specs, copy, result = check(inputs[pid], body, load_icecat(icecat_ids[pid]))
+        out.update(file=path.name, http=http, specs=specs, copy_score=copy,
+                   identity=identity, result=result)
+    done[(pid, url)] = out
+    save(done)
+    print(f"{pid:14} {cand['brand'][:10]:10} {str(out.get('result'))[:30]:30} {url[:70]}", flush=True)
+    return out
+
+
+def host(url):
+    return urlparse(url).hostname or ""
+
+
+def refused(row):
+    return str(row.get("http")) in {str(c) for c in BLOCKED_CODES}
+
+
+def staged(candidates, done, inputs, icecat_ids, context):
+    """Stage 1 of the staged download (see the module notes)."""
+    skip, timeouts = set(), {}
+
+    def note(row):
+        h = host(row["url"])
+        if refused(row):
+            skip.add(h)
+        elif "timed out" in str(row.get("http")):
+            timeouts[h] = timeouts.get(h, 0) + 1
+            if timeouts[h] >= TIMEOUTS_TO_SKIP:
+                skip.add(h)
+
+    for row in done.values():   # blocks seen in earlier runs count too
+        note(row)
+    by_product = {}
+    for n, cand in enumerate(candidates):
+        by_product.setdefault(cand["product_id"], []).append((n + 1, cand))
+    for pid, cands in by_product.items():
+        found_full, found_any = False, False
+        for n, cand in [c for c in cands if c[1]["source"] in MANUFACTURER]:
+            row = done.get((pid, cand["url"]))
+            if row is None:
+                if host(cand["url"]) in skip:
+                    done[(pid, cand["url"])] = {**{k: cand[k] for k in ("product_id", "split", "brand", "source", "url")},
+                                                "result": "skipped: site blocked earlier"}
+                    continue
+                row = download(cand, n, done, inputs, icecat_ids, context)
+                note(row)
+            if row.get("result") == "usable":
+                found_any = True
+                if int(row.get("specs") or 0) >= FULL_SPECS:
+                    found_full = True
+                    break
+        if found_any:
+            continue
+        downloads = 0
+        for n, cand in [c for c in cands if c[1]["source"] not in MANUFACTURER]:
+            if downloads >= FALLBACK_DOWNLOADS:
+                break
+            row = done.get((pid, cand["url"]))
+            if row is None:
+                if host(cand["url"]) in skip:
+                    done[(pid, cand["url"])] = {**{k: cand[k] for k in ("product_id", "split", "brand", "source", "url")},
+                                                "result": "skipped: site blocked earlier"}
+                    continue
+                row = download(cand, n, done, inputs, icecat_ids, context)
+                note(row)
+            elif str(row.get("result", "")).startswith("skipped"):
+                continue
+            downloads += 1
+            if row.get("result") == "usable":
+                break
+    save(done)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--recheck", action="store_true")
+    parser.add_argument("--staged", action="store_true")
+    parser.add_argument("--products", nargs="*")
     args = parser.parse_args()
     inputs = {}
     for split in ("dev", "test"):
@@ -104,31 +215,18 @@ def main():
     done = {(r["product_id"], r["url"]): r for r in csv.DictReader(STATUS.open())} if STATUS.exists() else {}
     OUT.mkdir(parents=True, exist_ok=True)
     context = ssl_context()
-    counter = {}
-    for cand in csv.DictReader(CANDIDATES.open()):
-        pid, url = cand["product_id"], cand["url"]
-        counter[pid] = counter.get(pid, 0) + 1
-        if (pid, url) in done:
-            continue
-        http, final_url, body = fetch(url, context)
-        time.sleep(2)
-        out = {k: cand[k] for k in ("product_id", "split", "brand", "source", "url")}
-        if not body:
-            blocked = http in BLOCKED_CODES or "timed out" in str(http)
-            out.update(http=http, result="blocked" if blocked else f"no content ({http})")
-        else:
-            kind = "pdf" if body[:5] == b"%PDF-" else "html"
-            path = OUT / f"{pid}__{counter[pid]}.{kind}"
-            path.write_bytes(body)
-            identity, specs, copy, result = check(inputs[pid], body, load_icecat(icecat_ids[pid]))
-            out.update(file=path.name, http=http, specs=specs, copy_score=copy,
-                       identity=identity, result=result)
-        done[(pid, url)] = out
-        with STATUS.open("w", newline="") as f:   # after every page: a stopped run loses nothing
-            writer = csv.DictWriter(f, fieldnames=FIELDS)
-            writer.writeheader()
-            writer.writerows(done.values())
-        print(f"{pid:14} {cand['brand'][:10]:10} {str(out.get('result'))[:30]:30} {url[:70]}", flush=True)
+    candidates = list(csv.DictReader(CANDIDATES.open()))
+    if args.products:
+        candidates = [c for c in candidates if c["product_id"] in set(args.products)]
+    if args.staged:
+        staged(candidates, done, inputs, icecat_ids, context)
+    else:
+        counter = {}
+        for cand in candidates:
+            pid = cand["product_id"]
+            counter[pid] = counter.get(pid, 0) + 1
+            if (pid, cand["url"]) not in done:
+                download(cand, counter[pid], done, inputs, icecat_ids, context)
 
     rows = list(done.values())
     for split in ("dev", "test"):
