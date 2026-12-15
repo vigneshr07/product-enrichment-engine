@@ -21,6 +21,8 @@ import json
 import re
 from pathlib import Path
 
+from enrichment.library import model_names, name_in_head, squash
+
 ICECAT_PRODUCTS = Path("data/raw/icecat/products")
 
 # Units that rarely appear by accident in page code. Left out on purpose: a bare inch
@@ -74,3 +76,60 @@ def icecat_copy_score(text, icecat_json):
 
 def load_icecat(icecat_id, products_dir=ICECAT_PRODUCTS):
     return json.loads((Path(products_dir) / f"{icecat_id}.json").read_text())
+
+
+# ---------------------------------------------------------------------------
+# Sibling check (VR, 2026-12-15, after the Tavily test let "Acer Vero B247Y Gbmiprzx"
+# through for our "B247Y bmiprx"). The identity check only asks whether our model code is
+# in the page head; a sibling version of the same family passes it. A page with a sign of
+# being a sibling is HELD (kept apart, not used, decided later), not thrown away.
+#
+#   A. part code: our part code ends after a dot, slash or dash (UM.QB7EE.001); the head
+#      shows the same start with another ending (UM.QB7EE.G14) and not ours.
+#   B. version tag: our title has a version tag right after the model code (B247Y bmiprx),
+#      the head has a different one right after the same code (B247Y Gbmiprzx) and not ours.
+#      A tag = letters only, 4 or more, at most one vowel (bmiprx, Gbmiprzx), so ordinary
+#      words such as "monitor" or "gaming" never count. Off when our title has no tag.
+# Only the page head (title, h1, PDF page 1) is read: a full page often lists other models.
+# ---------------------------------------------------------------------------
+
+TAG = re.compile(r"^[a-z]{4,}$", re.I)
+
+
+def _is_tag(word):
+    return bool(TAG.match(word or "")) and len(re.findall(r"[aeiou]", word.lower())) <= 1
+
+
+def _part_sibling(part, head):
+    part = (part or "").strip()
+    cut = max(part.rfind("."), part.rfind("/"), part.rfind("-"))
+    stem = part[:cut]
+    if cut < 0 or len(squash(stem)) < 4 or name_in_head(part, head):
+        return ""
+    pattern = r"(?<![a-z0-9])" + re.escape(stem.lower()) + r"[./\-_ ]([a-z0-9]{1,6})(?![a-z0-9])"
+    for match in re.finditer(pattern, (head or "").lower()):
+        if squash(match.group(1)) != squash(part[cut + 1:]):
+            return f"part code {stem}{part[cut]}{match.group(1).upper()}, ours {part}"
+    return ""
+
+
+def _tag_sibling(title, head):
+    words = re.split(r"[\s,()\"/]+", title or "")
+    for name in model_names(title):
+        at = [i for i, w in enumerate(words) if squash(w) == squash(name.split()[-1])]
+        if not at or at[0] + 1 >= len(words) or not _is_tag(words[at[0] + 1]):
+            continue
+        ours = words[at[0] + 1].lower()
+        if ours in (head or "").lower():
+            return ""
+        flat = squash(name)
+        pattern = r"[\s\-_]*".join(map(re.escape, flat)) + r"[\s\-_]+([a-z]{4,})(?![a-z0-9])"
+        for match in re.finditer(pattern, (head or "").lower()):
+            if _is_tag(match.group(1)) and match.group(1) != ours:
+                return f"version tag {name} {match.group(1)}, ours {name} {ours}"
+    return ""
+
+
+def sibling_sign(row, head):
+    """Why the page head looks like a sibling of our product ('' when it does not)."""
+    return _part_sibling(row.get("model_number"), head) or _tag_sibling(row.get("name"), head)

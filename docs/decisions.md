@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D67](#d67-2026-12-15-sibling-pages-are-held-not-used-vr) | 2026-12-15 | A page whose head shows another part code or version tag of our model's family is held (kept apart, not used), not thrown away | Matching and search | Medium | Built, not yet measured | From the Tavily test: Acer "Vero B247Y Gbmiprzx" passed the identity check for our "B247Y bmiprx". |
 | [D66](#d66-2026-12-14-search-service-for-the-page-finder-tavily-free-plan-claude) | 2026-12-14 | Page finder search: Tavily free plan only; Firefox (Playwright) for JavaScript pages. Sitemaps tried and dropped (too big for large brands); not Brave (card), Claude API search (paid), DuckDuckGo or SearXNG (scraping) | Tools, repo and docs | Medium | In force | Sitemap run stopped at 1.7 GB, brand 7 of 17. Tavily key not created yet. |
 | [D65](#d65-2026-12-14-page-finder-checks-generic-spec-count-and-icecat-copy-check-on-every-page-claude) | 2026-12-14 | Page finder checks (Claude): a generic number-plus-unit count decides whether a page has specs; an Icecat-copy check runs on every page, manufacturer sites included | Matching and search | Medium | In force | Built and tested offline: `enrichment/page_checks.py`. Ernitec's own site scores 0.82 (shows Icecat's table). |
 | [D64](#d64-2026-12-14-phase-4b-source-priority-manufacturer-first-then-the-best-regional-source-vr) | 2026-12-14 | Page sources in priority order: manufacturer page or spec PDF (any country site), then the most relevant other source for that model where it is sold; Icecat copies excluded; VPN not used to get past blocks | Matching and search | High | In force | Answers Q11. Replaces D29's "manufacturer only" for 4b. |
@@ -109,6 +110,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D67. 2026-12-15: Sibling pages are held, not used (VR)
+- **Problem:** the identity check (our model code in the page title or main heading) passes a sibling version of the same family. Tavily test: Currys page for "Acer Vero B247Y Gbmiprzx" (UM.QB7EE.G14) accepted for our "B247Y bmiprx" (UM.QB7EE.001).
+- **Claude's draft:** reject when the head shows (A) a part code with the same start and another ending, or (B) a different version tag right after the model code (letters only, 4 or more, at most one vowel; off when our title has no tag). Only the head is read.
+- **Picked (VR):** the same two signs, but such pages are **held** ("held: possible sibling"), not thrown away; what to do with them is decided later. Nothing held is used.
+- **Cost, accepted:** regional versions that are really the same monitor (Philips 192E1SB1/94 vs our /01) are held too.
+- **Open (Claude raised):** the tool must run with no manual work, so before the 128-product run, held pages need a rule (for example: use only if no other page, values capped at medium confidence; or a spec cross-check). Otherwise "decide later" means a person.
 
 ## D66. 2026-12-14: Search service for the page finder: Tavily free plan (Claude)
 - **Need:** the page finder must search on its own, so a person can run the tool with no manual work. Our own Claude web search can't be shipped with it. About 200 to 600 searches for the golden set.
