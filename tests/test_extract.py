@@ -74,6 +74,7 @@ class TestProcessRow(unittest.TestCase):
     def test_invented_quote_is_rejected(self):
         out = process_row(IIYAMA, fake(answer(refresh_rate=("144Hz refresh", "144Hz"))), RUN_INFO)
         self.assertEqual(out["refresh_rate_status"], "rejected")
+        self.assertEqual(out["refresh_rate_reason"], "refresh_rate: quote not in text")   # D78
         self.assertEqual(out["refresh_rate_value"], "")
         self.assertEqual(out["needs_review"], "false")   # one rejected field alone: not flagged (VR, 2026-12-08)
         self.assertIn("refresh_rate: quote not in text", out["review_reason"])   # but still recorded
@@ -173,6 +174,13 @@ class TestRun(unittest.TestCase):
         out = self.rows(self.go())
         self.assertEqual(self.calls, 4)
         self.assertEqual(len(out), 6)
+
+    def test_resume_refuses_a_file_with_other_columns(self):   # D78: a column was added
+        path = self.go(limit=2)
+        lines = path.read_text().replace("brand_reason,", "", 1)
+        path.write_text(lines)
+        with self.assertRaises(runner.ResumeError):
+            self.go()
 
     def test_resume_refuses_a_different_prompt_version(self):
         self.go(limit=2)

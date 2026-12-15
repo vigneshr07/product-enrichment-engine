@@ -82,6 +82,12 @@ class Merge(unittest.TestCase):
         out = merge(row_with(color=("", "not_found")), row_with(color=("", "rejected")))
         self.assertEqual(out["color_status"], "rejected")
 
+    def test_rejection_reason_survives_merge_and_flag(self):   # D78
+        page = row_with(color=("", "rejected"))
+        page["color_reason"] = "color: quote not in text"
+        out = flag(merge(row_with(color=("", "not_found")), page), ["page: exact match on X"])
+        self.assertEqual(out["color_reason"], "color: quote not in text")
+
     def test_conflict_flags_review(self):
         out = flag(row_with(screen_size=("23.8", "conflict")), ["page: exact match on X"])
         self.assertEqual(out["needs_review"], "true")

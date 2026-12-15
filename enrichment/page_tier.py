@@ -118,11 +118,21 @@ def held_4b(brands):
     return {pid: r for pid, (rank, r) in best.items()}
 
 
+def from_this_page(field, out, page_out):
+    """True if the value in the output row was read from the page.
+
+    Decided by the value, not by the status "found": a ports field keeps its good counts
+    under the status "rejected" or "partial" when one port type fails a check, and those
+    counts used to slip past the caps (D78). Brand is copied from the input, never from a page.
+    """
+    value = page_out.get(f"{field}_value")
+    return CATEGORY.type_of(field) != "brand" and bool(value) and out.get(f"{field}_value") == value
+
+
 def cap_other_source(out, page_out):
-    """Values read from a non-manufacturer page: "high" becomes "medium" (D64, D70)."""
+    """Values read from a non-manufacturer page: "high" becomes "medium" (D64, D70, D78)."""
     for field in FIELDS:
-        if page_out.get(f"{field}_status") == "found" and out.get(f"{field}_confidence") == "high" \
-                and out.get(f"{field}_value") == page_out.get(f"{field}_value"):
+        if out.get(f"{field}_confidence") == "high" and from_this_page(field, out, page_out):
             out[f"{field}_confidence"] = "medium"
     return out
 
@@ -130,8 +140,7 @@ def cap_other_source(out, page_out):
 def cap_low(out, page_out):
     """Values read from a held page (the last resort) are all "low", so the product goes to review."""
     for field in FIELDS:
-        if page_out.get(f"{field}_status") == "found" \
-                and out.get(f"{field}_value") == page_out.get(f"{field}_value"):
+        if from_this_page(field, out, page_out):
             out[f"{field}_confidence"] = "low"
     return out
 

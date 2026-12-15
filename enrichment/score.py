@@ -213,15 +213,28 @@ def summarize(details):
         by_field.setdefault(key, []).append(d)
     table = {f: _metrics(by_field[f]) for f in FIELDS if f in by_field}
     if table:
-        names = ["hallucination", "accuracy", "coverage", "rejected_rate"]
-        overall = {}
-        for n in names:
-            values = [m[n] for m in table.values() if m[n] is not None]
-            overall[n] = sum(values) / len(values) if values else None
-        overall.update({k: sum(m[k] for m in table.values())
-                        for k in ["scored", "right", "wrong", "not_found", "rejected", "near_miss"]})
-        table["OVERALL"] = overall
+        extracted = [m for f, m in table.items() if CATEGORY.type_of(f) != "brand"]
+        everything = list(table.values())
+        if extracted:
+            table["EXTRACTED"] = _average(extracted)
+        table["OVERALL"] = _average(everything)
     return table
+
+
+def _average(metrics):
+    """Average of the field rows: each field counts equally."""
+    out = {}
+    for n in ["hallucination", "accuracy", "coverage", "rejected_rate"]:
+        values = [m[n] for m in metrics if m[n] is not None]
+        out[n] = sum(values) / len(values) if values else None
+    out.update({k: sum(m[k] for m in metrics)
+                for k in ["scored", "right", "wrong", "not_found", "rejected", "near_miss"]})
+    return out
+
+
+def extracted_only(details):
+    """Details without brand, which is copied from the input and so always right (D78)."""
+    return [d for d in details if CATEGORY.type_of(d["field"].split(":")[0]) != "brand"]
 
 
 def _metrics(rows):
@@ -243,12 +256,14 @@ def print_report(table, missing_rows):
     pct = lambda v: "   -" if v is None else f"{v * 100:5.1f}%"
     print(f"{'field':<14}{'scored':>7}{'halluc.':>9}{'accuracy':>10}{'coverage':>10}"
           f"{'rejected':>10}{'near miss':>11}")
-    for field, m in table.items():
-        if field == "OVERALL":
+    for i, (field, m) in enumerate(table.items()):
+        if field in ("EXTRACTED", "OVERALL") and list(table)[i - 1] not in ("EXTRACTED", "OVERALL"):
             print("-" * 71)
         print(f"{field:<14}{m['scored']:>7}{pct(m['hallucination']):>9}{pct(m['accuracy']):>10}"
               f"{pct(m['coverage']):>10}{pct(m['rejected_rate']):>10}{m['near_miss']:>11}")
-    print("\nOVERALL = average of the field rows (each field counts equally).")
+    print("\nEXTRACTED = average of the fields the engine fills itself: the headline (D78).")
+    print("OVERALL = the same with brand, which is copied from the input and always right. "
+          "Kept to compare with Phases 1 to 4b.")
     if missing_rows:
         print(f"WARNING: {missing_rows} products had no row in the output (counted as not found).")
 
@@ -276,6 +291,9 @@ def main():
     missing = len(set(answers) - {r["product_id"] for r in output_rows})
     print_report(summarize(details), missing)
     print_page_matches(*page_matches(output_rows))
+    print("\nConfidence, extracted fields only (the headline):")
+    print_calibration(calibration(extracted_only(details), output_rows))
+    print("\nConfidence with brand (as reported in Phases 3 to 4b):")
     print_calibration(calibration(details, output_rows))
 
     if args.details:

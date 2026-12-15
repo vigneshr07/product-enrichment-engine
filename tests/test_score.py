@@ -35,6 +35,12 @@ class Scorer(unittest.TestCase):
         self.assertEqual(table["OVERALL"]["coverage"], 0)
         self.assertEqual(table["OVERALL"]["hallucination"], 0)
 
+    def test_headline_leaves_brand_out(self):   # D78
+        answers = {"p1": answer(brand="Dell", screen_size=23.8)}
+        table = summarize(score([output("p1", brand=("Dell", "found"))], answers))
+        self.assertEqual(table["EXTRACTED"]["coverage"], 0)     # nothing extracted
+        self.assertEqual(table["OVERALL"]["coverage"], 0.5)     # brand alone lifts the old average
+
     def test_right_wrong_and_near_miss(self):
         got = self.outcomes(output("p1", screen_size=("24.0", "found"), refresh_rate=("144", "found")))
         self.assertEqual(got["screen_size"], ("wrong", "near_miss"))  # marketing rounding

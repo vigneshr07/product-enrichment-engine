@@ -208,6 +208,22 @@ class Pages4bTest(unittest.TestCase):
         self.assertEqual(out["screen_size_confidence"], "medium")
         self.assertEqual(out["color_confidence"], "high")   # not from the page: untouched
 
+    def test_ports_with_one_rejected_type_are_still_capped(self):
+        # D78: the good counts stay under status "rejected" or "partial"; they used to stay "high"
+        from enrichment.page_tier import cap_low, cap_other_source
+        for status in ("rejected", "partial"):
+            page_out = {"ports_status": status, "ports_value": "HDMI:1"}
+            out = {"ports_value": "HDMI:1", "ports_confidence": "high"}
+            self.assertEqual(cap_other_source(dict(out), page_out)["ports_confidence"], "medium")
+            self.assertEqual(cap_low(dict(out), page_out)["ports_confidence"], "low")
+
+    def test_brand_is_never_capped(self):
+        from enrichment.page_tier import cap_low, cap_other_source   # brand comes from the input (D78)
+        page_out = {"brand_status": "found", "brand_value": "Dell"}
+        out = {"brand_value": "Dell", "brand_confidence": "high"}
+        self.assertEqual(cap_other_source(dict(out), page_out)["brand_confidence"], "high")
+        self.assertEqual(cap_low(dict(out), page_out)["brand_confidence"], "high")
+
 
 class OffLimitsTest(unittest.TestCase):
     """Icecat is the answer key: none of its sites may feed a page (VR, 2026-12-15)."""

@@ -48,7 +48,11 @@ def read_done(out_path, run_info):
     if not out_path.exists():
         return []
     with open(out_path, newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        rows = list(reader)
+    if reader.fieldnames and reader.fieldnames != output_columns():
+        raise ResumeError(f"{out_path.name} was made by a version with other columns. "
+                          f"Use a new --run-id instead of mixing two layouts in one file.")
     complete = [r for r in rows if r.get("timestamp")]   # last column filled = row complete
     # Rows that failed only because Ollama was down are redone, not kept as errors.
     complete = [r for r in complete if not (r["overall_status"] == "error"

@@ -19,7 +19,7 @@ Where the project stands, phase by phase. The day-to-day next step is in `docs/n
 
 ## Carry-overs into Phase 5 (rule 10b: each is reviewed at the Phase 5 start)
 - **Page too long for the model:** pages over the 8,192-token context fail and the product falls back to text (test 7 products, dev 3). Pages are sent whole; no trimming or chunking. Found 2026-12-15.
-- **Rejections leave no reason:** a rejected value records only "rejected". Dimensions are rejected for about 45% of products on both sets (D77 follow-up).
+- **Rejections leave no reason:** fixed 2026-12-15 (D78), each field has a `<field>_reason` column; the counts per reason in a run report are still to build. Dimensions are rejected for about 45% of products on both sets (D77 follow-up).
 - **Dev field misses (D77):** color 4.1% and refresh rate 3.5% wrong values, above the 3% field cap.
 - **Replay marker repeats:** each replay adds another "replayed:" to a saved page error ("replayed: replayed: ..."). Cosmetic.
 - **4b page audit as a script:** the 2026-12-15 audit (part code or barcode on the page, the rest read by hand) was a one-off; `break_it.py` covers only the library.

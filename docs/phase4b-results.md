@@ -28,6 +28,8 @@ Runs: dev `dev-fix4-page-b` (text `dev-fix4-text`); test `test-4b-pages` (text `
 
 **Read it like this:** pages added about 20 points of coverage on both sets, the lever Phase 4 pointed at. Accuracy held on dev (a tie) and rose 1.4 points on test (also a tie). Wrong values rose about 1 point on both, because more values are filled from shop and spec-database pages. The confidence levels stay in order on test, so "low" still means "check this".
 
+**Note added 2026-12-15 (D78):** the averages above include brand, which is always right. Without it, test after is 93.6% accuracy and 56.4% coverage. These runs were also made before the confidence cap fix: 12 test products had port counts from other sites marked high.
+
 ## Confidence and rejections on test (added 2026-12-15, VR asked)
 
 | Level | Before: values, accuracy | After: values, right / wrong, accuracy |

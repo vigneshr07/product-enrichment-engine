@@ -24,7 +24,7 @@ Success is measured per field on the golden set:
 | 4b | Input text plus pages found by web search (Tavily), downloaded and checked once, then saved | How many more products get a page, with no wrong-product pages? (built 2026-12-15) |
 | 6 and 7 | Live web search, possibly run by an agent | Does live search beat the fixed pipeline, and at what cost? |
 
-Most real input has no barcode, so matching relies on model numbers found in the text. Strict GTIN matching covers only the rows that have one.
+Most real input has no barcode, so matching relies on model numbers found in the text. Strict GTIN matching for the rows that have one is planned, not built: the engine does not use the barcode today.
 
 ## 2. Input
 
@@ -82,6 +82,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 | `<field>_evidence` | The exact text snippet the value came from |
 | `<field>_source` | Where the snippet came from: `name`, `description`, `brand`, or a page URL (Phase 2+) |
 | `<field>_conflict` | The losing value and its source, if sources disagreed |
+| `<field>_reason` | Why a check removed or doubted the value, empty if none (D78) |
 | `<field>_confidence` | `high`, `medium` or `low`, from rules on things we can check (source, page found, conflict, names vs numbers, added-up port counts). Built in Phase 3 (`enrichment/confidence.py`), checked against measured accuracy by the scorer's calibration table. Replaced `model_confidence`, which was never filled. |
 
 ### Field status
@@ -110,7 +111,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 
 - Progress shown in the terminal while it runs (e.g. "120 of 200 done, 3 errors").
 - One product failing doesn't stop the run.
-- Pause and resume come in Phase 5.
+- A stopped run resumes with the same run ID (built in Phase 1, D18). Retries and a network pause come in Phase 5.
 
 ### The 8 fields
 
@@ -230,6 +231,7 @@ If the answer key itself has no value for a field, that field is skipped for tha
 - **Hallucination rate** = wrong / all fields scored
 - **Accuracy** = right / (right + wrong)
 - **Coverage** = (right + wrong) / all fields scored
+- **Headline average:** the fields the engine fills itself, without brand (copied from the input, always right). The average with brand is still printed, to compare with Phases 1 to 4b (D78).
 - **Rejected rate** = rejected / all fields scored (how often the evidence check caught an invention)
 
 Reported per field and overall.
@@ -272,7 +274,7 @@ Reported per field and overall.
 - Reading data from images
 - Writing marketing copy or descriptions
 - Speed, parallel runs, cost tracking
-- Pause and resume, retries (Phase 5)
+- Retries and a network pause (Phase 5)
 
 ## 7. Phase 0 done criteria
 

@@ -26,7 +26,7 @@ What is specific to each category lives in its own folder, `enrichment/categorie
 - `settings.toml`: the fields and their types (number with unit, pair, choice from a list, counts per type, 3D size), the words that map text to values (for example "Full HD" to 1920x1080), the prompt wording and the scoring tolerances
 - `rules.py`: checks that can't be written as settings (for monitors: dimensions without stand, resolution vs aspect ratio, ports by type)
 
-Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category means writing those two files, plus a golden set to measure it. Honest status: only monitors exist today; packaged food (Open Food Facts) is next, to prove the design on a very different category.
+Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category means writing those two files, plus a golden set to measure it. Honest status: only monitors exist today; a second category is deferred and not picked yet (D49). The web page steps also run only on the golden set products today, not on any input file.
 
 ## Key design positions
 
@@ -75,6 +75,8 @@ All on the test set, scored once per phase.
 | Phase 4, model benchmark: four local models tie, the 4B stays | 41.3% | 1.2% | 93.0% |
 | Phase 4b, plus pages found by web search | 61.9% | 2.3% | 94.4% |
 
+These averages include brand, which is copied from the input and always right. Without it, Phase 4b on test is 93.6% accuracy and 56.4% coverage; that is the headline from now on (D78).
+
 The 4b row uses the scorer as of 4b (0-count ports no longer scored, D75); Phase 4 re-scored the same way: 41.4% coverage, 93.0% accuracy. Products with a page went from 34 to 86 of 100 on test. Wrong-product pages: 0 from the library on dev and test; 1 of the 92 web pages in use covers a whole model family (its wrong value went to review).
 
 Confidence levels after Phase 4b (how often each level's values are actually right):
@@ -84,6 +86,8 @@ Confidence levels after Phase 4b (how often each level's values are actually rig
 | high | 99.4% | 97.5% | 95% to 99% |
 | medium | 96.0% | 93.8% | 89% to 97% |
 | low | 88.9% | 88.1% | 75% to 95% |
+
+These are as scored at the end of Phase 4b, with brand, before the confidence cap fix (D78). Without brand, high is 96.7% on test.
 
 With the review rule, 79 of 100 test products go to a person (63 before 4b: more values now come from shop pages, capped at medium and sampled).
 

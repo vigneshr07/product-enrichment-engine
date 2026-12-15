@@ -19,7 +19,8 @@ from enrichment.prompt import COUNT_FIELDS, TEXT_FIELDS, build_prompt
 
 RULES = CATEGORY.rules   # the category's own checks (enrichment/categories/<name>/rules.py)
 
-FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "confidence"]
+FIELD_COLUMNS = ["value", "raw", "status", "evidence", "source", "conflict", "confidence", "reason"]
+# reason: why a check removed or doubted the value (D78); travels with the value through the page merge
 # confidence: high / medium / low from enrichment/confidence.py (Phase 3); was "model_confidence", never filled
 # model_answer keeps the model's full raw answer, so checks can be fixed and
 # re-applied later without asking the model again.
@@ -180,11 +181,16 @@ def process_row(row, ask, run_info):
 
     reasons = _brand(out, row)
     for field in TEXT_FIELDS:
-        reasons += _text_field(out, row, field, answer.get(field))
+        found = _text_field(out, row, field, answer.get(field))
+        _set(out, field, reason="; ".join(found))
+        reasons += found
     for field in COUNT_FIELDS:
-        reasons += _counts(out, row, field, answer.get(field))
+        found = _counts(out, row, field, answer.get(field))
+        _set(out, field, reason="; ".join(found))
+        reasons += found
     for field, reason in RULES.cross_checks(out):   # checks across fields, e.g. refresh rate vs resolution
-        _set(out, field, value="", status="rejected")
+        _set(out, field, value="", status="rejected",
+             reason="; ".join(filter(None, [out[f"{field}_reason"], reason])))
         reasons.append(reason)
 
     out["overall_status"] = "done"

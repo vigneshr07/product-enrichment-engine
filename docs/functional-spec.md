@@ -49,6 +49,7 @@ Today there is no user interface: everything runs from the command line, CSV in 
 | Prompt plus answer reach the context limit (8,192 tokens) | Product marked `error`, never a quietly cut answer (D21) | "context too small" in `error` |
 | Ollama not running | **Whole run stops** with a message; no error rows written (D27) | "STOPPED at N of M ... run the same command again to resume" |
 | Run stopped halfway (Ctrl+C, Mac asleep, crash) | Rerun with the same run ID resumes: finished products kept, the rest processed, a half-written last line redone (D18) | "N already done, M to do" |
+| Same run ID, but a file with other columns (made by an older version) | Refuses to resume (D78) | "stopped: ..." message |
 | Same run ID, but a different model or prompt version | Refuses to resume, so one file never mixes two setups | "stopped: ..." message |
 | Unknown category in `ENRICH_CATEGORY` | Stops at start | "unknown category 'x'; known: monitors" |
 
@@ -104,6 +105,8 @@ A product goes to review (`needs_review = true`) when any of these hold (D43, D4
 - 3 or more rejected fields, or a rejected field plus a medium or low value
 - it has a medium value and falls in the 20% medium sample (picked from the product ID, so a rerun picks the same products)
 - otherwise, the random 10% of the rest
+
+Values from a page that is not the brand's own are never above medium, and values from a held page are always low, whatever the field's status; brand is never capped (D78). `<field>_reason` says why a check removed or doubted a value.
 
 `review_reason` lists every reason, plus notes that don't flag. Everything else is published as is.
 

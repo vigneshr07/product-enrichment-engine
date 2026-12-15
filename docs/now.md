@@ -3,10 +3,12 @@
 Read this first. Act on it. Open the big docs only when a step needs them.
 **Template, rewritten (never appended) at the end of every session; at most 15 lines.** Finished work moves to the phase results doc or `decisions.md`; open items to the carry-over list in `docs/status.md`.
 
-- **Phase:** 5 (hardening), kickoff presented 2026-12-15; nothing built. Plan draft: `docs/phase5-plan.md`.
-- **Last result:** 4b test: accuracy 94.4%, coverage 61.9%. Measured at kickoff (saved runs, no model calls): products without a page fill about 1.9 of 8 fields, with a page 5.5; the 7 test products that lose a too-long page fill 1.7 (fix worth about 3 coverage points). Ports rejected on 63 of 100 test products, dimensions 46, color 22; no reasons recorded.
-- **Now:** VR answers the kickoff questions one at a time: (1) scope and time-box (parts A to H, about 3 working days); then (2) assumptions 21 and 38 to 41; (3) done criteria. Then the fundamentals readings and the toy (`toys/retry_toy.py`, prediction first), then part A (break-it baseline before building).
-- **Waiting on VR:** question 1, the scope and time-box.
-- **Quiz:** today's (2026-12-15) moved to the end of the day by VR; no revisit item due today, so random questions only. Tomorrow 2026-12-16: 13 revisit items due, 5 per quiz (oldest first). Weekly review next due 2026-12-21.
-- **Carry-overs:** reviewed at kickoff; long pages, rejection reasons and the replay marker are in Phase 5 scope; D77, D57, open definitions, answer-key hand-check and housekeeping stay in `docs/status.md`, not blocking.
-- **Standing:** fully automatic, free, within site rules, not category-specific (VR). Rule 17 before any long run. Model 4B Instruct only (D58). Tavily 370 of 1,000 credits this month.
+- **Phase:** between 4b and 5. Phase 5 (hardening) is on hold (VR, 2026-12-15) until the engine runs on any product file. Its draft stays in `docs/phase5-plan.md`.
+- **Last result:** 4b test, scored once, without brand (the headline since D78): accuracy 93.6%, coverage 56.4%. With brand: 94.4% and 61.9%.
+- **Done 2026-12-15:** review of Phases 0 to 4b; fixes in D78 (confidence caps, a reason per field, scores without brand, outdated docs). 240 tests pass.
+- **Now:** (1) VR predicts, then replay dev with the D78 fixes (saved answers, no model calls; compare with `dev-fix4-page-b`); (2) D78 explain-back (rule 12); (3) a short plan for one command that takes any product file, web search included, for VR's OK before building.
+- **Plan must cover:** no dependence on golden files or the answer key, Excel exports, batches under 1,000 for now, one category with model numbers plus about 10 apparel products as a test.
+- **Scale (VR, 2026-12-15):** at most about 100,000 products in total, category by category, under 10,000 per batch. A paid search plan comes later, when the product is ready.
+- **Waiting on VR:** the prediction for the dev replay. VR also wants to go over the review findings before they become a document.
+- **Quiz:** today's moved to the end of the day (VR). From 2026-12-16 revisit items are due, at most 5 per quiz. Weekly review due 2026-12-21.
+- **Standing:** fully automatic, within site rules, not category-specific (VR). Rule 17 before any long run. Model 4B Instruct only (D58). Tavily 370 of 1,000 credits this month.
