@@ -163,7 +163,15 @@ def port_from_quote(port_type, count, quote):
 
 # ---------- the hooks ----------
 
+UP_TO = r"\bup\s*to\b"
+
+
 def quote_check(field, value, quote):
+    if field == "resolution" and re.search(UP_TO, quote or "", re.I):
+        # D60 (VR, 2026-12-14): "up to 4K" is a claim about what the screen accepts, not its
+        # resolution (the 4B filled 3840x2160 for a 1920x1080 Acer). The prompt asks the model to
+        # ignore it; this check makes sure.
+        return "rejected", "resolution: quote is an \"up to\" claim"
     if field == "color" and not names_a_color(value):
         return "rejected", "color: value is not a color"
     if field == "color" and len(base_colors(quote)) > 1:

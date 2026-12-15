@@ -112,6 +112,7 @@ name = "dimensions"
 type = "size3d"
 decimal_comma = true
 tolerance = 1.0            # scorer: each of W, H, D within 1 cm
+order = "largest_first"    # D61: largest = width, middle = height, smallest = depth (landscape monitor, no stand)
 part = '(\d+(?:\.\d+)?)\s*(mm|cm|"|inches|inch|in)?'
 units = { mm = { divide = 10 }, '"' = { multiply = 2.54 }, in = { multiply = 2.54 }, inch = { multiply = 2.54 }, inches = { multiply = 2.54 } }   # cm or no unit: as is
 prompt = '''width x height x depth WITHOUT the stand, with unit. If only the size with stand is given, leave it empty.'''

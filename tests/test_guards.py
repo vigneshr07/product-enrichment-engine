@@ -89,4 +89,4 @@ class StandPositionAndQuoteUnitTest(unittest.TestCase):
     def test_two_units_in_quote_left_alone(self):
         from enrichment.checks import value_from_quote
         quote = "613.5 x 76.4 x 372.9 mm (24.15 x 3.01 x 14.68 inches)"
-        self.assertEqual(value_from_quote("dimensions", "613.5 x 76.4 x 372.9 mm", quote), (61.4, 7.6, 37.3))
+        self.assertEqual(value_from_quote("dimensions", "613.5 x 76.4 x 372.9 mm", quote), (61.4, 37.3, 7.6))   # D61: largest first

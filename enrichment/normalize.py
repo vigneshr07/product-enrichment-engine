@@ -154,7 +154,12 @@ def size3d(spec, raw):
     if last_unit and not parts[0][1] and not parts[1][1]:
         parts = [(n, last_unit) for n, _ in parts]
     units = spec.get("units", {})
-    return tuple(round(_scale(float(n), units.get((u or "").lower(), {})), 1) for n, u in parts)
+    sizes = tuple(round(_scale(float(n), units.get((u or "").lower(), {})), 1) for n, u in parts)
+    if spec.get("order") == "largest_first":
+        # D61 (VR, 2026-12-14): pages list the three lengths in different orders
+        # (Philips "806.1 x 114.7 x 356.5 mm" is W x D x H). The category says how to put them in order.
+        sizes = tuple(sorted(sizes, reverse=True))
+    return sizes
 
 
 def size3d_to_text(value):
