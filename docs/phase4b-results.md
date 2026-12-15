@@ -1,6 +1,6 @@
 # Phase 4b results: page coverage (2026-12-14 to 2026-12-15)
 
-**Draft, not signed off yet.** Waiting on the break-it rerun (criterion 4) and the phase story (D77).
+**Signed off by VR 2026-12-15.** Criterion 3 field miss accepted (D77); criterion 4's one family page accepted as a known risk (#36). Phase story still to come (rule 13).
 
 Phase 4b asked one question: **if more products get a real spec page, fully automatic and with no wrong-product pages, how much do the numbers move?** Phase 4 had shown that coverage was held down by missing pages, not by the model.
 
@@ -28,6 +28,23 @@ Runs: dev `dev-fix4-page-b` (text `dev-fix4-text`); test `test-4b-pages` (text `
 
 **Read it like this:** pages added about 20 points of coverage on both sets, the lever Phase 4 pointed at. Accuracy held on dev (a tie) and rose 1.4 points on test (also a tie). Wrong values rose about 1 point on both, because more values are filled from shop and spec-database pages. The confidence levels stay in order on test, so "low" still means "check this".
 
+## Confidence and rejections on test (added 2026-12-15, VR asked)
+
+| Level | Before: values, accuracy | After: values, right / wrong, accuracy |
+|---|---|---|
+| High | 223, 98.7% | 276, 269 / 7, 97.5% |
+| Medium | 77, 92.2% | 178, 167 / 11, 93.8% |
+| Low | 26, 84.6% | 42, 37 / 5, 88.1% |
+
+Medium more than doubled because values from shop and spec-database pages are capped at medium (D64, D70). 2 of the 7 high wrongs are likely answer-key errors (Philips 229C4QHSW color, HP 727pk color).
+
+| Rejected by code checks | Brand | Size | Refresh | Resolution | Color | Panel | Ports | Dimensions | Overall |
+|---|---|---|---|---|---|---|---|---|---|
+| Before | 0% | 6.0% | 6.5% | 4.0% | 21.6% | 1.3% | 22.5% | 19.5% | 10.2% |
+| After | 0% | 5.0% | 4.3% | 6.0% | 22.7% | 1.3% | 24.0% | **44.8%** | 13.5% |
+
+Dimensions rejections more than doubled: the new pages state dimensions, but 46 of 87 test products had them rejected (dev 42 of 84). The output does not record why a value was rejected. A look at 3 cases shows three causes: width, height and depth on separate lines ("sin base" rows), a height range ("371.5 (501.5)"), and with-stand figures. Biggest coverage lever left for the next phase.
+
 ## Test pages: where the values came from
 
 | Page used | Products | Right | Wrong |
@@ -50,7 +67,7 @@ Runs: dev `dev-fix4-page-b` (text `dev-fix4-text`); test `test-4b-pages` (text `
 1. Page share on dev at least 48: **met** (81 of 100).
 2. Coverage on dev reported: **met** (48.5% to 64.7%).
 3. Dev hallucination at most 1.5% overall and no field above 3%; accuracy within 3 points of 97.9%: **overall met (1.4%), accuracy met (97.4%); per field NOT met:** color 4.1%, refresh rate 3.5%. Accepted by VR (D77): not fixed after test; causes known (shop-page colors, family-page refresh rates); carried to the next phase.
-4. Wrong-product matches 0 on dev and test: **0 found in the hand-check**; the break-it rerun on every matched page is **not done**.
+4. Wrong-product matches 0 on dev and test: **library met, 4b 1 page.** Library break-it (own page removed, search again): 0 of 71 filled from another page (dev 37, test 34). The old test passes by design for 4b pages (each belongs to one product's own search), so every 4b page in use was audited instead: 92 pages, 52 show our part code or barcode, 40 read by hand. **1 wrong-product page:** the Acer VG271U family manual used for our VG271U P (test): 4 fields filled, 3 right (shared across the family), refresh 170 vs 144 wrong, flagged as a conflict and sent to review. 2 borderline, all values right: Acer B247Y on productchart (no series named, specs match ours), Lenovo T2224z on Currys (part code 60F5MAT6UK vs ours 60CBMAT6UK, same model name).
 5. Test scored once, compared with Phases 3 and 4, levels in order: **met.**
 6. Products to review reported with the reason for the rise: test 63 to 79, because shop and spec-database values are capped at medium and held pages are low.
 7. Decisions logged, predictions recorded, write-up: **met**; the 2-minute story is still to come.
