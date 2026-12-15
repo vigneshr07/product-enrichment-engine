@@ -189,7 +189,7 @@ ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/pr
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/press/releases/pdf/pr_en_RadiForceMX-Series.pdf,ic-2252163__a50646bcf3.pdf,200,8,,several models: mx240w/mx241w,rejected: several models
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/manual/MX240W,ic-2252163__905333a779.html,200,10,0.00,match MX240W,usable
 ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/manuals/radiforce/um_eng_FlexScanMX240W.pdf,ic-2252163__149d2cc72c.pdf,200,94,,no code in head,rejected: not our product
-ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/software/search?k=MX240W&x=66&y=12,ic-2252163__5ead5dbc07.html,200,5,,no code in head,rejected: not our product
+ic-2252163,dev,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/products/software/search?k=MX240W&x=66&y=12,ic-2252163__5ead5dbc07.html,200,5,,search results,rejected: search results
 ic-131013464,dev,Acer,search-other,https://mercateo.com/p/CIDE4-131013464/Acer_NITRO_XZ0_XZ340CUR_X0_Computerbildschirm_86_4_cm_34_3440_x_1440_Pixel_UltraWide_Quad_HD_LED_Schwarz.html,,failed: timed out,,,,blocked
 ic-131013464,dev,Acer,search-other,https://www.avadirect.com/Nitro-XZ0-XZ340CUR-J0bmiiphx-Curved-34-VA-3440-x-1440-UWQHD-1-ms-120Hz-Gaming-Monitor/Product/19942519,ic-131013464__e6e35bb132.html,200,4,,match XZ340CUR,needs browser
 ic-131013464,dev,Acer,search-other,https://e-catalog.co.uk/ACER-NITRO-XZ340CURX0BMIIPHX.htm,,403,,,,blocked
@@ -360,7 +360,7 @@ ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/a
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/77ea533ea6b644c5adfbb0110098485e.pdf,ic-16753138__816923828c.pdf,200,36,,no code in head,rejected: not our product
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230606/824867d6f8564e9aa7c4b0190112d06a.pdf,ic-16753138__a58af85abe.pdf,200,36,,no code in head,rejected: not our product
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/20cadcaf0ebc44e6ab1cb01a0096f48f.pdf,ic-16753138__59489fb7c3.pdf,200,40,,no code in head,rejected: not our product
-ic-16753138,test,Philips,search-manufacturer,https://business.currys.co.uk/catalogue/computing/pc-monitors/philips-brilliance-190s1sb-lcd-monitor-19/P134070P,ic-16753138__d2c411ecc4.html,200,18,0.02,"match 190S1SB; part code 190S1SB/00, ours 190S1SB/10",held: possible sibling
+ic-16753138,test,Philips,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/philips-brilliance-190s1sb-lcd-monitor-19/P134070P,ic-16753138__d2c411ecc4.html,200,18,0.02,"match 190S1SB; part code 190S1SB/00, ours 190S1SB/10",held: possible sibling
 ic-16753138,test,Philips,search-other,https://www.manualslib.com/manual/260004/Philips-190s1.html?page=55,,403,,,,blocked
 ic-121565609,test,HP,search-manufacturer,https://www.hp.com/th-th/products/monitors/product-details/product-specifications/2102343416,ic-121565609__64776daae3.html,200,51,0.00,match 734pm,usable
 ic-139680798,test,EIZO,search-manufacturer,https://www.eizoglobal.com/support/db/files/catalogs/radiforce/bro_en_RadiForce_RX570.pdf,ic-139680798__31a7545f9a.pdf,200,0,,no code in head,rejected: not our product
@@ -407,7 +407,7 @@ ic-108248578,test,LG,search-manufacturer,https://www.lg.com/fr/moniteurs/fhd-qhd
 ic-108248578,test,LG,search-manufacturer,https://www.lg.com/fr/lg-experience/conseil-pratiques/-ecrans-ordinateur-pas-chers-,,,,,,skipped: site blocked earlier
 ic-108248578,test,LG,search-manufacturer,https://www.lg.com/uk/lg-experience/buying-guide/budget-friendly-monitors,,,,,,skipped: site blocked earlier
 ic-108248578,test,LG,search-other,https://ek.ua/LG-27MP60GP.htm,,,,,,skipped: site blocked earlier
-ic-108248578,test,LG,search-other,https://geni.us/aTtx,ic-108248578__6599e86339.html,200,78,,no code in head,rejected: not our product
+ic-108248578,test,LG,search-other,https://geni.us/aTtx,ic-108248578__6599e86339.html,200,78,,search results,rejected: search results
 ic-108248578,test,LG,search-other,https://www.amazon.ie/LG-Electronics-Desktop-Monitor-27MP60GP-B/dp/B0C2DL5CS2,ic-108248578__80885aa462.html,200,15,0.02,match 27MP60GP-B,usable
 ic-92436584,test,Samsung,search-manufacturer,https://www.samsung.com/hu/monitors/high-resolution/s60ua-27-27-inch-ips-uhd-4k-ls27a600uuuxen,ic-92436584__a43089aafc.html,200,48,0.00,match S60UA,usable
 ic-37116253,test,Fujitsu,search-manufacturer,https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-display-P24-8-WS-Neo.pdf,ic-37116253__99c95d3f50.pdf,200,47,0.02,"match P24-8; short code, part code not on page",held: short code
@@ -704,8 +704,8 @@ ic-26434941,test,HP,search-other,https://www.marktplaats.nl/l/computers-en-softw
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230608/cd1d8d4f2b0c4d53882cb01b00679784.pdf,ic-26615__3e24ecd451.pdf,200,40,,no code in head,rejected: not our product
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230615/beceff28011a41c49b86b02200c035c5.pdf,ic-26615__0855303928.pdf,200,52,,no code in head,rejected: not our product
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/6a2c968675514fbe8f80b01f0126b3e7.pdf,ic-26615__c4605e5d10.pdf,200,42,,no code in head,rejected: not our product
-ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B1TFL.htm,,,,,,skipped: site blocked earlier
-ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B9T.htm,,,,,,skipped: site blocked earlier
+ic-26615,test,Philips,search-other,https://e-catalog.co.uk/PHILIPS-172B1TFL.htm,,,,,,skipped: site blocked earlier
+ic-26615,test,Philips,search-other,https://e-catalog.co.uk/PHILIPS-172B9T.htm,,,,,,skipped: site blocked earlier
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/c0140361aa2240c498a1b01f012c2727.pdf,ic-26615__25a48667a5.pdf,200,24,,no code in head,rejected: not our product
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230614/f9a6cc79cd8b4f8598c5b02100bff9a7.pdf,ic-26615__5dda12836f.pdf,200,35,,no code in head,rejected: not our product
 ic-26615,test,Philips,search-other,https://www.redcorp.com/fr/product/lcd-monitor-1x-in-below/philips/desktop-monitor-172b9tl-17in-1280-x-1024-172b9tl00/4370e495,ic-26615__b4f65ff91e.html,200,45,,no code in head,rejected: not our product
@@ -725,7 +725,7 @@ ic-124447834,dev,Acer,search-other,https://corp.cnews.ru/news/line/2026-03-13_no
 ic-124447834,dev,Acer,search-other,https://www.trustedreviews.com/reviews/acer-predator-x32x,ic-124447834__fbc54c3c8c.html,200,10,0.00,"match X32X; short code, part code not on page",held: short code
 ic-124447834,dev,Acer,search-other,https://www.trustedreviews.com?p=4612406,ic-124447834__f31272007c.html,200,10,0.00,"match X32X; short code, part code not on page",held: short code
 ic-124447834,dev,Acer,search-other,https://4k-monitors.ru/reviews/obzor_i_testirovanie_monitora_acer_predator_x32x,,failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: ,,,,no content (failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: )
-ic-124447834,dev,Acer,search-other,https://target.georiot.com/Proxy.ashx?GR_URL=https%3A%2F%2Famazon.sg%2Fs%2Fref%3Dnb_sb_noss%3Ffield-keywords%3DAcer%2BPredator%2BX32X%26tag%3Dpricepandasg-22%26ascsubtag%3Dtrd-sg-3632737895122335598-22,ic-124447834__6b2b43d840.html,200,86,0.00,"match X32X; short code, part code not on page",held: short code
+ic-124447834,dev,Acer,search-other,https://target.georiot.com/Proxy.ashx?GR_URL=https%3A%2F%2Famazon.sg%2Fs%2Fref%3Dnb_sb_noss%3Ffield-keywords%3DAcer%2BPredator%2BX32X%26tag%3Dpricepandasg-22%26ascsubtag%3Dtrd-sg-3632737895122335598-22,ic-124447834__6b2b43d840.html,200,86,,search results,rejected: search results
 ic-124447834,dev,Acer,search-other,https://scan.co.uk/products/315-acer-x32x-4k-240hz-qd-oled-freesync-premium-curved-gaming-monitor-3840x2160-003ms-dp-hdmi-usb-c,,403,,,,blocked
 ic-124447834,dev,Acer,search-other,https://www.scan.co.uk/products/315-acer-x32x-4k-240hz-qd-oled-freesync-premium-curved-gaming-monitor-3840x2160-003ms-dp-hdmi-usb-c,,,,,,skipped: site blocked earlier
 ic-44507154,dev,Acer,search-other,https://www.productchart.com/monitors/36502,ic-44507154__58ff89c344.html,200,9,0.01,"match B247Y; version tag B247Y specs, ours B247Y bmiprx",held: possible sibling

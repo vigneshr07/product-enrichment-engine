@@ -659,7 +659,7 @@ ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/a
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230529/77ea533ea6b644c5adfbb0110098485e.pdf,untitled pdf
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230606/824867d6f8564e9aa7c4b0190112d06a.pdf,untitled pdf
 ic-16753138,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230607/20cadcaf0ebc44e6ab1cb01a0096f48f.pdf,untitled pdf
-ic-16753138,test,Philips,search-manufacturer,https://business.currys.co.uk/catalogue/computing/pc-monitors/philips-brilliance-190s1sb-lcd-monitor-19/P134070P,190S1SB
+ic-16753138,test,Philips,search-other,https://business.currys.co.uk/catalogue/computing/pc-monitors/philips-brilliance-190s1sb-lcd-monitor-19/P134070P,190S1SB
 ic-16753138,test,Philips,search-other,https://www.manualslib.com/manual/260004/Philips-190s1.html?page=55,190S1SB
 ic-121565609,test,HP,search-manufacturer,https://www.hp.com/th-th/products/monitors/product-details/product-specifications/2102343416,734pm
 ic-121565609,test,HP,search-manufacturer,https://www.hp.com/emea_middle_east-en/products/monitors/product-details/product-specifications/2102343416,734pm
@@ -1213,8 +1213,8 @@ ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/asse
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230608/cd1d8d4f2b0c4d53882cb01b00679784.pdf,1280X1024
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230615/beceff28011a41c49b86b02200c035c5.pdf,1280X1024
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/6a2c968675514fbe8f80b01f0126b3e7.pdf,1280X1024
-ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B1TFL.htm,1280X1024
-ic-26615,test,Philips,search-manufacturer,https://e-catalog.co.uk/PHILIPS-172B9T.htm,1280X1024
+ic-26615,test,Philips,search-other,https://e-catalog.co.uk/PHILIPS-172B1TFL.htm,1280X1024
+ic-26615,test,Philips,search-other,https://e-catalog.co.uk/PHILIPS-172B9T.htm,1280X1024
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230612/c0140361aa2240c498a1b01f012c2727.pdf,1280X1024
 ic-26615,test,Philips,search-manufacturer,https://www.documents.philips.com/assets/20230614/f9a6cc79cd8b4f8598c5b02100bff9a7.pdf,1280X1024
 ic-26615,test,Philips,search-other,https://www.redcorp.com/fr/product/lcd-monitor-1x-in-below/philips/desktop-monitor-172b9tl-17in-1280-x-1024-172b9tl00/4370e495,1280X1024

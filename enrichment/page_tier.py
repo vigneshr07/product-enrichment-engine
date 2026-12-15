@@ -34,6 +34,9 @@ Phase 4b pages (--with-4b, D70, Claude's design handed over by VR 2026-12-15): w
 lookup finds no page, the product's best usable page from data/library_4b/ is used
 (page_verify's status file: manufacturer source first, then the most specs). A value read
 from a non-manufacturer page is never "high": it is capped at "medium" (D64 proposal).
+Last resort (VR, 2026-12-15): a product with no usable page may use a held page (short code
+or possible sibling, never several models) whose head names our brand and whose text has
+the category's type word; every value read from it is "low", so the product goes to review.
 
 Run:     uv run python -m enrichment.page_tier --from dev-p3-fix2 --run-id dev-page-c
 Replay:  ... --run-id dev-page-b --answers-from dev-page-a   (same page answers, new checks)
@@ -75,10 +78,43 @@ def pages_4b():
     return {pid: r for pid, (rank, r) in best.items()}
 
 
-def page_4b_text(r):
+def page_4b_parts(r):
     body = (DIR_4B / r["file"]).read_bytes()
-    head, text = pdf_parts(body) if body[:5] == b"%PDF-" else html_parts(body.decode("utf-8", "replace"))
-    return text
+    return pdf_parts(body) if body[:5] == b"%PDF-" else html_parts(body.decode("utf-8", "replace"))
+
+
+def page_4b_text(r):
+    return page_4b_parts(r)[1]
+
+
+HELD_LAST_RESORT = {"held: short code", "held: possible sibling"}   # never "several models"
+
+
+def held_ok(r, brand):
+    """VR's stricter test for a held page: our brand in the page head, the type word on the page."""
+    head, text = page_4b_parts(r)
+    word = CATEGORY.search_word.lower()
+    return brand.lower() in head.lower() and (not word or word in f"{head} {text}".lower())
+
+
+def held_4b(brands):
+    """{product_id: best held page that passes held_ok}: the last resort (VR, 2026-12-15).
+
+    Only for products with no usable page; same ranking as pages_4b. brands: {product_id: brand}.
+    """
+    best = {}
+    if not STATUS_4B.exists():
+        return best
+    for r in csv.DictReader(STATUS_4B.open()):
+        pid = r["product_id"]
+        if r["result"] not in HELD_LAST_RESORT or not r.get("file") or pid not in brands:
+            continue
+        if not held_ok(r, brands[pid]):
+            continue
+        rank = (r["source"] in MANUFACTURER_4B, int(r.get("specs") or 0))
+        if pid not in best or rank > best[pid][0]:
+            best[pid] = (rank, r)
+    return {pid: r for pid, (rank, r) in best.items()}
 
 
 def cap_other_source(out, page_out):
@@ -87,6 +123,15 @@ def cap_other_source(out, page_out):
         if page_out.get(f"{field}_status") == "found" and out.get(f"{field}_confidence") == "high" \
                 and out.get(f"{field}_value") == page_out.get(f"{field}_value"):
             out[f"{field}_confidence"] = "medium"
+    return out
+
+
+def cap_low(out, page_out):
+    """Values read from a held page (the last resort) are all "low", so the product goes to review."""
+    for field in FIELDS:
+        if page_out.get(f"{field}_status") == "found" \
+                and out.get(f"{field}_value") == page_out.get(f"{field}_value"):
+            out[f"{field}_confidence"] = "low"
     return out
 
 
@@ -166,6 +211,8 @@ def main():
     index = build_index() if args.lookup == "library" else None
     fuzzy = FuzzyIndex(index) if index is not None and not args.no_fuzzy else None
     best_4b = pages_4b() if args.with_4b else {}
+    held = held_4b({pid: r["brand"] for pid, r in inputs.items() if pid not in best_4b}) \
+        if args.with_4b else {}
     run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
@@ -180,12 +227,14 @@ def main():
             page_id = pid if page_text is not None else None
         else:
             page_text, reason, page_id = library_page_for(row, index)
-        other_source = False
-        if page_text is None and pid in best_4b:
-            r4 = best_4b[pid]
+        other_source = held_page = False
+        if page_text is None and (pid in best_4b or pid in held):
+            r4 = best_4b.get(pid) or held[pid]
+            held_page = pid not in best_4b
             page_text, page_id = page_4b_text(r4), r4["file"]
             other_source = r4["source"] not in MANUFACTURER_4B
-            reason = f"4b {r4['source']} {r4['identity']}: {r4['file']} (library: {reason})"
+            kind = "4b held (last resort)" if held_page else "4b"
+            reason = f"{kind} {r4['source']} {r4['identity']}: {r4['file']} (library: {reason})"
         if page_text is None:
             notes = [f"page: {reason}"]
             possible = suggestion(fuzzy, row["name"]) if fuzzy and reason.startswith(NO_MATCH) else ""
@@ -207,7 +256,9 @@ def main():
                 out["needs_review"] = "true"   # a page we couldn't read is never silent (VR, 2026-12-07)
             else:
                 out = add_levels(flag(merge(text_out, page_out), [f"page: {reason}"]), page_found=True)
-                if other_source:
+                if held_page:
+                    cap_low(out, page_out)
+                elif other_source:
                     cap_other_source(out, page_out)
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" \

@@ -48,6 +48,15 @@ BOT_SIGNS = re.compile(r"verify you are human|are you a robot|just a moment|capt
 BOT_PAGE_MAX = 6000      # characters of head plus text
 
 
+# A search-results page lists many products, so it is never one product's page
+# (VR, 2026-12-15; on 513 saved pages: 0 usable, 1 held, 2 already rejected).
+SEARCH_RESULTS = re.compile(r"\bresults for\b|search results|\d+\s*-\s*\d+ of \d+ results", re.I)
+
+
+def is_search_results(head):
+    return SEARCH_RESULTS.search(head or "") is not None
+
+
 def is_bot_check(head, text):
     page = (head or "") + " " + (text or "")
     return len(page) < BOT_PAGE_MAX and BOT_SIGNS.search(page) is not None

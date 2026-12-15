@@ -247,3 +247,59 @@ class BotCheckTest(unittest.TestCase):
         from enrichment.page_verify import refused
         self.assertTrue(refused({"http": "200", "result": "blocked: bot check"}))
         self.assertFalse(refused({"http": "200", "result": "rejected: not our product"}))
+
+
+class HeldLastResortTest(unittest.TestCase):
+    """VR, 2026-12-15: a held page only as a last resort, if it names our brand and the type word."""
+
+    def _held(self, rows, pages, brands):
+        import tempfile
+        from pathlib import Path
+        from enrichment import page_tier
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "s.csv"
+            f.write_text("product_id,split,brand,source,url,file,http,specs,copy_score,identity,result\n" + rows)
+            for name, html in pages.items():
+                (Path(d) / name).write_text(html)
+            old = page_tier.STATUS_4B, page_tier.DIR_4B
+            page_tier.STATUS_4B, page_tier.DIR_4B = f, Path(d)
+            try:
+                return page_tier.held_4b(brands)
+            finally:
+                page_tier.STATUS_4B, page_tier.DIR_4B = old
+
+    def test_brand_and_type_word_needed(self):
+        pages = {"ok.html": "<title>HP 24uh Specs</title><body>24 inch monitor, 60 Hz</body>",
+                 "postcode.html": "<title>EPC Ratings in L17 7, Liverpool</title><body>1,467 properties</body>",
+                 "both.html": "<title>HP 27er vs HP 27xw</title><body>monitor</body>"}
+        rows = ("p1,test,HP,search-other,u1,ok.html,200,9,0.0,match 24uh,held: short code\n"
+                "p2,test,Fujitsu,search-other,u2,postcode.html,200,9,0.0,match L17-7,held: short code\n"
+                "p3,test,HP,search-other,u3,both.html,200,9,0.0,match 27xw,held: several models\n")
+        held = self._held(rows, pages, {"p1": "HP", "p2": "Fujitsu", "p3": "HP"})
+        self.assertEqual(set(held), {"p1"})   # postcode page fails; several models never a last resort
+
+    def test_held_values_are_low(self):
+        from enrichment.page_tier import cap_low
+        out = {"screen_size_value": "24", "screen_size_confidence": "high",
+               "color_value": "black", "color_confidence": "medium"}
+        page_out = {"screen_size_status": "found", "screen_size_value": "24", "color_status": "not_found"}
+        cap_low(out, page_out)
+        self.assertEqual(out["screen_size_confidence"], "low")
+        self.assertEqual(out["color_confidence"], "medium")   # from the text, untouched
+
+
+class SearchResultsTest(unittest.TestCase):
+    def test_search_results_head(self):
+        from enrichment.page_checks import is_search_results
+        self.assertTrue(is_search_results('Amazon.in : Acer Predator X32X 1-16 of 34 results for "Acer Predator X32X"'))
+        self.assertTrue(is_search_results("Software and Drivers Search results | EIZO CORPORATION"))
+        self.assertFalse(is_search_results("Acer Predator X32X Review - Trusted Reviews"))
+
+
+class RootDomainTest(unittest.TestCase):
+    def test_country_second_level(self):
+        from enrichment.page_search import root
+        self.assertEqual(root("www.philips.co.uk"), "philips.co.uk")   # was "co.uk": every UK site matched
+        self.assertEqual(root("www.dell.com.au"), "dell.com.au")
+        self.assertEqual(root("rog.asus.com"), "asus.com")
+        self.assertEqual(root("www.acer.com"), "acer.com")

@@ -75,9 +75,18 @@ def search(query, key, context, include=None, max_results=10):
         return json.loads(response.read())["results"]
 
 
+SECOND_LEVEL = {"co", "com", "net", "org", "ne", "or", "ac"}   # co.uk, com.au, co.jp ...
+
+
 def root(domain):
-    """www.acer.com -> acer.com; rog.asus.com -> asus.com."""
-    return ".".join(domain.split(".")[-2:])
+    """www.acer.com -> acer.com; rog.asus.com -> asus.com; www.philips.co.uk -> philips.co.uk.
+
+    Before 2026-12-15 the last case gave "co.uk", so every .co.uk site counted as Philips's
+    own (Currys Business was labelled a manufacturer page).
+    """
+    labels = domain.split(".")
+    keep = 3 if len(labels) >= 3 and labels[-2] in SECOND_LEVEL and len(labels[-1]) == 2 else 2
+    return ".".join(labels[-keep:])
 
 
 def on_domain(url, roots):
