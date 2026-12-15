@@ -160,3 +160,36 @@ class LooseQueryTest(unittest.TestCase):
         from enrichment.page_search import loose_query
         row = {"brand": "EIZO", "name": "EIZO FlexScan® 19 inch LCD", "model_number": "S1921SH-BK"}
         self.assertEqual(loose_query(row), "EIZO S1921SH-BK")
+
+
+class Pages4bTest(unittest.TestCase):
+    # D70: the run uses a 4b page when the library has none; other sources capped at medium
+    def test_best_page_manufacturer_first_then_specs(self):
+        import tempfile
+        from pathlib import Path
+        from enrichment import page_tier
+        rows = ("product_id,split,brand,source,url,file,http,specs,copy_score,identity,result\n"
+                "p1,dev,X,search-other,u1,a.html,200,40,0.0,match A1,usable\n"
+                "p1,dev,X,search-manufacturer,u2,b.html,200,20,0.0,match A1,usable\n"
+                "p1,dev,X,search-manufacturer,u3,c.html,200,60,0.0,match A1,held: possible sibling\n"
+                "p2,dev,X,search-other,u4,d.html,200,10,0.0,match B1,usable\n"
+                "p2,dev,X,search-other,u5,e.html,200,30,0.0,match B1,usable\n")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "s.csv"
+            f.write_text(rows)
+            old, page_tier.STATUS_4B = page_tier.STATUS_4B, f
+            try:
+                best = page_tier.pages_4b()
+            finally:
+                page_tier.STATUS_4B = old
+        self.assertEqual(best["p1"]["file"], "b.html")   # manufacturer beats more specs; held never used
+        self.assertEqual(best["p2"]["file"], "e.html")   # same source: most specs
+
+    def test_other_source_capped_at_medium(self):
+        from enrichment.page_tier import cap_other_source
+        out = {"screen_size_value": "27", "screen_size_confidence": "high",
+               "color_value": "black", "color_confidence": "high"}
+        page_out = {"screen_size_status": "found", "screen_size_value": "27", "color_status": "not_found"}
+        cap_other_source(out, page_out)
+        self.assertEqual(out["screen_size_confidence"], "medium")
+        self.assertEqual(out["color_confidence"], "high")   # not from the page: untouched

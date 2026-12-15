@@ -30,6 +30,11 @@ Page lookup (--lookup):
 All products in the split are processed. Rows are written as they finish; rerunning
 with the same --run-id resumes (rows already in the output file are skipped).
 
+Phase 4b pages (--with-4b, D70, Claude's design handed over by VR 2026-12-15): when the library
+lookup finds no page, the product's best usable page from data/library_4b/ is used
+(page_verify's status file: manufacturer source first, then the most specs). A value read
+from a non-manufacturer page is never "high": it is capped at "medium" (D64 proposal).
+
 Run:     uv run python -m enrichment.page_tier --from dev-p3-fix2 --run-id dev-page-c
 Replay:  ... --run-id dev-page-b --answers-from dev-page-a   (same page answers, new checks)
 """
@@ -43,7 +48,7 @@ from enrichment.category import CATEGORY
 from enrichment.confidence import add_levels, review_by_level
 from enrichment.extract import FIELD_COLUMNS, process_row
 from enrichment.fuzzy import FuzzyIndex, suggestion
-from enrichment.library import build_index, library_page_for, page_for
+from enrichment.library import build_index, html_parts, library_page_for, page_for, pdf_parts
 from enrichment.normalize import FIELDS
 from enrichment.prompt import PROMPT_VERSION
 from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, write_rows
@@ -51,6 +56,38 @@ from enrichment.run import RUNS_DIR, SavedAnswers, random_review, read_done, wri
 INPUTS = {"dev": Path("data/golden/dev_input.csv"), "test": Path("data/golden/test_input.csv")}
 FLAG_STATUSES = {"partial", "conflict"}   # rejected: see confidence.review_by_level (VR, 2026-12-08)
 NO_MATCH = ("model name", "no model name")   # strict tier found no page: the fuzzy tier may suggest one
+STATUS_4B = Path("data/library_4b_status.csv")
+DIR_4B = Path("data/library_4b")
+MANUFACTURER_4B = {"sitemap", "manufacturer", "search-manufacturer"}
+
+
+def pages_4b():
+    """{product_id: best usable 4b status row}: manufacturer source first, then most specs."""
+    best = {}
+    if not STATUS_4B.exists():
+        return best
+    for r in csv.DictReader(STATUS_4B.open()):
+        if r["result"] != "usable" or not r.get("file"):
+            continue
+        rank = (r["source"] in MANUFACTURER_4B, int(r.get("specs") or 0))
+        if r["product_id"] not in best or rank > best[r["product_id"]][0]:
+            best[r["product_id"]] = (rank, r)
+    return {pid: r for pid, (rank, r) in best.items()}
+
+
+def page_4b_text(r):
+    body = (DIR_4B / r["file"]).read_bytes()
+    head, text = pdf_parts(body) if body[:5] == b"%PDF-" else html_parts(body.decode("utf-8", "replace"))
+    return text
+
+
+def cap_other_source(out, page_out):
+    """Values read from a non-manufacturer page: "high" becomes "medium" (D64, D70)."""
+    for field in FIELDS:
+        if page_out.get(f"{field}_status") == "found" and out.get(f"{field}_confidence") == "high" \
+                and out.get(f"{field}_value") == page_out.get(f"{field}_value"):
+            out[f"{field}_confidence"] = "medium"
+    return out
 
 
 def _field(row, field):
@@ -116,6 +153,7 @@ def main():
     parser.add_argument("--answers-from", help="replay saved page answers from this page-tier run")
     parser.add_argument("--lookup", default="id", choices=["id", "library"])
     parser.add_argument("--no-fuzzy", action="store_true", help="library mode: skip the fuzzy tier")
+    parser.add_argument("--with-4b", action="store_true", help="library mode: use a Phase 4b page when the library has none")
     args = parser.parse_args()
     llm.use_model(args.model, args.think)
 
@@ -127,6 +165,7 @@ def main():
     saved = SavedAnswers(args.answers_from) if args.answers_from else None
     index = build_index() if args.lookup == "library" else None
     fuzzy = FuzzyIndex(index) if index is not None and not args.no_fuzzy else None
+    best_4b = pages_4b() if args.with_4b else {}
     run_info = {"run_id": args.run_id, "model": saved.model if saved else llm.model_id(),
                 "prompt_version": PROMPT_VERSION + "-page"}
     out_path = RUNS_DIR / f"{args.run_id}.csv"
@@ -141,6 +180,12 @@ def main():
             page_id = pid if page_text is not None else None
         else:
             page_text, reason, page_id = library_page_for(row, index)
+        other_source = False
+        if page_text is None and pid in best_4b:
+            r4 = best_4b[pid]
+            page_text, page_id = page_4b_text(r4), r4["file"]
+            other_source = r4["source"] not in MANUFACTURER_4B
+            reason = f"4b {r4['source']} {r4['identity']}: {r4['file']} (library: {reason})"
         if page_text is None:
             notes = [f"page: {reason}"]
             possible = suggestion(fuzzy, row["name"]) if fuzzy and reason.startswith(NO_MATCH) else ""
@@ -162,6 +207,8 @@ def main():
                 out["needs_review"] = "true"   # a page we couldn't read is never silent (VR, 2026-12-07)
             else:
                 out = add_levels(flag(merge(text_out, page_out), [f"page: {reason}"]), page_found=True)
+                if other_source:
+                    cap_other_source(out, page_out)
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" \
                 and random_review(pid):
