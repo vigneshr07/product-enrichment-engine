@@ -12,6 +12,8 @@ Checks, in order (D64, D65):
      has under NEARLY_EMPTY readable characters (likely a JavaScript page), or
      "too few specs" when it is a full page without a spec table (support page, blog, video)
   4. Icecat copy: score below COPY_THRESHOLD, else rejected
+  0. bot check: a short "Verify you are human" page counts as a block, and its site is
+     skipped for the rest of the run (D30, VR 2026-12-15)
   5. sibling: a usable page whose head shows another part code or version tag of the same
      family is held, not used (VR, 2026-12-15; page_checks.sibling_sign)
 A product's best page = first source in priority order (manufacturer before others), then
@@ -43,8 +45,8 @@ from urllib.parse import urlparse
 from enrichment.library import (html_parts, models_listed, name_in_head, other_models, pdf_parts,
                                strong_match)
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
-from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score, load_icecat,
-                                    sibling_sign, spec_count)
+from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score,
+                                    is_bot_check, load_icecat, sibling_sign, spec_count)
 from enrichment.page_search import off_limits
 from enrichment.sitemaps import codes_for
 
@@ -72,6 +74,8 @@ def parts(body):
 def check(row, body, icecat):
     """(identity, specs, copy, result) for one downloaded page."""
     head, text = parts(body)
+    if is_bot_check(head, text):
+        return "bot check", "", "", "blocked: bot check"
     codes = codes_for(row)
     matched = [c for c in codes if name_in_head(c, head)]
     if not matched:
@@ -149,7 +153,9 @@ def host(url):
 
 
 def refused(row):
-    return str(row.get("http")) in {str(c) for c in BLOCKED_CODES}
+    """The site said no: a refusal code, or a bot-check page sent with HTTP 200."""
+    return (str(row.get("http")) in {str(c) for c in BLOCKED_CODES}
+            or str(row.get("result", "")).startswith("blocked: bot check"))
 
 
 def staged(candidates, done, inputs, icecat_ids, context, fallback=FALLBACK_DOWNLOADS):

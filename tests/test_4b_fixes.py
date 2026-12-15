@@ -212,3 +212,24 @@ class OffLimitsTest(unittest.TestCase):
         for url in ["https://www.prad.de/icecat-review", "https://notacer.com/x",
                     "https://www.samsung.com/ie/monitors/x"]:
             self.assertFalse(off_limits(url), url)
+
+
+class BotCheckTest(unittest.TestCase):
+    """A 'Verify you are human' page is a block, not a wrong product (D30, VR 2026-12-15)."""
+
+    def test_short_bot_page_is_a_block(self):
+        from enrichment.page_checks import is_bot_check
+        self.assertTrue(is_bot_check("Just a moment...", "Verify you are human by completing the action below."))
+
+    def test_long_page_with_captcha_word_is_not(self):
+        from enrichment.page_checks import is_bot_check
+        self.assertFalse(is_bot_check("Dell S2721D specifications", "spec " * 2000 + " protected by reCAPTCHA"))
+
+    def test_page_without_signs_is_not(self):
+        from enrichment.page_checks import is_bot_check
+        self.assertFalse(is_bot_check("BenQ GW2470HL", "23.8 inch 60 Hz 1920 x 1080"))
+
+    def test_bot_check_counts_as_refusal(self):
+        from enrichment.page_verify import refused
+        self.assertTrue(refused({"http": "200", "result": "blocked: bot check"}))
+        self.assertFalse(refused({"http": "200", "result": "rejected: not our product"}))

@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D72](#d72-2026-12-15-a-bot-check-page-is-a-block-vr) | 2026-12-15 | A short "Verify you are human" page sent with HTTP 200 counts as a block ("blocked: bot check") and its site is skipped for the rest of the run | Matching and search | Low | In force | Offline re-check: 28 pages relabelled from "not our product" (displayspecifications.com 16, Icecat sites 7, newegg 2, buyitdirect.ie 2, laptopsdirect 1); usable products unchanged (102). |
 | [D71](#d71-2026-12-15-no-rule-for-family-code-only-pages-known-risk-every-icecat-site-off-limits-vr) | 2026-12-15 | No rule for pages that match only on a shared family code (Acer B247Y review): logged as a known risk; every Icecat site is off-limits | Matching and search | Low | In force | Rules measured on 123 usable pages: the cheapest one that catches the review costs 1 likely-right page; the wider ones cost 25 to 40 products. The 7 Icecat country pages already downloaded were all rejected, so no number changes. |
 | [D70](#d70-2026-12-15-dev-run-with-the-phase-4b-pages-claudes-calls-handed-over-by-vr) | 2026-12-15 | Dev run with 4b pages: library page first, else best 4b page (manufacturer, then most specs); other-source values capped at medium; pages only, prompt unchanged (D57 later) | Matching and search | Medium | In force | Dev: accuracy 98.4% -> 97.1%, coverage 48.5% -> 66.2%, wrong values 0.7% -> 1.7%; 84 of 100 dev products with a page. |
 | [D69](#d69-2026-12-15-page-check-fixes-and-a-second-looser-search-vr) | 2026-12-15 | Page-head code match skips dots (not between two digits); "needs browser" only for nearly empty pages, else "too few specs"; a second search with brand + model code only; browser parked | Matching and search | Medium | In force | Offline re-check: usable products 82 -> 84 of 129, none lost. Loose search, one-product test: 2 credits, 0 new candidates. |
@@ -114,6 +115,12 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D72. 2026-12-15: A bot-check page is a block (VR)
+- **Problem:** some sites answer an automated client with a "Verify you are human" page and HTTP 200. The identity check found no code in it and labelled it "not our product", which overstated wrong-product pages and kept us asking sites that had said no (D30).
+- **Measured (Claude, 513 saved pages):** 28 bot-check pages, all labelled "not our product": displayspecifications.com 16, Icecat country sites 7 (off-limits since D71), newegg 2, buyitdirect.ie 2, laptopsdirect.co.uk 1. None of these sites ever gave a usable page, so no product or score changes. 1 longer page has such a word and is left alone.
+- **Picked (VR):** count them as blocks (Claude's pick). Leaving them was the other option (no cost, wrong labels). Getting around them is ruled out (D30).
+- **Rule:** a page under 6,000 characters (head plus text) with a bot-check phrase ("verify you are human", "just a moment", "captcha", "access denied" and a few more) is "blocked: bot check", checked before identity; `refused()` treats it like a 401/403/429, so the site is skipped for the rest of a staged run. Offline re-check: 28 relabelled, usable products 102 before and after. 4 tests added (226 pass).
 
 ## D71. 2026-12-15: No rule for family-code-only pages (known risk); every Icecat site off-limits (VR)
 - **Problem:** the Tom's Hardware review of the Acer **Vero** B247Y passed every check as our Acer **B7** B247Y bmiprx: Acer uses "B247Y" in two series, the code has 5 characters (so the short-code rule does not apply), and review sites print no part code. It gave 2 wrong values (24", 120 Hz), both medium.

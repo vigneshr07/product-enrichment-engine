@@ -38,6 +38,20 @@ NEARLY_EMPTY = 3000      # readable characters; a page with fewer specs and less
 COPY_THRESHOLD = 0.25    # at or above this the page counts as an Icecat copy
 COPY_WINDOW = 80         # value must follow the feature name within this many characters
 
+# A bot check is a block, not a page (D30, VR 2026-12-15): some sites answer an automated
+# client with "Verify you are human" and HTTP 200. Only short pages count, so a real page
+# that mentions "captcha" in its footer is left alone (on 513 saved pages: 28 bot checks,
+# 1 long page with such a word).
+BOT_SIGNS = re.compile(r"verify you are human|are you a robot|just a moment|captcha|"
+                       r"checking your browser|access denied|enable javascript and cookies|"
+                       r"attention required|request blocked|unusual traffic", re.I)
+BOT_PAGE_MAX = 6000      # characters of head plus text
+
+
+def is_bot_check(head, text):
+    page = (head or "") + " " + (text or "")
+    return len(page) < BOT_PAGE_MAX and BOT_SIGNS.search(page) is not None
+
 
 def spec_count(text):
     found = {m.group(0).lower().replace(" ", "") for m in NUM_UNIT.finditer(text or "")}
