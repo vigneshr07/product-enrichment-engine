@@ -193,3 +193,22 @@ class Pages4bTest(unittest.TestCase):
         cap_other_source(out, page_out)
         self.assertEqual(out["screen_size_confidence"], "medium")
         self.assertEqual(out["color_confidence"], "high")   # not from the page: untouched
+
+
+class OffLimitsTest(unittest.TestCase):
+    """Icecat is the answer key: none of its sites may feed a page (VR, 2026-12-15)."""
+
+    def test_icecat_country_sites_are_off_limits(self):
+        from enrichment.page_search import off_limits
+        for url in ["https://icecat.us/p/acer/um.qg6ee.006/x.html",
+                    "https://icecat.es/en-in/p/acer/x.html",
+                    "https://www.icecat.lu/en/p/aoc/x.html",
+                    "https://icecat.biz/p/x.html",
+                    "https://www.acer.com/us-en/monitors"]:
+            self.assertTrue(off_limits(url), url)
+
+    def test_other_sites_are_not(self):
+        from enrichment.page_search import off_limits
+        for url in ["https://www.prad.de/icecat-review", "https://notacer.com/x",
+                    "https://www.samsung.com/ie/monitors/x"]:
+            self.assertFalse(off_limits(url), url)

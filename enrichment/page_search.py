@@ -8,7 +8,7 @@ Tavily's text snippet (the identity check on the downloaded page decides; a resu
 none of these would only cost a download), or if it is a PDF with no real title (search
 services often give a PDF its address as its title, so the code can't be seen until the
 file is read; the HP EliteOne 1000 data sheets were dropped this way, 2026-12-15). acer.com is skipped: Acer blocks
-non-browser clients on purpose (D30, #31).
+non-browser clients on purpose (D30, #31). Every Icecat site is skipped: Icecat is the answer key.
 
 Writes candidates to data/page_candidates.csv (source search-manufacturer or search-other),
 and every raw result to data/runs/tavily_results.jsonl (local) for review.
@@ -42,7 +42,11 @@ SITES = Path("data/brand_sites.csv")
 CANDIDATES = Path("data/page_candidates.csv")
 RAW = Path("data/runs/tavily_results.jsonl")
 FIELDS = ["product_id", "split", "brand", "source", "url", "matched_code"]
-EXCLUDE = ["icecat.biz", "icecat.com", "icecat.co.uk"]
+# Icecat is our answer key, so none of its sites may feed a page (VR, 2026-12-15: country
+# sites icecat.us, .es, .dk, .lu had come through). Tavily takes only exact domains, so the
+# known ones are excluded there and off_limits() catches any other icecat.<country>.
+EXCLUDE = ["icecat.biz", "icecat.com", "icecat.co.uk", "icecat.us", "icecat.es", "icecat.dk",
+           "icecat.lu"]
 OFF_LIMITS = ["acer.com"]   # blocks non-browser clients on purpose
 
 
@@ -75,6 +79,12 @@ def root(domain):
 def on_domain(url, roots):
     host = urlparse(url).hostname or ""
     return any(host == r or host.endswith("." + r) for r in roots)
+
+
+def off_limits(url):
+    """acer.com, or any Icecat site (icecat.<anything>, any subdomain)."""
+    host = urlparse(url).hostname or ""
+    return on_domain(url, OFF_LIMITS) or "icecat" in host.split(".")
 
 
 def untitled_pdf(result):
@@ -151,7 +161,7 @@ def main():
             kept = 0
             for r in results:
                 url = r["url"]
-                if url in seen or on_domain(url, OFF_LIMITS):
+                if url in seen or off_limits(url):
                     continue
                 code = matched_code(row, r)
                 if not code:

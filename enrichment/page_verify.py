@@ -45,6 +45,7 @@ from enrichment.library import (html_parts, models_listed, name_in_head, other_m
 from enrichment.library_fetch import BLOCKED_CODES, fetch, ssl_context
 from enrichment.page_checks import (COPY_THRESHOLD, MIN_SPECS, NEARLY_EMPTY, icecat_copy_score, load_icecat,
                                     sibling_sign, spec_count)
+from enrichment.page_search import off_limits
 from enrichment.sitemaps import codes_for
 
 CANDIDATES = Path("data/page_candidates.csv")
@@ -228,7 +229,7 @@ def main():
     done = {(r["product_id"], r["url"]): r for r in csv.DictReader(STATUS.open())} if STATUS.exists() else {}
     OUT.mkdir(parents=True, exist_ok=True)
     context = ssl_context()
-    candidates = list(csv.DictReader(CANDIDATES.open()))
+    candidates = [c for c in csv.DictReader(CANDIDATES.open()) if not off_limits(c["url"])]
     if args.products:
         candidates = [c for c in candidates if c["product_id"] in set(args.products)]
     if args.staged:
