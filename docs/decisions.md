@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D91](#d91-2026-12-16-coverage-target-95-in-every-category-acceptance-is-a-human-call-vr) | 2026-12-16 | Coverage target is 95% in every category, electronics and apparel alike; what is acceptable below that is a human decision after enrichment, not a hard rule in the tool | Scope | Medium | In force | Round B: 57% overall |
 | [D90](#d90-2026-12-16-round-b-scope-blocking-and-a-matching-score-vr) | 2026-12-16 | Round B: brand and identity-word blocking, a matching score per page (two-way word overlap, codes with endings, exact brand site), useful page = 2 of our fields, choose by score x trust, weak match capped at medium, long pages cut, pick-largest setting; pass mark set on ~100 dev-monitor pages labeled by Claude | Matching and search | High | In force | Being built |
 | [D89](#d89-2026-12-16-the-30-products-get-full-seller-titles-vr) | 2026-12-16 | The 30 new products get full seller-style titles (what a catalog team actually receives); Round A results on short titles kept as the baseline; the 30 rerun after the filter redesign | Data | Medium | In force | Titles in `validation/products.csv` |
 | [D88](#d88-2026-12-16-no-predictions-in-phase-5-run-all-40-then-tune-vr) | 2026-12-16 | No predictions in Phase 5 (rule 3 paused); run Round A on all 40 now; then tune what fails (on the 30 new products only, never on the 10 test monitors); Claude checks its own grading against the monitors' answer key | Process, measurement | Medium | In force | Run started 2026-12-16 |
@@ -138,6 +139,11 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D91. 2026-12-16: Coverage target 95% in every category; acceptance is a human call (VR)
+- **VR's point:** the target is above 95% coverage for every category, whatever it is. Electronics (headphones, monitors) publish their specs almost everywhere, so low coverage there is a pipeline problem. For categories with few pages (white-label goods, local toys, jewelry, bookcases), lower coverage can be accepted, but that is a human decision after the enrichment run, not a per-category target or a rule in the tool.
+- **Where we are (Round B, long titles, pooled):** headphones 77%, t-shirts 60%, bookcases 54%, monitors 47%, overall 57%.
+- **Claude's caution:** one page per product will not reach 95%; that needs several sources per product (a second page, PDFs, feeds). Coverage only counts values the answer key says exist.
 
 ## D90. 2026-12-16: Round B scope: blocking and a matching score (VR)
 - **From:** Round A (`docs/phase5-results.md`: 13 of 30 lost at the code filter, 4 wrong products, 2 out unseen at high), Claude's architect and tech-lead reviews, and three review rounds with VR. The plan grew to 22 items and was cut back to 8 (rule 9).
