@@ -127,4 +127,5 @@ Ceiling with fixes: checks fixed about 70%; plus "no" values 73%; plus model mis
 **Process**
 18. Review load: 31 of 40 products, mostly triggered by rejected fields, so findings 6 to 9 also cut review.
 19. Answer key: 6 rows cite a home or collection page (B4, B5, B7, B8, B9, T10).
+21. Matcher bug: the near-copy penalty treats our own code without its ending ("27MP48HQ" for 27MP48HQ-P) as a sibling and halves the score; the exact prad.de spec sheet for the LG monitor fell to 0.5. Also the messy Nilox input title: spec words ("curvo", "2dp", "1ms") count as name words, recall 0.26.
 20. Test discipline: findings 7 and 16 for monitors come from the 10 test monitors. Fixes must be general and confirmed on dev monitor pages first (D86, D88).
