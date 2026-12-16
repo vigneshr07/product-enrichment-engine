@@ -1,0 +1,73 @@
+# Phase 5 (D79): made by validation/fields.py from a plain field list
+[category]
+name = "apparel"
+product = "a piece of clothing"
+search_word = ""
+
+[prompt]
+version = "v1"
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "material"
+type = "choice"
+prompt = '''the main fabric material: the one with the highest share. For a waxed or coated fabric, the base fabric.'''
+pick = "first_in_text"
+values = [
+  { value = "cotton", pattern = '''\b(?:cotton)\b''' },
+  { value = "polyester", pattern = '''\b(?:polyester)\b''' },
+  { value = "wool", pattern = '''\b(?:wool|merino)\b''' },
+  { value = "linen", pattern = '''\b(?:linen)\b''' },
+  { value = "nylon", pattern = '''\b(?:nylon|polyamide)\b''' },
+  { value = "viscose", pattern = '''\b(?:viscose|rayon)\b''' },
+  { value = "elastane", pattern = '''\b(?:elastane|spandex|lycra)\b''' },
+]
+
+[[fields]]
+name = "material_percent"
+type = "number"
+prompt = '''the share of the main material in percent, with the % sign (for example 100% or 60%).'''
+decimals = 0
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:%|percent\b)''', multiply = 1 },
+]
+
+[[fields]]
+name = "fit"
+type = "choice"
+prompt = '''the fit: regular (also called classic or standard), slim, relaxed (also called loose) or oversized.'''
+pick = "first_in_list"
+values = [
+  { value = "oversized", pattern = '''\b(?:oversized|boxy)\b''' },
+  { value = "relaxed", pattern = '''\b(?:relaxed|loose)\b''' },
+  { value = "slim", pattern = '''\b(?:slim|fitted)\b''' },
+  { value = "regular", pattern = '''\b(?:regular|classic[\s-]*fit|standard[\s-]*fit)\b''' },
+]
+
+[[fields]]
+name = "closure"
+type = "choice"
+prompt = '''how the front closes: zip, buttons, elastic (or drawstring), or pullover if it has no opening and goes on over the head or legs. If it has both a zip and buttons, zip.'''
+pick = "first_in_text"
+values = [
+  { value = "zip", pattern = '''\b(?:zip|zipper|zip[\s-]*fly|full[\s-]*zip|two[\s-]*way[\s-]*zip|zip[\s-]*fastening)\b''' },
+  { value = "buttons", pattern = '''\b(?:buttons|button|button[\s-]*down|button[\s-]*front|snaps|press[\s-]*stud|press[\s-]*studs)\b''' },
+  { value = "elastic", pattern = '''\b(?:elastic|elastic[\s-]*waist|elasticated|drawstring)\b''' },
+  { value = "pullover", pattern = '''\b(?:pullover|pull[\s-]*on|pull[\s-]*over|slip[\s-]*on|crew[\s-]*neck|crewneck|round[\s-]*neck|v[\s-]*neck)\b''' },
+]
+
+[[fields]]
+name = "care"
+type = "choice"
+prompt = '''how to clean it: machine wash, hand wash, dry clean, or wipe clean (sponge or specialist cleaning, as for a waxed jacket). The main instruction, not what it says not to do.'''
+pick = "first_in_text"
+values = [
+  { value = "machine wash", pattern = '''\b(?:machine[\s-]*wash|machine[\s-]*washable)\b''' },
+  { value = "hand wash", pattern = '''\b(?:hand[\s-]*wash|hand[\s-]*wash[\s-]*only|hand[\s-]*washable)\b''' },
+  { value = "dry clean", pattern = '''\b(?:dry[\s-]*clean|dry[\s-]*clean[\s-]*only|professional[\s-]*dry[\s-]*clean)\b''' },
+  { value = "wipe clean", pattern = '''\b(?:wipe[\s-]*clean|sponge[\s-]*clean|specialist[\s-]*clean|specialist[\s-]*cleaning|rewax|re[\s-]*wax)\b''' },
+]

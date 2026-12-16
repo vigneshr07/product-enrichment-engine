@@ -1,6 +1,6 @@
 # Fresh products for the D92 rerun (VR, 2026-12-16)
 
-Picked by VR. Not run yet: VR said "don't start". Open before running: field lists for apparel and furniture (drafts below, not approved), an answer-key template for VR, then the run (about 45 to 90 Tavily credits; the old 30 and 10 test monitors rerun on saved searches at 0 credits).
+Picked by VR. Not run yet: VR said "don't start". Field lists approved (D94). Open before running: an answer-key template for VR, then the run (about 45 to 90 Tavily credits; the old 30 and 10 test monitors rerun on saved searches at 0 credits).
 
 ## Monitors (built-in monitor fields)
 - Dell UltraSharp 27 4K USB-C Hub Monitor (U2723QE)
@@ -57,6 +57,9 @@ Picked by VR. Not run yet: VR said "don't start". Open before running: field lis
 - Loaf Pudding 3-Seater Sofa, Clever Linen Indigo
 - Knoll Saarinen Round Dining Table (42"), White Marble / White Base
 
-## Claude's draft field lists (NOT approved by VR)
+## Field lists
+Approved by VR 2026-12-16: the revised lists in `validation/fields.py` (D94). The first drafts below are kept for the record.
+
+### Claude's first drafts (replaced by D94)
 - **Apparel:** material (cotton, polyester, wool, linen, nylon, viscose, elastane), fit (slim, regular, relaxed, oversized), sleeve_length (sleeveless, short, long; blank for pants), closure (buttons, zip, pullover, elastic or drawstring), fabric_weight (g/m²).
 - **Furniture:** main_material (wood, metal, plastic, fabric, leather, marble, glass), width, height, depth (cm), weight (kg).

@@ -53,7 +53,46 @@ CATEGORIES = {
         ("depth", "number", LENGTH, "the overall depth of the product, with unit."),
         ("shelves", "count", [(r"shelves\b|shelf\b|tiers?\b", 1)], "the number of shelves or tiers, with the word."),
     ]),
+    # D94, VR 2026-12-16: Claude's revised drafts, written before any page of these products was
+    # seen. Every field applies to every product in its category (pants have no sleeves, so no
+    # sleeve_length; fabric weight is rarely published, so care instead). No type word: every
+    # title already says what it is (shirt, pants, chair, sofa), and "clothing" or "furniture"
+    # is rarely written on the product's own page.
+    "apparel": ("a piece of clothing", "", [
+        ("material", "first", {"cotton": ["cotton"], "polyester": ["polyester"], "wool": ["wool", "merino"], "linen": ["linen"],
+                               "nylon": ["nylon", "polyamide"], "viscose": ["viscose", "rayon"], "elastane": ["elastane", "spandex", "lycra"]},
+         "the main fabric material: the one with the highest share. For a waxed or coated fabric, the base fabric."),
+        ("material_percent", "number", [(r"%|percent\b", 1)],
+         "the share of the main material in percent, with the % sign (for example 100% or 60%)."),
+        ("fit", "choice", {"oversized": ["oversized", "boxy"], "relaxed": ["relaxed", "loose"], "slim": ["slim", "fitted"],
+                           "regular": ["regular", "classic fit", "standard fit"]},
+         "the fit: regular (also called classic or standard), slim, relaxed (also called loose) or oversized."),
+        # the one named first wins: "zip fly with button closure" is zip, "dry clean only. Do not
+        # machine wash" is dry clean (a "choice" would let the longer phrase win, D92 finding 12)
+        ("closure", "first", {"zip": ["zip", "zipper", "zip fly", "full zip", "two way zip", "zip fastening"],
+                               "buttons": ["button", "buttons", "button down", "button front", "snaps", "press stud", "press studs"],
+                               "elastic": ["elastic waist", "elasticated", "drawstring"],
+                               "pullover": ["pull on", "pull over", "slip on", "crew neck", "crewneck", "round neck", "v neck"]},
+         "how the front closes: zip, buttons, elastic (or drawstring), or pullover if it has no opening and goes on over the head or legs. If it has both a zip and buttons, zip."),
+        ("care", "first", {"machine wash": ["machine washable", "machine wash"], "hand wash": ["hand wash only", "hand washable"],
+                            "dry clean": ["dry clean only", "professional dry clean"],
+                            "wipe clean": ["sponge clean", "specialist clean", "specialist cleaning", "rewax", "re wax"]},
+         "how to clean it: machine wash, hand wash, dry clean, or wipe clean (sponge or specialist cleaning, as for a waxed jacket). The main instruction, not what it says not to do."),
+    ]),
+    "furniture": ("a piece of furniture", "", [
+        ("frame_material", "first", {"wood": ["wooden", "hardwood", "solid wood", "plywood", "oak", "walnut", "beech", "birch", "pine",
+                                              "mdf", "engineered wood"],
+                                     "metal": ["steel", "aluminum", "aluminium", "iron", "chrome"],
+                                     "plastic": ["polymer", "polypropylene", "nylon", "reinforced plastic"]},
+         "the material of the frame or base that holds the product up: not the cover, cushions, seat, mesh or top. If several are named, the first one."),
+        ("width", "number", LENGTH, "the overall width of the product, with unit."),
+        ("height", "largest", LENGTH, "the overall height of the product, with unit. If it is adjustable, the highest setting."),
+        ("depth", "number", LENGTH, "the overall depth of the product, with unit."),
+        ("weight", "number", [(r"kg\b|kilograms?\b", 1), (r"lbs?\b|pounds?\b", 0.4536)],
+         "the weight of the product itself in kg or lb, with unit. Not the package or shipping weight, and not the weight it can carry."),
+    ]),
 }
+ONE_DECIMAL = {"width", "height", "depth", ("furniture", "weight")}   # furniture weight in kg: 19.5, not 20
 # D92 finding 9: words added after Round B, used only when the "synonyms" switch is on
 MORE = {("tshirts", "fit"): {"regular": ["retail fit"]}}
 
@@ -109,7 +148,7 @@ def make_settings(name):
         else:
             if kind == "largest":   # several values on the page: the largest is the answer (D90)
                 out.append('pick = "largest"')
-            out += [f"decimals = {1 if field in ('width', 'height', 'depth') else 0}", "decimal_comma = true", "units = ["]
+            out += [f"decimals = {1 if field in ONE_DECIMAL or (name, field) in ONE_DECIMAL else 0}", "decimal_comma = true", "units = ["]
             for unit, factor in spec:
                 out.append("  { pattern = " + toml(r"(\d+(?:\.\d+)?)\s*-?\s*(?:" + unit + r")") + f", multiply = {factor} }},")
                 if kind == "count":   # "Number of shelves: 5"

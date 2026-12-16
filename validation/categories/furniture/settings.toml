@@ -1,0 +1,71 @@
+# Phase 5 (D79): made by validation/fields.py from a plain field list
+[category]
+name = "furniture"
+product = "a piece of furniture"
+search_word = ""
+
+[prompt]
+version = "v1"
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "frame_material"
+type = "choice"
+prompt = '''the material of the frame or base that holds the product up: not the cover, cushions, seat, mesh or top. If several are named, the first one.'''
+pick = "first_in_text"
+values = [
+  { value = "wood", pattern = '''\b(?:wood|wooden|hardwood|solid[\s-]*wood|plywood|oak|walnut|beech|birch|pine|mdf|engineered[\s-]*wood)\b''' },
+  { value = "metal", pattern = '''\b(?:metal|steel|aluminum|aluminium|iron|chrome)\b''' },
+  { value = "plastic", pattern = '''\b(?:plastic|polymer|polypropylene|nylon|reinforced[\s-]*plastic)\b''' },
+]
+
+[[fields]]
+name = "width"
+type = "number"
+prompt = '''the overall width of the product, with unit.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "height"
+type = "number"
+prompt = '''the overall height of the product, with unit. If it is adjustable, the highest setting.'''
+pick = "largest"
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "depth"
+type = "number"
+prompt = '''the overall depth of the product, with unit.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "weight"
+type = "number"
+prompt = '''the weight of the product itself in kg or lb, with unit. Not the package or shipping weight, and not the weight it can carry.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:kg\b|kilograms?\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:lbs?\b|pounds?\b)''', multiply = 0.4536 },
+]

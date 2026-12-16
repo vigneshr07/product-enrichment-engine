@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D94](#d94-2026-12-16-field-lists-for-apparel-and-furniture-vr) | 2026-12-16 | Apparel: material, material_percent, fit, closure, care. Furniture: frame_material, width, height (highest if adjustable), depth, weight (kg). Every field applies to every product; no type word in searches | Field rules | Medium | In force | 24 sample sentences read right; not run on pages |
 | [D93](#d93-2026-12-16-the-4b-stays-for-reading-pages-8b-and-gemma-12b-tested-again-vr) | 2026-12-16 | Qwen 4B stays the page reader: on the 40 Phase 5 products with all fixes, 8B and Gemma 12B are less accurate, fill less and are 2 to 4 times slower | Model | Low | In force | 97% / 67% vs 96% / 63% and 94% / 63% |
 | [D92](#d92-2026-12-16-build-all-phase-5-fixes-behind-switches-one-fresh-rerun-vr) | 2026-12-16 | Build the 16 fixes from the Round B findings, each behind an on/off switch (`enrichment/fixes.py`); check them on saved pages and cached model answers (no credits); then one rerun on 20 to 30 fresh products plus the old 30 and 10 test monitors | Process | Medium | In force | Being built |
 | [D91](#d91-2026-12-16-coverage-target-95-in-every-category-acceptance-is-a-human-call-vr) | 2026-12-16 | Coverage target is 95% in every category, electronics and apparel alike; what is acceptable below that is a human decision after enrichment, not a hard rule in the tool | Scope | Medium | In force | Round B: 57% overall |
@@ -141,6 +142,14 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D94. 2026-12-16: Field lists for apparel and furniture (VR)
+- **Problem:** the fresh rerun (D92) has 10 apparel and 5 furniture products, and neither category had a field list. Claude's first drafts had five holes: sleeve_length does not exist for pants (counts as a miss), fabric weight is rarely published (VR found it for only 7 of 10 t-shirts even on brand pages), closure and main material are ambiguous for mixed products (zip and studs; wood frame and velvet cover; marble top and metal base), and office chair height is a range.
+- **Options:** Claude's first drafts (truer to "written before pages", but coverage would measure missing fields, not the tool), or revised lists where every field applies to every product.
+- **Picked (VR, "go ahead with the revised draft"):** apparel: material (highest share), material_percent, fit, closure (zip, buttons, elastic, pullover; zip if both), care (machine wash, hand wash, dry clean, wipe clean). Furniture: frame_material (what holds it up: wood, metal, plastic), width, height (highest setting if adjustable), depth in cm, weight in kg with one decimal. Brand comes with the product and is never scored.
+- **Drawback accepted:** swapping fabric weight for care picks an easier field; it is the more common catalog field, but the choice was made after knowing fabric weight is hard to find. Furniture has only 5 products (25 values): one miss moves its score 4 points.
+- **Details:** closure and care take the value named first in the text ("zip fly with button closure" is zip; "dry clean only. Do not machine wash" is dry clean); the longest-phrase fix (finding 12) picked the wrong one in a test. Known limit: "button and zip fly" reads as buttons. No type word in searches or the held-page check: the titles already name the product (shirt, pants, chair, sofa), and "clothing" or "furniture" is rarely written on a product page.
+- **Result:** 24 sample sentences read as intended (offline, no model). Not yet run on any page.
 
 ## D93. 2026-12-16: The 4B stays for reading pages; 8B and Gemma 12B tested again (VR)
 - **Why tested:** finding 16 (the model misses values on the page); Phase 4 tested models on seller text only, monitors only. VR asked for Gemma 12B as well as the 8B ("do all 3"), this one time.
