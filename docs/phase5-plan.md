@@ -22,7 +22,7 @@ Round A is expected to do badly on t-shirts and bookcases (#43, #44). That is th
 | Was a page found? Is it the right product? | Right, wrong or blank, checked by VR against the quote and the link |
 | Would a person have to open it? | Would it go out unseen? |
 
-There is no answer key for these products, so VR's check is the truth. Claude prepares one sheet with value, quote and link side by side. About 150 values, 2 to 3 hours.
+There is no answer key for the 30 new products. **Changed 2026-12-16 (D87): Claude grades them, not VR**, against the saved page, with the value and quote side by side; how far those grades can be trusted is assumption #48. The 10 monitors (D86) are scored by the scorer against the answer key.
 
 ## What each earlier piece has to show
 | Piece | Built in | Useful if |
@@ -47,7 +47,7 @@ Small numbers: 10 products per category shows big differences, not small ones.
 
 ## Done when
 1. Both rounds are run on the same 30 products, with VR's prediction written down first.
-2. VR has checked the values.
+2. Claude has graded the 30 new products (D87) and the 10 monitors are scored against the answer key (D86).
 3. Every piece in the table above has a verdict with its numbers.
 4. The decision is logged, and `docs/phase5-results.md` is written.
 5. VR tells the phase as a 2-minute story (rule 13).
@@ -56,6 +56,9 @@ Small numbers: 10 products per category shows big differences, not small ones.
 - Web searches: about 90 credits (370 of 1,000 used this month).
 - Downloads: about 150 pages, one at a time, with the usual pause. Blocked sites are left alone.
 - Model: local, free. Money: none.
+
+## Control: 10 monitors (added 2026-12-16, D86)
+10 golden test monitors, drawn at random from the 52 that 4b found by web search. Only the runner changes: descriptions, monitor settings and the Icecat copy check stay as in 4b. Compared product by product with the 4b test run. If they do clearly worse than in 4b, the runner is the cause, not the category. Product list in D86.
 
 ## Fields
 | Headphones | T-shirts | Bookcases |
@@ -107,4 +110,4 @@ Written by Claude from memory, so a title or code may be off. A product that tur
 2. One product through Round A from start to finish, to check cost and time (rule 17). Then VR's prediction, then the other 29.
 3. VR designs the "same product" rule, using what Round A showed.
 4. Round B on the saved results.
-5. VR checks the sheet. Verdicts, decision, results doc.
+5. Claude grades (D87); monitors scored against the answer key (D86). Verdicts, decision, results doc.

@@ -16,6 +16,8 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D87](#d87-2026-12-16-claude-grades-the-phase-5-values-not-vr-vr) | 2026-12-16 | VR does no hand checking in Phase 5; Claude grades the 30 non-monitor products against the saved pages; the 10 monitors are scored against the answer key | Measurement | High | In force | How far Claude's grades can be trusted: assumption #48 |
+| [D86](#d86-2026-12-16-10-golden-test-monitors-as-a-control-vr) | 2026-12-16 | 10 golden test monitors added to Phase 5 as a control (40 products, 4 categories), drawn from the 52 that 4b found by web search | Measurement | Medium | In force | Runner change for monitors not built yet |
 | [D85](#d85-2026-12-16-download-order-kept-decided-after-round-a-vr) | 2026-12-16 | Download order kept (brand site, spec pages and PDFs, the rest); big retailers second is decided after Round A | Web search | Low | In force (Phase 5 runner) | Waits on Round A |
 | [D84](#d84-2026-12-16-local-commits-allowed-again-github-still-paused-vr) | 2026-12-16 | Local commits are fine again; no push to GitHub until Phase 5 is complete unless VR says yes (maybe a branch then) | Process | Low | In force | 6 local commits so far |
 | [D83](#d83-2026-12-16-download-cap-3-vs-20-measured-in-one-run-vr) | 2026-12-16 | Round A downloads as run in 4b (3 other pages, then up to 20) and logs where the page came, so one run shows cap 3 vs cap 20 | Web search | Medium | In force (Phase 5 runner) | H1: position 1, within 3 |
@@ -133,6 +135,19 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D87. 2026-12-16: Claude grades the Phase 5 values, not VR (VR)
+- **Picked (VR):** no hand checking by VR this phase. In VR's words: hours of review went in, and they led to review findings that the work is not yet what a tool needs. Claude grades.
+- **Replaces:** "VR's check is the truth" and "VR checks the sheet" in `docs/phase5-plan.md`.
+- **Risk (Claude):** the grader is the same system that built and tuned the pipeline, so it may be too kind to it. That is assumption #48; how it is checked is proposed separately and waits for VR.
+- **Monitors:** scored by the existing scorer against the answer key, no grader needed.
+
+## D86. 2026-12-16: 10 golden test monitors as a control (VR)
+- **Why (VR):** evaluate monitors too. **Why it helps (Claude):** monitors are the home category. If they also do badly in Round A, the runner or the D82 search broke something; if not, the other failures belong to their categories.
+- **Options:** M1 10 golden test monitors (answer key, scored automatically, product by product against 4b); M2 10 new monitors (hand checking, no baseline). VR leaned to M2 on the worry that the model was trained on the golden monitors; it was not (the model is used as downloaded; rules and prompt were tuned on dev only; test was held out and scored once). **Picked (VR): M1.**
+- **Which 10:** only the 52 test monitors whose 4b page came from web search (34 had a library page, 14 none), so both runs do the same job. Drawn with `random.Random(2026).sample` from the sorted 52: ic-119546896 (ASUS PA24ACRV), ic-120077292 (Nilox NXM344KD11), ic-130536256 (Samsung M70F), ic-14527716 (Philips 229C4QHSW), ic-28495459 (HP 24uh), ic-33273024 (Lenovo T2364t), ic-37632281 (LG 27MP48HQ-P), ic-38023341 (HP Z23n G2), ic-39284599 (Samsung C32F391FWU), ic-93475666 (Samsung LS27H650FDUXEN). In 4b: 4 manufacturer pages, 5 other sites, 1 held page.
+- **Only the runner changes (Claude):** monitors keep their descriptions, the built-in monitor settings and the Icecat copy check, as in 4b. Compared with `data/runs/clean-after-test-page.csv` (the run behind the 93.6% headline).
+- **Cost:** about 20 to 25 credits.
 
 ## D85. 2026-12-16: Download order kept, decided after Round A (VR)
 - **Question:** when the brand's site blocks us (Sony, assumption #46), should big retailers (Best Buy, B&H) come before spec sites like fullspecs.net? Raised last session on the belief that fullspecs.net gave the wrong battery.
