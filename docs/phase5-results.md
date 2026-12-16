@@ -146,3 +146,20 @@ Baseline = offline rerun with all switches off (`round_b_base_*`); fix = all 16 
 - Monitors' one new "wrong" is 31.5 vs the key's 32 (the page says "31,5 Zoll"; the key has the size class): a near miss, not a reading error.
 - Fix 15 ("no") never fired: H5 and H7 pages scored under 0.8, and H3's brand page mentions noise cancelling somewhere. Headphones coverage stays at 77%.
 - The baseline itself is lower than the online Round B (54% vs 57%): offline, sites blocked earlier are skipped from the start.
+
+## Which model reads the pages: 4B vs 8B vs Gemma 12B (finding 16, offline, all fixes on)
+
+Same 40 products, same saved pages, all 16 fixes on; only the model changes.
+
+| | Qwen 4B (current) | Qwen 8B | Gemma 3 12B |
+|---|---|---|---|
+| Accuracy | **97%** (153/157) | 96% (144/150) | 94% (145/155) |
+| Coverage | **67%** (153/229) | 63% | 63% |
+| Rejected by our checks | **26** | 47 | 31 |
+| Products to review | **28** | 32 | 31 |
+| Wrong values out unseen | **0** | 1 | 0 |
+| Seconds per product (median) | **11** | 24 | 40 |
+
+- Only one category where a bigger model helps: t-shirts, Gemma 68% coverage vs 64%.
+- The bigger models' new wrong values: material "metal" for wood shelves on a steel frame (8B: B7 out unseen, B10; Gemma: B10), battery 50 h for 60 (H10, both), Gemma's B3 width 228.6 and height 500.4 cm (low, sent to review).
+- Same as Phase 4 (D58): a bigger model fills more values our checks must throw out, and is 2 to 4 times slower. The 4B stays. Finding 16 (values the model misses) is not solved by model size.

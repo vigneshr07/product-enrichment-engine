@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D93](#d93-2026-12-16-the-4b-stays-for-reading-pages-8b-and-gemma-12b-tested-again-vr) | 2026-12-16 | Qwen 4B stays the page reader: on the 40 Phase 5 products with all fixes, 8B and Gemma 12B are less accurate, fill less and are 2 to 4 times slower | Model | Low | In force | 97% / 67% vs 96% / 63% and 94% / 63% |
 | [D92](#d92-2026-12-16-build-all-phase-5-fixes-behind-switches-one-fresh-rerun-vr) | 2026-12-16 | Build the 16 fixes from the Round B findings, each behind an on/off switch (`enrichment/fixes.py`); check them on saved pages and cached model answers (no credits); then one rerun on 20 to 30 fresh products plus the old 30 and 10 test monitors | Process | Medium | In force | Being built |
 | [D91](#d91-2026-12-16-coverage-target-95-in-every-category-acceptance-is-a-human-call-vr) | 2026-12-16 | Coverage target is 95% in every category, electronics and apparel alike; what is acceptable below that is a human decision after enrichment, not a hard rule in the tool | Scope | Medium | In force | Round B: 57% overall |
 | [D90](#d90-2026-12-16-round-b-scope-blocking-and-a-matching-score-vr) | 2026-12-16 | Round B: brand and identity-word blocking, a matching score per page (two-way word overlap, codes with endings, exact brand site), useful page = 2 of our fields, choose by score x trust, weak match capped at medium, long pages cut, pick-largest setting; pass mark set on ~100 dev-monitor pages labeled by Claude | Matching and search | High | In force | Being built |
@@ -140,6 +141,11 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D93. 2026-12-16: The 4B stays for reading pages; 8B and Gemma 12B tested again (VR)
+- **Why tested:** finding 16 (the model misses values on the page); Phase 4 tested models on seller text only, monitors only. VR asked for Gemma 12B as well as the 8B ("do all 3"), this one time.
+- **Result:** same 40 products, saved pages, all fixes on. 4B 97% accuracy, 67% coverage, 26 rejected, 11 s per product; 8B 96%, 63%, 47, 24 s (one wrong value out unseen); Gemma 94%, 63%, 31, 40 s. Gemma is better only on t-shirts (68% vs 64%).
+- **Picked:** the 4B stays. Model size does not fix the misses; Gemma is not used again unless the task changes.
 
 ## D92. 2026-12-16: Build all Phase 5 fixes behind switches, one fresh rerun (VR)
 - **VR's constraint:** 495 of 1,000 Tavily credits left; no rerun per fix. Build everything, then one rerun on 20 to 30 fresh products.
