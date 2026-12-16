@@ -118,6 +118,48 @@ def line(name, c):
             f"{c['review']:>7}{c['publish']:>8}{c['unseen']:>8}{c['near']:>6}")
 
 
+# The standard report (requirements section 6): every scored run prints all of these, so none
+# is left out by accident (VR, 2026-12-16: calibration and review reasons were missed once).
+TRIGGERS = [("a low value", r"low confidence:"),
+            ("rejected fields", r"\d+ rejected fields|rejected field plus medium or low"),
+            ("conflict or partial", r": (conflict|partial)\b"), ("medium 20% sample", r"medium sample"),
+            ("random 10%", r"random 10%")]
+
+
+def calibration(details):
+    """How often each confidence level is right, overall and per category."""
+    print("\ncalibration (right / graded, per confidence level):")
+    graded = [d for d in details if d["outcome"] in ("right", "wrong", "near miss")]
+    for cat in CATS + ["all"]:
+        sub = [d for d in graded if cat == "all" or d["category"] == cat]
+        cells = []
+        for lv in ("high", "medium", "low"):
+            n = [d for d in sub if d["confidence"] == lv]
+            k = sum(d["outcome"] == "right" for d in n)
+            cells.append(f"{lv} {k}/{len(n)} ({k / len(n):.0%})" if n else f"{lv} -")
+        print(f"  {cat:<11}" + "   ".join(cells))
+
+
+def review_reasons(tag, details):
+    """Why products went to review (first trigger in rule order), and where the wrong values landed."""
+    import re
+    wrong = {d["product_id"] for d in details if d["outcome"] in ("wrong", "near miss")}
+    rows = [r for cat in CATS if (DATA / f"round_b_{tag}_{cat}.csv").exists()
+            for r in csv.DictReader((DATA / f"round_b_{tag}_{cat}.csv").open()) if r["product_id"].startswith("N")]
+    count, bad = Counter(), Counter()
+    for r in rows:
+        if r["needs_review"] != "true":
+            reason = "published"
+        else:
+            reason = next((n for n, p in TRIGGERS if re.search(p, r.get("review_reason") or "")), "other")
+        count[reason] += 1
+        bad[reason] += r["product_id"] in wrong
+    print("\nreview by main reason (products, with a wrong value):")
+    for reason in [n for n, _ in TRIGGERS] + ["other", "published"]:
+        if count[reason]:
+            print(f"  {reason:<22}{count[reason]:>4}{bad[reason]:>6}")
+
+
 def main():
     key = load_key()
     for tag in sys.argv[1:]:
@@ -135,6 +177,8 @@ def main():
             everything += details
         print(line("all", total))
         if everything:
+            calibration(everything)
+            review_reasons(tag, everything)
             out = DATA / f"fresh_grades_{tag}.csv"
             with out.open("w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(everything[0]), lineterminator="\n")

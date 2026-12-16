@@ -40,6 +40,7 @@ One row per product. For each field: the value, the raw text, a status (`found`,
 - **Coverage** = right / values the answer key knows (Phase 5 onward). Phases 1 to 4b used filled / all fields; the two are not directly comparable.
 - **Wrong out unseen** = wrong values on products not sent to review. Target 0.
 - Numbers within 0.5 or 1% count as right; choices must match exactly; a key "unknown" is left out of accuracy and coverage.
+- **Every scored run reports the same set**, per category and overall, printed by the grader so none is skipped: accuracy; coverage against the target; filled and rejected; **calibration** (how often high, medium and low values are right); **review by reason** (low value, rejected fields, conflict or partial, the 20% medium sample, the random 10%) with how many wrong values each caught; wrong values out unseen; cost (credits, time). Added 2026-12-16 after Phase 5 first left out calibration and review reasons.
 - Gaps under about 3 points are a tie at this size (D51). Test sets are scored once; a set used for tuning no longer counts as a test.
 
 ## 7. Not in scope now
