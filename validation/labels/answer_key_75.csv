@@ -1,0 +1,396 @@
+product_id,field,value,source,notes
+H1,wearing_style,over-ear,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,connection,wireless,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,noise_cancelling,yes,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,battery_life,40,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,weight,250,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H2,wearing_style,on-ear,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,connection,wireless,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,noise_cancelling,no,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,battery_life,50,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,weight,147,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H3,wearing_style,over-ear,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,connection,wired,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,noise_cancelling,no,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,battery_life,unknown,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,weight,285,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H4,wearing_style,on-ear,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,connection,wireless,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,noise_cancelling,no,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,battery_life,40,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,weight,160,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H5,wearing_style,on-ear,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,connection,wireless,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,noise_cancelling,no,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,battery_life,29,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,weight,150,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H6,wearing_style,over-ear,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,connection,wired,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,noise_cancelling,no,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,battery_life,unknown,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,weight,260,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H7,wearing_style,over-ear,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,connection,wired,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,noise_cancelling,no,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,battery_life,unknown,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,weight,270,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H8,wearing_style,on-ear,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,connection,wireless,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,noise_cancelling,no,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,battery_life,37,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,weight,176.4,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H9,wearing_style,over-ear,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,connection,wireless,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,noise_cancelling,yes,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,battery_life,24,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,weight,254,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H10,wearing_style,over-ear,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,connection,wireless,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,noise_cancelling,yes,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,battery_life,60,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,weight,260,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+T1,material,cotton,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,fit,regular,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,sleeve_length,short,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,neckline,crew,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,fabric_weight,180,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T2,material,cotton,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,fit,regular,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,sleeve_length,short,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,neckline,crew,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,fabric_weight,142,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T3,material,cotton,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,fit,relaxed,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,sleeve_length,short,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,neckline,crew,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,fabric_weight,229,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T4,material,cotton,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,fit,relaxed,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,sleeve_length,short,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,neckline,crew,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,fabric_weight,203,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T5,material,cotton,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,fit,regular,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,sleeve_length,short,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,neckline,crew,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,fabric_weight,160,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T6,material,cotton,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,fit,regular,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,sleeve_length,short,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,neckline,crew,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,fabric_weight,unknown,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T7,material,cotton,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,fit,regular,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,sleeve_length,short,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,neckline,crew,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,fabric_weight,unknown,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T8,material,cotton,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,fit,regular,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,sleeve_length,short,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,neckline,crew,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,fabric_weight,unknown,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T9,material,cotton,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,fit,regular,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,sleeve_length,short,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,neckline,crew,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,fabric_weight,186,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,material,cotton,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,fit,regular,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,sleeve_length,short,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,neckline,crew,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,fabric_weight,186,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+B1,material,particleboard,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,width,80,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,height,202,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,depth,28,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,shelves,5,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B2,material,particleboard,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,width,77,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,height,147,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,depth,39,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,shelves,8,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B3,material,solid wood,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,width,90,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,height,197,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,depth,37,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,shelves,5,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B4,material,metal,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,width,87.63,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,height,182.88,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,depth,32.07,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,shelves,5,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B5,material,engineered wood,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,width,89.54,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,height,177.17,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,depth,33.66,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,shelves,5,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B6,material,particleboard,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,width,40.01,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,height,132.08,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,depth,23.88,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,shelves,5,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B7,material,particleboard,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,width,60,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,height,170,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,depth,30,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,shelves,5,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B8,material,particleboard,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,width,78.11,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,height,180.98,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,depth,29.21,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,shelves,5,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B9,material,engineered wood,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,width,79.71,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,height,168.4,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,depth,29.31,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,shelves,5,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B10,material,engineered wood,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,width,59.94,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,height,184.15,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,depth,29.72,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,shelves,5,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+NM1,screen_size,27,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1
+NM1,refresh_rate,60,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1
+NM1,resolution,3840x2160,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1
+NM1,color,black,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1; converted: Black / Silver
+NM1,panel_type,IPS,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1; converted: IPS Black
+NM1,ports,HDMI:1; DP:2; USB-C up:2; USB-A:5; Audio:1,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,"VR id M1; converted: 1x HDMI 2.0, 1x DP 1.4, 1x DP Out, 2x USB-C (90W PD + upstream), 5x USB-A, 1x RJ45, 1x 3.5mm Audio Out"
+NM1,dimensions,61.14 x 35.30 x 5.43,https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-usb-c-hub-monitor-u2723qe/apd/210-bdpf/monitors-monitor-accessories,VR id M1; converted: 61.14 x 38.52 x 18.50 is with stand; without stand from VR's note
+NM2,screen_size,34,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2
+NM2,refresh_rate,120,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2
+NM2,resolution,3440x1440,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2
+NM2,color,black,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2; converted: Silver / Black
+NM2,panel_type,IPS,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2; converted: IPS Black
+NM2,ports,HDMI:1; DP:2; USB-C:2; USB-A:5; Thunderbolt:2,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,"VR id M2; converted: 1x HDMI 2.0, 1x DP 1.4, 1x DP 1.4 Out, 2x Thunderbolt 4 (100W PD + Out), 2x USB-C, 5x USB-A, 1x RJ45"
+NM2,dimensions,81.38 x 36.41 x 12.02,https://www.hp.com/us-en/shop/pdp/hp-series-7-pro-34-inch-wqhd-conferencing-monitor-734pm-p-8k157ut-aba-1,VR id M2; converted: 81.38 x 54.74 x 26.69 is with stand; without stand from VR's note
+NM3,screen_size,27,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3
+NM3,refresh_rate,60,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3
+NM3,resolution,5120x2880,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3
+NM3,color,black,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3; converted: Silver / Black
+NM3,panel_type,IPS,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3
+NM3,ports,USB-C:3; Thunderbolt:1,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,"VR id M3; converted: 1x Thunderbolt 3 (USB-C, 96W host charging), 3x USB-C (10Gb/s)"
+NM3,dimensions,unknown,https://www.apple.com/shop/product/fk0u3ll/a/Refurbished-Apple-Studio-Display-Standard-glass-Tilt-adjustable-stand,VR id M3; converted: 62.30 x 47.80 x 16.80 is with stand only; the field is the size without stand
+NM4,screen_size,31.6,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4
+NM4,refresh_rate,240,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4
+NM4,resolution,3840x2160,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4
+NM4,color,white,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4; converted: Lunar Light (White / Black)
+NM4,panel_type,OLED,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4; converted: QD-OLED
+NM4,ports,HDMI:2; DP:1; USB-C:1; USB-A:3; USB-B up:1,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,"VR id M4; converted: 2x HDMI 2.1 (1x eARC), 1x DP 1.4, 1x USB-B upstream, 3x USB-A, 1x USB-C downstream"
+NM4,dimensions,71.56 x 42.19 x 10.64,https://www.dell.com/en-in/shop/monitors/apd/alienware-32-4k-qd-oled-gaming-monitor-aw3225qf/aw3225qf_monitor/-,VR id M4; converted: 71.56 x 47.28 x 30.57 is with stand; without stand from VR's note
+NM5,screen_size,27,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5
+NM5,refresh_rate,60,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5
+NM5,resolution,2560x1440,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5
+NM5,color,black,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5
+NM5,panel_type,IPS,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5
+NM5,ports,HDMI:2; DP:2; USB-A:2; USB-C up:1; USB-B up:1; Audio:1,https://www.viewsonic.com/in/products/lcd/VP2768A,"VR id M5; converted: 2x HDMI 1.4, 1x DP 1.2 In, 1x DP Out, 1x USB-C (90W PD), 1x USB-B, 2x USB-A, 1x RJ45, 1x 3.5mm Audio Out"
+NM5,dimensions,61.30 x 35.30 x 5.00,https://www.viewsonic.com/in/products/lcd/VP2768A,VR id M5; converted: 61.30 x 41.27 x 21.50 is with stand; without stand from VR's note
+NM6,screen_size,27,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6
+NM6,refresh_rate,240,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6
+NM6,resolution,2560x1440,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6
+NM6,color,black,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6
+NM6,panel_type,OLED,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6
+NM6,ports,HDMI:2; DP:1; USB-A:4; USB-C up:2; Audio:1,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,"VR id M6; converted: 2x HDMI 2.1, 1x DP 1.4, 1x USB-C DP Alt Mode (65W PD), 1x USB-C upstream, 4x USB-A, 1x 3.5mm Audio Out"
+NM6,dimensions,unknown,https://www.corsair.com/us/en/explorer/gamer/monitors/corsair-xeneon-27qhd240-oled/,VR id M6; converted: 60.44 x 53.08 x 22.43 is with stand only; the field is the size without stand
+NM7,screen_size,31.5,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7
+NM7,refresh_rate,240,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7
+NM7,resolution,3840x2160,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7
+NM7,color,white,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7; converted: White / Black
+NM7,panel_type,OLED,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7; converted: QD-OLED
+NM7,ports,HDMI:2; DP:1; USB-C:1; USB-A:3; USB-C up:1; Audio:1,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,"VR id M7; converted: 2x HDMI 2.1, 1x DP 2.1, 1x USB-C (140W PD + DP Alt Mode), 1x USB-C data, 3x USB-A, 1x 3.5mm Audio Out"
+NM7,dimensions,71.91 x 42.39 x 11.40,https://www.hp.com/us-en/gaming-pc/displays/omen-transcend32.html,VR id M7; converted: 71.91 x 61.71 x 24.32 is with stand; without stand from VR's note
+NM8,screen_size,23.8,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8
+NM8,refresh_rate,100,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8
+NM8,resolution,1920x1080,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8
+NM8,color,black,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8; converted: Black / Silver
+NM8,panel_type,IPS,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8
+NM8,ports,HDMI:1; DP:1; USB-C:1; USB-A:3; USB-B up:1; VGA:1,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,"VR id M8; converted: 1x HDMI 1.4, 1x DP 1.2, 1x VGA, 1x USB-B upstream, 3x USB-A downstream, 1x USB-C downstream (15W PD)"
+NM8,dimensions,53.86 x 31.42 x 5.00,https://www.dell.com/en-us/shop/dell-pro-24-plus-monitor-p2425h/apd/210-bmgh/monitors-monitor-accessories,VR id M8; converted: 53.86 x 36.40 x 18.18 is with stand; without stand from VR's note
+NM9,screen_size,23.6,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9
+NM9,refresh_rate,60,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9
+NM9,resolution,1920x1080,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9
+NM9,color,black,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9
+NM9,panel_type,TN,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9
+NM9,ports,VGA:1; DVI:1,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,"VR id M9; converted: 1x VGA, 1x DVI-D"
+NM9,dimensions,unknown,https://www.planar.com/media/54622/mn-planar-pll2410w.pdf,VR id M9; converted: 56.13 x 40.39 x 17.78 is with stand only; the field is the size without stand
+NM10,screen_size,27,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10
+NM10,refresh_rate,165,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10
+NM10,resolution,2560x1440,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10
+NM10,color,black,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10
+NM10,panel_type,IPS,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10
+NM10,ports,HDMI:2; DP:1; USB-A:2; USB-C up:1; USB-B up:1; Audio:1,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,"VR id M10; converted: 2x HDMI 2.0, 1x DP 1.2, 1x USB-C (DP Alt Mode), 1x USB-B upstream, 2x USB-A downstream, 1x 3.5mm Audio Out"
+NM10,dimensions,61.50 x 36.70 x 6.98,https://support.nzxt.com/hc/en-us/articles/35643181253659-Canvas-27Q-2022-Downloads,VR id M10; converted: 61.50 x 52.66 x 21.97 is with stand; without stand from VR's note
+NH1,wearing_style,over-ear,https://support.apple.com/en-in/121205,VR id H11
+NH1,connection,wireless,https://support.apple.com/en-in/121205,VR id H11
+NH1,noise_cancelling,yes,https://support.apple.com/en-in/121205,VR id H11
+NH1,battery_life,20,https://support.apple.com/en-in/121205,VR id H11
+NH1,weight,386.2,https://support.apple.com/en-in/121205,VR id H11
+NH2,wearing_style,over-ear,https://www.bowerswilkins.com/en/product/over-ear-headphones/px7-s2e/FP44520P.html,VR id H12
+NH2,connection,wireless,https://www.bowerswilkins.com/en/product/over-ear-headphones/px7-s2e/FP44520P.html,VR id H12
+NH2,noise_cancelling,yes,https://www.bowerswilkins.com/en/product/over-ear-headphones/px7-s2e/FP44520P.html,VR id H12
+NH2,battery_life,30,https://www.bowerswilkins.com/en/product/over-ear-headphones/px7-s2e/FP44520P.html,VR id H12
+NH2,weight,307,https://www.bowerswilkins.com/en/product/over-ear-headphones/px7-s2e/FP44520P.html,VR id H12
+NH3,wearing_style,on-ear,https://www.marshall.com/im/en/product/major-iv?pid=1005773,VR id H13
+NH3,connection,wireless,https://www.marshall.com/im/en/product/major-iv?pid=1005773,VR id H13
+NH3,noise_cancelling,no,https://www.marshall.com/im/en/product/major-iv?pid=1005773,VR id H13
+NH3,battery_life,80,https://www.marshall.com/im/en/product/major-iv?pid=1005773,VR id H13
+NH3,weight,165,https://www.marshall.com/im/en/product/major-iv?pid=1005773,VR id H13
+NH4,wearing_style,over-ear,https://www.shure.com/en-US/docs/guide/SRH440A,VR id H14
+NH4,connection,wired,https://www.shure.com/en-US/docs/guide/SRH440A,VR id H14
+NH4,noise_cancelling,no,https://www.shure.com/en-US/docs/guide/SRH440A,VR id H14
+NH4,battery_life,unknown,https://www.shure.com/en-US/docs/guide/SRH440A,VR id H14
+NH4,weight,268,https://www.shure.com/en-US/docs/guide/SRH440A,VR id H14
+NH5,wearing_style,on-ear,https://koss.com/products/porta-pro,VR id H15
+NH5,connection,wired,https://koss.com/products/porta-pro,VR id H15
+NH5,noise_cancelling,no,https://koss.com/products/porta-pro,VR id H15
+NH5,battery_life,unknown,https://koss.com/products/porta-pro,VR id H15
+NH5,weight,60,https://koss.com/products/porta-pro,VR id H15
+NH6,wearing_style,on-ear,https://gradolabs.com/products/sr80,VR id H16
+NH6,connection,wired,https://gradolabs.com/products/sr80,VR id H16
+NH6,noise_cancelling,no,https://gradolabs.com/products/sr80,VR id H16
+NH6,battery_life,unknown,https://gradolabs.com/products/sr80,VR id H16
+NH6,weight,unknown,https://gradolabs.com/products/sr80,VR id H16
+NH7,wearing_style,over-ear,https://www.beatsbydre.com/headphones/studio-pro-wireless-b,VR id H17
+NH7,connection,wireless,https://www.beatsbydre.com/headphones/studio-pro-wireless-b,VR id H17
+NH7,noise_cancelling,yes,https://www.beatsbydre.com/headphones/studio-pro-wireless-b,VR id H17
+NH7,battery_life,40,https://www.beatsbydre.com/headphones/studio-pro-wireless-b,VR id H17
+NH7,weight,260,https://www.beatsbydre.com/headphones/studio-pro-wireless-b,VR id H17
+NH8,wearing_style,over-ear,https://b2b.cambridgeaudio.com/row/en/products/headphones/melomania/melomania-p100-se,VR id H18
+NH8,connection,wireless,https://b2b.cambridgeaudio.com/row/en/products/headphones/melomania/melomania-p100-se,VR id H18
+NH8,noise_cancelling,yes,https://b2b.cambridgeaudio.com/row/en/products/headphones/melomania/melomania-p100-se,VR id H18
+NH8,battery_life,100,https://b2b.cambridgeaudio.com/row/en/products/headphones/melomania/melomania-p100-se,VR id H18
+NH8,weight,330,https://b2b.cambridgeaudio.com/row/en/products/headphones/melomania/melomania-p100-se,VR id H18
+NH9,wearing_style,over-ear,https://international.kef.com/products/mu7,VR id H19
+NH9,connection,wireless,https://international.kef.com/products/mu7,VR id H19
+NH9,noise_cancelling,yes,https://international.kef.com/products/mu7,VR id H19
+NH9,battery_life,40,https://international.kef.com/products/mu7,VR id H19
+NH9,weight,309,https://international.kef.com/products/mu7,VR id H19
+NH10,wearing_style,over-ear,https://www.skullcandy.com/products/crusher-evo-sensory-bass-headphones-with-personal-sound,VR id H20
+NH10,connection,wireless,https://www.skullcandy.com/products/crusher-evo-sensory-bass-headphones-with-personal-sound,VR id H20
+NH10,noise_cancelling,no,https://www.skullcandy.com/products/crusher-evo-sensory-bass-headphones-with-personal-sound,VR id H20
+NH10,battery_life,40,https://www.skullcandy.com/products/crusher-evo-sensory-bass-headphones-with-personal-sound,VR id H20
+NH10,weight,312,https://www.skullcandy.com/products/crusher-evo-sensory-bass-headphones-with-personal-sound,VR id H20
+NB1,material,solid wood,https://www.crateandbarrel.com/tate-36-walnut-wide-storage-bookshelf/s120021,VR id B11
+NB1,width,91.44,https://www.crateandbarrel.com/tate-36-walnut-wide-storage-bookshelf/s120021,VR id B11
+NB1,height,191.77,https://www.crateandbarrel.com/tate-36-walnut-wide-storage-bookshelf/s120021,VR id B11
+NB1,depth,52.07,https://www.crateandbarrel.com/tate-36-walnut-wide-storage-bookshelf/s120021,VR id B11
+NB1,shelves,5,https://www.crateandbarrel.com/tate-36-walnut-wide-storage-bookshelf/s120021,VR id B11
+NB2,material,solid wood,https://www.westelm.com/products/mid-century-media-hutches-d1955/,VR id B12
+NB2,width,52.07,https://www.westelm.com/products/mid-century-media-hutches-d1955/,VR id B12
+NB2,height,175.26,https://www.westelm.com/products/mid-century-media-hutches-d1955/,VR id B12
+NB2,depth,48.26,https://www.westelm.com/products/mid-century-media-hutches-d1955/,VR id B12
+NB2,shelves,4,https://www.westelm.com/products/mid-century-media-hutches-d1955/,VR id B12
+NB3,material,solid wood,https://www.potterybarn.com/products/livingston-bookcases/,VR id B13
+NB3,width,88.9,https://www.potterybarn.com/products/livingston-bookcases/,VR id B13
+NB3,height,203.2,https://www.potterybarn.com/products/livingston-bookcases/,VR id B13
+NB3,depth,35.56,https://www.potterybarn.com/products/livingston-bookcases/,VR id B13
+NB3,shelves,5,https://www.potterybarn.com/products/livingston-bookcases/,VR id B13
+NB4,material,solid wood,https://www.johnlewis.com/john-lewis-calia-bookcase/p2431233,VR id B14
+NB4,width,90,https://www.johnlewis.com/john-lewis-calia-bookcase/p2431233,VR id B14
+NB4,height,200,https://www.johnlewis.com/john-lewis-calia-bookcase/p2431233,VR id B14
+NB4,depth,40,https://www.johnlewis.com/john-lewis-calia-bookcase/p2431233,VR id B14
+NB4,shelves,5,https://www.johnlewis.com/john-lewis-calia-bookcase/p2431233,VR id B14
+NB5,material,solid wood,https://www.ercol.com/en-gb/collections/shalstone/shalstone-shelving-unit,VR id B15
+NB5,width,94,https://www.ercol.com/en-gb/collections/shalstone/shalstone-shelving-unit,VR id B15
+NB5,height,186,https://www.ercol.com/en-gb/collections/shalstone/shalstone-shelving-unit,VR id B15
+NB5,depth,39,https://www.ercol.com/en-gb/collections/shalstone/shalstone-shelving-unit,VR id B15
+NB5,shelves,5,https://www.ercol.com/en-gb/collections/shalstone/shalstone-shelving-unit,VR id B15
+NB6,material,engineered wood,https://walkeredison.com/collections/bookshelves,VR id B16
+NB6,width,76.2,https://walkeredison.com/collections/bookshelves,VR id B16
+NB6,height,177.8,https://walkeredison.com/collections/bookshelves,VR id B16
+NB6,depth,30.48,https://walkeredison.com/collections/bookshelves,VR id B16
+NB6,shelves,5,https://walkeredison.com/collections/bookshelves,VR id B16
+NB7,material,particleboard,https://design.closetmaid.com/,VR id B17
+NB7,width,31.75,https://design.closetmaid.com/,VR id B17
+NB7,height,208.92,https://design.closetmaid.com/,VR id B17
+NB7,depth,35.56,https://design.closetmaid.com/,VR id B17
+NB7,shelves,5,https://design.closetmaid.com/,VR id B17
+NB8,material,metal,https://www.safcoproducts.com/products/6-shelf-valuemate-economy-bookcase-7174,VR id B18
+NB8,width,80.65,https://www.safcoproducts.com/products/6-shelf-valuemate-economy-bookcase-7174,VR id B18
+NB8,height,203.2,https://www.safcoproducts.com/products/6-shelf-valuemate-economy-bookcase-7174,VR id B18
+NB8,depth,34.29,https://www.safcoproducts.com/products/6-shelf-valuemate-economy-bookcase-7174,VR id B18
+NB8,shelves,6,https://www.safcoproducts.com/products/6-shelf-valuemate-economy-bookcase-7174,VR id B18
+NB9,material,solid wood,https://www.johnlewis.com/laura-ashley-garrat-bookcase-dark-brown/p6218928,VR id B19
+NB9,width,58,https://www.johnlewis.com/laura-ashley-garrat-bookcase-dark-brown/p6218928,VR id B19
+NB9,height,183,https://www.johnlewis.com/laura-ashley-garrat-bookcase-dark-brown/p6218928,VR id B19
+NB9,depth,37,https://www.johnlewis.com/laura-ashley-garrat-bookcase-dark-brown/p6218928,VR id B19
+NB9,shelves,4,https://www.johnlewis.com/laura-ashley-garrat-bookcase-dark-brown/p6218928,VR id B19
+NB10,material,particleboard,https://www.argos.co.uk/product/6092122,VR id B20
+NB10,width,78,https://www.argos.co.uk/product/6092122,VR id B20
+NB10,height,180,https://www.argos.co.uk/product/6092122,VR id B20
+NB10,depth,20,https://www.argos.co.uk/product/6092122,VR id B20
+NB10,shelves,5,https://www.argos.co.uk/product/6092122,VR id B20
+NA1,material,cotton,https://www.ralphlauren.com/rlmag/ralph-lauren-oxford-care-guide.html,VR id A1
+NA1,material_percent,100,https://www.ralphlauren.com/rlmag/ralph-lauren-oxford-care-guide.html,VR id A1; converted: 100% cotton
+NA1,fit,regular,https://www.ralphlauren.com/rlmag/ralph-lauren-oxford-care-guide.html,VR id A1; converted: classic fit
+NA1,closure,buttons,https://www.ralphlauren.com/rlmag/ralph-lauren-oxford-care-guide.html,VR id A1; converted: button
+NA1,care,machine wash,https://www.ralphlauren.com/rlmag/ralph-lauren-oxford-care-guide.html,"VR id A1; converted: machine wash cold, gentle cycle; line dry or tumble dry low"
+NA2,material,cotton,https://www.sunspel.com/blogs/the-journal/how-to-care-for-your-t-shirt,VR id A2
+NA2,material_percent,100,https://www.sunspel.com/blogs/the-journal/how-to-care-for-your-t-shirt,VR id A2; converted: 100% Sea Island cotton
+NA2,fit,regular,https://www.sunspel.com/blogs/the-journal/how-to-care-for-your-t-shirt,VR id A2; converted: classic fit
+NA2,closure,pullover,https://www.sunspel.com/blogs/the-journal/how-to-care-for-your-t-shirt,VR id A2
+NA2,care,machine wash,https://www.sunspel.com/blogs/the-journal/how-to-care-for-your-t-shirt,VR id A2; converted: machine wash at 30°C gentle cycle; do not tumble dry
+NA3,material,polyester,https://eu.dickies.com/en-gb/blogs/products/how-to-care-for-dickies-874-pants,"VR id A3; converted: polyester / cotton blend (65% polyester, 35% cotton)"
+NA3,material_percent,65,https://eu.dickies.com/en-gb/blogs/products/how-to-care-for-dickies-874-pants,"VR id A3; converted: 65% polyester, 35% cotton"
+NA3,fit,relaxed,https://eu.dickies.com/en-gb/blogs/products/how-to-care-for-dickies-874-pants,VR id A3; converted: original / relaxed fit (VR: 'original / relaxed fit'; original is not a fit value)
+NA3,closure,zip,https://eu.dickies.com/en-gb/blogs/products/how-to-care-for-dickies-874-pants,VR id A3; converted: hook-and-eye with zip fly
+NA3,care,machine wash,https://eu.dickies.com/en-gb/blogs/products/how-to-care-for-dickies-874-pants,VR id A3; converted: machine wash warm; tumble dry medium
+NA4,material,polyester,https://www.columbia.com/p/mens-steens-mountain-2.0-full-zip-fleece-jacket-1476671.html,VR id A4
+NA4,material_percent,100,https://www.columbia.com/p/mens-steens-mountain-2.0-full-zip-fleece-jacket-1476671.html,VR id A4; converted: 100% polyester
+NA4,fit,regular,https://www.columbia.com/p/mens-steens-mountain-2.0-full-zip-fleece-jacket-1476671.html,VR id A4; converted: regular / modern classic fit
+NA4,closure,zip,https://www.columbia.com/p/mens-steens-mountain-2.0-full-zip-fleece-jacket-1476671.html,VR id A4; converted: zipper
+NA4,care,machine wash,https://www.columbia.com/p/mens-steens-mountain-2.0-full-zip-fleece-jacket-1476671.html,VR id A4; converted: machine wash cold gentle; tumble dry low
+NA5,material,cotton,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5
+NA5,material_percent,100,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5; converted: 100% cotton
+NA5,fit,regular,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5; converted: regular fit
+NA5,closure,buttons,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5; converted: button placket
+NA5,care,machine wash,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5; converted: machine wash at 30°C or 40°C inside out; do not tumble dry
+NA6,material,cotton,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: waxed cotton
+NA6,material_percent,100,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: 100% waxed cotton (outer); 100% cotton (lining)
+NA6,fit,slim,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: tailored fit (VR: 'tailored fit' is not a fit value)
+NA6,closure,zip,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: zipper and snap storm flap
+NA6,care,wipe clean,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,"VR id A6; converted: sponge clean with cold water only; do not machine wash, dry clean, or iron; re-wax periodically"
+NA7,material,cotton,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7
+NA7,material_percent,100,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7; converted: 100% organic cotton
+NA7,fit,regular,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7; converted: classic fit
+NA7,closure,buttons,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7; converted: button
+NA7,care,machine wash,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7; converted: machine wash
+NA8,material,cotton,https://www.brooksbrothers.com/Support?a=How-Do-I-Care-for-My-Non-Iron-Shirt---id--B7PnBijDQ26B_E4tLKPlXw,VR id A8
+NA8,material_percent,100,https://www.brooksbrothers.com/Support?a=How-Do-I-Care-for-My-Non-Iron-Shirt---id--B7PnBijDQ26B_E4tLKPlXw,VR id A8; converted: 100% Supima cotton
+NA8,fit,regular,https://www.brooksbrothers.com/Support?a=How-Do-I-Care-for-My-Non-Iron-Shirt---id--B7PnBijDQ26B_E4tLKPlXw,VR id A8; converted: regular / Regent fit
+NA8,closure,buttons,https://www.brooksbrothers.com/Support?a=How-Do-I-Care-for-My-Non-Iron-Shirt---id--B7PnBijDQ26B_E4tLKPlXw,VR id A8; converted: button
+NA8,care,machine wash,https://www.brooksbrothers.com/Support?a=How-Do-I-Care-for-My-Non-Iron-Shirt---id--B7PnBijDQ26B_E4tLKPlXw,VR id A8; converted: machine wash warm gentle cycle; tumble dry low; do not dry clean
+NA9,material,cotton,https://www.reiss.com/,"VR id A9; converted: cotton / nylon blend (78% cotton, 22% polyamide (nylon))"
+NA9,material_percent,78,https://www.reiss.com/,"VR id A9; converted: 78% cotton, 22% polyamide (nylon)"
+NA9,fit,regular,https://www.reiss.com/,VR id A9; converted: regular fit
+NA9,closure,pullover,https://www.reiss.com/,VR id A9
+NA9,care,machine wash,https://www.reiss.com/,VR id A9; converted: machine wash delicate or hand wash cold; dry flat
+NA10,material,polyester,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10
+NA10,material_percent,100,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10; converted: 100% polyester
+NA10,fit,relaxed,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10; converted: loose fit
+NA10,closure,pullover,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10
+NA10,care,machine wash,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10; converted: machine wash cold with like colors; tumble dry low
+NF1,frame_material,plastic,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1; converted: glass-filled nylon / die-cast aluminum
+NF1,width,68.58,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1
+NF1,height,104.14,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1
+NF1,depth,71.88,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,"VR id F1; converted: 42.55 (VR's note: overall depth 28.3"" = 71.88 cm; 42.55 was the seat depth)"
+NF1,weight,18.6,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1
+NF2,frame_material,plastic,https://www.steelcase.com/resources/documents/leap-brochure/,VR id F2; converted: plastic / steel
+NF2,width,68.58,https://www.steelcase.com/resources/documents/leap-brochure/,VR id F2
+NF2,height,110.49,https://www.steelcase.com/resources/documents/leap-brochure/,VR id F2
+NF2,depth,62.87,https://www.steelcase.com/resources/documents/leap-brochure/,VR id F2
+NF2,weight,21.18,https://www.steelcase.com/resources/documents/leap-brochure/,VR id F2
+NF3,frame_material,wood,https://www.westelm.com/products/harmony-modular-sofa-82-h6237/,VR id F3; converted: engineered hardwood / solid wood
+NF3,width,208.28,https://www.westelm.com/products/harmony-modular-sofa-82-h6237/,VR id F3
+NF3,height,93.98,https://www.westelm.com/products/harmony-modular-sofa-82-h6237/,VR id F3
+NF3,depth,109.22,https://www.westelm.com/products/harmony-modular-sofa-82-h6237/,VR id F3
+NF3,weight,65.77,https://www.westelm.com/products/harmony-modular-sofa-82-h6237/,VR id F3
+NF4,frame_material,wood,https://loaf.com/,VR id F4; converted: solid birch
+NF4,width,216,https://loaf.com/,VR id F4
+NF4,height,86,https://loaf.com/,VR id F4
+NF4,depth,104,https://loaf.com/,VR id F4
+NF4,weight,68,https://loaf.com/,VR id F4
+NF5,frame_material,metal,https://www.knoll.com/shop/en_ca/dining-dining-tables/saarinen-dining-table/7204.html,VR id F5; converted: cast aluminum
+NF5,width,107.32,https://www.knoll.com/shop/en_ca/dining-dining-tables/saarinen-dining-table/7204.html,VR id F5
+NF5,height,71.76,https://www.knoll.com/shop/en_ca/dining-dining-tables/saarinen-dining-table/7204.html,VR id F5
+NF5,depth,107.32,https://www.knoll.com/shop/en_ca/dining-dining-tables/saarinen-dining-table/7204.html,VR id F5
+NF5,weight,56.7,https://www.knoll.com/shop/en_ca/dining-dining-tables/saarinen-dining-table/7204.html,VR id F5

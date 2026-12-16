@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D95](#d95-2026-12-16-vrs-75-product-answer-key-converted-to-the-tools-values-vr) | 2026-12-16 | VR's 75-product key (no template needed) converted to the tool's values by the field rules; VR's picks for 3 cells (A3 fit relaxed, A6 fit slim, F1 depth 71.88); monitor sizes without stand from VR's notes | Data | Medium | In force | 245 fresh values, 7 unknown, 76 converted, all valid tool values |
 | [D94](#d94-2026-12-16-field-lists-for-apparel-and-furniture-vr) | 2026-12-16 | Apparel: material, material_percent, fit, closure, care. Furniture: frame_material, width, height (highest if adjustable), depth, weight (kg). Every field applies to every product; no type word in searches | Field rules | Medium | In force | 24 sample sentences read right; not run on pages |
 | [D93](#d93-2026-12-16-the-4b-stays-for-reading-pages-8b-and-gemma-12b-tested-again-vr) | 2026-12-16 | Qwen 4B stays the page reader: on the 40 Phase 5 products with all fixes, 8B and Gemma 12B are less accurate, fill less and are 2 to 4 times slower | Model | Low | In force | 97% / 67% vs 96% / 63% and 94% / 63% |
 | [D92](#d92-2026-12-16-build-all-phase-5-fixes-behind-switches-one-fresh-rerun-vr) | 2026-12-16 | Build the 16 fixes from the Round B findings, each behind an on/off switch (`enrichment/fixes.py`); check them on saved pages and cached model answers (no credits); then one rerun on 20 to 30 fresh products plus the old 30 and 10 test monitors | Process | Medium | In force | Being built |
@@ -142,6 +143,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D95. 2026-12-16: VR's 75-product answer key, converted to the tool's values (VR)
+- **What happened:** VR built and filled one key for all 75 products (`validation/labels/answer_key_75_updated.xlsx`), so the template step was dropped. The old 30 are unchanged (150 of 150 values the same).
+- **Problem:** many fresh values were free text ("zipper", "classic fit", "QD-OLED", "18.6 kg (41 lbs)", port lists). Scored as written, the tool would lose points for wording, not for wrong values.
+- **Picked:** `validation/convert_key_75.py` writes `answer_key_75.csv` (same shape as the 30-product key, ids from `products.csv`), with every non-format change listed in the script and noted per row. VR's picks for 3 cells ("Yes, use your picks"): A3 Dickies fit relaxed (VR wrote "original / relaxed"), A6 Barbour fit slim ("tailored"), F1 Aeron depth 71.88 cm (overall depth from VR's note; 42.55 was the seat depth).
+- **Applied by the existing rules, flagged for VR:** monitor dimensions are without the stand (monitor settings, D61): taken from VR's notes for 7 monitors; Apple, Corsair and Planar give only the size with the stand, so "unknown". Ports counted by the tool's types; a USB-C port that takes video from the computer or charges it counts as "USB-C up" (M1's "2x USB-C (90W PD + upstream)" read as 2 up, the least sure call).
+- **Result:** 245 fresh values, 7 unknown, 76 converted, all values the tool can output. Expected tool misses, not key errors: Steelcase depth is a range (the key has the largest, the tool reads the first number); four monitors' exact sizes (31.6, 31.5, 23.8, 23.6) vs the title's 32 or 24.
 
 ## D94. 2026-12-16: Field lists for apparel and furniture (VR)
 - **Problem:** the fresh rerun (D92) has 10 apparel and 5 furniture products, and neither category had a field list. Claude's first drafts had five holes: sleeve_length does not exist for pants (counts as a miss), fabric weight is rarely published (VR found it for only 7 of 10 t-shirts even on brand pages), closure and main material are ambiguous for mixed products (zip and studs; wood frame and velvet cover; marble top and metal base), and office chair height is a range.
