@@ -41,3 +41,4 @@ toys/promptfoo/results*
 # Brand sitemaps (downloaded once, reused)
 data/sitemaps/
 data/library_4b/
+data/validation/

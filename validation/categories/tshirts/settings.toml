@@ -1,0 +1,72 @@
+# Phase 5 (D79): made by validation/fields.py from a plain field list
+[category]
+name = "tshirts"
+product = "a t-shirt"
+search_word = "t-shirt"
+
+[prompt]
+version = "v1"
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "material"
+type = "choice"
+prompt = '''the main fabric material: the one with the highest share.'''
+pick = "first_in_text"
+values = [
+  { value = "cotton", pattern = '''\b(?:cotton)\b''' },
+  { value = "polyester", pattern = '''\b(?:polyester)\b''' },
+  { value = "linen", pattern = '''\b(?:linen)\b''' },
+  { value = "wool", pattern = '''\b(?:wool)\b''' },
+  { value = "viscose", pattern = '''\b(?:viscose|rayon)\b''' },
+  { value = "nylon", pattern = '''\b(?:nylon|polyamide)\b''' },
+]
+
+[[fields]]
+name = "fit"
+type = "choice"
+prompt = '''the fit of this t-shirt: regular, slim, relaxed (also called loose) or oversized.'''
+pick = "first_in_list"
+values = [
+  { value = "oversized", pattern = '''\b(?:oversized|boxy)\b''' },
+  { value = "relaxed", pattern = '''\b(?:relaxed|loose)\b''' },
+  { value = "slim", pattern = '''\b(?:slim|fitted)\b''' },
+  { value = "regular", pattern = '''\b(?:regular|classic[\s-]*fit|standard[\s-]*fit)\b''' },
+]
+
+[[fields]]
+name = "sleeve_length"
+type = "choice"
+prompt = '''the sleeve length: short, long or sleeveless.'''
+pick = "first_in_list"
+values = [
+  { value = "sleeveless", pattern = '''\b(?:sleeveless)\b''' },
+  { value = "short", pattern = '''\b(?:short|short[\s-]*sleeve|short[\s-]*sleeved)\b''' },
+  { value = "long", pattern = '''\b(?:long|long[\s-]*sleeve|long[\s-]*sleeved)\b''' },
+]
+
+[[fields]]
+name = "neckline"
+type = "choice"
+prompt = '''the neckline: crew (also called round neck), v-neck, henley or polo.'''
+pick = "first_in_list"
+values = [
+  { value = "crew", pattern = '''\b(?:crew|crewneck|round[\s-]*neck)\b''' },
+  { value = "v-neck", pattern = '''\b(?:v[\s-]*neck)\b''' },
+  { value = "henley", pattern = '''\b(?:henley)\b''' },
+  { value = "polo", pattern = '''\b(?:polo)\b''' },
+]
+
+[[fields]]
+name = "fabric_weight"
+type = "number"
+prompt = '''the weight of the fabric, with unit (for example 180 g/m² or 5.3 oz). Not the weight of the shirt.'''
+decimals = 0
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:g\s*/\s*m²|g\s*/\s*m2\b|gsm\b|g\s*/\s*sq\.?\s*m\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:oz\.?\s*/\s*(?:sq\.?\s*)?yd(?:²|2)?|ounces?\b|oz\b)''', multiply = 33.906 },
+]

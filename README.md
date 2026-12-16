@@ -26,7 +26,7 @@ What is specific to each category lives in its own folder, `enrichment/categorie
 - `settings.toml`: the fields and their types (number with unit, pair, choice from a list, counts per type, 3D size), the words that map text to values (for example "Full HD" to 1920x1080), the prompt wording and the scoring tolerances
 - `rules.py`: checks that can't be written as settings (for monitors: dimensions without stand, resolution vs aspect ratio, ports by type)
 
-Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category means writing those two files, plus a golden set to measure it. Honest status: only monitors exist today; a second category is deferred and not picked yet (D49). The web page steps also run only on the golden set products today, not on any input file.
+Pick the category with `ENRICH_CATEGORY` (default `monitors`). Adding a category means writing those two files, plus a golden set to measure it. Honest status: only monitors exist today; the web page steps run only on the golden set products, not on any input file. Phase 5 tests three other categories with 30 real products (D79).
 
 ## Key design positions
 
@@ -105,9 +105,10 @@ Each phase ends with something finished and working, and meets its done criteria
 | 3 | Confidence levels, calibration, review rule | Confidence vs accuracy, calibration, review thresholds | done |
 | 4 | Model benchmark on the golden set | Eval harness, LLM-as-judge, cost and speed per product | done |
 | 4b | Page coverage: web search, page checks | Search APIs, identity checks, staged downloads within site rules | done |
-| 5 | Hardening | Retries, idempotency, conflicting updates, bad supplier feeds, monitoring, reconciliation | next |
-| 6 | Orchestration, REST API with keys, rate limits, guardrails, token metering | One agent framework, agent patterns, model serving | planned |
-| 7 | Agent version vs pipeline, public results page, write-up | Experiment design, agent vs workflow tradeoffs | planned |
+| 5 | Validation: 30 real products in 3 other categories | Does the work so far hold beyond monitors, and can it become a useful tool? | next |
+| 6 | One path from any product file to a filled file, then hardening | Retries, idempotency, conflicting updates, bad supplier feeds, monitoring, reconciliation | planned, depends on 5 |
+| 7 | Upload page, orchestration, REST API with keys, rate limits, guardrails, token metering | One agent framework, agent patterns, model serving | planned |
+| 8 | Agent version vs pipeline, pilot, public results page, write-up | Experiment design, agent vs workflow tradeoffs | planned |
 
 ## Stack
 
@@ -123,11 +124,11 @@ Everything runs on one Mac (Apple M2 Pro, 16 GB RAM). The only outside service i
 | Web search | [Tavily](https://tavily.com), free tier (1,000 searches a month) | Two searches per product find candidate pages, plus a looser search for products still without one: 2 to 4 credits per product |
 | PDF reading | pypdf | Manufacturer spec sheets are often PDFs |
 | Everything else | Python's standard library | Web requests, CSV, settings files (TOML), tests (unittest) |
-| Storage | CSV files | Enough at this size; a database comes with hardening (Phase 5) |
+| Storage | CSV files | Enough at this size; a database comes with hardening (Phase 6) |
 | Data | [Open Icecat](https://icecat.biz) catalog, manufacturer and shop pages | Icecat is the answer key; web pages are the outside source |
 | Build tools | git, GitHub, Homebrew, [Claude Code](https://claude.com/claude-code) | Claude Code is the pair programmer, separate from the engine's own models |
 
-**Tried in Phase 4:** Qwen3 8B, Qwen3 4B Thinking and Gemma 3 12B on the same golden set, Promptfoo as an eval tool, and Gemma 3 12B as an LLM judge. **Planned, not used yet:** Phase 5 adds SQLite. Phase 6 adds one agent framework (LangGraph or the Claude Agent SDK), 8-bit precision and a hosted model.
+**Tried in Phase 4:** Qwen3 8B, Qwen3 4B Thinking and Gemma 3 12B on the same golden set, Promptfoo as an eval tool, and Gemma 3 12B as an LLM judge. **Planned, not used yet:** Phase 6 adds SQLite. Phase 7 adds one agent framework (LangGraph or the Claude Agent SDK), 8-bit precision and a hosted model.
 
 **Left out on purpose:** no vector database, no headless browser to get past blocked sites, no agent framework yet. Fewest moving parts first.
 

@@ -66,7 +66,7 @@ Used as input:
 
 **Same input for every phase.** Phase 1 scores what we can get from this input alone. Later phases add outside sources on the **same** input, so the difference in scores is the value of each new source. Changing the input between phases would mix two changes and make the scores incomparable.
 
-Later (optional): inject realistic seller errors (wrong size in the name, a sibling model's specs) to test bad feeds (Phase 5).
+Later (optional): inject realistic seller errors (wrong size in the name, a sibling model's specs) to test bad feeds (Phase 6).
 
 **Icecat is never a source for the pipeline.** It is the answer key. Using it as a source would score Icecat against itself.
 
@@ -111,7 +111,7 @@ One CSV file, one row per product, with these columns for **each** of the 8 fiel
 
 - Progress shown in the terminal while it runs (e.g. "120 of 200 done, 3 errors").
 - One product failing doesn't stop the run.
-- A stopped run resumes with the same run ID (built in Phase 1, D18). Retries and a network pause come in Phase 5.
+- A stopped run resumes with the same run ID (built in Phase 1, D18). Retries and a network pause come in Phase 6.
 
 ### The 8 fields
 
@@ -274,7 +274,7 @@ Reported per field and overall.
 - Reading data from images
 - Writing marketing copy or descriptions
 - Speed, parallel runs, cost tracking
-- Retries and a network pause (Phase 5)
+- Retries and a network pause (Phase 6)
 
 ## 7. Phase 0 done criteria
 
@@ -287,7 +287,7 @@ Reported per field and overall.
 
 ## Later (parked ideas)
 
-**Lightweight UI (Phase 6 or 7):**
+**Lightweight UI (Phase 7 or 8):**
 1. Upload a product file.
 2. Preview the uploaded data.
 3. Start enrichment, with status and progress.

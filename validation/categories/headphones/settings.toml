@@ -1,0 +1,65 @@
+# Phase 5 (D79): made by validation/fields.py from a plain field list
+[category]
+name = "headphones"
+product = "a pair of headphones"
+search_word = "headphones"
+
+[prompt]
+version = "v1"
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "wearing_style"
+type = "choice"
+prompt = '''how the headphones are worn: over-ear, on-ear or in-ear.'''
+pick = "first_in_list"
+values = [
+  { value = "over-ear", pattern = '''\b(?:over[\s-]*ear|over[\s-]*the[\s-]*ear|around[\s-]*ear|around[\s-]*the[\s-]*ear|circumaural)\b''' },
+  { value = "on-ear", pattern = '''\b(?:on[\s-]*ear|supra[\s-]*aural)\b''' },
+  { value = "in-ear", pattern = '''\b(?:in[\s-]*ear|earbuds|earbud)\b''' },
+]
+
+[[fields]]
+name = "connection"
+type = "choice"
+prompt = '''wireless if the headphones work over Bluetooth or radio, otherwise wired.'''
+pick = "first_in_list"
+values = [
+  { value = "wireless", pattern = '''\b(?:wireless|bluetooth)\b''' },
+  { value = "wired", pattern = '''\b(?:wired|cable|cord)\b''' },
+]
+
+[[fields]]
+name = "noise_cancelling"
+type = "choice"
+prompt = '''yes if the headphones have active noise cancelling, no if the text says they do not. Noise cancelling only for the microphone does not count.'''
+pick = "first_in_list"
+values = [
+  { value = "no", pattern = '''\b(?:no|no[\s-]*active[\s-]*noise|no[\s-]*noise|without[\s-]*noise|without[\s-]*active[\s-]*noise)\b''' },
+  { value = "yes", pattern = '''\b(?:yes|noise[\s-]*cancelling|noise[\s-]*canceling|noise[\s-]*cancellation|anc)\b''' },
+]
+
+[[fields]]
+name = "battery_life"
+type = "number"
+prompt = '''the longest stated music playtime on one charge, in hours, with unit. Not charging time and not talk time.'''
+decimals = 0
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:hours?\b|hrs?\b|h\b)''', multiply = 1 },
+]
+
+[[fields]]
+name = "weight"
+type = "number"
+prompt = '''the weight of the headphones, with unit. Not the package or shipping weight.'''
+decimals = 0
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:kg\b)''', multiply = 1000 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:grams?\b|g\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:ounces?\b|oz\b)''', multiply = 28.35 },
+]

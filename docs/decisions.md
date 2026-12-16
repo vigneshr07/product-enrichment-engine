@@ -12,6 +12,14 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 ## Index
 
+### Phase 5: validation (2026-12-15 onward)
+
+| ID | Date | Decision | Type | Impact | Status | Result |
+|---|---|---|---|---|---|---|
+| [D81](#d81-2026-12-15-what-happens-with-each-review-finding) | 2026-12-15 | Where each finding of the Phase 0 to 4b review goes: fixed, tested in Phase 5, later, or open | Scope | Medium | In force | 20 findings, each with a home. |
+| [D80](#d80-2026-12-15-who-the-tool-is-for-and-how-big-vr) | 2026-12-15 | The tool is for non-technical catalog teams, any category, at most about 100,000 products in total, in batches; under 1,000 per batch for now; a paid search plan comes later | Scope | High | In force | Very large scale is out of scope. |
+| [D79](#d79-2026-12-15-phase-5-is-a-validation-phase-vr) | 2026-12-15 | Phase 5 validates whether the work of Phases 0 to 4b is useful beyond monitors and whether a useful tool is possible: 30 real products, 3 categories. Hardening and later phases move by one | Scope | High | In force | Plan: `docs/phase5-plan.md`. |
+
 ### Phase 4 (2026-12-13 onward)
 
 | ID | Date | Decision | Type | Impact | Status | Result |
@@ -121,6 +129,35 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D81. 2026-12-15: What happens with each review finding
+Findings F1 to F20 are in `docs/review-phases-0-to-4b.md`.
+
+| Where | Findings |
+|---|---|
+| **Fixed** (D78) | Confidence cap, brand level, lost rejection reasons, scores without brand, outdated docs |
+| **Tested in Phase 5** | F1 (web steps on products outside the golden set, with throwaway code), F4 to F7 (is it the same product, do the page checks hold), F11, F12, F14 (a category from a field list only) |
+| **Phase 6, if Phase 5 says go** | F2, F10 (any file in, a readable file out), F8, F9, F13 (less checking), F15, F16, F18 (no lost data, safe values), F17 (speed) |
+| **Phase 7** | F19 (start command, licence, site and data terms), hosted model compared with the local one |
+| **Before any new score is quoted** | F3 (a fresh, sealed test set) |
+| **Open, VR** | F20 (a backup of the data folder) |
+
+**Suggested by Claude, not decided:** checking by value instead of by product (F9); fields that publish on their own only after a person has checked enough of them (F13); a small hosted model instead of the local one for a shipped tool; structured catalogs such as Icecat as a source in real use (it can't be one here, it is the answer key). Each comes back to VR when its phase needs it.
+
+## D80. 2026-12-15: Who the tool is for, and how big (VR)
+- **Asked by the review:** "product" can mean very different sizes.
+- **Picked (VR):** a standalone tool for catalog teams who are not technical. Product file in, filled fields out, from their own text and the web. Simple, and as automatic as possible. Any category, worked one category at a time. At most about 100,000 products in total; batches mostly under 10,000; for now under 1,000. First a useful tool; it does not have to be a full product.
+- **Cost:** a paid search plan or a new key comes when the tool is ready. Testing stays small and free.
+- **Effect:** very large scale is out of scope. Free search (1,000 credits a month) is enough for tests only.
+
+## D79. 2026-12-15: Phase 5 is a validation phase (VR)
+- **Problem:** after two weeks on Phases 0 to 4b, the review found that the web half only runs on the 200 golden monitors, and that nothing shows whether the work is useful for other products. Hardening it now (the planned Phase 5) could mean hardening something that doesn't work outside monitors.
+- **Options:** (a) harden first, as planned; (b) build one command for any file first (Claude's first suggestion); (c) a small test with real products before building anything; (d) stop here and write it up.
+- **Picked (VR):** (c), as its own phase, not as "4c". Goal in VR's words: validate whether the two weeks of work are useful or not, and whether it is possible to build this into a tool that is useful.
+- **Why:** three reviews gave opinions; only real products give evidence. It is small, and either answer is worth having.
+- **What it decides:** at least half of the products get the right page, and no wrong product's values would go out unseen: build the tool (Phase 6). Otherwise: change how pages are found, or limit the tool to products with model numbers.
+- **Phase numbers move by one:** 5 validation (new), 6 the tool path and hardening (was 5), 7 upload page and API (was 6), 8 agent version, pilot and write-up (was 7). Phases 0 to 4b keep their numbers and results. **In entries before D79 and in older results docs, "Phase 5", "6" and "7" mean today's 6, 7 and 8.**
+- **Replaces:** the part of D49 that put the second category after Phase 4 or 5 and before Phase 6. Three small categories now come first.
 
 ## D78. 2026-12-15: Fixes from the Phase 0 to 4b review (Claude, VR said go)
 - **Confidence cap leak:** values from a non-manufacturer page are capped at "medium", values from a held page at "low" (D70, D74). The caps only acted on fields with status `found`. Ports keep their good counts under `rejected` or `partial` when one port type fails a check, so those counts stayed "high" on 11 dev and 12 test products in the saved runs. **Fix:** the caps now follow the value (did it come from this page?), not the status.

@@ -1,0 +1,72 @@
+# Phase 5 (D79): made by validation/fields.py from a plain field list
+[category]
+name = "bookcases"
+product = "a bookcase or shelf unit"
+search_word = "bookcase"
+
+[prompt]
+version = "v1"
+
+[[fields]]
+name = "brand"
+type = "brand"
+
+[[fields]]
+name = "material"
+type = "choice"
+prompt = '''the main material of the frame and shelves.'''
+pick = "first_in_text"
+values = [
+  { value = "particleboard", pattern = '''\b(?:particleboard|particle[\s-]*board|chipboard)\b''' },
+  { value = "mdf", pattern = '''\b(?:mdf|fibreboard|fiberboard)\b''' },
+  { value = "engineered wood", pattern = '''\b(?:engineered[\s-]*wood|laminated[\s-]*wood)\b''' },
+  { value = "solid wood", pattern = '''\b(?:solid[\s-]*wood|solid[\s-]*pine|pine|oak)\b''' },
+  { value = "metal", pattern = '''\b(?:metal|steel|iron)\b''' },
+]
+
+[[fields]]
+name = "width"
+type = "number"
+prompt = '''the overall width of the product, with unit.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "height"
+type = "number"
+prompt = '''the overall height of the product, with unit.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "depth"
+type = "number"
+prompt = '''the overall depth of the product, with unit.'''
+decimals = 1
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:cm\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:mm\b)''', multiply = 0.1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:inches\b|inch\b|in\b\.?|"|”|″)''', multiply = 2.54 },
+]
+
+[[fields]]
+name = "shelves"
+type = "number"
+prompt = '''the number of shelves or tiers, with the word.'''
+decimals = 0
+decimal_comma = true
+units = [
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:shelves\b|shelf\b|tiers?\b)''', multiply = 1 },
+  { pattern = '''(?:shelves\b|shelf\b|tiers?\b)\s*[:=-]?\s*(\d+)''' },
+]

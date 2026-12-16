@@ -123,10 +123,10 @@ Values from a page that is not the brand's own are never above medium, and value
 | Data terms | Icecat content and manufacturer pages are never committed or shared; only ID and URL lists are. Reproducing needs your own Icecat account | D9 |
 | Answer key has errors | 6 of 30 hand-checked dev products had an Icecat error. Measured accuracy has a floor we can't see | #6 |
 | 200 products (100 dev, 100 test) | A difference of 2 or 3 wrong values is noise; medium and low can't yet be told apart | #7 |
-| Test scored once per phase | Each look wears it out a little; a fresh holdout is needed before Phase 7 | #8 |
+| Test scored once per phase | Each look wears it out a little; a fresh holdout is needed before Phase 8 | #8 |
 | CSV files, no database | No history of a product's values over time; one writer at a time | #21 |
 | One category per run | Picked with `ENRICH_CATEGORY`; only monitors exists | #1 |
-| No retries, no network pause | Comes in Phase 5 | |
+| No retries, no network pause | Comes in Phase 6 | |
 | Cost | Zero: local models only, no paid API | |
 
 ## 5. Impact areas: what a change touches
@@ -165,8 +165,8 @@ Requirements from `docs/requirements.md`, where they are built, and which tests 
 | Review rule, plus a random 10% | `confidence.review_by_level`, `run.random_review` | `test_confidence`, `test_extract` | Built |
 | Save as you go and resume | `run.py` | `test_extract` | Built |
 | Unknown category stops with a clear message | `category.py` | none | Built, not tested |
-| A page longer than the model's context is still read | | | **Not built:** the page is sent whole and fails (7 test, 3 dev products lose their page); Phase 5 |
-| Pause on a network drop; retries | | | Not built (Phase 5) |
+| A page longer than the model's context is still read | | | **Not built:** the page is sent whole and fails (7 test, 3 dev products lose their page); Phase 6 |
+| Pause on a network drop; retries | | | Not built (Phase 6) |
 | A simple UI | | | Not built (parked) |
 
 **Gaps found while writing this file:**
