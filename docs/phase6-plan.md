@@ -1,0 +1,24 @@
+# Phase 6 plan: agent version vs the fixed pipeline (D99)
+
+## Question
+Does a model that decides each product's searches and pages beat the fixed Phase 5 steps, on the same products, tools and grader? A tie is a result. The 95% coverage target (D91) stays the project goal, not this phase's pass mark.
+
+## What limits the numbers today (rule 10, measured 2026-12-16 on the saved fresh run, 0 credits)
+- The fresh 45 lost 139 values: no page 51, page found but blank 36, rejected 27, wrong 25.
+- 11 products had no page: 6 had the right page in the results on a site that refused our download (Sunspel, Crate & Barrel, West Elm, Pottery Barn, Safco, Argos); 4 had only empty or low-scoring shop pages; 1 had no result past the brand filter. Better searches alone reach at most 5 of 11.
+- 4 of the 6 wrong values out unseen are the wrong variant on the right brand page (D100).
+- One version's coverage alone: 50%, 95% range 40% to 59% (bootstrap over products). The tie line is computed on paired results.
+
+## Experiment design
+- Same tools for both versions (D102). Tune on the old 40 (Round B's 30 plus the 10 test monitors), score the fresh 45 once (D103). Predictions before the dev and final runs (D104).
+
+## Done when (VR, 2026-12-16)
+1. **Tools:** the Phase 5 steps (search, page matching, download, extraction, value checks) work as separate tools, each with a test (#52). Any new tool (for example reading a page through Tavily) goes into both versions and is tested on one product first.
+2. **Agent loop:** runs on its own with a step limit and a credit limit per product; every tool call is saved, so a run replays for free.
+3. **Dev:** both versions run on the old 40; the agent is tuned only there.
+4. **Final:** both run once on the fresh 45, same grader, full standard report (accuracy, coverage, calibration per level and category, review by reason, wrong out unseen), plus cost per product (credits, model calls, seconds).
+5. **Verdict:** better, worse or tie, with the paired bootstrap range. Accuracy wins over coverage (D97). The better one becomes the default (D98); logged as a decision.
+6. **Learning:** toy loop in plain Python first; explain-backs on the loop and the tool design; at least one break-it (tool error, blocked site, an agent that never stops); predictions before the dev and final runs; the Phase 6 story.
+7. **Budget:** within the Tavily credits left this month (415 at the start); stop and ask before any run that would pass its planned credits.
+
+Time box: about 5 working days. If it runs over, cut the dev tuning, not the final scored run.
