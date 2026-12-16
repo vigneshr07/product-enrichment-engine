@@ -234,4 +234,17 @@ How often each level's values are right, against VR's key (`fresh2`, saved grade
 - **The order does not hold** on the new categories (low above medium), though the samples are small and the ranges overlap.
 - **All 3 wrong "high" values are the Aeron read from the wrong size** on Herman Miller's own page: "brand site, strong match" earns high even when the variant is wrong. High is 100% in apparel, headphones and monitors.
 - **Medium carries most errors:** bookshelves 5 of 15 right (wrong-product pages, sizes from titles), furniture 4 of 7.
-- **Random 10% sample:** 2 of 45 fresh products (NH3, NA6); it caught none of the 6 wrong values that went out unseen.
+- **Per category:** high is 100% in monitors (17/17), headphones (8/8) and apparel (5/5), 0/3 in furniture (the Aeron). Medium: headphones 25/25, apparel 21/22, monitors 39/45, furniture 4/7, bookshelves 5/15.
+
+**Why products went to review (fresh 45, as reported in Phase 3):** 26 to review, 19 published.
+
+| Main reason (rule order) | Products | With a wrong value |
+|---|---|---|
+| A low value | 13 | 4 |
+| Rejected fields (3 or more, or one plus a medium or low value) | 6 | 2 |
+| Conflict or partial field | 1 | 1 |
+| Medium 20% sample | 4 | 2 |
+| Random 10% of the rest | 2 (NH3, NA6) | 0 |
+| **Published** | 19 | **4** (NB1, NB7, NF1, NF2: 6 wrong values) |
+
+9 of the 13 products with a wrong value went to review. The two samples worked as built (picked from the product id, so a rerun picks the same products) but are too small at 45 products to catch the rest; they measure error rates at scale.
