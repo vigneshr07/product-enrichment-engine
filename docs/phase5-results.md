@@ -79,3 +79,52 @@ Why each wrong value happened (evidence checked):
 Blanks: about 20 per run where the chosen page seems to state the value (rough text search), so the tool missed it; 24 to 34 where the page lacks it. T-shirt pages often state no fit or neckline; the tool never writes "no" for noise cancelling, because pages rarely say it.
 
 **Rescored with VR's second key, "manufacturer verified"** (`answer_key_30_manufacturer_verified.xlsx`, now the source of `answer_key_30.csv`). Six values changed: B1 shelves 6 to 5, B10 sizes (brand's 23.6 x 72.5 x 11.7 in), T7 fabric weight to unknown, T9 183 to 186. Results barely moved: short titles 85% accurate / 53% coverage, long titles 88% / 63%; same wrong values and causes, B10 width and depth now near misses (the shop page rounded to 24 x 12 in). Six rows cite a home or collection page as source (B4, B5, B7, B8, B9, T10) with the same values as the first key, so those are not yet checked against a product page.
+
+## Where every value is lost (Round B, real titles, all 4 categories, 2026-12-16)
+
+229 values exist (the key or the Icecat answer key knows them; ports count once per type).
+
+| Where the value ended | Headphones | T-shirts | Bookcases | Monitors | All | Share |
+|---|---|---|---|---|---|---|
+| Right | 36 | 28 | 27 | 40 | **131** | 57% |
+| Wrong or near miss | 3 | 2 | 7 | 1 | 13 | 6% |
+| **Found right, thrown out by our own checks** | 0 | 3 | 12 | 15 | **30** | 13% |
+| Thrown out rightly (no real value: prompt echoed, "glossy" as a colour) | 0 | 9 | 0 | 5 | 14 | 6% |
+| Model missed it (page had it, rough search) | 1 | 1 | 0 | 9 | 11 | 5% |
+| "No" never filled (noise cancelling) | 6 | 0 | 0 | 0 | 6 | 3% |
+| Page lacked it | 1 | 2 | 0 | 7 | 10 | 4% |
+| No page found | 0 | 2 | 4 | 8 | 14 | 6% |
+
+Ceiling with fixes: checks fixed about 70%; plus "no" values 73%; plus model misses 78%; plus a page for every product about 84%. The rest (24 values) needs more sources per product.
+
+## All findings, one list (nothing dropped)
+
+**Page finding**
+1. Listing, article and forum pages pass the matcher (B5 collection page, H9 comparison article, HP 24uh forum). 4 wrong values (long), 3 out unseen (short).
+2. Amazon page name misread: section labels ("style, item, materials, care") taken as the name, precision 0.05. Lost T4; T9 passed at 0.552.
+3. Blocking: Amazon and Walmart pages come back empty (T4, B8). Domain scorecard per category parked by VR.
+4. Variant pages chosen: KALLAX with doors (B2), a non-Club Nike tee (T6). Both went to review.
+5. No page for 2 monitors (Nilox, LG): 8 values.
+
+**Our checks throw out right values (30)**
+6. Quote finder is strict on spaces: page `3/8 ")`, model `3/8")` (B2, B3: 4 sizes).
+7. Unit check: a unit in the label ("Display Panel Size (inch) : 23.8", "(Zoll) 27.0"), no unit ("Screen Size (Class) 43"), unit words ("centimetres", "60W"), "gm/m²", commas in numbers ("1,920×1,080"), non-English words ("ブラック") (monitors 15, bookcases 5, t-shirts 1).
+8. Counting phrases: "1 fixed shelf and 4 adjustable shelves" = 5, "4x2 cubes" = 8 (3).
+9. Synonym: "retail fit" = regular (T2).
+
+**Wrong values from our own normalizing**
+10. Inch fractions: "34-1/2 in." read as 2 in (B4: 2).
+11. Pick-largest only sees the model's answer (H1: 30 h out, 40 h on the page).
+12. Choice word order: "Classic fit for loose comfort" became relaxed (T1).
+13. "77x147 cm" gave width 147 (B2, short titles).
+14. Rule gap: weight with cable taken when only that is stated (H7).
+
+**Extraction**
+15. "No" values are never filled: pages rarely say "no noise cancelling" (6).
+16. The model misses values the page has (11, mostly monitor sizes and ports).
+17. With nothing on the page, the model quotes our own option list ("regular, slim, relaxed ... or oversized"); the quote check catches it (T4, T5).
+
+**Process**
+18. Review load: 31 of 40 products, mostly triggered by rejected fields, so findings 6 to 9 also cut review.
+19. Answer key: 6 rows cite a home or collection page (B4, B5, B7, B8, B9, T10).
+20. Test discipline: findings 7 and 16 for monitors come from the 10 test monitors. Fixes must be general and confirmed on dev monitor pages first (D86, D88).
