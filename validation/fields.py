@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 # Units are regular expressions; a unit that ends in a letter ends at a word boundary (\\b),
 # so 11.8"W and "5.3 oz/yd²" are read but "in" never matches the start of "inside".
 LENGTH = [(r"cm\b", 1), (r"mm\b", 0.1), (r'inches\b|inch\b|in\b\.?|"|”|″', 2.54)]   # to cm
-WEIGHT = [(r"kg\b", 1000), (r"grams?\b|g\b", 1), (r"ounces?\b|oz\b", 28.35)]       # to g
+WEIGHT = [(r"kg\b", 1000), (r"grams?\b|gms?\b|g\b", 1), (r"ounces?\b|oz\b", 28.35)]       # to g
 
 CATEGORIES = {
     "headphones": ("a pair of headphones", "headphones", [

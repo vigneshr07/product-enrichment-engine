@@ -60,6 +60,6 @@ decimals = 0
 decimal_comma = true
 units = [
   { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:kg\b)''', multiply = 1000 },
-  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:grams?\b|g\b)''', multiply = 1 },
+  { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:grams?\b|gms?\b|g\b)''', multiply = 1 },
   { pattern = '''(\d+(?:\.\d+)?)\s*-?\s*(?:ounces?\b|oz\b)''', multiply = 28.35 },
 ]
