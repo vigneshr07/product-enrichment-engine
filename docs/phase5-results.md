@@ -129,3 +129,20 @@ Ceiling with fixes: checks fixed about 70%; plus "no" values 73%; plus model mis
 19. Answer key: 6 rows cite a home or collection page (B4, B5, B7, B8, B9, T10).
 21. Matcher bug: the near-copy penalty treats our own code without its ending ("27MP48HQ" for 27MP48HQ-P) as a sibling and halves the score; the exact prad.de spec sheet for the LG monitor fell to 0.5. Also the messy Nilox input title: spec words ("curvo", "2dp", "1ms") count as name words, recall 0.26.
 20. Test discipline: findings 7 and 16 for monitors come from the 10 test monitors. Fixes must be general and confirmed on dev monitor pages first (D86, D88).
+
+## D92 fixes, before and after (offline, same pages, cached model answers, 2026-12-16)
+
+Baseline = offline rerun with all switches off (`round_b_base_*`); fix = all 16 switches on (`round_b_fix_*`). Same saved searches and pages, no credits. These are the products the fixes were built from, so this shows the fixes work, not that they generalize; the fresh products do that.
+
+| | Accuracy before → after | Coverage before → after | Rejected | Review / publish (after) | Wrong out unseen |
+|---|---|---|---|---|---|
+| Headphones | 92% → 100% | 77% → 77% | 0 → 0 | 4 / 6 | 2 → 0 |
+| T-shirts | 92% → 97% | 49% → 64% | 13 → 9 | 9 / 1 | 0 → 0 |
+| Bookcases | 81% → 98% | 50% → 78% | 12 → 0 | 5 / 5 | 0 → 0 |
+| Monitors | 98% → 96% | 47% → 56% | 21 → 17 | 10 / 0 | 0 → 0 |
+| **All** | **91% → 97%** | **54% → 67%** | **46 → 26** | **28 / 12** | **2 → 0** |
+
+- Pages changed for 5 products: H9 article and B5 collection page now rejected (no page instead of a wrong one); T4 Hanes Amazon page now passes (1.0); LG prad.de spec sheet now passes (1.0); HP 24uh forum replaced by a Newegg brochure (0.675).
+- Monitors' one new "wrong" is 31.5 vs the key's 32 (the page says "31,5 Zoll"; the key has the size class): a near miss, not a reading error.
+- Fix 15 ("no") never fired: H5 and H7 pages scored under 0.8, and H3's brand page mentions noise cancelling somewhere. Headphones coverage stays at 77%.
+- The baseline itself is lower than the online Round B (54% vs 57%): offline, sites blocked earlier are skipped from the start.
