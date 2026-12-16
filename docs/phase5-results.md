@@ -207,3 +207,17 @@ Confidence of filled values: high 27, medium 96, low 15. Pass 1 (online, before 
 T-shirts coverage 64% to 74%; bookcases accuracy 98% to 91%: B7 now reaches a page for a different VASAGLE model (LLS109B01, score 1.0) and its width and depth go out unseen. Headphones and monitors unchanged.
 
 **Against the 95% target (D91):** no category reaches it. Electronics come closest (headphones 78%, monitors 62%); furniture and bookshelves are far off, mostly for lack of a page. Whether Phase 5 is complete is VR's call.
+
+## Verdict per phase: what carried into Phase 5 (done criterion 3, 2026-12-16)
+Checked against what the Phase 5 runner (`validation/round_b.py`) actually imports.
+
+| Phase | Built | Used in Phase 5 | Not useful outside monitors |
+|---|---|---|---|
+| 0 | Spec, golden set, scorer, leakage rule | The method: answer key kept apart, dev vs test, score once; the scorer's rules became the Phase 5 graders; 10 golden monitors as a control | The Icecat golden set builder (monitors only); "hallucination rate" as headline (Phase 5 uses coverage of known values) |
+| 1 | Extraction from text: one prompt, quote check, normalizer, statuses, save and resume, replay | **All of it, as is** (`extract.process_row`, `run`, `llm`) | Text alone adds little when input is a bare title |
+| 2 | Manufacturer page library, strict code match, embedding (fuzzy) match | The polite downloader and PDF reading; "a block is final" (D30) | **The library itself** (only the 200 golden monitors), **strict code matching** (lost 13 of 30 in Round A, #43), **embedding match** (not used) |
+| 3 | Confidence levels, review rule, one settings file per category (D46) | **All of it** (`confidence`); the settings file is what let 5 new categories run from a field list | Calibration was not re-checked on the new categories |
+| 4 | Model benchmark, LLM judge, Promptfoo | The model choice (4B) held again (D93) | **LLM judge** (broke, D55) and **Promptfoo**: learning only |
+| 4b | Web search, page checks, staged downloads | Tavily search with the type word, bot-check and block skipping, review and search-page rejection, page reading (`page_search`, `page_checks`, `page_tier`) | **Model-code identity check** and **"5 measurements" check** (#43, #44), both replaced by the matching score (D90); reading golden files (#42) |
+
+**What went wrong, in one line:** the parts that **check values** (quotes, normalizer, confidence, review) carried over unchanged; the parts that **find the product** were built around monitor model codes and monitor pages, and had to be replaced. Phase 5 added the replacement (`enrichment/matching.py`, D90).
