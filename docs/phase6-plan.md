@@ -22,3 +22,16 @@ Does a model that decides each product's searches and pages beat the fixed Phase
 7. **Budget:** within the Tavily credits left this month (415 at the start); stop and ask before any run that would pass its planned credits.
 
 Time box: about 5 working days. If it runs over, cut the dev tuning, not the final scored run.
+
+## Fundamentals (rule 6)
+Read before building (about 1 hour):
+1. Anthropic, "Building effective agents" (December 2024). Workflows (code picks the steps) vs agents (the model picks them), and when an agent is worth its cost. Our pipeline is a workflow.
+2. Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models" (2022, arXiv 2210.03629). Abstract, figure 1 and section 2 only: think, act, observe, repeat.
+3. Ollama, "Tool support" blog post (2024) and the tool-calling part of its chat API docs. How a local model asks for a tool, and how the result goes back.
+4. Optional: Lilian Weng, "LLM Powered Autonomous Agents" (2023): planning, memory, tools.
+
+Toy (plain Python and Ollama, no project code, no credits), `toys/agent_toy.py`:
+- Two fake tools over a made-up catalog of 4 pages: `search(query)` and `read_page(url)`. One page is blocked, one is a listing page, one is the right brand page with sizes A, B and C, one is a shop page.
+- Task: "Find the width of the Aeron chair, Size B." The loop sends the task and the tool list to the 4B model, runs whatever tool it asks for, sends the result back, and repeats until it answers or hits 6 steps.
+- Watch: does it pick tools sensibly, recover from the blocked page, read Size B and not A, and stop?
+- Break-it: a tool that raises an error; a step limit of 2; a made-up tool name.
