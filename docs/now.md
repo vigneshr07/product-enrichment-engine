@@ -12,6 +12,6 @@ Read this first. Act on it. Open the big docs only when a step needs them.
 - **D93:** 4B stays (8B 96%/63%, Gemma 12B 94%/63%, both slower).
 - **Next:** the one paid rerun (D92): 20 to 30 fresh products (not yet picked; who picks them is VR's call) plus the old 30 and 10 test monitors on saved searches (0 credits), all fixes on. Tavily 505 of 1,000 credits used; fresh run about 50 to 100.
 - **Open from the loss map:** coverage still 67% vs the 95% target; left: pages that lack the value, no page (blocking, domain scorecard parked), model misses, "no" values.
-- **No predictions, no hand review this phase (D88).** Short replies: tables and a few lines.
+- **No predictions, no hand review this phase (D88).** Pace (VR): one step at a time, no jumping ahead, no more reviews of the same data. Short replies: tables and a few lines.
 - **Quiz:** today's (2026-12-16) not done; offer at the start of the next session's day. Weekly review due 2026-12-21.
 - **Standing:** fully automatic, within site rules, not category-specific. Rule 17 before any long run.
