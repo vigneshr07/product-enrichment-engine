@@ -221,3 +221,17 @@ Checked against what the Phase 5 runner (`validation/round_b.py`) actually impor
 | 4b | Web search, page checks, staged downloads | Tavily search with the type word, bot-check and block skipping, review and search-page rejection, page reading (`page_search`, `page_checks`, `page_tier`) | **Model-code identity check** and **"5 measurements" check** (#43, #44), both replaced by the matching score (D90); reading golden files (#42) |
 
 **What went wrong, in one line:** the parts that **check values** (quotes, normalizer, confidence, review) carried over unchanged; the parts that **find the product** were built around monitor model codes and monitor pages, and had to be replaced. Phase 5 added the replacement (`enrichment/matching.py`, D90).
+
+## Confidence levels on the fresh 45 (calibration, 2026-12-16)
+How often each level's values are right, against VR's key (`fresh2`, saved grades, no new run). Monitors in Phase 3 test for comparison.
+
+| Level | Fresh 45 | 95% range | Monitors, Phase 3 test |
+|---|---|---|---|
+| High | 91% (30/33) | 76% to 97% | 98.7% |
+| Medium | 82% (94/114) | 74% to 88% | 92.2% |
+| Low | 93% (14/15) | 70% to 99% | 84.6% |
+
+- **The order does not hold** on the new categories (low above medium), though the samples are small and the ranges overlap.
+- **All 3 wrong "high" values are the Aeron read from the wrong size** on Herman Miller's own page: "brand site, strong match" earns high even when the variant is wrong. High is 100% in apparel, headphones and monitors.
+- **Medium carries most errors:** bookshelves 5 of 15 right (wrong-product pages, sizes from titles), furniture 4 of 7.
+- **Random 10% sample:** 2 of 45 fresh products (NH3, NA6); it caught none of the 6 wrong values that went out unseen.

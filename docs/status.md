@@ -18,6 +18,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 
 ## Carry-overs (open items)
 - **Phase 5 close:** VR's sign-off; the piece-by-piece verdict table (done criterion 3); VR's 2-minute story. (Doubtful key cells settled, D100.)
+- **Confidence on new categories (2026-12-16):** high 91%, medium 82%, low 93% on the fresh 45; order does not hold; high trusts the brand page even when it reads the wrong variant. A fix belongs with the variant check (Phase 6 agent or Phase 7).
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
 - **Backup:** 38 commits since the last push exist only on this Mac; no Time Machine disk. Pushing waits for VR (after Phase 5, maybe to a branch).
