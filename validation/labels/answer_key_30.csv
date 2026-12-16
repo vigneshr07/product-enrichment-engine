@@ -1,151 +1,151 @@
 product_id,field,value,source,notes
-H1,wearing_style,over-ear,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Battery life is 40h (NC off) / 30h (NC on); Sony US lists 8.82 oz (250 g).
-H1,connection,wireless,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Battery life is 40h (NC off) / 30h (NC on); Sony US lists 8.82 oz (250 g).
-H1,noise_cancelling,yes,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Battery life is 40h (NC off) / 30h (NC on); Sony US lists 8.82 oz (250 g).
-H1,battery_life,40,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Battery life is 40h (NC off) / 30h (NC on); Sony US lists 8.82 oz (250 g).
-H1,weight,250,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Battery life is 40h (NC off) / 30h (NC on); Sony US lists 8.82 oz (250 g).
-H2,wearing_style,on-ear,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Passive noise isolation only; 50h music playback.
-H2,connection,wireless,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Passive noise isolation only; 50h music playback.
-H2,noise_cancelling,no,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Passive noise isolation only; 50h music playback.
-H2,battery_life,50,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Passive noise isolation only; 50h music playback.
-H2,weight,147,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Passive noise isolation only; 50h music playback.
-H3,wearing_style,over-ear,https://www.audio-technica.com/en/ath-m50x,Wired passive studio headphones; 285 g without cable.
-H3,connection,wired,https://www.audio-technica.com/en/ath-m50x,Wired passive studio headphones; 285 g without cable.
-H3,noise_cancelling,no,https://www.audio-technica.com/en/ath-m50x,Wired passive studio headphones; 285 g without cable.
-H3,battery_life,unknown,https://www.audio-technica.com/en/ath-m50x,Wired passive studio headphones; 285 g without cable.
-H3,weight,285,https://www.audio-technica.com/en/ath-m50x,Wired passive studio headphones; 285 g without cable.
-H4,wearing_style,on-ear,https://global.jbl.com/TUNE510BT-.html,No active noise cancelling; 40h max playtime.
-H4,connection,wireless,https://global.jbl.com/TUNE510BT-.html,No active noise cancelling; 40h max playtime.
-H4,noise_cancelling,no,https://global.jbl.com/TUNE510BT-.html,No active noise cancelling; 40h max playtime.
-H4,battery_life,40,https://global.jbl.com/TUNE510BT-.html,No active noise cancelling; 40h max playtime.
-H4,weight,160,https://global.jbl.com/TUNE510BT-.html,No active noise cancelling; 40h max playtime.
-H5,wearing_style,on-ear,https://manuals.plus/asin/B089WDRN7N,29h music playtime; 150 g (5.3 oz).
-H5,connection,wireless,https://manuals.plus/asin/B089WDRN7N,29h music playtime; 150 g (5.3 oz).
-H5,noise_cancelling,no,https://manuals.plus/asin/B089WDRN7N,29h music playtime; 150 g (5.3 oz).
-H5,battery_life,29,https://manuals.plus/asin/B089WDRN7N,29h music playtime; 150 g (5.3 oz).
-H5,weight,150,https://manuals.plus/asin/B089WDRN7N,29h music playtime; 150 g (5.3 oz).
-H6,wearing_style,over-ear,https://in.sennheiser-hearing.com/products/hd-600,Open-back wired audiophile headphones; 260 g without cable.
-H6,connection,wired,https://in.sennheiser-hearing.com/products/hd-600,Open-back wired audiophile headphones; 260 g without cable.
-H6,noise_cancelling,no,https://in.sennheiser-hearing.com/products/hd-600,Open-back wired audiophile headphones; 260 g without cable.
-H6,battery_life,unknown,https://in.sennheiser-hearing.com/products/hd-600,Open-back wired audiophile headphones; 260 g without cable.
-H6,weight,260,https://in.sennheiser-hearing.com/products/hd-600,Open-back wired audiophile headphones; 260 g without cable.
-H7,wearing_style,over-ear,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,270 g without cable (375 g with cable); passive isolation.
-H7,connection,wired,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,270 g without cable (375 g with cable); passive isolation.
-H7,noise_cancelling,no,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,270 g without cable (375 g with cable); passive isolation.
-H7,battery_life,unknown,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,270 g without cable (375 g with cable); passive isolation.
-H7,weight,270,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,270 g without cable (375 g with cable); passive isolation.
-H8,wearing_style,on-ear,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Passive noise-isolating design (no ANC); stereo variant weighs 176.4 g.
-H8,connection,wireless,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Passive noise-isolating design (no ANC); stereo variant weighs 176.4 g.
-H8,noise_cancelling,no,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Passive noise-isolating design (no ANC); stereo variant weighs 176.4 g.
-H8,battery_life,37,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Passive noise-isolating design (no ANC); stereo variant weighs 176.4 g.
-H8,weight,176.4,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Passive noise-isolating design (no ANC); stereo variant weighs 176.4 g.
-H9,wearing_style,over-ear,https://audiomaxx.in/products/bose-quietcomfort-ultra-headphones-wireless-noise-cancelling-headphones-with-spatial-audio-over-the-ear-headphones-with-mic-up-to-24-hours-of-battery-life,24h battery (18h with Immersive Audio); 0.56 lb converted (~254 g).
-H9,connection,wireless,https://audiomaxx.in/products/bose-quietcomfort-ultra-headphones-wireless-noise-cancelling-headphones-with-spatial-audio-over-the-ear-headphones-with-mic-up-to-24-hours-of-battery-life,24h battery (18h with Immersive Audio); 0.56 lb converted (~254 g).
-H9,noise_cancelling,yes,https://audiomaxx.in/products/bose-quietcomfort-ultra-headphones-wireless-noise-cancelling-headphones-with-spatial-audio-over-the-ear-headphones-with-mic-up-to-24-hours-of-battery-life,24h battery (18h with Immersive Audio); 0.56 lb converted (~254 g).
-H9,battery_life,24,https://audiomaxx.in/products/bose-quietcomfort-ultra-headphones-wireless-noise-cancelling-headphones-with-spatial-audio-over-the-ear-headphones-with-mic-up-to-24-hours-of-battery-life,24h battery (18h with Immersive Audio); 0.56 lb converted (~254 g).
-H9,weight,254,https://audiomaxx.in/products/bose-quietcomfort-ultra-headphones-wireless-noise-cancelling-headphones-with-spatial-audio-over-the-ear-headphones-with-mic-up-to-24-hours-of-battery-life,24h battery (18h with Immersive Audio); 0.56 lb converted (~254 g).
-H10,wearing_style,over-ear,https://www.soundcore.com/products/a3028011,60h battery (ANC off) / 40h (ANC on); 260 g.
-H10,connection,wireless,https://www.soundcore.com/products/a3028011,60h battery (ANC off) / 40h (ANC on); 260 g.
-H10,noise_cancelling,yes,https://www.soundcore.com/products/a3028011,60h battery (ANC off) / 40h (ANC on); 260 g.
-H10,battery_life,60,https://www.soundcore.com/products/a3028011,60h battery (ANC off) / 40h (ANC on); 260 g.
-H10,weight,260,https://www.soundcore.com/products/a3028011,60h battery (ANC off) / 40h (ANC on); 260 g.
-T1,material,cotton,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Navy is 100% cotton; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²); Classic fit.
-T1,fit,regular,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Navy is 100% cotton; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²); Classic fit.
-T1,sleeve_length,short,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Navy is 100% cotton; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²); Classic fit.
-T1,neckline,crew,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Navy is 100% cotton; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²); Classic fit.
-T1,fabric_weight,180,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Navy is 100% cotton; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²); Classic fit.
-T2,material,cotton,https://printify.com/app/products/12/bellacanvas/unisex-jersey-short-sleeve-tee,White is 100% cotton; 4.2 oz/yd² = 142 g/m²; Retail fit.
-T2,fit,regular,https://printify.com/app/products/12/bellacanvas/unisex-jersey-short-sleeve-tee,White is 100% cotton; 4.2 oz/yd² = 142 g/m²; Retail fit.
-T2,sleeve_length,short,https://printify.com/app/products/12/bellacanvas/unisex-jersey-short-sleeve-tee,White is 100% cotton; 4.2 oz/yd² = 142 g/m²; Retail fit.
-T2,neckline,crew,https://printify.com/app/products/12/bellacanvas/unisex-jersey-short-sleeve-tee,White is 100% cotton; 4.2 oz/yd² = 142 g/m²; Retail fit.
-T2,fabric_weight,142,https://printify.com/app/products/12/bellacanvas/unisex-jersey-short-sleeve-tee,White is 100% cotton; 4.2 oz/yd² = 142 g/m²; Retail fit.
-T3,material,cotton,https://workweargurus.com/products/carhartt-k87-pocket-heavyweight-t-shirt-103296,Black is 100% cotton; 6.75 oz/yd² = 229 g/m²; Loose/Relaxed fit.
-T3,fit,relaxed,https://workweargurus.com/products/carhartt-k87-pocket-heavyweight-t-shirt-103296,Black is 100% cotton; 6.75 oz/yd² = 229 g/m²; Loose/Relaxed fit.
-T3,sleeve_length,short,https://workweargurus.com/products/carhartt-k87-pocket-heavyweight-t-shirt-103296,Black is 100% cotton; 6.75 oz/yd² = 229 g/m²; Loose/Relaxed fit.
-T3,neckline,crew,https://workweargurus.com/products/carhartt-k87-pocket-heavyweight-t-shirt-103296,Black is 100% cotton; 6.75 oz/yd² = 229 g/m²; Loose/Relaxed fit.
-T3,fabric_weight,229,https://workweargurus.com/products/carhartt-k87-pocket-heavyweight-t-shirt-103296,Black is 100% cotton; 6.75 oz/yd² = 229 g/m²; Loose/Relaxed fit.
-T4,material,cotton,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,White is 100% cotton; 6.0 oz/yd² × 33.906 = 203.4 (~203 g/m²); Full/roomier cut.
-T4,fit,relaxed,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,White is 100% cotton; 6.0 oz/yd² × 33.906 = 203.4 (~203 g/m²); Full/roomier cut.
-T4,sleeve_length,short,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,White is 100% cotton; 6.0 oz/yd² × 33.906 = 203.4 (~203 g/m²); Full/roomier cut.
-T4,neckline,crew,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,White is 100% cotton; 6.0 oz/yd² × 33.906 = 203.4 (~203 g/m²); Full/roomier cut.
-T4,fabric_weight,203,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,White is 100% cotton; 6.0 oz/yd² × 33.906 = 203.4 (~203 g/m²); Full/roomier cut.
-T5,material,cotton,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,White is 160 g/m² (colors are 165 g/m²); 100% cotton.
-T5,fit,regular,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,White is 160 g/m² (colors are 165 g/m²); 100% cotton.
-T5,sleeve_length,short,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,White is 160 g/m² (colors are 165 g/m²); 100% cotton.
-T5,neckline,crew,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,White is 160 g/m² (colors are 165 g/m²); 100% cotton.
-T5,fabric_weight,160,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,White is 160 g/m² (colors are 165 g/m²); 100% cotton.
-T6,material,cotton,https://www.joybuy.nl/blog/mens-t-shirt-guide-2026/SKoUqwA2,"Standard/classic fit, 100% cotton; Nike does not publish official GSM."
-T6,fit,regular,https://www.joybuy.nl/blog/mens-t-shirt-guide-2026/SKoUqwA2,"Standard/classic fit, 100% cotton; Nike does not publish official GSM."
-T6,sleeve_length,short,https://www.joybuy.nl/blog/mens-t-shirt-guide-2026/SKoUqwA2,"Standard/classic fit, 100% cotton; Nike does not publish official GSM."
-T6,neckline,crew,https://www.joybuy.nl/blog/mens-t-shirt-guide-2026/SKoUqwA2,"Standard/classic fit, 100% cotton; Nike does not publish official GSM."
-T6,fabric_weight,unknown,https://www.joybuy.nl/blog/mens-t-shirt-guide-2026/SKoUqwA2,"Standard/classic fit, 100% cotton; Nike does not publish official GSM."
-T7,material,cotton,https://www.evolveclothing.com/Mobile/en/Levis-Mens-Original-Housemark-T-Shirt---Ponderosa-Pine/m-m-27687.aspx,"100% cotton jersey, Regular fit, 225 GSM listed on retailer spec sheet."
-T7,fit,regular,https://www.evolveclothing.com/Mobile/en/Levis-Mens-Original-Housemark-T-Shirt---Ponderosa-Pine/m-m-27687.aspx,"100% cotton jersey, Regular fit, 225 GSM listed on retailer spec sheet."
-T7,sleeve_length,short,https://www.evolveclothing.com/Mobile/en/Levis-Mens-Original-Housemark-T-Shirt---Ponderosa-Pine/m-m-27687.aspx,"100% cotton jersey, Regular fit, 225 GSM listed on retailer spec sheet."
-T7,neckline,crew,https://www.evolveclothing.com/Mobile/en/Levis-Mens-Original-Housemark-T-Shirt---Ponderosa-Pine/m-m-27687.aspx,"100% cotton jersey, Regular fit, 225 GSM listed on retailer spec sheet."
-T7,fabric_weight,225,https://www.evolveclothing.com/Mobile/en/Levis-Mens-Original-Housemark-T-Shirt---Ponderosa-Pine/m-m-27687.aspx,"100% cotton jersey, Regular fit, 225 GSM listed on retailer spec sheet."
-T8,material,cotton,https://www.uniqlo.com/in/en/products/E465185-000/00,"100% heavyweight cotton, regular unisex fit; Uniqlo does not publish official GSM."
-T8,fit,regular,https://www.uniqlo.com/in/en/products/E465185-000/00,"100% heavyweight cotton, regular unisex fit; Uniqlo does not publish official GSM."
-T8,sleeve_length,short,https://www.uniqlo.com/in/en/products/E465185-000/00,"100% heavyweight cotton, regular unisex fit; Uniqlo does not publish official GSM."
-T8,neckline,crew,https://www.uniqlo.com/in/en/products/E465185-000/00,"100% heavyweight cotton, regular unisex fit; Uniqlo does not publish official GSM."
-T8,fabric_weight,unknown,https://www.uniqlo.com/in/en/products/E465185-000/00,"100% heavyweight cotton, regular unisex fit; Uniqlo does not publish official GSM."
-T9,material,cotton,https://www.theboardshop.co.nz/product-group/189336-patagonia-p-6-logo-responsibili-tee-utility-blue/product,50% recycled cotton / 50% recycled polyester; 5.4 oz/yd² × 33.906 = 183.1 (~183 g/m²).
-T9,fit,regular,https://www.theboardshop.co.nz/product-group/189336-patagonia-p-6-logo-responsibili-tee-utility-blue/product,50% recycled cotton / 50% recycled polyester; 5.4 oz/yd² × 33.906 = 183.1 (~183 g/m²).
-T9,sleeve_length,short,https://www.theboardshop.co.nz/product-group/189336-patagonia-p-6-logo-responsibili-tee-utility-blue/product,50% recycled cotton / 50% recycled polyester; 5.4 oz/yd² × 33.906 = 183.1 (~183 g/m²).
-T9,neckline,crew,https://www.theboardshop.co.nz/product-group/189336-patagonia-p-6-logo-responsibili-tee-utility-blue/product,50% recycled cotton / 50% recycled polyester; 5.4 oz/yd² × 33.906 = 183.1 (~183 g/m²).
-T9,fabric_weight,183,https://www.theboardshop.co.nz/product-group/189336-patagonia-p-6-logo-responsibili-tee-utility-blue/product,50% recycled cotton / 50% recycled polyester; 5.4 oz/yd² × 33.906 = 183.1 (~183 g/m²).
-T10,material,cotton,https://www.calameo.com/books/0062760387b4d27bc0352,Black is 100% cotton; 5.5 oz/yd² × 33.906 = 186.5 (~186 g/m²); Classic fit.
-T10,fit,regular,https://www.calameo.com/books/0062760387b4d27bc0352,Black is 100% cotton; 5.5 oz/yd² × 33.906 = 186.5 (~186 g/m²); Classic fit.
-T10,sleeve_length,short,https://www.calameo.com/books/0062760387b4d27bc0352,Black is 100% cotton; 5.5 oz/yd² × 33.906 = 186.5 (~186 g/m²); Classic fit.
-T10,neckline,crew,https://www.calameo.com/books/0062760387b4d27bc0352,Black is 100% cotton; 5.5 oz/yd² × 33.906 = 186.5 (~186 g/m²); Classic fit.
-T10,fabric_weight,186,https://www.calameo.com/books/0062760387b4d27bc0352,Black is 100% cotton; 5.5 oz/yd² × 33.906 = 186.5 (~186 g/m²); Classic fit.
-B1,material,particleboard,https://www.ikea.com/in/en/cat/billy-series-28102/,Particleboard main material; 5 interior shelves + top panel (6 tiers).
-B1,width,80,https://www.ikea.com/in/en/cat/billy-series-28102/,Particleboard main material; 5 interior shelves + top panel (6 tiers).
-B1,height,202,https://www.ikea.com/in/en/cat/billy-series-28102/,Particleboard main material; 5 interior shelves + top panel (6 tiers).
-B1,depth,28,https://www.ikea.com/in/en/cat/billy-series-28102/,Particleboard main material; 5 interior shelves + top panel (6 tiers).
-B1,shelves,6,https://www.ikea.com/in/en/cat/billy-series-28102/,Particleboard main material; 5 interior shelves + top panel (6 tiers).
-B2,material,particleboard,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Particleboard & fibreboard; 76.5×146.5×39 cm (rounded to 77×147×39 cm); 8 cube compartments.
-B2,width,77,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Particleboard & fibreboard; 76.5×146.5×39 cm (rounded to 77×147×39 cm); 8 cube compartments.
-B2,height,147,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Particleboard & fibreboard; 76.5×146.5×39 cm (rounded to 77×147×39 cm); 8 cube compartments.
-B2,depth,39,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Particleboard & fibreboard; 76.5×146.5×39 cm (rounded to 77×147×39 cm); 8 cube compartments.
-B2,shelves,8,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Particleboard & fibreboard; 76.5×146.5×39 cm (rounded to 77×147×39 cm); 8 cube compartments.
-B3,material,solid wood,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Solid pine; 1 fixed shelf + 4 adjustable shelves (5 total shelves).
-B3,width,90,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Solid pine; 1 fixed shelf + 4 adjustable shelves (5 total shelves).
-B3,height,197,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Solid pine; 1 fixed shelf + 4 adjustable shelves (5 total shelves).
-B3,depth,37,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Solid pine; 1 fixed shelf + 4 adjustable shelves (5 total shelves).
-B3,shelves,5,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Solid pine; 1 fixed shelf + 4 adjustable shelves (5 total shelves).
-B4,material,metal,https://www.officedepot.com/a/products/194285/HON-Brigade-Steel-Bookcase-5-Shelves/,"Steel; converted from 34.5"" W × 72"" H × 12.625"" D."
-B4,width,87.63,https://www.officedepot.com/a/products/194285/HON-Brigade-Steel-Bookcase-5-Shelves/,"Steel; converted from 34.5"" W × 72"" H × 12.625"" D."
-B4,height,182.88,https://www.officedepot.com/a/products/194285/HON-Brigade-Steel-Bookcase-5-Shelves/,"Steel; converted from 34.5"" W × 72"" H × 12.625"" D."
-B4,depth,32.07,https://www.officedepot.com/a/products/194285/HON-Brigade-Steel-Bookcase-5-Shelves/,"Steel; converted from 34.5"" W × 72"" H × 12.625"" D."
-B4,shelves,5,https://www.officedepot.com/a/products/194285/HON-Brigade-Steel-Bookcase-5-Shelves/,"Steel; converted from 34.5"" W × 72"" H × 12.625"" D."
-B5,material,engineered wood,https://www.homesquare.com/Sauder-Storage-Five-Shelf-Bookcase-in-Jamocha-Wood-Finish-410375.htm,"Engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
-B5,width,89.54,https://www.homesquare.com/Sauder-Storage-Five-Shelf-Bookcase-in-Jamocha-Wood-Finish-410375.htm,"Engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
-B5,height,177.17,https://www.homesquare.com/Sauder-Storage-Five-Shelf-Bookcase-in-Jamocha-Wood-Finish-410375.htm,"Engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
-B5,depth,33.66,https://www.homesquare.com/Sauder-Storage-Five-Shelf-Bookcase-in-Jamocha-Wood-Finish-410375.htm,"Engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
-B5,shelves,5,https://www.homesquare.com/Sauder-Storage-Five-Shelf-Bookcase-in-Jamocha-Wood-Finish-410375.htm,"Engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
-B6,material,particleboard,https://www.ubuy.co.in/product/7OSQ0CI2C-furinno-luder-5-tier-reversible-color-open-shelf-bookcase-blackwood,"Particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
-B6,width,40.01,https://www.ubuy.co.in/product/7OSQ0CI2C-furinno-luder-5-tier-reversible-color-open-shelf-bookcase-blackwood,"Particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
-B6,height,132.08,https://www.ubuy.co.in/product/7OSQ0CI2C-furinno-luder-5-tier-reversible-color-open-shelf-bookcase-blackwood,"Particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
-B6,depth,23.88,https://www.ubuy.co.in/product/7OSQ0CI2C-furinno-luder-5-tier-reversible-color-open-shelf-bookcase-blackwood,"Particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
-B6,shelves,5,https://www.ubuy.co.in/product/7OSQ0CI2C-furinno-luder-5-tier-reversible-color-open-shelf-bookcase-blackwood,"Particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
-B7,material,particleboard,https://www.ubuy.com/productde/IIFM43090-vasagle-bookcase-ladder-shelf-5-tier-slim-shelf-open-standing-shelf-for-study-living-room-bedroom-kitchen-industrial-design-vintage-brown-black,Wood chipboard (particleboard) shelves with steel frame; 60×170×30 cm.
-B7,width,60,https://www.ubuy.com/productde/IIFM43090-vasagle-bookcase-ladder-shelf-5-tier-slim-shelf-open-standing-shelf-for-study-living-room-bedroom-kitchen-industrial-design-vintage-brown-black,Wood chipboard (particleboard) shelves with steel frame; 60×170×30 cm.
-B7,height,170,https://www.ubuy.com/productde/IIFM43090-vasagle-bookcase-ladder-shelf-5-tier-slim-shelf-open-standing-shelf-for-study-living-room-bedroom-kitchen-industrial-design-vintage-brown-black,Wood chipboard (particleboard) shelves with steel frame; 60×170×30 cm.
-B7,depth,30,https://www.ubuy.com/productde/IIFM43090-vasagle-bookcase-ladder-shelf-5-tier-slim-shelf-open-standing-shelf-for-study-living-room-bedroom-kitchen-industrial-design-vintage-brown-black,Wood chipboard (particleboard) shelves with steel frame; 60×170×30 cm.
-B7,shelves,5,https://www.ubuy.com/productde/IIFM43090-vasagle-bookcase-ladder-shelf-5-tier-slim-shelf-open-standing-shelf-for-study-living-room-bedroom-kitchen-industrial-design-vintage-brown-black,Wood chipboard (particleboard) shelves with steel frame; 60×170×30 cm.
-B8,material,particleboard,https://www.desertcart.in/products/44227019-south-shore-axess-5-shelf-bookcase-with-2-fabric-storage,"Laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
-B8,width,78.11,https://www.desertcart.in/products/44227019-south-shore-axess-5-shelf-bookcase-with-2-fabric-storage,"Laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
-B8,height,180.98,https://www.desertcart.in/products/44227019-south-shore-axess-5-shelf-bookcase-with-2-fabric-storage,"Laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
-B8,depth,29.21,https://www.desertcart.in/products/44227019-south-shore-axess-5-shelf-bookcase-with-2-fabric-storage,"Laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
-B8,shelves,5,https://www.desertcart.in/products/44227019-south-shore-axess-5-shelf-bookcase-with-2-fabric-storage,"Laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
-B9,material,engineered wood,https://www.desertcart.in/products/170194720-bush-furniture-tall-5-shelf-bookcase-large-open-bookshelf-sturdy,"Engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
-B9,width,79.71,https://www.desertcart.in/products/170194720-bush-furniture-tall-5-shelf-bookcase-large-open-bookshelf-sturdy,"Engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
-B9,height,168.4,https://www.desertcart.in/products/170194720-bush-furniture-tall-5-shelf-bookcase-large-open-bookshelf-sturdy,"Engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
-B9,depth,29.31,https://www.desertcart.in/products/170194720-bush-furniture-tall-5-shelf-bookcase-large-open-bookshelf-sturdy,"Engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
-B9,shelves,5,https://www.desertcart.in/products/170194720-bush-furniture-tall-5-shelf-bookcase-large-open-bookshelf-sturdy,"Engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
-B10,material,engineered wood,https://giuliahome.com/products/nathan-james-theo-5-shelf-modern-bookcase-open-wall-mount-ladder-bookshelf,"Engineered wood shelves with metal frame; converted from 24"" W × 73"" H × 12"" D."
-B10,width,60.96,https://giuliahome.com/products/nathan-james-theo-5-shelf-modern-bookcase-open-wall-mount-ladder-bookshelf,"Engineered wood shelves with metal frame; converted from 24"" W × 73"" H × 12"" D."
-B10,height,185.42,https://giuliahome.com/products/nathan-james-theo-5-shelf-modern-bookcase-open-wall-mount-ladder-bookshelf,"Engineered wood shelves with metal frame; converted from 24"" W × 73"" H × 12"" D."
-B10,depth,30.48,https://giuliahome.com/products/nathan-james-theo-5-shelf-modern-bookcase-open-wall-mount-ladder-bookshelf,"Engineered wood shelves with metal frame; converted from 24"" W × 73"" H × 12"" D."
-B10,shelves,5,https://giuliahome.com/products/nathan-james-theo-5-shelf-modern-bookcase-open-wall-mount-ladder-bookshelf,"Engineered wood shelves with metal frame; converted from 24"" W × 73"" H × 12"" D."
+H1,wearing_style,over-ear,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,connection,wireless,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,noise_cancelling,yes,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,battery_life,40,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H1,weight,250,https://www.sony.co.in/electronics/headband-headphones/wh-1000xm5/specifications,Official Sony spec page: 40h (NC off) / 30h (NC on); 250 g (8.82 oz).
+H2,wearing_style,on-ear,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,connection,wireless,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,noise_cancelling,no,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,battery_life,50,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H2,weight,147,https://www.sony.co.in/electronics/support/wireless-headphones-bluetooth-headphones/wh-ch520/specifications,Official Sony spec page: no ANC; 50h continuous music playback; 147 g.
+H3,wearing_style,over-ear,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,connection,wired,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,noise_cancelling,no,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,battery_life,unknown,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H3,weight,285,https://www.audio-technica.com/en/ath-m50x,Official Audio-Technica page: wired passive monitor; 285 g without cable/connector.
+H4,wearing_style,on-ear,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,connection,wireless,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,noise_cancelling,no,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,battery_life,40,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H4,weight,160,https://in.jbl.com/TUNE510BT-.html,Official JBL page: no ANC; 40h max play time; 160 g (5.6 oz).
+H5,wearing_style,on-ear,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,connection,wireless,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,noise_cancelling,no,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,battery_life,29,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H5,weight,150,https://www.documents.philips.com/assets/20231118/93abf90f6de54d468f0ab0be00573010.pdf,Official Philips user manual/spec doc: 29h music playtime; 150 g.
+H6,wearing_style,over-ear,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,connection,wired,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,noise_cancelling,no,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,battery_life,unknown,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H6,weight,260,https://in.sennheiser-hearing.com/products/hd-600,Official Sennheiser page: open-back wired; 260 g without cable.
+H7,wearing_style,over-ear,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,connection,wired,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,noise_cancelling,no,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,battery_life,unknown,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H7,weight,270,https://europe.beyerdynamic.com/p/dt-770-pro-80-ohms-b-stock,Official beyerdynamic page: wired closed-back; 270 g without cable.
+H8,wearing_style,on-ear,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,connection,wireless,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,noise_cancelling,no,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,battery_life,37,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H8,weight,176.4,https://www.jabra.com/_/media/Jabra_VXi_Product-Documentation/Jabra-Evolve2-65/Technical-specifications/RevD/EN-Jabra-Evolve2-65-Techsheet-A4-291021_WEB.pdf,Official Jabra techsheet: passive noise isolation (no ANC); 37h battery; stereo variant 176.4 g.
+H9,wearing_style,over-ear,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,connection,wireless,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,noise_cancelling,yes,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,battery_life,24,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H9,weight,254,https://www.bose.com/p/headphones/bose-quietcomfort-ultra-headphones/QCUH-HEADPHONEARN.html,Official Bose page: 24h battery (18h Immersive Audio); 0.560 lb converted (0.560 × 453.592 = 254 g).
+H10,wearing_style,over-ear,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,connection,wireless,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,noise_cancelling,yes,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,battery_life,60,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+H10,weight,260,https://www.soundcore.com/products/a3028011,Official Soundcore page: 60h battery (ANC off) / 40h (ANC on); 260 g.
+T1,material,cotton,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,fit,regular,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,sleeve_length,short,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,neckline,crew,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T1,fabric_weight,180,https://retail.gildan.com/heavy-cotton-adult-t-shirt/,Official Gildan page: Navy is 100% cotton; Classic fit; 5.3 oz/yd² × 33.906 = 179.7 (~180 g/m²).
+T2,material,cotton,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,fit,regular,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,sleeve_length,short,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,neckline,crew,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T2,fabric_weight,142,https://www.bellacanvas.com/products/3001,Official Bella+Canvas page: White is 100% cotton; Classic/tailored fit; 4.2 oz × 33.906 = 142.4 (~142 g/m²).
+T3,material,cotton,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,fit,relaxed,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,sleeve_length,short,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,neckline,crew,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T3,fabric_weight,229,https://www.carhartt.com/product/K87-WHTSREG/loose-fit-heavyweight-short-sleeve-pocket-t-shirt,Official Carhartt page: Black is 100% cotton; Loose fit; 6.75 oz × 33.906 = 228.9 (~229 g/m²).
+T4,material,cotton,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,fit,relaxed,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,sleeve_length,short,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,neckline,crew,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T4,fabric_weight,203,https://www.hanes.com/products/hanes-beefy-t-unisex-heavyweight-cotton-t-shirt/o5180,Official Hanes page: White is 100% cotton; Full/roomier cut; 6.0 oz × 33.906 = 203.4 (~203 g/m²).
+T5,material,cotton,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,fit,regular,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,sleeve_length,short,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,neckline,crew,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T5,fabric_weight,160,https://www.fruitoftheloom.eu/p/valueweight-t/0610360,Official Fruit of the Loom EU page: White is 160 g/m² (colors 165 g/m²); 100% cotton.
+T6,material,cotton,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,fit,regular,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,sleeve_length,short,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,neckline,crew,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T6,fabric_weight,unknown,https://www.nike.com/dk/en/t/sportswear-club-mens-t-shirt-bVD3j8,"Official Nike page (AR4997): Standard/classic fit, 100% cotton; Nike does not publish fabric weight."
+T7,material,cotton,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,fit,regular,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,sleeve_length,short,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,neckline,crew,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T7,fabric_weight,unknown,https://www.levi.com/US/en_US/clothing/men/shirts/original-housemark-t-shirt/p/566050301,"Official Levi's page (56605): 100% cotton, classic/regular fit; Levi's does not publish GSM on brand page."
+T8,material,cotton,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,fit,regular,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,sleeve_length,short,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,neckline,crew,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T8,fabric_weight,unknown,https://www.uniqlo.com/in/en/products/E465185-000/00,"Official Uniqlo page: 100% cotton, regular fit; Uniqlo does not publish fabric GSM."
+T9,material,cotton,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,fit,regular,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,sleeve_length,short,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,neckline,crew,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T9,fabric_weight,186,https://eu.patagonia.com/pt/en/product/mens-p-6-logo-responsibili-tee/38504.html,Official Patagonia page (38504): 50% recycled cotton/50% recycled polyester; Regular fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,material,cotton,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,fit,regular,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,sleeve_length,short,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,neckline,crew,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+T10,fabric_weight,186,https://www.champion.com/,Official Champion brand spec (GT23H): Black is 100% cotton; Classic fit; 5.5 oz × 33.906 = 186.5 (~186 g/m²).
+B1,material,particleboard,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,width,80,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,height,202,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,depth,28,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B1,shelves,5,https://www.ikea.com/in/en/cat/billy-series-28102/,Official IKEA BILLY page: particleboard main material; 80×202×28 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B2,material,particleboard,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,width,77,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,height,147,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,depth,39,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B2,shelves,8,https://www.ikea.com/in/en/p/kallax-shelving-unit-with-doors-white-s99197432/,Official IKEA KALLAX page: particleboard & fibreboard; 77×147×39 cm; 8 cube compartments.
+B3,material,solid wood,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,width,90,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,height,197,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,depth,37,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B3,shelves,5,https://www.ikea.com.tr/en/product/hemnes-white-stain-light-brown-90x197-cm-bookcase-60413502,Official IKEA HEMNES page: solid pine; 90×197×37 cm; 1 fixed + 4 adjustable shelves (5 shelves).
+B4,material,metal,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,width,87.63,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,height,182.88,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,depth,32.07,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B4,shelves,5,https://www.hon.com/,"Official HON Brigade S72ABC spec: steel; converted from 34.5"" W × 72"" H × 12.625"" D."
+B5,material,engineered wood,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,width,89.54,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,height,177.17,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,depth,33.66,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B5,shelves,5,https://www.sauder.com/collections,"Official Sauder Select Collection spec: engineered wood; converted from 35.25"" W × 69.75"" H × 13.25"" D."
+B6,material,particleboard,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,width,40.01,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,height,132.08,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,depth,23.88,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B6,shelves,5,https://www.furinno.com/options/french-oak/page/6/,"Official Furinno Luder spec: particleboard; converted from 15.75"" W × 52"" H × 9.4"" D."
+B7,material,particleboard,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,width,60,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,height,170,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,depth,30,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B7,shelves,5,https://www.vasagle.com/,Official VASAGLE 5-tier ladder shelf spec: particleboard shelves with steel frame; 60×170×30 cm.
+B8,material,particleboard,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,width,78.11,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,height,180.98,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,depth,29.21,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B8,shelves,5,https://www.southshorefurniture.com/,"Official South Shore Axess spec: laminated particleboard; converted from 30.75"" W × 71.25"" H × 11.5"" D."
+B9,material,engineered wood,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,width,79.71,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,height,168.4,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,depth,29.31,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B9,shelves,5,https://www.bushfurniture.com/,"Official Bush Furniture Cabot spec: engineered wood; converted from 31.38"" W × 66.3"" H × 11.54"" D."
+B10,material,engineered wood,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,width,59.94,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,height,184.15,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,depth,29.72,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."
+B10,shelves,5,https://nathanjames.com/products/theo-ladder-bookcase-5-shelf-wood-finish,"Official Nathan James Theo page (SKU 65501): engineered wood shelves with steel frame; converted from 23.6"" W × 72.5"" H × 11.7"" D."

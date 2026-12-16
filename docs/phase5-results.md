@@ -77,3 +77,5 @@ Why each wrong value happened (evidence checked):
 7. **Sources disagree:** B8 width 71.1 vs 78.1 cm (different shop pages), not counted as a tool bug.
 
 Blanks: about 20 per run where the chosen page seems to state the value (rough text search), so the tool missed it; 24 to 34 where the page lacks it. T-shirt pages often state no fit or neckline; the tool never writes "no" for noise cancelling, because pages rarely say it.
+
+**Rescored with VR's second key, "manufacturer verified"** (`answer_key_30_manufacturer_verified.xlsx`, now the source of `answer_key_30.csv`). Six values changed: B1 shelves 6 to 5, B10 sizes (brand's 23.6 x 72.5 x 11.7 in), T7 fabric weight to unknown, T9 183 to 186. Results barely moved: short titles 85% accurate / 53% coverage, long titles 88% / 63%; same wrong values and causes, B10 width and depth now near misses (the shop page rounded to 24 x 12 in). Six rows cite a home or collection page as source (B4, B5, B7, B8, B9, T10) with the same values as the first key, so those are not yet checked against a product page.
