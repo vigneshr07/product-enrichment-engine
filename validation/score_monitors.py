@@ -8,7 +8,7 @@ run yet is left out of BOTH, so the two columns always cover the same products.
 Prints the scorer's report for each run, then one line per product: right, wrong and blank
 values (blank = not filled) in 4b and in Round A, and which page each used.
 
-Run:  uv run python validation/score_monitors.py
+Run:  uv run python validation/score_monitors.py [other output file, e.g. data/validation/round_b_mon_monitors.csv]
 Test products: nothing is tuned on these numbers (D86).
 """
 
@@ -26,7 +26,7 @@ from enrichment.score import (calibration, extracted_only, load_answers, print_c
                               print_report, score, summarize)
 from round_a import DATA, MONITORS  # noqa: E402
 
-ROUND_A = DATA / "round_a_monitors.csv"
+ROUND_A = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA / "round_a_monitors.csv"
 RUN_4B = ROOT / "data" / "runs" / "clean-after-test-page.csv"
 
 
