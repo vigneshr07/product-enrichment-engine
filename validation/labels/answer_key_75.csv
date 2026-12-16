@@ -346,7 +346,7 @@ NA5,closure,buttons,https://www.fredperry.com/subculture/articles/fred-perry-shi
 NA5,care,machine wash,https://www.fredperry.com/subculture/articles/fred-perry-shirt-care-guide,VR id A5; converted: machine wash at 30°C or 40°C inside out; do not tumble dry
 NA6,material,cotton,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: waxed cotton
 NA6,material_percent,100,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: 100% waxed cotton (outer); 100% cotton (lining)
-NA6,fit,slim,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: tailored fit (VR: 'tailored fit' is not a fit value)
+NA6,fit,regular,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,"VR id A6; converted: tailored fit (Barbour's page: 'Product fit: Regular' (D100; was slim, Claude's pick from 'tailored fit'))"
 NA6,closure,zip,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,VR id A6; converted: zipper and snap storm flap
 NA6,care,wipe clean,https://www.barbour.com/row/blog/wax-care/how-to-clean-a-barbour-jacket.html,"VR id A6; converted: sponge clean with cold water only; do not machine wash, dry clean, or iron; re-wax periodically"
 NA7,material,cotton,https://www.jcrew.com/p/mens/categories/clothing/shirts/broken-in-oxford/broken-in-organic-cotton-oxford-shirt/BE996,VR id A7
@@ -370,7 +370,7 @@ NA10,fit,relaxed,https://help.underarmour.com/s/article/Wash-and-Care-Instructio
 NA10,closure,pullover,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10
 NA10,care,machine wash,https://help.underarmour.com/s/article/Wash-and-Care-Instructions-for-UA-Gear,VR id A10; converted: machine wash cold with like colors; tumble dry low
 NF1,frame_material,plastic,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1; converted: glass-filled nylon / die-cast aluminum
-NF1,width,68.58,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1
+NF1,width,71.88,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,"VR id F1; converted: 68.58 (Herman Miller's spec page, Size B: width 28.3"" (D100; the key had 27""))"
 NF1,height,104.14,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1
 NF1,depth,71.88,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,"VR id F1; converted: 42.55 (VR's note: overall depth 28.3"" = 71.88 cm; 42.55 was the seat depth)"
 NF1,weight,18.6,https://store.hermanmiller.com/office-chairs-aeron/aeron-chair/100249064.html,VR id F1

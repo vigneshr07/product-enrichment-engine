@@ -37,7 +37,7 @@ Learning comes first, speed and polish second. This is not production code.
 | Phase 4b, plus pages found by web search | 100 | 94.4% | 61.9% |
 | **Phase 5, 45 fresh products in 5 categories** | 45 | **85%** | **50%** |
 
-Phases 1 to 4b: monitors, coverage = filled fields out of all. Phase 5: coverage = right values out of those the answer key knows; target 95% in every category. Per category in Phase 5: headphones 100% / 78%, monitors 92% / 62%, apparel 93% / 50%, furniture 45% / 20%, bookshelves 35% / 12%. The biggest loss is finding a usable page, not reading it.
+Phases 1 to 4b: monitors, coverage = filled fields out of all. Phase 5: coverage = right values out of those the answer key knows; target 95% in every category. Per category in Phase 5: headphones 100% / 78%, monitors 92% / 62%, apparel 96% / 52%, furniture 45% / 20%, bookshelves 35% / 12%. The biggest loss is finding a usable page, not reading it.
 
 Details: [Phase 1](docs/phase1-baseline.md), [2](docs/phase2-results.md), [3](docs/phase3-results.md), [4](docs/phase4-results.md), [4b](docs/phase4b-results.md), [5](docs/phase5-results.md).
 

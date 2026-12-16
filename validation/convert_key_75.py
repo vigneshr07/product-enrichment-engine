@@ -35,7 +35,8 @@ FIELDS = {
 # VR's picks, 2026-12-16 ("Yes, use your picks")
 CALLS = {
     ("A3", "fit"): ("relaxed", "VR: 'original / relaxed fit'; original is not a fit value"),
-    ("A6", "fit"): ("slim", "VR: 'tailored fit' is not a fit value"),
+    ("A6", "fit"): ("regular", "Barbour's page: 'Product fit: Regular' (D100; was slim, Claude's pick from 'tailored fit')"),
+    ("F1", "width"): ("71.88", "Herman Miller's spec page, Size B: width 28.3\" (D100; the key had 27\")"),
     ("F1", "depth"): ("71.88", "VR's note: overall depth 28.3\" = 71.88 cm; 42.55 was the seat depth"),
 }
 # Monitor dimensions are WITHOUT the stand (monitor settings, D61); if a brand only gives the

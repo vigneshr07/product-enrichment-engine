@@ -17,7 +17,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | open | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
 
 ## Carry-overs (open items)
-- **Phase 5 close:** VR's sign-off; the piece-by-piece verdict table (done criterion 3); VR's 2-minute story; VR's look at 4 doubtful key cells (Aeron width, height, depth; Leap frame) and the Barbour fit.
+- **Phase 5 close:** VR's sign-off; the piece-by-piece verdict table (done criterion 3); VR's 2-minute story. (Doubtful key cells settled, D100.)
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
 - **Backup:** 38 commits since the last push exist only on this Mac; no Time Machine disk. Pushing waits for VR (after Phase 5, maybe to a branch).

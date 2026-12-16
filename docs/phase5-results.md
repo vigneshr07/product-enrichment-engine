@@ -171,10 +171,10 @@ Same 40 products, same saved pages, all 16 fixes on; only the model changes.
 |---|---|---|---|---|---|---|---|
 | Headphones | 100% (36/36) | **78%** (36/46) | 36/50 | 4 | 10 of 10 | 4 | 0 |
 | Monitors | 92% (65/71) | **62%** (65/105) | 47/70 | 8 | 9 of 10 | 9 | 0 |
-| Apparel | 93% (25/27) | **50%** (25/50) | 27/50 | 6 | 8 of 10 | 5 | 0 |
+| Apparel | 96% (26/27) | **52%** (26/50) | 27/50 | 6 | 8 of 10 | 5 | 0 |
 | Furniture | 45% (5/11) | **20%** (5/25) | 11/25 | 0 | 4 of 5 | 2 | 4 |
 | Bookshelves | 35% (6/17) | **12%** (6/50) | 17/50 | 6 | 3 of 10 | 6 | 2 |
-| **All** | **85%** (137/162) | **50%** (137/276) | 138/245 | 24 | 34 of 45 | 26 | **6** |
+| **All** | **85%** (138/162) | **50%** (138/276) | 138/245 | 24 | 34 of 45 | 26 | **6** |
 
 Confidence of filled values: high 27, medium 96, low 15. Pass 1 (online, before the word counts) gave 82% / 48%, the same picture. VR's guess (voice call, unprompted): furniture coverage 30 to 35%; result 20%.
 
@@ -192,7 +192,7 @@ Confidence of filled values: high 27, medium 96, low 15. Pass 1 (online, before 
 - **No page is the biggest loss (51).** 11 products had no usable page: 7 of 10 bookshelves (Crate & Barrel, West Elm, Pottery Barn, Walker Edison, ClosetMaid, Safco, Argos), Sunspel and Reiss, Loaf, ViewSonic. Brand sites that refuse bots (429, 403) and brand sites the name rule does not recognise (assumption #51) both feed this.
 - **Wrong-product pages (new failure):** two bookshelves took a Gumtree classified ad for a different item (John Lewis Calia, Laura Ashley Garrat), and the Knoll table took a collection page with a 78-inch table. All went to review, but the pass mark let a classified ad through.
 - **Sizes read from the title:** "76\" bookcase" and "70\"" became the width (they are heights), "12-Inch" the width; NB1's width went out unseen.
-- **Where the brand page and VR's key disagree (4 of the 6 unseen):** Aeron width, height and depth from Herman Miller's own page (height 34.2 to 38.5 in; key 41 in), Leap frame "polished aluminum" (key "plastic / steel", converted to plastic). These are worth VR's look before they count as tool errors. Also NA6 Barbour fit: the brand page says "Regular"; the key says slim (Claude's pick from "tailored fit", D95).
+- **Wrong variant on the brand's own page (4 of the 6 unseen, settled in D100):** Herman Miller's spec page lists Aeron sizes A, B and C; the tool read Size A for our Size B (width, height, depth). Steelcase's page lists Leap finishes; the tool took "polished aluminum frame and base" for our black chair. Both are tool errors. The key's Aeron width was wrong (27 in; Size B is 28.3 in) and is fixed; the Barbour fit is "Regular" on Barbour's page (key fixed from slim), so the tool was right there. Scores above are after these fixes (apparel was 93% / 50%).
 - **Monitors:** all 6 wrong values are port counts (Apple page for a newer Thunderbolt 5 model, HP and Alienware counts), all sent to review.
 - **Headphones** behave like the old 30: 100% accurate, 78% coverage, every product with a page.
 
