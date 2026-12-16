@@ -3,7 +3,7 @@
 Short version, rewritten 2026-12-16 after Phase 5. Describes what is built, not what is planned. The long Phase 3 version is in git history at commit `b9291d0`. What the tool must do: `docs/requirements.md`.
 
 ## 1. How a run works today
-There is **no single command yet** that takes any product file to a filled file: that is the first goal of Phase 6. Two paths exist:
+There is **no single command yet** that takes any product file to a filled file: that comes in Phase 7 (D99). Two paths exist:
 
 | Path | Commands | Used for |
 |---|---|---|
@@ -35,7 +35,7 @@ A product goes to a person when it has a conflict, a partial field, a page probl
 | Sizes read from the title | "76\" bookcase" taken as the width |
 | One page per product | Fields the page lacks stay blank; no second source |
 | Non-English input; `not_applicable` | Not detected; never produced |
-| One product at a time, CSV files, no retries | 10 to 30 s per product; Phase 6 adds a store and retries |
+| One product at a time, CSV files, no retries | 10 to 30 s per product; Phase 7 adds a store and retries |
 
 ## 5. What a change touches
 | Change | Where | Re-measure |

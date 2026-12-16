@@ -52,9 +52,9 @@ Details: [Phase 1](docs/phase1-baseline.md), [2](docs/phase2-results.md), [3](do
 | 4 | Model benchmark | Eval harness, LLM-as-judge, cost and speed | done |
 | 4b | Web search for pages, page checks | Search APIs, identity checks | done |
 | 5 | Validation on 5 other categories | Does it hold beyond monitors? | results in, sign-off open |
-| 6 | One command from any product file to a filled file, then hardening | Retries, idempotency, bad feeds, monitoring, SQL | next |
-| 7 | Upload page, REST API, orchestration | Agent framework, model serving | planned |
-| 8 | Agent version vs pipeline, write-up | Agent vs workflow tradeoffs | planned |
+| 6 | Agent version: a model decides the searches and pages, measured against the pipeline | Agent loop, tool calling, agent vs workflow tradeoffs | next |
+| 7 | One command from any product file to a filled file, then hardening | Retries, idempotency, bad feeds, monitoring, SQL | planned |
+| 8 | Upload page, REST API, write-up | Orchestration, model serving | planned |
 
 ## Stack
 One Mac (Apple M2 Pro, 16 GB). Python 3.13 with [uv](https://docs.astral.sh/uv/); Ollama with `qwen3:4b-instruct-2507-q4_K_M` (extraction) and `nomic-embed-text` (embeddings); numpy for vector search; Tavily free tier for web search; pypdf for spec sheets; CSV files for storage (a database comes in Phase 6). No paid APIs, no vector database, no headless browser. Built with [Claude Code](https://claude.com/claude-code) as the pair programmer; the core logic is designed in plain English first.

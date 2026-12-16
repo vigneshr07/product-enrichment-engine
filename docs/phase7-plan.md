@@ -1,6 +1,6 @@
-# Phase 6 plan: the tool path and hardening (EARLY DRAFT)
+# Phase 7 plan: the tool path and hardening (EARLY DRAFT)
 
-Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
+Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
 
 ## Goal
 Make the pipeline safe to run unattended on a messy feed: a run can fail, repeat or meet bad rows without losing products, duplicating them or hiding a failure. Accuracy and coverage are **not** the target of this phase; they must stay the same, except where a carry-over fix is measured on purpose (long pages).

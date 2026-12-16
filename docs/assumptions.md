@@ -24,7 +24,7 @@ What the project takes as true without proof, and whether it still holds. One li
 | 18 | Rules drawn from the 9 dev errors generalize | medium | **Holds** on test: high 98.7%, medium 92.2%, low 84.6%. |
 | 19 | One or two rejected fields don't make the rest of a product shaky | medium | Holds, not proven (small numbers). |
 | 20 | A 20% sample of medium values works as a smoke alarm | low | Unproven: no reviewer verdicts yet. |
-| 21 | CSV files are enough storage; no database | medium | Holds at this size; Phase 6 adds a store. |
+| 21 | CSV files are enough storage; no database | medium | Holds at this size; Phase 7 adds a store. |
 | 22 | One machine, one product at a time | low | Holds (8 to 30 s per product). |
 | 23 | The repo stays private, so working notes can live in committed docs | medium | **Broke** 2026-12-08: going public moved learning notes to private files. |
 | 24 | The answer key is independent of the input text | high | Holds for Icecat and the Phase 5 keys. |
@@ -41,10 +41,10 @@ What the project takes as true without proof, and whether it still holds. One li
 | 35 | A page with HTTP 200 is the real page | low | **Broke**: bot checks return 200; fixed (D72). |
 | 36 | A page naming our model code is our product | low | **Broke again** in Phase 5: a page for a different VASAGLE model went out unseen (D96). |
 | 37 | Brand plus model code is a specific enough search | low | **Broke**: codes mean other things; fixed with a type word (D73). |
-| 38 | A product is enriched once; a rerun is a new file | medium | To check in Phase 6 (no current value per SKU yet). |
-| 39 | The input feed is a clean CSV | low | To check in Phase 6 (needs a planted bad feed). |
-| 40 | Failures are rare enough to rerun by hand | low | To check in Phase 6 (no retries today). |
-| 41 | Hardening leaves accuracy and coverage unchanged | medium | To check in Phase 6. |
+| 38 | A product is enriched once; a rerun is a new file | medium | To check in Phase 7 (no current value per SKU yet). |
+| 39 | The input feed is a clean CSV | low | To check in Phase 7 (needs a planted bad feed). |
+| 40 | Failures are rare enough to rerun by hand | low | To check in Phase 7 (no retries today). |
+| 41 | Hardening leaves accuracy and coverage unchanged | medium | To check in Phase 7. |
 | 42 | The web steps only need to run on the golden products | high | **Broke** (Claude's miss): Phase 5 runs them on any product. |
 | 43 | A code in the title is enough to find and recognize a product | high | **Broke**: the code filter lost 13 of 30 in Round A; Round B matches brand and title words (D90). |
 | 44 | A real product page shows at least 5 measurements | medium | **Broke**: a t-shirt page has 1; replaced by "2 of our fields" (D90). |

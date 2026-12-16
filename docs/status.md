@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 5 (validation on other categories) has its results (D96). Waiting on VR's sign-off. Next: Phase 6, one command from any product file to a filled file, then hardening.
+**Current:** Phase 5 (validation on other categories) has its results (D96). Waiting on VR's sign-off. Next: Phase 6, the agent version, measured against the fixed pipeline on the 45 fresh products (D99). Then Phase 7 (one command, hardening) and Phase 8 (upload page, API).
 
 ## Phases
 
@@ -21,8 +21,8 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
 - **Backup:** 38 commits since the last push exist only on this Mac; no Time Machine disk. Pushing waits for VR (after Phase 5, maybe to a branch).
-- **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 6.
-- **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 6.
+- **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 7.
+- **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 7.
 - **Monitor dev misses (D77):** color 4.1% and refresh rate 3.5% wrong, above the 3% cap.
 - **Open definitions:** DisplayPort and HDMI outputs as their own type (D57, parked); USB-C direction (#50); quotes from non-English pages (#3).
 - **Answer key:** hand-check the other 70 dev monitors before Phase 8.
