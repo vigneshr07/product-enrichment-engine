@@ -16,6 +16,8 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D84](#d84-2026-12-16-local-commits-allowed-again-github-still-paused-vr) | 2026-12-16 | Local commits are fine again; no push to GitHub until Phase 5 is complete unless VR says yes (maybe a branch then) | Process | Low | In force | 6 local commits so far |
+| [D83](#d83-2026-12-16-download-cap-3-vs-20-measured-in-one-run-vr) | 2026-12-16 | Round A downloads as run in 4b (3 other pages, then up to 20) and logs where the page came, so one run shows cap 3 vs cap 20 | Web search | Medium | In force (Phase 5 runner) | H1: position 1, within 3 |
 | [D82](#d82-2026-12-16-search-20-results-brand-site-first-no-brand-list-vr) | 2026-12-16 | Search asks for 20 results (same 1 credit); the brand's own site is found by its name in the address, no typed brand list; download order brand site, spec pages and PDFs, then the rest | Web search | High | In force (Phase 5 runner) | H1: Sony's pages ranked first, all 403 (blocked, D30); a spec site used |
 | [D81](#d81-2026-12-15-what-happens-with-each-review-finding) | 2026-12-15 | Where each finding of the Phase 0 to 4b review goes: fixed, tested in Phase 5, later, or open | Scope | Medium | In force | 20 findings, each with a home. |
 | [D80](#d80-2026-12-15-who-the-tool-is-for-and-how-big-vr) | 2026-12-15 | The tool is for non-technical catalog teams, any category, at most about 100,000 products in total, in batches; under 1,000 per batch for now; a paid search plan comes later | Scope | High | In force | Very large scale is out of scope. |
@@ -130,6 +132,16 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D84. 2026-12-16: Local commits allowed again, GitHub still paused (VR)
+- **Picked (VR):** "locally you can commit"; GitHub is decided later, maybe on a separate branch. Replaces the local half of the 2026-12-15 pause (CLAUDE.md rule 8).
+- **Note:** commits go on `main` locally; switching branches would also move the other session working in the same folder. A branch can be made from these commits when pushing.
+
+## D83. 2026-12-16: Download cap 3 vs 20, measured in one run (VR)
+- **Question (VR):** the D68 design is a hard cap of 3 other pages, then the loose search; why does Round A download up to 20?
+- **Found:** the 4b numbers were made with the stage 2 pass (cap 20, D68) included, so a Round A with cap 3 alone would be stricter than the pipeline it is compared with.
+- **Options (Claude):** A cap 3 only; B 3 then 20, as run in 4b; C as B, plus a log of where the first usable page came (0 = manufacturer, n = n-th other download).
+- **Picked (VR): C.** One run gives both counts. Limit: a product found only past 3 by the first search might also have been found by the loose search under cap 3; not tested.
 
 ## D82. 2026-12-16: Search 20 results, brand site first, no brand list (VR)
 - **Found (H1, Sony WH-1000XM5, first Round A run):** the pipeline used a UK shop page (shipping weight read as the product weight, 770 g) while Sony's own spec pages were results 7, 8 and 9. Sony was not in `data/brand_sites.csv`, a list typed for the 20 monitor brands, so its site counted as any other. Claude did not check the 30 brands against that list before the run; VR caught it.
