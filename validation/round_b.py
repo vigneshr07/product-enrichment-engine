@@ -369,8 +369,14 @@ def main():
     key, context, credits = api_key(), ssl_context(), ra.Credits(args.max_credits)
     pages = Pages()
     from enrichment import matching as mt
+    # word rarity from the same set only: the fresh products (ids "N...", D92 rerun) never change
+    # the scores of the old 30 and the 10 test monitors, so the regression check stays clean
+    fresh = {r["product_id"].startswith("N") for r in rows}
+    if len(fresh) != 1:
+        raise SystemExit("give fresh (N...) and old products in separate runs")
+    fresh = fresh.pop()
     ids = {r["product_id"] for r in rows} | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
-                                              if r["category"] == category}
+                                              if r["category"] == category and r["product_id"].startswith("N") == fresh}
     titles = [x.get("title") or "" for raw in (RAW_A, RAW_LONG) if raw.exists()
               for line in raw.open() for r in [json.loads(line)] if r["product_id"] in ids for x in r["results"]]
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
@@ -386,7 +392,8 @@ def main():
             continue
         print(f"{pid} {row['name']}")
         start = time.monotonic()
-        icecat = page_checks.load_icecat(ra.icecat_id(row)) if category == "monitors" else None
+        icecat_id = ra.icecat_id(row)   # "" for the fresh monitors: no Icecat copy to check against
+        icecat = page_checks.load_icecat(icecat_id) if icecat_id else None
         text_out = review_by_level(add_levels(process_row(row, ask, run_info)))
         used, n_results, n_kept, n_down, passing, found_by = 0, 0, 0, 0, [], "-"
         for query_type in ("first", "loose"):

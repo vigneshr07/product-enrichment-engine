@@ -258,10 +258,11 @@ def position(done, before):
 
 
 def icecat_id(row):
-    """The Icecat id for the copy check: the control monitors only (D86); "" for the rest."""
+    """The Icecat id for the copy check: the control monitors only (D86); "" for the rest, fresh monitors too."""
     if row["category"] != "monitors":
         return ""
-    return {r["product_id"]: r["icecat_id"] for r in csv.DictReader(GOLDEN_IDS.open())}[row["product_id"]]
+    # the fresh monitors (D92 rerun) are not in the golden set: "" (no copy check)
+    return {r["product_id"]: r["icecat_id"] for r in csv.DictReader(GOLDEN_IDS.open())}.get(row["product_id"], "")
 
 
 def find_page(row, credits, key, context):

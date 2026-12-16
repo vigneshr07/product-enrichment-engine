@@ -1,6 +1,6 @@
 # Fresh products for the D92 rerun (VR, 2026-12-16)
 
-Picked by VR. Not run yet: VR said "don't start". Field lists approved (D94). Open before running: an answer-key template for VR, then the run (about 45 to 90 Tavily credits; the old 30 and 10 test monitors rerun on saved searches at 0 credits).
+Picked by VR. Not run yet: VR said "don't start". Field lists approved (D94). The 45 are in `validation/products.csv` with ids NM1-10, NH1-10, NB1-10, NA1-10, NF1-5 (brand and only the model codes already in the title; no descriptions). Fresh and old products run separately: word rarity comes from the same set only, so the old 30 and 10 test monitors score as before. Known before the run: 6 brands' own sites are not recognised by the exact-name rule (Crate & Barrel, Argos Home, Beats, Grado, Safco, Alienware on dell.com), so their pages rank as "other" (D82, no brand list). Open before running: an answer-key template for VR, then the run (about 45 to 90 Tavily credits; the old 30 and 10 test monitors rerun on saved searches at 0 credits).
 
 ## Monitors (built-in monitor fields)
 - Dell UltraSharp 27 4K USB-C Hub Monitor (U2723QE)
