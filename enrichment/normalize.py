@@ -62,6 +62,10 @@ def number(spec, raw):
         span = re.search(spec["range"], text, re.I)
         if span:
             return _rounded(max(float(span.group(1)), float(span.group(2))), spec["decimals"])
+    if spec.get("pick") == "largest":   # "the longest playtime": 30 h (NC on), 40 h (NC off) -> 40 (D90)
+        found = [_scale(float(m.group(1)), unit) for unit in spec["units"]
+                 for m in re.finditer(unit["pattern"], text, re.I)]
+        return _rounded(max(found), spec["decimals"]) if found else None
     for unit in spec["units"]:
         match = re.search(unit["pattern"], text, re.I)
         if match:

@@ -23,7 +23,7 @@ CATEGORIES = {
         ("noise_cancelling", "choice", {"no": ["no active noise", "no noise", "without noise", "without active noise"],
                                         "yes": ["noise cancelling", "noise canceling", "noise cancellation", "anc"]},
          "yes if the headphones have active noise cancelling, no if the text says they do not. Noise cancelling only for the microphone does not count."),
-        ("battery_life", "number", [(r"hours?\b|hrs?\b|h\b", 1)],
+        ("battery_life", "largest", [(r"hours?\b|hrs?\b|h\b", 1)],
          "the longest stated music playtime on one charge, in hours, with unit. Not charging time and not talk time."),
         ("weight", "number", WEIGHT, "the weight of the headphones, with unit. Not the package or shipping weight."),
     ]),
@@ -84,7 +84,7 @@ def make_settings(name):
            f'product = "{product}"', f'search_word = "{word}"', "", "[prompt]", 'version = "v1"', "",
            "[[fields]]", 'name = "brand"', 'type = "brand"']
     for field, kind, spec, prompt in fields:
-        out += ["", "[[fields]]", f'name = "{field}"', f'type = "{"number" if kind in ("number", "count") else "choice"}"',
+        out += ["", "[[fields]]", f'name = "{field}"', f'type = "{"number" if kind in ("number", "count", "largest") else "choice"}"',
                 "prompt = " + toml(prompt)]
         if kind in ("choice", "first"):
             out.append(f'pick = "{"first_in_text" if kind == "first" else "first_in_list"}"')
@@ -92,6 +92,8 @@ def make_settings(name):
             out += [f'  {{ value = "{v}", pattern = {toml(words(v, w))} }},' for v, w in spec.items()]
             out.append("]")
         else:
+            if kind == "largest":   # several values on the page: the largest is the answer (D90)
+                out.append('pick = "largest"')
             out += [f"decimals = {1 if field in ('width', 'height', 'depth') else 0}", "decimal_comma = true", "units = ["]
             for unit, factor in spec:
                 out.append("  { pattern = " + toml(r"(\d+(?:\.\d+)?)\s*-?\s*(?:" + unit + r")") + f", multiply = {factor} }},")

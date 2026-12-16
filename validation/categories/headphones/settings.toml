@@ -46,6 +46,7 @@ values = [
 name = "battery_life"
 type = "number"
 prompt = '''the longest stated music playtime on one charge, in hours, with unit. Not charging time and not talk time.'''
+pick = "largest"
 decimals = 0
 decimal_comma = true
 units = [
