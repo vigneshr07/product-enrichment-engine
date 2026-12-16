@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 5 (validation on other categories) has its results (D96). Waiting on VR's sign-off. Next: Phase 6, the agent version, measured against the fixed pipeline on the 45 fresh products (D99). Then Phase 7 (one command, hardening) and Phase 8 (upload page, API).
+**Current:** Phase 5 signed off by VR on 2026-12-16 (D101). Next: Phase 6, the agent version, measured against the fixed pipeline on the 45 fresh products (D99). Then Phase 7 (one command, hardening) and Phase 8 (upload page, API).
 
 ## Phases
 
@@ -14,14 +14,14 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 3 | Confidence levels, calibration, review rule | 2026-12-08 | high 98.7%, medium 92.2%, low 84.6% right | `phase3-results.md` |
 | 4 | Model benchmark | 2026-12-14 | 4 models tie; 4B stays (D58) | `phase4-results.md` |
 | 4b | Web search for pages, page checks | 2026-12-15 | accuracy 94.4%, coverage 61.9% | `phase4b-results.md` |
-| 5 | Validation: 5 other categories, page matcher, 16 fixes | open | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
+| 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
 
 ## Carry-overs (open items)
-- **Phase 5 close:** VR's sign-off; the piece-by-piece verdict table (done criterion 3); VR's 2-minute story. (Doubtful key cells settled, D100.)
+- **Phase 5 story:** told on the 2026-12-16 call; the four lines still need writing into the story bank.
 - **Confidence on new categories (2026-12-16):** high 91%, medium 82%, low 93% on the fresh 45; order does not hold; high trusts the brand page even when it reads the wrong variant. A fix belongs with the variant check (Phase 6 agent or Phase 7).
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
-- **Backup:** 38 commits since the last push exist only on this Mac; no Time Machine disk. Pushing waits for VR (after Phase 5, maybe to a branch).
+- **Backup:** all commits up to `f6c4d8b` pushed to GitHub main on 2026-12-16 (VR). No Time Machine disk.
 - **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 7.
 - **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 7.
 - **Monitor dev misses (D77):** color 4.1% and refresh rate 3.5% wrong, above the 3% cap.

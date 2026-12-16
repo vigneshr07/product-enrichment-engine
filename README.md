@@ -51,7 +51,7 @@ Details: [Phase 1](docs/phase1-baseline.md), [2](docs/phase2-results.md), [3](do
 | 3 | Confidence levels, calibration, review rule | Confidence vs accuracy | done |
 | 4 | Model benchmark | Eval harness, LLM-as-judge, cost and speed | done |
 | 4b | Web search for pages, page checks | Search APIs, identity checks | done |
-| 5 | Validation on 5 other categories | Does it hold beyond monitors? | results in, sign-off open |
+| 5 | Validation on 5 other categories | Does it hold beyond monitors? | done 2026-12-16 |
 | 6 | Agent version: a model decides the searches and pages, measured against the pipeline | Agent loop, tool calling, agent vs workflow tradeoffs | next |
 | 7 | One command from any product file to a filled file, then hardening | Retries, idempotency, bad feeds, monitoring, SQL | planned |
 | 8 | Upload page, REST API, write-up | Orchestration, model serving | planned |
