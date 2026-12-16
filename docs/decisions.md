@@ -16,7 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
-| [D82](#d82-2026-12-16-search-20-results-brand-site-first-no-brand-list-vr) | 2026-12-16 | Search asks for 20 results (same 1 credit); the brand's own site is found by its name in the address, no typed brand list; download order brand site, spec pages and PDFs, then the rest | Web search | High | In force (Phase 5 runner) | H1 rerun pending |
+| [D82](#d82-2026-12-16-search-20-results-brand-site-first-no-brand-list-vr) | 2026-12-16 | Search asks for 20 results (same 1 credit); the brand's own site is found by its name in the address, no typed brand list; download order brand site, spec pages and PDFs, then the rest | Web search | High | In force (Phase 5 runner) | H1: Sony's pages ranked first, all 403 (blocked, D30); a spec site used |
 | [D81](#d81-2026-12-15-what-happens-with-each-review-finding) | 2026-12-15 | Where each finding of the Phase 0 to 4b review goes: fixed, tested in Phase 5, later, or open | Scope | Medium | In force | 20 findings, each with a home. |
 | [D80](#d80-2026-12-15-who-the-tool-is-for-and-how-big-vr) | 2026-12-15 | The tool is for non-technical catalog teams, any category, at most about 100,000 products in total, in batches; under 1,000 per batch for now; a paid search plan comes later | Scope | High | In force | Very large scale is out of scope. |
 | [D79](#d79-2026-12-15-phase-5-is-a-validation-phase-vr) | 2026-12-15 | Phase 5 validates whether the work of Phases 0 to 4b is useful beyond monitors and whether a useful tool is possible: 30 real products, 3 categories. Hardening and later phases move by one | Scope | High | In force | Plan: `docs/phase5-plan.md`. |
@@ -137,6 +137,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 - **Picked (VR's design):** one search for 20 results; rank all of them before downloading: the brand's own site first, then spec pages and PDFs, then the rest; stop at the first page that passes. A typed brand list is ruled out (a manual step per brand).
 - **How the brand's site is known (Claude, VR agreed):** the site name is the brand (sony.co.uk for Sony), loose on endings (levi.com for Levi's, bushfurnitureusa.com for Bush Furniture); a brand of 3 letters or fewer must match exactly (hon.com, not honda.com). If none of the 20 results is on the brand's site: one search "<brand> official website" (saved per brand) and the product query on that site only. How often that happens is counted.
 - **Built in:** `validation/round_a.py` only; the engine is unchanged until Phase 5 says it carries over.
+- **H1 rerun:** 20 results, 11 on Sony's sites; all 7 Sony sites tried answered 403 (blocked; left alone, D30). fullspecs.net used: 3 values right, battery 30 h where the field asks the longest (40 h), weight "250 gm" removed (unit "gm" not in the field list). Product went to review.
 
 ## D81. 2026-12-15: What happens with each review finding
 Findings F1 to F20 are in `docs/review-phases-0-to-4b.md`.
