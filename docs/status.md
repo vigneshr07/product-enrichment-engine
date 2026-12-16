@@ -30,6 +30,7 @@ Reviewed 2026-12-15. None blocks Phase 5 (validation). Long pages, rejection cou
 - **D57 (parked):** DisplayPort and HDMI outputs as their own port types.
 - **Definitions still open:** mini DisplayPort, Thunderbolt and USB-C direction (with D57); quotes from non-English pages (assumption #3).
 - **Answer key:** hand-check the other 70 dev products before Phase 8; suspected key errors seen on test (Fujitsu P24-8 WE color, HP 727pk color).
+- **CLAUDE.md tune-up (VR, 2026-12-16, at the Phase 5 end):** drop lines that repeat the global file, move dated history notes to the learning log, update the models and setup sections (Tavily, no hosted model used), add Phase 4b to the phase table; keep rule numbers. The memory-docs triggers were added the same day.
 - **Housekeeping:** remove the unused `qwen3:4b` Thinking model (2.5 GB)? HP datasheet server certificate (D69). A tally of prediction labels (sure, think so, guessing) vs results.
 
 ## Tools in use
