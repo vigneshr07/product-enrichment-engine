@@ -213,10 +213,13 @@ class Pages:
         from enrichment.library_fetch import fetch
         if url in self.files and (PAGES / self.files[url]).exists():
             return (PAGES / self.files[url]).read_bytes(), self.http.get(url, "200"), False
-        if OFFLINE:
-            return None, "offline: not saved", False
+        # a blocked site is skipped before the offline check, so an offline rerun spends its
+        # download tries like the online run did (found 2026-12-16: skullcandy.com's unsaved
+        # pages used all 5 tries offline, and the saved quill.com page was never reached)
         if self.host(url) in self.skip:
             return None, "skipped: site blocked earlier", False
+        if OFFLINE:
+            return None, "offline: not saved", False
         http, _, body = fetch(url, context)
         time.sleep(2)
         name = ""

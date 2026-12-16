@@ -163,3 +163,47 @@ Same 40 products, same saved pages, all 16 fixes on; only the model changes.
 - Only one category where a bigger model helps: t-shirts, Gemma 68% coverage vs 64%.
 - The bigger models' new wrong values: material "metal" for wood shelves on a steel frame (8B: B7 out unseen, B10; Gemma: B10), battery 50 h for 60 (H10, both), Gemma's B3 width 228.6 and height 500.4 cm (low, sent to review).
 - Same as Phase 4 (D58): a bigger model fills more values our checks must throw out, and is 2 to 4 times slower. The 4B stays. Finding 16 (values the model misses) is not solved by model size.
+
+## Fresh rerun: 45 new products, all fixes on (D92, run 2026-12-16)
+45 products VR picked (monitors, headphones, bookshelves 10 each; apparel 10; furniture 5), real seller titles, no descriptions. Field lists for apparel and furniture written before any page was seen (D94). Scored against VR's key for all 75 (D95) with `validation/score_fresh.py` (numbers within 0.5 or 1%, choices exact, monitor sizes within 1 cm per side, ports per type; key "unknown" left out: 7 of 276 values). Run in two passes (search and save, then offline with the word counts in place); the final numbers are pass 2 after the offline fix below (tag `fresh2`). Cost: 80 Tavily credits (1 for the one-product test), 585 of 1,000 now used. Qwen 4B.
+
+| Category | Accuracy | Coverage (target 95%) | Filled | Rejected | Products with a page | To review | Wrong out unseen |
+|---|---|---|---|---|---|---|---|
+| Headphones | 100% (36/36) | **78%** (36/46) | 36/50 | 4 | 10 of 10 | 4 | 0 |
+| Monitors | 92% (65/71) | **62%** (65/105) | 47/70 | 8 | 9 of 10 | 9 | 0 |
+| Apparel | 93% (25/27) | **50%** (25/50) | 27/50 | 6 | 8 of 10 | 5 | 0 |
+| Furniture | 45% (5/11) | **20%** (5/25) | 11/25 | 0 | 4 of 5 | 2 | 4 |
+| Bookshelves | 35% (6/17) | **12%** (6/50) | 17/50 | 6 | 3 of 10 | 6 | 2 |
+| **All** | **85%** (137/162) | **50%** (137/276) | 138/245 | 24 | 34 of 45 | 26 | **6** |
+
+Confidence of filled values: high 27, medium 96, low 15. Pass 1 (online, before the word counts) gave 82% / 48%, the same picture. VR's guess (voice call, unprompted): furniture coverage 30 to 35%; result 20%.
+
+**Where the 139 missing or wrong values go**
+
+| Category | Right | Blank, no page | Blank, page found | Rejected (safe) | Wrong |
+|---|---|---|---|---|---|
+| Monitors | 65 | 9 | 14 | 11 | 6 |
+| Headphones | 36 | 0 | 6 | 4 | 0 |
+| Bookshelves | 6 | 27 | 0 | 6 | 11 |
+| Apparel | 25 | 10 | 7 | 6 | 2 |
+| Furniture | 5 | 5 | 9 | 0 | 6 |
+| **All** | **137** | **51** | **36** | **27** | **25** |
+
+- **No page is the biggest loss (51).** 11 products had no usable page: 7 of 10 bookshelves (Crate & Barrel, West Elm, Pottery Barn, Walker Edison, ClosetMaid, Safco, Argos), Sunspel and Reiss, Loaf, ViewSonic. Brand sites that refuse bots (429, 403) and brand sites the name rule does not recognise (assumption #51) both feed this.
+- **Wrong-product pages (new failure):** two bookshelves took a Gumtree classified ad for a different item (John Lewis Calia, Laura Ashley Garrat), and the Knoll table took a collection page with a 78-inch table. All went to review, but the pass mark let a classified ad through.
+- **Sizes read from the title:** "76\" bookcase" and "70\"" became the width (they are heights), "12-Inch" the width; NB1's width went out unseen.
+- **Where the brand page and VR's key disagree (4 of the 6 unseen):** Aeron width, height and depth from Herman Miller's own page (height 34.2 to 38.5 in; key 41 in), Leap frame "polished aluminum" (key "plastic / steel", converted to plastic). These are worth VR's look before they count as tool errors. Also NA6 Barbour fit: the brand page says "Regular"; the key says slim (Claude's pick from "tailored fit", D95).
+- **Monitors:** all 6 wrong values are port counts (Apple page for a newer Thunderbolt 5 model, HP and Alienware counts), all sent to review.
+- **Headphones** behave like the old 30: 100% accurate, 78% coverage, every product with a page.
+
+**Offline flaw found and fixed (validation/round_b.py, 2026-12-16):** in offline mode a page that was never saved was checked before "site blocked earlier", so blocked brand sites used up the 5 download tries and saved pages further down were never read (Skullcandy: 5 unsaved skullcandy.com pages, the saved quill.com page never reached). Fixed by checking the block first. The D92 offline numbers had the same flaw; rerun on the old 30 and 10 test monitors with it fixed (tag `regress2`, 0 credits):
+
+| | Before the fix (`fix`) | After (`regress2`) |
+|---|---|---|
+| Accuracy | 97% (153/157) | 96% (158/165) |
+| Coverage | 67% (153/229) | 69% (158/229) |
+| Wrong out unseen | 0 | **2** |
+
+T-shirts coverage 64% to 74%; bookcases accuracy 98% to 91%: B7 now reaches a page for a different VASAGLE model (LLS109B01, score 1.0) and its width and depth go out unseen. Headphones and monitors unchanged.
+
+**Against the 95% target (D91):** no category reaches it. Electronics come closest (headphones 78%, monitors 62%); furniture and bookshelves are far off, mostly for lack of a page. Whether Phase 5 is complete is VR's call.

@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D96](#d96-2026-12-16-fresh-rerun-results-and-an-offline-flaw-fixed-claude) | 2026-12-16 | Fresh rerun of 45 products scored (85% accuracy, 50% coverage, 6 wrong out unseen); offline runs now skip blocked sites before "not saved", which changes the D92 offline numbers (97%/67% to 96%/69%, 2 wrong out unseen) | Measurement | High | Done | No category reaches 95% coverage; Phase 5 completion is VR's call |
 | [D95](#d95-2026-12-16-vrs-75-product-answer-key-converted-to-the-tools-values-vr) | 2026-12-16 | VR's 75-product key (no template needed) converted to the tool's values by the field rules; VR's picks for 3 cells (A3 fit relaxed, A6 fit slim, F1 depth 71.88); monitor sizes without stand from VR's notes | Data | Medium | In force | 245 fresh values, 7 unknown, 76 converted, all valid tool values |
 | [D94](#d94-2026-12-16-field-lists-for-apparel-and-furniture-vr) | 2026-12-16 | Apparel: material, material_percent, fit, closure, care. Furniture: frame_material, width, height (highest if adjustable), depth, weight (kg). Every field applies to every product; no type word in searches | Field rules | Medium | In force | 24 sample sentences read right; not run on pages |
 | [D93](#d93-2026-12-16-the-4b-stays-for-reading-pages-8b-and-gemma-12b-tested-again-vr) | 2026-12-16 | Qwen 4B stays the page reader: on the 40 Phase 5 products with all fixes, 8B and Gemma 12B are less accurate, fill less and are 2 to 4 times slower | Model | Low | In force | 97% / 67% vs 96% / 63% and 94% / 63% |
@@ -143,6 +144,12 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D96. 2026-12-16: Fresh rerun results, and an offline flaw fixed (Claude)
+- **Run:** the 45 fresh products, two passes (D92 run as approved by VR: "Yes, run it"), 80 Tavily credits. Results in `docs/phase5-results.md` ("Fresh rerun").
+- **Flaw found:** pass 2 (offline) filled fewer values than pass 1. Cause: offline, a page never saved was refused before the "site blocked earlier" check, so blocked brand sites used up the 5 download tries. Fixed in `validation/round_b.py` (block check first); pass 2 rerun as `fresh2` (0 credits).
+- **Effect on earlier numbers:** the D92 before/after and D93 model runs were offline with the same flaw. Rerun of the old 30 and 10 test monitors with it fixed (`regress2`): 96% accuracy, 69% coverage, 2 wrong out unseen (B7, a page for a different VASAGLE model), against 97%, 67%, 0. The fix comparison itself (base vs fix) and the model comparison (D93) were not rerun.
+- **Result (fresh2):** accuracy 85%, coverage 50% (headphones 78%, monitors 62%, apparel 50%, furniture 20%, bookshelves 12%), 6 wrong values out unseen (4 where the brand page and VR's key disagree, 2 sizes read from the title).
 
 ## D95. 2026-12-16: VR's 75-product answer key, converted to the tool's values (VR)
 - **What happened:** VR built and filled one key for all 75 products (`validation/labels/answer_key_75_updated.xlsx`), so the template step was dropped. The old 30 are unchanged (150 of 150 values the same).
