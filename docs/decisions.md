@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D90](#d90-2026-12-16-round-b-scope-blocking-and-a-matching-score-vr) | 2026-12-16 | Round B: brand and identity-word blocking, a matching score per page (two-way word overlap, codes with endings, exact brand site), useful page = 2 of our fields, choose by score x trust, weak match capped at medium, long pages cut, pick-largest setting; pass mark set on ~100 dev-monitor pages labeled by Claude | Matching and search | High | In force | Being built |
 | [D89](#d89-2026-12-16-the-30-products-get-full-seller-titles-vr) | 2026-12-16 | The 30 new products get full seller-style titles (what a catalog team actually receives); Round A results on short titles kept as the baseline; the 30 rerun after the filter redesign | Data | Medium | In force | Titles in `validation/products.csv` |
 | [D88](#d88-2026-12-16-no-predictions-in-phase-5-run-all-40-then-tune-vr) | 2026-12-16 | No predictions in Phase 5 (rule 3 paused); run Round A on all 40 now; then tune what fails (on the 30 new products only, never on the 10 test monitors); Claude checks its own grading against the monitors' answer key | Process, measurement | Medium | In force | Run started 2026-12-16 |
 | [D87](#d87-2026-12-16-claude-grades-the-phase-5-values-not-vr-vr) | 2026-12-16 | VR does no hand checking in Phase 5; Claude grades the 30 non-monitor products against the saved pages; the 10 monitors are scored against the answer key | Measurement | High | In force | How far Claude's grades can be trusted: assumption #48 |
@@ -137,6 +138,23 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D90. 2026-12-16: Round B scope: blocking and a matching score (VR)
+- **From:** Round A (`docs/phase5-results.md`: 13 of 30 lost at the code filter, 4 wrong products, 2 out unseen at high), Claude's architect and tech-lead reviews, and three review rounds with VR. The plan grew to 22 items and was cut back to 8 (rule 9).
+- **Picked (VR): the 8 parts.**
+  1. Blocking: keep a search result if the brand and at least half our identity words are in it, or our real code is. Identity words = title words before the first comma, minus brand, filler words and attribute words (taken from the field list's value patterns, so no new list per category). Shelf counts and sizes are not codes.
+  2. Download up to 5 by rank (brand site, spec pages and PDFs, the rest), blocks respected; stop early on a clear brand-site match.
+  3. Score per page: two-way word overlap (how many of our words are on the page; how many of the page title's words are ours), codes match with a variant ending (TAH4205BK) and inside PDF text; brand required (page or exact brand site). No free pass for brand sites.
+  4. Useful page: mentions at least 2 of our fields (replaces "at least 5 specs" for this round).
+  5. Choose: highest score x source trust.
+  6. A weak match (below the strong mark) is capped at medium, so it goes to review.
+  7. Long pages: a 16,000-token window and the page cut to its densest spec part.
+  8. Field setting "pick the largest" (battery: longest playtime); full seller titles (D89); the loose search is the full title without "specifications".
+- **Cut on review:** the variant rule (no field in the 4 categories varies by color) and a special "extra model word" penalty (the two-way overlap covers it).
+- **Measurement, set before the run:** pass mark tuned on about 100 dev-monitor pages labeled by Claude (labels checked against the answer key where possible); never tuned on the 30 or the 10 test monitors. A free extra run on the saved short-title searches separates the matcher's effect from the titles'. Success (D79): at least 15 of 30 right page, no wrong product's values out unseen, and the 10 test monitors not worse than 4b.
+- **Where:** the matcher is a new engine module, `enrichment/matching.py`, used only by `validation/round_b.py`; the current pipeline path is untouched.
+- **Known bias:** Claude picked the 30, wrote their titles and grades them (#48); stated in the results.
+- **Later:** GTIN as input and identity key, content feeds (Icecat by GTIN), a second page for low confidence, the model as tie-breaker.
 
 ## D89. 2026-12-16: The 30 products get full seller titles (VR)
 - **VR's point:** a catalog team's input is what sellers send: long titles that identify the product ("Nike Sportswear Club Men's Short Sleeve T-Shirt, Black"), not "Nike Club" or "HP 24uh". Searches must use the full title.
