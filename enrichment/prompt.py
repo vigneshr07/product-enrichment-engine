@@ -6,7 +6,7 @@ Three things live here:
 - build_prompt(row): fills the template with one product's text.
 
 The field descriptions come from the category's settings.toml (VR: that wording is yours to edit).
-Brand is not asked for: code copies it from the brand column (spec section 4).
+Brand is not asked for: code copies it from the brand column (docs/requirements.md, section 3: brand is an input).
 """
 
 import json

@@ -1,13 +1,12 @@
 # Now
 
-Read this first. Act on it. Open the big docs only when a step needs them.
-**Template, rewritten (never appended) at the end of every session; at most 15 lines.** Finished work moves to the phase results doc or `decisions.md`; open items to the carry-over list in `docs/status.md`.
+Read this first. Rewritten (never appended) at the end of every session; at most 15 lines.
 
-- **Phase:** 5, validation (D79). The fresh rerun is done and scored: `docs/phase5-results.md`, last section "Fresh rerun" (D94 field lists, D95 key, D96 results).
-- **Result (45 fresh products, all fixes, 4B):** accuracy 85%, coverage 50% against the 95% target (headphones 78%, monitors 62%, apparel 50%, furniture 20%, bookshelves 12%); 6 wrong values out unseen. Biggest loss: no page (11 of 45 products, 7 of them bookshelves).
-- **Offline flaw fixed (D96):** old 30 + 10 test monitors now 96% / 69%, 2 wrong out unseen (B7 sibling page). D92 before/after and D93 not rerun with the fix.
-- **Waiting on VR:** (1) is Phase 5 complete? (2) 4 doubtful key cells where the brand page disagrees (Aeron W/H/D, Leap frame) plus NA6 Barbour fit (brand page "Regular", key slim from Claude's pick).
-- **Owed:** explain-backs for D94, D95, the two-pass method and the offline fix (rule 12); grader explain-back parked (revisit list). Today's quiz not done (VR: cheat day). Weekly review due 2026-12-21.
-- **Commits:** local only; no push to GitHub until Phase 5 is complete unless VR says yes. Tavily 585 of 1,000 used.
-- **Pace (VR):** one step at a time; short replies, tables and a few lines. No predictions this phase (D88).
-- **Standing:** fully automatic, within site rules, not category-specific. Rule 17 before any long run. CLAUDE.md now lists when each memory doc must be opened.
+- **Phase:** 5, validation. Results are in (`docs/phase5-results.md`, last section; D94 to D96): 45 fresh products in 5 categories, accuracy 85%, coverage 50% against the 95% target; headphones 78%, monitors 62%, apparel 50%, furniture 20%, bookshelves 12%. Biggest loss: no usable page.
+- **Phase 5 is not closed.** Open: VR's sign-off; the piece-by-piece verdict table (done criterion 3); VR's 2-minute story (started on the 2026-12-16 call, not recorded); VR's look at 4 doubtful key cells (Aeron W/H/D, Leap frame) and the Barbour fit.
+- **Docs rewritten short (VR, 2026-12-16):** requirements, functional spec, status, README, decisions (one line each) and assumptions (one line each). Full old versions at commit `b9291d0`. Requirements goal wording waits for VR's OK before it is committed.
+- **Lesson kept:** the generic goal (D46, README since 2026-12-08) never reached requirements, and nothing tested it each phase. Proposed: a small canary set from another category at every phase end.
+- **Next after the close:** Phase 6, one command from any product file plus a field list to a filled file, then hardening (`docs/phase6-plan.md`, an early draft to rewrite).
+- **Owed:** explain-backs for D94, D95, the two-pass method and the offline fix (rule 12); grader explain-back parked (revisit list). Quiz skipped today (VR: cheat day). Weekly review due 2026-12-21.
+- **Commits:** local only; no push until Phase 5 is complete unless VR says yes. Tavily 585 of 1,000 used.
+- **Pace (VR):** one step at a time; short replies; docs short and simple. No predictions this phase (D88). Rule 17 before any long run.

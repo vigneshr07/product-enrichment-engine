@@ -15,7 +15,7 @@ from enrichment.category import CATEGORY
 from enrichment.evidence import _squash, evidence_found
 from enrichment.normalize import normalize
 
-# Columns the quote may come from, in trust order (spec section 4: name before description).
+# Columns the quote may come from, in trust order (docs/requirements.md section 5: name before description).
 SOURCE_COLUMNS = ["name", "description", "model_number", "brand", "page"]  # page: manufacturer page (Phase 2)
 
 
