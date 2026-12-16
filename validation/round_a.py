@@ -26,6 +26,13 @@ A search is never paid for twice: results are saved and reused (Round B reuses t
 Saved under data/validation/ (local, gitignored): raw search results, candidates, pages,
 page status, the output rows (one file per category) and a log line per product.
 
+Control (D86, VR 2026-12-16): 10 golden test monitors (ids ic-...), read from
+data/golden/test_input.csv WITH their descriptions, the built-in monitor settings and the
+Icecat copy check, exactly as in 4b. Only the search and download (D82, D83) differ, so a
+drop against 4b on the same products points at the runner. Scored by
+validation/score_monitors.py against the answer key. Do not tune anything on these 10:
+they are held-out test products.
+
 Run:  uv run python validation/round_a.py --products H1 --max-credits 4
 The products of one run must be of one category (the engine reads one when it starts).
 """
@@ -42,6 +49,10 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data" / "validation"
 PRODUCTS = HERE / "products.csv"
+GOLDEN_TEST = ROOT / "data" / "golden" / "test_input.csv"   # the 10 control monitors (D86)
+GOLDEN_IDS = ROOT / "data" / "golden" / "ids.csv"            # product_id -> Icecat id (copy check)
+MONITORS = ["ic-119546896", "ic-120077292", "ic-130536256", "ic-14527716", "ic-28495459",
+            "ic-33273024", "ic-37632281", "ic-38023341", "ic-39284599", "ic-93475666"]   # D86 draw
 RAW = DATA / "tavily_results.jsonl"
 CANDIDATES = DATA / "candidates.csv"
 PAGES = DATA / "pages"
@@ -53,7 +64,15 @@ LOG_FIELDS = ["product_id", "credits", "candidates", "downloads", "usable", "fou
 
 
 def use_category(name):
-    """Point the engine at validation/categories/<name> before any other engine module reads it."""
+    """Point the engine at validation/categories/<name> before any other engine module reads it.
+
+    Monitors (the D86 control) keep the engine's own built-in settings and rules.
+    """
+    if name == "monitors":
+        import enrichment.category as category
+        if category.CATEGORY.name != "monitors":
+            raise SystemExit("monitors run with the built-in settings: unset ENRICH_CATEGORY")
+        return
     import enrichment.categories
     import enrichment.category as category
     category.CATEGORIES_DIR = HERE / "categories"
@@ -63,6 +82,8 @@ def use_category(name):
 
 def products(ids):
     rows = {r["product_id"]: r for r in csv.DictReader(PRODUCTS.open())}
+    rows.update({r["product_id"]: {**r, "category": "monitors"} for r in csv.DictReader(GOLDEN_TEST.open())
+                 if r["product_id"] in MONITORS})   # only the 10 drawn: no other test product by mistake
     missing = [i for i in ids if i not in rows]
     if missing:
         raise SystemExit(f"not in {PRODUCTS.name}: {', '.join(missing)}")
@@ -236,10 +257,17 @@ def position(done, before):
     return next((n for n, r in enumerate(others, 1) if r.get("result") == "usable"), None)
 
 
+def icecat_id(row):
+    """The Icecat id for the copy check: the control monitors only (D86); "" for the rest."""
+    if row["category"] != "monitors":
+        return ""
+    return {r["product_id"]: r["icecat_id"] for r in csv.DictReader(GOLDEN_IDS.open())}[row["product_id"]]
+
+
 def find_page(row, credits, key, context):
     """Steps 2 to 4. Returns (credits used, seconds searching, seconds downloading, found_by, position)."""
     from enrichment import page_verify as pv
-    pid, inputs, icecat_ids = row["product_id"], {row["product_id"]: row}, {row["product_id"]: ""}
+    pid, inputs, icecat_ids = row["product_id"], {row["product_id"]: row}, {row["product_id"]: icecat_id(row)}
     done = {(r["product_id"], r["url"]): r for r in csv.DictReader(STATUS.open())} if STATUS.exists() else {}
     used, search_s, download_s, found_by, pos = 0, 0.0, 0.0, "", None
     for query_type in ("first", "loose"):
@@ -306,9 +334,11 @@ def main():
     from enrichment.prompt import PROMPT_VERSION
     from enrichment.run import random_review, write_rows
 
-    # The two things opened up: no answer key, so no Icecat copy check; our own folders.
-    page_verify.load_icecat = lambda icecat_id: None
-    page_verify.icecat_copy_score = lambda text, icecat: 0.0
+    # The two things opened up: no answer key, so no Icecat copy check (kept for the
+    # control monitors, as in 4b, D86); our own folders.
+    if category != "monitors":
+        page_verify.load_icecat = lambda icecat_id: None
+        page_verify.icecat_copy_score = lambda text, icecat: 0.0
     assert page_checks.COPY_THRESHOLD > 0.0
     page_verify.STATUS, page_verify.OUT = STATUS, PAGES
     page_tier.STATUS_4B, page_tier.DIR_4B = STATUS, PAGES
