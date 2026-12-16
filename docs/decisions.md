@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D92](#d92-2026-12-16-build-all-phase-5-fixes-behind-switches-one-fresh-rerun-vr) | 2026-12-16 | Build the 16 fixes from the Round B findings, each behind an on/off switch (`enrichment/fixes.py`); check them on saved pages and cached model answers (no credits); then one rerun on 20 to 30 fresh products plus the old 30 and 10 test monitors | Process | Medium | In force | Being built |
 | [D91](#d91-2026-12-16-coverage-target-95-in-every-category-acceptance-is-a-human-call-vr) | 2026-12-16 | Coverage target is 95% in every category, electronics and apparel alike; what is acceptable below that is a human decision after enrichment, not a hard rule in the tool | Scope | Medium | In force | Round B: 57% overall |
 | [D90](#d90-2026-12-16-round-b-scope-blocking-and-a-matching-score-vr) | 2026-12-16 | Round B: brand and identity-word blocking, a matching score per page (two-way word overlap, codes with endings, exact brand site), useful page = 2 of our fields, choose by score x trust, weak match capped at medium, long pages cut, pick-largest setting; pass mark set on ~100 dev-monitor pages labeled by Claude | Matching and search | High | In force | Being built |
 | [D89](#d89-2026-12-16-the-30-products-get-full-seller-titles-vr) | 2026-12-16 | The 30 new products get full seller-style titles (what a catalog team actually receives); Round A results on short titles kept as the baseline; the 30 rerun after the filter redesign | Data | Medium | In force | Titles in `validation/products.csv` |
@@ -139,6 +140,12 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D92. 2026-12-16: Build all Phase 5 fixes behind switches, one fresh rerun (VR)
+- **VR's constraint:** 495 of 1,000 Tavily credits left; no rerun per fix. Build everything, then one rerun on 20 to 30 fresh products.
+- **Picked (VR "yes, start building"):** 10 clear fixes (findings 2, 6 to 13, 21) and 6 design items with Claude's picks (1 one-product check, 4 variant cap at medium, 14 weight with cable left blank, 15 "no" from the brand's full spec page at medium, 16 compare 4B and 8B on saved pages, 21b spec words count little). Not now: domain scorecard (3, parked), review load (18, measured), key rows (19, VR), test discipline (20, how we work).
+- **How:** each fix has a switch (`ENRICH_FIXES=all` or a list); off = the engine as before. Round B runner gets `--offline` (saved searches and pages only) and an answer cache (`data/validation/answer_cache.jsonl`), so a fix run reuses model answers. Baseline = an offline run with all switches off.
+- **Drawback accepted:** many changes at once; if a number drops, switch fixes off one at a time. Monitor fixes are confirmed on dev monitor pages before they count (D86, D88).
 
 ## D91. 2026-12-16: Coverage target 95% in every category; acceptance is a human call (VR)
 - **VR's point:** the target is above 95% coverage for every category, whatever it is. Electronics (headphones, monitors) publish their specs almost everywhere, so low coverage there is a pipeline problem. For categories with few pages (white-label goods, local toys, jewelry, bookcases), lower coverage can be accepted, but that is a human decision after the enrichment run, not a per-category target or a rule in the tool.

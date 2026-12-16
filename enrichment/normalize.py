@@ -9,6 +9,7 @@ normalizer per type. Every normalizer returns None when there is no usable value
 
 import re
 
+from enrichment import fixes
 from enrichment.category import CATEGORY
 
 FIELDS = CATEGORY.field_names()
@@ -36,6 +37,98 @@ def _rounded(number, decimals):
     return int(round(number)) if decimals == 0 else round(number, decimals)
 
 
+# ---------- D92 fixes: text cleaned before reading (each behind its switch) ----------
+
+# finding 7: unit words in other spellings and languages, read as the English unit
+UNIT_WORDS = [
+    (r"\b(?:zoll|pouces?|pulgadas?|pollici)\b|インチ|英寸", "inch"),
+    (r"\b(?:centi(?:metre|meter)s?|centim[eè]tres?|zentimeter)\b", "cm"),
+    (r"\b(?:milli(?:metre|meter)s?|millim[eè]tres?)\b", "mm"),
+    (r"(?<![a-z])gms?\s*/\s*m\s*(?:²|2)", "g/m²"),
+    (r"\b(?:stunden|heures|horas|ore)\b|時間", "hours"),
+    (r"\b(?:gramm|grammes?|gramos|grammi)\b", "g"),
+]
+# other-language color words (Japanese, German, French, Spanish, Italian pages)
+COLOR_WORDS = [
+    (r"ブラック|\bschwarz\b|\bnoir(?:e)?\b|\bnegro\b|\bnero\b", "black"),
+    (r"ホワイト|\bwei(?:ß|ss)\b|\bblanc(?:he)?\b|\bblanco\b|\bbianco\b", "white"),
+    (r"シルバー|\bsilber\b|\bargent[eé]?\b|\bplata\b|\bargento\b", "silver"),
+    (r"グレー|\bgrau\b|\bgris\b|\bgrigio\b", "grey"),
+]
+FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875}
+
+
+def _number_text(n):
+    return f"{n:.3f}".rstrip("0").rstrip(".")
+
+
+def _clean(spec_type, text):
+    if fixes.on("unit_words"):
+        for pattern, word in UNIT_WORDS + COLOR_WORDS:
+            text = re.sub(pattern, word, text, flags=re.I)
+        if spec_type in ("number", "pair", "size3d"):
+            text = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})(?![\d])", r"\1\2", text)   # "1,920" -> 1920
+    if fixes.on("inch_fractions"):
+        # finding 10: "34-1/2 in." and "35 3/8" are 34.5 and 35.375, not 2 and 8
+        text = re.sub(r"(\d+)(?:\s*-\s*|\s+)(\d+)\s*/\s*(\d+)(?![\d/])",
+                      lambda m: _number_text(int(m.group(1)) + int(m.group(2)) / int(m.group(3)))
+                      if int(m.group(3)) else m.group(0), text)
+        text = re.sub(r"(\d*)\s*([½¼¾⅛⅜⅝⅞])",
+                      lambda m: _number_text(int(m.group(1) or 0) + FRACTIONS[m.group(2)]), text)
+    return text
+
+
+LETTER = {"width": "W", "height": "H", "depth": "D"}
+USED = set()   # D92: the new reading rules used since the caller last cleared it (confidence caps them)
+SIZE_UNIT = r"(cm|mm|inches|inch|in\b|\"|”)"
+
+
+def _size_string(spec, text):
+    """finding 13: one length read out of a size string. Letters say which is which
+    ("30D x 60W x 170H cm"); two bare numbers are width x height ("77x147 cm"); three bare
+    numbers are left alone (furniture writes W x D x H or W x H x D). None: not a size string."""
+    letter = LETTER.get(spec.get("name"))
+    if not letter:
+        return None
+    lettered = re.findall(r"(\d+(?:\.\d+)?)\s*([WHDL])\b", text)
+    unit = re.search(SIZE_UNIT, text, re.I)
+    if len(lettered) >= 2 or (len(lettered) == 1 and lettered[0][1].upper() == letter and unit):
+        mine = [n for n, l in lettered if l.upper() == letter or (letter == "D" and l.upper() == "L")]
+        return number(spec, f"{mine[0]} {unit.group(1)}") if mine and unit else ""
+    bare = re.search(r"(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)(\s*[x×]\s*\d+(?:\.\d+)?)?", text)
+    if not bare:
+        return None
+    if bare.group(3) or letter == "D" or not unit:
+        return ""
+    return number(spec, f"{bare.group(1) if letter == 'W' else bare.group(2)} {unit.group(1)}")
+
+
+def size_from_string(field, text):
+    """The length a size string gives for this field (finding 13): None if the text is not a size
+    string or the field is not a length, "" if it can't say which number is this field's."""
+    spec = CATEGORY.fields.get(field, {})
+    if spec.get("type") != "number" or spec.get("name") not in LETTER:
+        return None
+    if fixes.ON & {"unit_words", "inch_fractions"}:
+        text = _clean("number", text)
+    return _size_string(spec, text)
+
+
+COUNTED = r"shel|tier|cube|compartment"
+
+
+def _count_phrase(spec, text):
+    """finding 8: "1 fixed shelf and 4 adjustable shelves" = 5; "4x2 cubes" = 8."""
+    if spec.get("decimals") != 0 or not re.search(COUNTED, str(spec.get("units")), re.I):
+        return None
+    m = re.search(r"(\d+)\s+(?:fixed|stationary)\b.{0,20}?\b(?:and|\+|&|,)\s*(\d+)\s+adjustable", text, re.I) \
+        or re.search(r"(\d+)\s+adjustable\b.{0,20}?\b(?:and|\+|&|,)\s*(\d+)\s+(?:fixed|stationary)", text, re.I)
+    if m:
+        return int(m.group(1)) + int(m.group(2))
+    m = re.search(r"(\d+)\s*[x×]\s*(\d+)\s*(?:cubes?|compartments?)", text, re.I)
+    return int(m.group(1)) * int(m.group(2)) if m else None
+
+
 # ---------- brand: copied from the input, mapped through the brand list ----------
 
 def brand(raw):
@@ -58,6 +151,16 @@ def number(spec, raw):
         text = _decimal_comma(text)
     if not text:
         return None
+    if fixes.on("count_phrases"):
+        counted = _count_phrase(spec, text)
+        if counted is not None:
+            USED.add("counting phrase")
+            return counted
+    if fixes.on("size_pairs"):
+        sized = _size_string(spec, text)
+        if sized is not None:
+            USED.add("size string")
+            return sized if sized != "" else None
     if spec.get("range"):
         span = re.search(spec["range"], text, re.I)
         if span:
@@ -98,13 +201,20 @@ def choice(spec, raw):
     text = _text(raw)
     if not text:
         return None
+    values = spec["values"] + (spec.get("more", []) if fixes.on("synonyms") else [])   # finding 9
+    if fixes.on("specific_choice") and spec["pick"] == "first_in_list":
+        # finding 12: the most specific phrase wins: "Classic fit for loose comfort" is regular
+        found = [(-len(m.group(0)), i, v["value"]) for i, v in enumerate(values)
+                 if (m := re.search(v["pattern"], text, re.I))]
+        if found:
+            return min(found)[2]
     if spec["pick"] == "first_in_text":
-        found = [(m.start(), v["value"]) for v in spec["values"]
+        found = [(m.start(), v["value"]) for v in values
                  if (m := re.search(v["pattern"], text, re.I))]
         if found:
             return min(found)[1]
     else:
-        for v in spec["values"]:
+        for v in values:
             if re.search(v["pattern"], text, re.I):
                 return v["value"]
     if spec.get("not_a_value") and re.search(spec["not_a_value"], text, re.I):
@@ -151,6 +261,8 @@ def size3d(spec, raw):
     if not text:
         return None
     parts = re.findall(spec["part"], text, re.I)
+    if fixes.on("size_pairs") and len(parts) == 6:
+        parts = parts[:3]   # "53.96 x 32.22 x 4.46 cm (21.24" x 12.69" x 1.76")": the first three
     if len(parts) != 3:
         return None
     # "540 x 320 x 40 mm": a unit written only once at the end applies to all three
@@ -179,4 +291,6 @@ def normalize(field, raw):
     spec = CATEGORY.fields[field]
     if spec["type"] == "brand":
         return brand(raw)
+    if raw and (fixes.ON & {"unit_words", "inch_fractions"}):
+        raw = _clean(spec["type"], raw)
     return TYPES[spec["type"]](spec, raw)

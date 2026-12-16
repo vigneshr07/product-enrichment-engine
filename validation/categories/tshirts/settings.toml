@@ -36,6 +36,9 @@ values = [
   { value = "slim", pattern = '''\b(?:slim|fitted)\b''' },
   { value = "regular", pattern = '''\b(?:regular|classic[\s-]*fit|standard[\s-]*fit)\b''' },
 ]
+more = [
+  { value = "regular", pattern = '''\b(?:regular|retail[\s-]*fit)\b''' },
+]
 
 [[fields]]
 name = "sleeve_length"

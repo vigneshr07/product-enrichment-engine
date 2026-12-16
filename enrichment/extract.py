@@ -10,10 +10,13 @@ without Ollama.
 import json
 from datetime import datetime, timezone
 
+from enrichment import fixes
+
 from enrichment.category import CATEGORY
 from enrichment.checks import find_source, value_from_quote
 from enrichment.evidence import extended_quote
 from enrichment.llm import LLMError, LLMUnavailable
+from enrichment.normalize import normalize
 from enrichment.normalize import FIELDS, brand, brand_is_known, counts_to_text, not_a_value, size3d_to_text
 from enrichment.prompt import COUNT_FIELDS, TEXT_FIELDS, build_prompt
 
@@ -86,6 +89,8 @@ def _text_field(out, row, field, item):
     if stop:
         _set(out, field, status=stop[0], source=source)
         return [stop[1]]
+    from enrichment.normalize import USED
+    USED.clear()
     normalized = value_from_quote(field, value, quote)
     if normalized is None:
         # 4b (VR, 2026-12-15): a quote cut off just before its unit may run on in the source
@@ -99,6 +104,11 @@ def _text_field(out, row, field, item):
     if normalized is None:
         _set(out, field, status="rejected", source=source)
         return [f"{field}: value not supported by quote"]
+    if fixes.on("largest_quote") and CATEGORY.fields[field].get("pick") == "largest":
+        # D92 finding 11: the model answered "30 hours"; its quote says "30 h ANC on, 40 h off"
+        in_quote = normalize(field, quote)
+        if in_quote is not None and in_quote > normalized:
+            normalized = in_quote
     stop = RULES.value_check(field, value, quote, normalized, row.get(source))
     if stop:
         # not_found: the category leaves it empty on purpose (no source); otherwise flagged
@@ -107,11 +117,13 @@ def _text_field(out, row, field, item):
     if CATEGORY.type_of(field) == "size3d":
         normalized = size3d_to_text(normalized)
     _set(out, field, value=str(normalized), status="found", source=source)
+    # D92: read by a new rule, not a plain number-and-unit match: confidence makes it medium at most
+    notes = [f"{field}: read by {', '.join(sorted(USED))} (note)"] if USED else []
     doubt = RULES.page_doubt(field, normalized, row.get(source)) if hasattr(RULES, "page_doubt") else None
     if doubt:   # the value stays; confidence.level makes it "low" (D45 option 2, 2026-12-15)
         _set(out, field, conflict=doubt)
-        return [f"{field}: {doubt}"]
-    return []
+        return [f"{field}: {doubt}"] + notes
+    return notes
 
 
 def _counts(out, row, field, items):

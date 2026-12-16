@@ -25,6 +25,7 @@ Used only by validation/round_b.py for now; the pipeline's own path is unchanged
 import re
 from urllib.parse import urlparse
 
+from enrichment import fixes
 from enrichment.category import CATEGORY
 from enrichment.codes import codes_for
 from enrichment.library import squash
@@ -132,11 +133,35 @@ def our_words(row):
     """Our identity words: the title before its first comma, plus our real codes."""
     title = row["name"].split(",")[0]
     words = _identity(title, row["brand"])
+    if fixes.on("spec_words"):
+        # D92 finding 21b: a shop title full of specs ("144HZ 2HDMI 2DP 1MS") is not the name
+        words = [w for w in words if not re.fullmatch(SPEC_WORD, w)]
     for code in real_codes(row):
         flat = squash(code)
         if flat and flat not in words:
             words.append(flat)
     return words
+
+
+SPEC_WORD = r"\d+(?:hz|ms|k|p|gb|tb|mah|w|hdmi|dp|usb|nits|cd|bit)"
+
+
+def not_one_product(head, url):
+    """D92 finding 1: a page about many products or about a comparison, not one product page.
+    The reason, or "" when it looks like one product."""
+    from urllib.parse import urlparse
+    parts = urlparse(url)
+    path, host = parts.path.lower(), (parts.hostname or "").lower()
+    if re.search(r"(^|\.)(forums?|community|discussions?|answers)\.", host) or \
+            re.search(r"/(t5|forums?|community|discussions?|threads?|questions)/", path) or \
+            host.endswith(("reddit.com", "quora.com")):
+        return "a forum or community page"
+    if re.search(r"/(collections?|categor(y|ies)|shop-all|search|compare)(/|$)", path) and "/products/" not in path:
+        return "a collection or category page"
+    name = " ".join((head or "").split()[:30]).lower()
+    if re.search(r"\b(vs\.?|versus|compared|comparison|best \d*|top \d+|review)\b", name):
+        return "a comparison, best-of or review page"
+    return ""
 
 
 def _has(word, page_words):
@@ -206,7 +231,17 @@ def name_segments(head, text, is_pdf):
     A PDF's name is in its first lines. Marketing lines ("Engineered to keep you agile") are
     separate pieces, so they don't count against the product's name."""
     source = "\n".join((head or text or "").splitlines()[:6]) if is_pdf else (head or "")
-    return [s.strip() for s in SEPARATORS.split(source) if s and s.strip()][:12]
+    pieces = [s.strip() for s in SEPARATORS.split(source) if s and s.strip()][:12]
+    if fixes.on("amazon_name"):
+        # D92 finding 2: Amazon's head runs its section labels together ("Product details Style
+        # Item details Materials & Care ..."): a piece that long is not a name. Kept only if
+        # nothing shorter is there.
+        short = [p for p in pieces if len(p.split()) <= NAME_WORDS]
+        pieces = short or pieces
+    return pieces
+
+
+NAME_WORDS = 16   # a product name is shorter than this many words
 
 
 class Corpus:
@@ -260,6 +295,8 @@ def other_code(codes, page_words):
     for w in page_words:
         if len(w) < 8 or not any(ch.isdigit() for ch in w) or any(_has(c, {w}) for c in codes):
             continue
+        if fixes.on("own_code_ending") and any(c.startswith(w) and len(c) - len(w) <= VARIANT_ENDING for c in codes):
+            continue   # D92 finding 21: 27MP48HQ is our 27MP48HQ-P without its ending, not a sibling
         for c in long_codes:
             if abs(len(w) - len(c)) <= 1 and sum(a == b for a, b in zip(w, c)) / len(c) >= 0.6:
                 return w

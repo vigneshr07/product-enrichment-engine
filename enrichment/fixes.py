@@ -1,0 +1,39 @@
+"""On/off switches for the Phase 5 fixes (D92), so each one can be turned off alone.
+
+Set before the engine is imported:  ENRICH_FIXES=all  (every fix on), a comma list of names
+(only those on), or unset / empty (all off: the engine behaves exactly as before D92).
+The names match the findings in docs/phase5-results.md.
+"""
+
+import os
+
+ALL = {
+    "quote_spaces",      # 6: the quote finder ignores spaces around quote marks and brackets
+    "label_units",       # 7: a unit in the field's label, a bare number for a named field
+    "unit_words",        # 7: more unit spellings (centimetres, Zoll, gm/m2, 60W), thousands commas
+    "count_phrases",     # 8: "1 fixed shelf and 4 adjustable shelves" = 5, "4x2 cubes" = 8
+    "synonyms",          # 9: "retail fit" = regular
+    "inch_fractions",    # 10: "34-1/2 in." = 34.5 in
+    "largest_quote",     # 11: pick-largest also reads the quote
+    "specific_choice",   # 12: the longest matching phrase wins ("classic fit" over "loose")
+    "size_pairs",        # 13: "77x147 cm" is width x height
+    "no_cable_weight",   # 14: a weight stated "with cable" is left blank
+    "say_no",            # 15: a yes/no field the brand's full spec page never mentions is "no"
+    "one_product",       # 1: listing, article and forum pages are not product pages
+    "amazon_name",       # 2: the product title, not section labels, is the page's name
+    "variant_cap",       # 4: a missing or extra rare model word caps the page at medium
+    "own_code_ending",   # 21: our code without its ending is ours, not a sibling
+    "spec_words",        # 21b: spec-looking title words ("144hz", "1ms") count little
+}
+
+_raw = os.environ.get("ENRICH_FIXES", "").strip()
+ON = set(ALL) if _raw == "all" else {n.strip() for n in _raw.split(",") if n.strip()}
+_unknown = ON - ALL
+if _unknown:
+    raise ValueError(f"unknown fix names: {', '.join(sorted(_unknown))}")
+
+
+def on(name):
+    if name not in ALL:
+        raise ValueError(f"unknown fix name: {name}")
+    return name in ON

@@ -54,10 +54,21 @@ CATEGORIES = {
         ("shelves", "count", [(r"shelves\b|shelf\b|tiers?\b", 1)], "the number of shelves or tiers, with the word."),
     ]),
 }
-RULES = '''"""Phase 5: empty hooks. This category has no code of its own."""
+# D92 finding 9: words added after Round B, used only when the "synonyms" switch is on
+MORE = {("tshirts", "fit"): {"regular": ["retail fit"]}}
+
+RULES = '''"""Phase 5: hooks. No category has code of its own; the D92 weight rule is shared."""
+import re
+from enrichment import fixes
 NOTES = ("\\0",)
 def quote_check(field, value, quote): return None
-def value_check(field, value, quote, normalized, source_text): return None
+def value_check(field, value, quote, normalized, source_text):
+    # D92 finding 14: a weight stated only "with cable" is not the headphones' weight
+    if (fixes.on("no_cable_weight") and field == "weight"
+            and re.search(r"\\b(with|incl\\.?|including)\\s+(the\\s+)?cable", quote or "", re.I)
+            and not re.search(r"\\bwithout\\s+(the\\s+)?cable", quote or "", re.I)):
+        return "not_found", "weight: only stated with the cable"
+    return None
 def count_supported(field, kind, count, quote): return True
 def cross_checks(out): return []
 def weak_quote(field, quote): return False
@@ -91,6 +102,10 @@ def make_settings(name):
             out.append("values = [")
             out += [f'  {{ value = "{v}", pattern = {toml(words(v, w))} }},' for v, w in spec.items()]
             out.append("]")
+            if (name, field) in MORE:
+                out.append("more = [")
+                out += [f'  {{ value = "{v}", pattern = {toml(words(v, w))} }},' for v, w in MORE[(name, field)].items()]
+                out.append("]")
         else:
             if kind == "largest":   # several values on the page: the largest is the answer (D90)
                 out.append('pick = "largest"')

@@ -50,6 +50,33 @@ PASS = 0.55    # set on 116 labeled dev monitor pages (validation/tune_pass_mark
 STRONG = 0.8   # below this, values are capped at medium (they go to review)
 MAX_DOWNLOADS = 5
 RESULTS = 20
+OFFLINE = False   # --offline (D92): saved searches and saved pages only, no network
+ANSWERS = DATA / "answer_cache.jsonl"   # model answers by prompt, so fix runs need no model call
+
+
+class CachedAsk:
+    """llm.ask with a cache keyed by model and prompt (temperature 0, so the same prompt gives
+    the same answer). Fixes that only change checks re-use every answer; a new page or prompt
+    asks the model."""
+
+    def __init__(self, ask, model):
+        self.ask, self.model, self.saved, self.hits, self.calls = ask, model, {}, 0, 0
+        if ANSWERS.exists():
+            for line in ANSWERS.open():
+                r = json.loads(line)
+                self.saved[r["key"]] = r["result"]
+
+    def __call__(self, prompt):
+        key = hashlib.sha256(f"{self.model}\n{prompt}".encode()).hexdigest()
+        if key in self.saved:
+            self.hits += 1
+            return self.saved[key]
+        self.calls += 1
+        result = self.ask(prompt)
+        self.saved[key] = result
+        with ANSWERS.open("a") as f:
+            f.write(json.dumps({"key": key, "result": result}, ensure_ascii=False) + "\n")
+        return result
 
 PAGE_FIELDS = ["tag", "product_id", "query_type", "url", "kind", "file", "http", "result", "score",
                "recall", "precision", "useful", "why"]
@@ -186,6 +213,8 @@ class Pages:
         from enrichment.library_fetch import fetch
         if url in self.files and (PAGES / self.files[url]).exists():
             return (PAGES / self.files[url]).read_bytes(), self.http.get(url, "200"), False
+        if OFFLINE:
+            return None, "offline: not saved", False
         if self.host(url) in self.skip:
             return None, "skipped: site blocked earlier", False
         http, _, body = fetch(url, context)
@@ -238,20 +267,25 @@ def look(row, cands, pages, context, icecat, tag, query_type):
         if icecat is not None and pc.icecat_copy_score(text, icecat) >= pc.COPY_THRESHOLD:
             append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "rejected: Icecat copy"})
             continue
+        from enrichment import fixes
+        if fixes.on("one_product") and (why_not := mt.not_one_product(head, c["url"])):
+            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": f"rejected: {why_not}"})
+            continue
         s = mt.score(row, head, text, c["url"], is_pdf)
         ok, hits = mt.useful(text)
         result = "pass" if s["score"] >= PASS and ok else ("not useful" if s["score"] >= PASS else "low score")
         append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": result, "score": s["score"], "recall": s["recall"],
                                         "precision": s["precision"], "useful": hits, "why": s["why"]})
         if result == "pass":
-            passing.append({**c, "score": s["score"], "why": s["why"], "text": text, "file": rec["file"]})
+            passing.append({**c, "score": s["score"], "why": s["why"], "text": text, "file": rec["file"],
+                            "recall": s["recall"], "precision": s["precision"]})
             if c["kind"] == "brand site" and s["score"] >= STRONG:
                 break   # a clear brand-site match: no need to look further
     return passing, downloads
 
 
-def read_best(row, text_out, best, run_info):
-    from enrichment import llm, page_tier as pt
+def read_best(row, text_out, best, run_info, ask):
+    from enrichment import page_tier as pt
     from enrichment import matching as mt
     from enrichment.confidence import add_levels
     from enrichment.extract import process_row
@@ -260,15 +294,43 @@ def read_best(row, text_out, best, run_info):
     note = f"page: {best['kind']} score {best['score']}: {best['url']}"
     page_row = {"product_id": row["product_id"], "brand": row["brand"], "model_number": row["model_number"],
                 "page": mt.spec_window(best["text"])}
-    page_out = process_row(page_row, llm.ask, run_info)
+    page_out = process_row(page_row, ask, run_info)
     if page_out["overall_status"] == "error":
         out = add_levels(pt.flag(text_out, [note, f"page error: {page_out['error']}"]))
         out["needs_review"] = "true"
         return out
     out = add_levels(pt.flag(pt.merge(text_out, page_out), [note]), page_found=True)
-    if best["kind"] != "brand site" or best["score"] < STRONG:
+    from enrichment import fixes
+    weak_half = fixes.on("variant_cap") and min(best.get("recall", 1), best.get("precision", 1)) < STRONG
+    if best["kind"] != "brand site" or best["score"] < STRONG or weak_half:
+        # D92 finding 4: both halves must be strong for high; one perfect half no longer
+        # carries a missing "Club" or an extra "with doors"
         pt.cap_other_source(out, page_out)   # high -> medium for values from this page
+    if fixes.on("say_no") and best["kind"] == "brand site" and best["score"] >= STRONG:
+        say_no(out, page_row["page"])
     return out
+
+
+def say_no(out, page_text):
+    """D92 finding 15: a yes/no field that the brand's own full spec page never mentions is "no"
+    (pages say "noise cancelling" when there is some, rarely "no noise cancelling"). Medium at
+    most: it is read from silence, not from a quote."""
+    import re
+    from enrichment import matching as mt
+    from enrichment.category import CATEGORY
+    full, _ = mt.useful(page_text, 3)
+    if not full:
+        return
+    for name, field in CATEGORY.fields.items():
+        values = {v["value"]: v["pattern"] for v in field.get("values", [])}
+        if set(values) != {"yes", "no"} or out.get(f"{name}_value"):
+            continue
+        if re.search(values["yes"], page_text or "", re.I) or re.search(values["no"], page_text or "", re.I):
+            continue   # the page talks about it: only a quote may fill it
+        out.update({f"{name}_value": "no", f"{name}_status": "found", f"{name}_source": "page",
+                    f"{name}_evidence": "(not mentioned on the brand's full spec page)",
+                    f"{name}_confidence": "medium",
+                    f"{name}_reason": "no: not mentioned on the brand's full spec page (D92)"})
 
 
 def main():
@@ -277,7 +339,14 @@ def main():
     parser.add_argument("--titles", choices=["short", "long"], required=True)
     parser.add_argument("--tag", required=True, help="names the output, e.g. short or long")
     parser.add_argument("--max-credits", type=int, default=0)
+    parser.add_argument("--offline", action="store_true", help="saved searches and pages only (D92)")
+    parser.add_argument("--fixes", default="", help="D92 switches: all, or a comma list (default: none)")
+    parser.add_argument("--model", default="", help="D92 finding 16: another Ollama model, e.g. qwen3:8b-q4_K_M")
     args = parser.parse_args()
+    import os
+    os.environ["ENRICH_FIXES"] = args.fixes   # read by enrichment/fixes.py at import
+    global OFFLINE
+    OFFLINE = args.offline
     if args.titles == "short":
         ra.PRODUCTS = SHORT_TITLES
     rows = ra.products(args.products)
@@ -292,6 +361,8 @@ def main():
     from enrichment.prompt import PROMPT_VERSION
     from enrichment.run import random_review, write_rows
 
+    if args.model:
+        llm.use_model(args.model)
     llm.CONTEXT_TOKENS = 16384   # long pages (D90)
     out_path = DATA / f"round_b_{args.tag}_{category}.csv"
     done = {r["product_id"] for r in csv.DictReader(out_path.open())} if out_path.exists() else set()
@@ -304,6 +375,7 @@ def main():
               for line in raw.open() for r in [json.loads(line)] if r["product_id"] in ids for x in r["results"]]
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
     print(f"word rarity from {len(titles)} search-result titles")
+    ask = CachedAsk(llm.ask, llm.model_id())
     run_info = {"run_id": f"round-b-{args.tag}", "model": llm.model_id(), "prompt_version": PROMPT_VERSION}
     page_info = {**run_info, "prompt_version": PROMPT_VERSION + "-page"}
 
@@ -315,7 +387,7 @@ def main():
         print(f"{pid} {row['name']}")
         start = time.monotonic()
         icecat = page_checks.load_icecat(ra.icecat_id(row)) if category == "monitors" else None
-        text_out = review_by_level(add_levels(process_row(row, llm.ask, run_info)))
+        text_out = review_by_level(add_levels(process_row(row, ask, run_info)))
         used, n_results, n_kept, n_down, passing, found_by = 0, 0, 0, 0, [], "-"
         for query_type in ("first", "loose"):
             results, c = results_for(row, query_type, args.titles, credits, key, context)
@@ -329,7 +401,7 @@ def main():
                 break
         trust = __import__("enrichment.matching", fromlist=["TRUST"]).TRUST
         best = max(passing, key=lambda p: p["score"] * trust[p["kind"]]) if passing else None
-        out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info)
+        out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info, ask)
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" and random_review(pid):
             out["needs_review"] = "true"
@@ -343,7 +415,7 @@ def main():
         append(LOG, LOG_FIELDS, log)
         print(f"  results {n_results}, kept {n_kept}, downloads {n_down}, passing {len(passing)}, "
               f"chosen: {log['kind'] or 'none'} {log['score']} {log['chosen'][:80]}")
-    print(f"credits used: {credits.used}; output: {out_path}")
+    print(f"credits used: {credits.used}; model calls {ask.calls}, cached answers {ask.hits}; output: {out_path}")
 
 
 if __name__ == "__main__":

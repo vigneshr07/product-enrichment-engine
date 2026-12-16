@@ -85,6 +85,8 @@ def level(field, out, page_found):
         return "medium"                                             # rules 3 and 4
     if out.get(f"{field}_status") == "conflict":
         return "medium"
+    if "read by " in out.get(f"{field}_reason", "") and "(note)" in out.get(f"{field}_reason", ""):
+        return "medium"                                             # D92: a new reading rule
     if kind == "counts" and set(normalize(field, value) or {}) & _added_up_types(out, field):
         return "medium"                                             # rule 5
     return "high"                                                   # rule 6

@@ -10,6 +10,7 @@ live in that category's rules.py.
 
 import re
 
+from enrichment import fixes
 from enrichment.category import CATEGORY
 from enrichment.evidence import _squash, evidence_found
 from enrichment.normalize import normalize
@@ -48,12 +49,51 @@ def value_from_quote(field, value, quote):
     ("165Hz" in "144Hz, 165Hz OC") or both normalize to the same thing
     ("2560 x 1440" vs "2560x1440").
     """
+    if fixes.on("size_pairs"):
+        # D92 finding 13: the quote is a size string ("77x147 cm", "30D x 60W x 170H cm"): the
+        # value is what the string gives for this field, if the model's number is in it
+        from enrichment.normalize import size_from_string
+        sized = size_from_string(field, quote)
+        if sized is not None:
+            mine = re.findall(r"\d+(?:\.\d+)?", value or "")
+            in_quote = re.findall(r"\d+(?:\.\d+)?", quote or "")
+            return sized if sized != "" and mine and mine[0] in in_quote else None
     value_norm = normalize(field, with_quote_unit(field, value, quote))
     value_in_quote = bool(_squash(value)) and _squash(value) in _squash(quote)
     if value_norm is None and value_in_quote:
         value_norm = normalize(field, quote)   # e.g. value "27" from quote "27-inch"
-    if value_norm is None:
-        return None                             # not a readable value
-    if value_in_quote or normalize(field, quote) == value_norm:
+    if value_norm is not None and (value_in_quote or normalize(field, quote) == value_norm):
         return value_norm
+    if fixes.on("label_units"):
+        from enrichment.normalize import USED
+        found = label_unit_value(field, value, quote)
+        if found is not None:
+            USED.add("unit in the label")
+        return found
     return None
+
+
+LABEL_UNIT = r"\(\s*([^\d()]{1,12}?)\s*\)"
+
+
+def label_unit_value(field, value, quote):
+    """D92 finding 7: the unit is in the field's label, before the number:
+    "Display Panel Size (inch) : 23.8", "Bildschirmgröße (Zoll) 27.0". The value's numbers must
+    all be written after the label; read them with the label's unit."""
+    if CATEGORY.type_of(field) != "number":
+        return None
+    m = re.search(LABEL_UNIT, quote or "")
+    if not m:
+        return None
+    numbers = re.findall(r"\d+(?:[.,]\d+)?", value or "")
+    after = re.findall(r"\d+(?:[.,]\d+)?", quote[m.end():])
+    if len(numbers) != 1 or not any(_same_number(numbers[0], a) for a in after):
+        return None
+    return normalize(field, f"{numbers[0]} {m.group(1)}")
+
+
+def _same_number(a, b):
+    try:
+        return abs(float(a.replace(",", ".")) - float(b.replace(",", "."))) < 1e-6
+    except ValueError:
+        return False

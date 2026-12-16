@@ -13,6 +13,8 @@ saying 'Diagonal 21.5", 54.6cm') may run on to the next comma, semicolon or line
 
 import re
 
+from enrichment import fixes
+
 LOOK_ALIKES = str.maketrans({"”": '"', "“": '"', "″": '"', "’": "'", "‘": "'",
                              "′": "'", "–": "-", "—": "-", " ": " "})
 
@@ -32,7 +34,18 @@ def locate(quote, source_text):
     if not parts:
         return None   # no quote means no evidence
     pattern = SEPARATORS.join(map(re.escape, parts))
+    if fixes.on("quote_spaces"):
+        # D92 finding 6: IKEA writes '35 3/8 ")', the model '35 3/8")': spaces next to quote
+        # marks and brackets don't change what is said, so they may be there or not
+        pattern = SEPARATORS.join(_loose(p) for p in parts)
     return re.search(pattern, (source_text or "").translate(LOOK_ALIKES), re.I)
+
+
+def _loose(part):
+    out = ""
+    for ch in part:
+        out += (r"\s*" + re.escape(ch) + r"\s*") if ch in "\"'()[]/" else re.escape(ch)
+    return out
 
 
 def evidence_found(quote, source_text):
