@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D88](#d88-2026-12-16-no-predictions-in-phase-5-run-all-40-then-tune-vr) | 2026-12-16 | No predictions in Phase 5 (rule 3 paused); run Round A on all 40 now; then tune what fails (on the 30 new products only, never on the 10 test monitors); Claude checks its own grading against the monitors' answer key | Process, measurement | Medium | In force | Run started 2026-12-16 |
 | [D87](#d87-2026-12-16-claude-grades-the-phase-5-values-not-vr-vr) | 2026-12-16 | VR does no hand checking in Phase 5; Claude grades the 30 non-monitor products against the saved pages; the 10 monitors are scored against the answer key | Measurement | High | In force | How far Claude's grades can be trusted: assumption #48 |
 | [D86](#d86-2026-12-16-10-golden-test-monitors-as-a-control-vr) | 2026-12-16 | 10 golden test monitors added to Phase 5 as a control (40 products, 4 categories), drawn from the 52 that 4b found by web search | Measurement | Medium | In force | Runner change for monitors not built yet |
 | [D85](#d85-2026-12-16-download-order-kept-decided-after-round-a-vr) | 2026-12-16 | Download order kept (brand site, spec pages and PDFs, the rest); big retailers second is decided after Round A | Web search | Low | In force (Phase 5 runner) | Waits on Round A |
@@ -135,6 +136,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D88. 2026-12-16: No predictions in Phase 5; run all 40, then tune (VR)
+- **Picked (VR):** no predictions and no hand checking this phase. VR's view: a week of work ended in review findings that it isn't a tool yet; Phase 5 is to find out whether it works, and to tune it until it does. "Let's go ahead and do this check."
+- **Effect:** CLAUDE.md rule 3 paused for Phase 5. Round A started on all 40 (monitors first, as the control), caps 30, 40, 50 and 50 credits per category (estimate about 115). H1 rerun with the "gm" unit; its first output kept in `data/validation/h1_before_gm/`.
+- **Tuning (Claude's limit, stated to VR):** fixes are tried on the 30 new products (that is Round B). The 10 monitors are held-out test products: nothing is tuned on them, or they stop being a fair check.
+- **Grading check (#48), handed to Claude:** Claude grades the 10 monitors' values without the answer key first, then compares with the key. The agreement rate says how far Claude's grades of the 30 can be trusted.
+- **Claude's view, for the record:** the monitor work is not wasted: 93.6% accuracy on held-out test. What the review found is that it is not yet general; that is what this phase measures.
 
 ## D87. 2026-12-16: Claude grades the Phase 5 values, not VR (VR)
 - **Picked (VR):** no hand checking by VR this phase. In VR's words: hours of review went in, and they led to review findings that the work is not yet what a tool needs. Claude grades.
