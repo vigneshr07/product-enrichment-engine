@@ -52,3 +52,28 @@ Two fewer right values, three fewer wrong ones. Precision first, so not worse th
 - **D79 test:** at least 15 of 30, passed by both. No wrong values out unseen: failed by the short run (B5), passed by the long run. Monitors not worse than 4b: passed.
 - **The hole: listing pages.** A brand-site collection page lists many products and has the full name in it, so it scores 1.0 and its filter labels look like specs. Same family: comparison articles (H9 long) and forum threads (HP 24uh).
 - **Bias note:** Claude picked the 30 products, wrote the titles, labeled the pass-mark pages and graded these results. No one checked the grades (assumption #48).
+
+### The 30 products: values, against VR's answer key (2026-12-16)
+
+Key: `validation/labels/answer_key_30_filled.xlsx` (VR, from the web; "unknown" where no source states a field), as CSV in `answer_key_30.csv`. Scorer: `validation/score_round_b.py`. Rules set before scoring: choices must match; numbers right within 1% or half a unit, near miss within 5%. Coverage = right / fields the key knows. Brand not counted.
+
+| | Short titles | Long titles | Monitors, Round B (for scale) |
+|---|---|---|---|
+| Right / near miss / wrong | 77 / 3 / 9 | 92 / 2 / 9 | 40 / 0 / 1 |
+| Accuracy | 87% | 89% | 98% |
+| Coverage | 53% | 63% | 53% |
+| High confidence: right / wrong | 32 / 0 | 24 / 5 (all in review) | 11 / 0 |
+| Wrong values out unseen | 3 (B5, wrong page) | 2 (H1, H7, right page) | |
+
+By category (long titles): headphones 92% accurate, 77% coverage; t-shirts 93%, 58%; bookcases 82%, 56%.
+
+Why each wrong value happened (evidence checked):
+1. **Inch fractions misread:** "34-1/2 in." read as 2 in (B4 width 5.1, depth 20.3; both runs).
+2. **Listing and article pages:** B5 size filter (3 values); H9 battery 28 h taken from another product in a comparison article.
+3. **Pick-largest only sees the model's answer:** H1 evidence says 30 h with ANC, 40 h without; the model returned "30 hours", so 30 went out (unseen).
+4. **Choice words in the wrong order:** "Classic fit for loose comfort" became relaxed because "loose" is checked before "classic fit" (T1, both runs).
+5. **Size strings:** "77x147 cm" gave width 147 (B2, low confidence).
+6. **Rule gap:** H7 page states 375 g with cable only; the key has 270 g without (out unseen).
+7. **Sources disagree:** B8 width 71.1 vs 78.1 cm (different shop pages), not counted as a tool bug.
+
+Blanks: about 20 per run where the chosen page seems to state the value (rough text search), so the tool missed it; 24 to 34 where the page lacks it. T-shirt pages often state no fit or neckline; the tool never writes "no" for noise cancelling, because pages rarely say it.
