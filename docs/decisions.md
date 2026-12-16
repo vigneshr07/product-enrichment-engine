@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D85](#d85-2026-12-16-download-order-kept-decided-after-round-a-vr) | 2026-12-16 | Download order kept (brand site, spec pages and PDFs, the rest); big retailers second is decided after Round A | Web search | Low | In force (Phase 5 runner) | Waits on Round A |
 | [D84](#d84-2026-12-16-local-commits-allowed-again-github-still-paused-vr) | 2026-12-16 | Local commits are fine again; no push to GitHub until Phase 5 is complete unless VR says yes (maybe a branch then) | Process | Low | In force | 6 local commits so far |
 | [D83](#d83-2026-12-16-download-cap-3-vs-20-measured-in-one-run-vr) | 2026-12-16 | Round A downloads as run in 4b (3 other pages, then up to 20) and logs where the page came, so one run shows cap 3 vs cap 20 | Web search | Medium | In force (Phase 5 runner) | H1: position 1, within 3 |
 | [D82](#d82-2026-12-16-search-20-results-brand-site-first-no-brand-list-vr) | 2026-12-16 | Search asks for 20 results (same 1 credit); the brand's own site is found by its name in the address, no typed brand list; download order brand site, spec pages and PDFs, then the rest | Web search | High | In force (Phase 5 runner) | H1: Sony's pages ranked first, all 403 (blocked, D30); a spec site used |
@@ -132,6 +133,14 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D85. 2026-12-16: Download order kept, decided after Round A (VR)
+- **Question:** when the brand's site blocks us (Sony, assumption #46), should big retailers (Best Buy, B&H) come before spec sites like fullspecs.net? Raised last session on the belief that fullspecs.net gave the wrong battery.
+- **Found (Claude, 2026-12-16):** the page was right ("30 Hrs (NC On), 40 Hrs (NC Off)"); the model copied both; the number reader takes the first number (`re.search` in `enrichment/normalize.py`), so 30. An extraction error, not a source error. Best Buy (result 5) and B&H (result 13) were in H1's results but never downloaded.
+- **Options:** A keep the order, decide after Round A; B retailers second now (needs a typed retailer list, a manual step, ruled out; based on 1 product); P probe Best Buy and B&H for H1 first (2 downloads, no credits).
+- **Picked (VR): A.** VR expects Best Buy, B&H and Amazon to block us too (assumption #47). Retailers second would only reorder: a blocked site falls through to the next, costs no credit and doesn't count toward the cap of 3.
+- **For Round A:** tag each wrong value as "bad page" or "bad extraction", so the order can be judged on 30 products. Easy to change later: one function (`rank` in `validation/round_a.py`), saved search results.
+- **Not decided here:** "take the largest number" for a "longest" field is an engine change; logged as a Round A finding, fix considered for Round B.
 
 ## D84. 2026-12-16: Local commits allowed again, GitHub still paused (VR)
 - **Picked (VR):** "locally you can commit"; GitHub is decided later, maybe on a separate branch. Replaces the local half of the 2026-12-15 pause (CLAUDE.md rule 8).
