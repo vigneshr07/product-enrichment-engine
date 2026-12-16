@@ -16,6 +16,7 @@ Every design decision: the options, what was picked, why, and what it did to the
 
 | ID | Date | Decision | Type | Impact | Status | Result |
 |---|---|---|---|---|---|---|
+| [D82](#d82-2026-12-16-search-20-results-brand-site-first-no-brand-list-vr) | 2026-12-16 | Search asks for 20 results (same 1 credit); the brand's own site is found by its name in the address, no typed brand list; download order brand site, spec pages and PDFs, then the rest | Web search | High | In force (Phase 5 runner) | H1 rerun pending |
 | [D81](#d81-2026-12-15-what-happens-with-each-review-finding) | 2026-12-15 | Where each finding of the Phase 0 to 4b review goes: fixed, tested in Phase 5, later, or open | Scope | Medium | In force | 20 findings, each with a home. |
 | [D80](#d80-2026-12-15-who-the-tool-is-for-and-how-big-vr) | 2026-12-15 | The tool is for non-technical catalog teams, any category, at most about 100,000 products in total, in batches; under 1,000 per batch for now; a paid search plan comes later | Scope | High | In force | Very large scale is out of scope. |
 | [D79](#d79-2026-12-15-phase-5-is-a-validation-phase-vr) | 2026-12-15 | Phase 5 validates whether the work of Phases 0 to 4b is useful beyond monitors and whether a useful tool is possible: 30 real products, 3 categories. Hardening and later phases move by one | Scope | High | In force | Plan: `docs/phase5-plan.md`. |
@@ -129,6 +130,13 @@ Every design decision: the options, what was picked, why, and what it did to the
 | [D1](#d1-2026-11-27-install-tools-with-homebrew) | 2026-11-27 | Install tools with Homebrew | Tools, repo and docs | Low | In force | None to measure. |
 
 ## Entries, newest first
+
+## D82. 2026-12-16: Search 20 results, brand site first, no brand list (VR)
+- **Found (H1, Sony WH-1000XM5, first Round A run):** the pipeline used a UK shop page (shipping weight read as the product weight, 770 g) while Sony's own spec pages were results 7, 8 and 9. Sony was not in `data/brand_sites.csv`, a list typed for the 20 monitor brands, so its site counted as any other. Claude did not check the 30 brands against that list before the run; VR caught it.
+- **Found (Tavily docs, 2026-12-16):** a search returns 0 to 20 results, default 10; a basic search costs 1 credit whatever the number. Ten was the default, never questioned.
+- **Picked (VR's design):** one search for 20 results; rank all of them before downloading: the brand's own site first, then spec pages and PDFs, then the rest; stop at the first page that passes. A typed brand list is ruled out (a manual step per brand).
+- **How the brand's site is known (Claude, VR agreed):** the site name is the brand (sony.co.uk for Sony), loose on endings (levi.com for Levi's, bushfurnitureusa.com for Bush Furniture); a brand of 3 letters or fewer must match exactly (hon.com, not honda.com). If none of the 20 results is on the brand's site: one search "<brand> official website" (saved per brand) and the product query on that site only. How often that happens is counted.
+- **Built in:** `validation/round_a.py` only; the engine is unchanged until Phase 5 says it carries over.
 
 ## D81. 2026-12-15: What happens with each review finding
 Findings F1 to F20 are in `docs/review-phases-0-to-4b.md`.

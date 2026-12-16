@@ -7,9 +7,12 @@ Opened up, nothing else changed (docs/phase5-plan.md):
     from a plain field list; the engine files are not touched
 Per product, the same steps as the Phase 4b runs (D64 to D70):
   1. text: the model reads the title (descriptions are empty), as in Phase 1
-  2. search: the first query (the brand's own sites if it is in data/brand_sites.csv, then
-     the open web); a result is kept only if one of the product's codes is in its address,
-     title or snippet
+  2. search (changed by VR, 2026-12-16, after H1 took a shop page with Sony's own pages at 7 to 9):
+     one open search for 20 results (Tavily's maximum, same 1 credit); a result on the brand's
+     own site (site name = brand, no typed list) is a manufacturer page and downloaded first,
+     then spec pages and PDFs, then the rest. No result on the brand's site: one search for
+     the brand's official site (saved per brand), then the query on that site only. A result
+     is kept only if one of the product's codes is in its address, title or snippet
   3. download, staged: manufacturer first, up to 3 others; then up to 20 others (stage 2).
      The log says where the first usable page came (VR's option C, 2026-12-16): position
      0 = manufacturer, n = n-th other download; within_3 = the cap of 3 alone would find it.
@@ -81,45 +84,119 @@ def searched():
     return {(r["product_id"], r["query_type"]) for r in map(json.loads, RAW.open())}
 
 
-def search(row, query_type, credits, key, context, sites):
-    """One query type (first or loose) for one product; new candidates are added to the file."""
+RESULTS = 20   # Tavily's maximum per search, same 1 credit as 10 (docs read 2026-12-16)
+BRAND_DOMAINS = DATA / "brand_domains.csv"   # official site per brand, found once by search, reused
+
+
+def site_name(url):
+    """'https://www.sony.co.uk/x' -> 'sony'; 'audio-technica.com' -> 'audiotechnica'."""
+    from enrichment.library import squash
+    from enrichment.page_search import root
+    from urllib.parse import urlparse
+    return squash(root(urlparse(url).hostname or "").split(".")[0])
+
+
+def brand_site(url, brand):
+    """The brand's own site, with no list (VR, 2026-12-16): the site name is the brand.
+
+    Loose on endings, for sites like levi.com (Levi's) or bushfurnitureusa.com (Bush
+    Furniture). A brand of 3 letters or fewer must match exactly (HON is hon.com, not honda.com).
+    """
+    from enrichment.library import squash
+    site, name = site_name(url), squash(brand)
+    if not site or not name:
+        return False
+    if min(len(site), len(name)) <= 3:
+        return site == name
+    return site.startswith(name) or name.startswith(site)
+
+
+def rank(c):
+    """Download order: the brand's own site, then spec pages and PDFs, then the rest (VR, 2026-12-16)."""
+    url = c["url"].lower()
+    if c["source"] == "search-manufacturer":
+        return 0
+    return 1 if url.split("?")[0].endswith(".pdf") or "spec" in url or "datasheet" in url else 2
+
+
+def official_domain(brand, credits, key, context):
+    """The brand's site, from one search "<brand> official website", saved per brand."""
+    from enrichment import page_search as ps
+    from urllib.parse import urlparse
+    known = {r["brand"]: r["domain"] for r in csv.DictReader(BRAND_DOMAINS.open())} if BRAND_DOMAINS.exists() else {}
+    if brand in known:
+        return known[brand]
+    if credits.used >= credits.cap:
+        raise SystemExit(f"credit cap {credits.cap} reached; nothing more searched")
+    query = f"{brand} official website"
+    results = ps.search(query, key, context, None, RESULTS)
+    credits.used += 1
+    log_raw(brand, "official", "official", query, results)
+    domain = next((ps.root(urlparse(r["url"]).hostname or "") for r in results if brand_site(r["url"], brand)), "")
+    new = not BRAND_DOMAINS.exists()
+    with BRAND_DOMAINS.open("a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["brand", "domain"])
+        if new:
+            writer.writeheader()
+        writer.writerow({"brand": brand, "domain": domain})
+    print(f"  official site of {brand}: {domain or 'not found'} (1 credit)")
+    return domain
+
+
+def log_raw(pid, query_type, kind, query, results):
+    with RAW.open("a") as f:
+        f.write(json.dumps({"product_id": pid, "query_type": query_type, "kind": kind, "query": query,
+                            "results": [{"url": r.get("url"), "title": r.get("title"),
+                                         "score": r.get("score"), "content": r.get("content") or ""}
+                                        for r in results]}, ensure_ascii=False) + "\n")
+
+
+def search(row, query_type, credits, key, context):
+    """One query type (first or loose) for one product; new candidates are added to the file.
+
+    First an open search for 20 results. Results on the brand's own site count as
+    manufacturer pages. If none of the 20 is on the brand's site: the brand's official site
+    is looked up (once per brand) and the same query is run on that site only.
+    """
     from enrichment import page_search as ps
     if (row["product_id"], query_type) in searched():
         return 0   # paid for before: the saved candidates are used
-    roots = sorted({ps.root(d) for d in sites.get(row["brand"], [])})
     query = ps.loose_query(row) if query_type == "loose" else ps.first_query(row)
-    out, seen, used = [], set(), 0
-    for kind, include in (("manufacturer", roots), ("open", None)):
-        if kind == "manufacturer" and not roots:
-            continue
+    out, seen, used, plan = [], set(), 0, [("open", None)]
+    while plan:
+        kind, include = plan.pop(0)
         if credits.used >= credits.cap:
             raise SystemExit(f"credit cap {credits.cap} reached; nothing more searched")
         try:
-            results = ps.search(query, key, context, include)
-        except Exception as error:   # as built: reported, not retried
+            results = ps.search(query, key, context, include, RESULTS)
+        except Exception as error:   # reported, not retried
             print(f"{row['product_id']} {kind} search failed: {error}")
             results = []
         credits.used += 1
         used += 1
-        with RAW.open("a") as f:
-            f.write(json.dumps({"product_id": row["product_id"], "query_type": query_type,
-                                "kind": kind, "query": query,
-                                "results": [{"url": r.get("url"), "title": r.get("title"),
-                                             "score": r.get("score"), "content": r.get("content") or ""}
-                                            for r in results]}, ensure_ascii=False) + "\n")
-        kept = 0
+        log_raw(row["product_id"], query_type, kind, query, results)
+        kept = on_brand = 0
         for r in results:
             if r["url"] in seen or ps.off_limits(r["url"]):
                 continue
+            own = brand_site(r["url"], row["brand"])
+            on_brand += own
             code = ps.matched_code(row, r)
             if not code:
                 continue
             seen.add(r["url"])
             kept += 1
-            source = "search-manufacturer" if ps.on_domain(r["url"], roots) else "search-other"
             out.append({"product_id": row["product_id"], "split": "validation", "brand": row["brand"],
-                        "source": source, "url": r["url"], "matched_code": code})
-        print(f"  search {query_type:5} {kind:12} {len(results):2} results, {kept} kept   query: {query}")
+                        "source": "search-manufacturer" if own else "search-other", "url": r["url"],
+                        "matched_code": code})
+        print(f"  search {query_type:5} {kind:12} {len(results):2} results, {on_brand} on the brand's site, "
+              f"{kept} kept   query: {query}")
+        if kind == "open" and not on_brand:
+            before = credits.used
+            domain = official_domain(row["brand"], credits, key, context)
+            used += credits.used - before
+            if domain:
+                plan.append(("manufacturer", [domain]))
     existing = list(csv.DictReader(CANDIDATES.open())) if CANDIDATES.exists() else []
     known = {(r["product_id"], r["url"]) for r in existing}
     with CANDIDATES.open("w", newline="") as f:
@@ -133,7 +210,8 @@ def candidates_for(pid):
     from enrichment.page_search import off_limits
     if not CANDIDATES.exists():
         return []
-    return [c for c in csv.DictReader(CANDIDATES.open()) if c["product_id"] == pid and not off_limits(c["url"])]
+    found = [c for c in csv.DictReader(CANDIDATES.open()) if c["product_id"] == pid and not off_limits(c["url"])]
+    return sorted(found, key=rank)   # stable: search order within each rank
 
 
 def usable(done, pid):
@@ -158,7 +236,7 @@ def position(done, before):
     return next((n for n, r in enumerate(others, 1) if r.get("result") == "usable"), None)
 
 
-def find_page(row, credits, key, context, sites):
+def find_page(row, credits, key, context):
     """Steps 2 to 4. Returns (credits used, seconds searching, seconds downloading, found_by, position)."""
     from enrichment import page_verify as pv
     pid, inputs, icecat_ids = row["product_id"], {row["product_id"]: row}, {row["product_id"]: ""}
@@ -168,7 +246,7 @@ def find_page(row, credits, key, context, sites):
         if query_type == "loose" and usable(done, pid):
             break
         t = time.monotonic()
-        used += search(row, query_type, credits, key, context, sites)
+        used += search(row, query_type, credits, key, context)
         search_s += time.monotonic() - t
         t, before = time.monotonic(), set(done)
         for fallback in (pv.FALLBACK_DOWNLOADS, 20):   # stage 1, then stage 2 (D68)
@@ -239,7 +317,6 @@ def main():
     out_path = DATA / f"round_a_{category}.csv"
     text_path = DATA / f"round_a_{category}_text.csv"
     done_ids = {r["product_id"] for r in csv.DictReader(out_path.open())} if out_path.exists() else set()
-    sites = {r["brand"]: r["domains"].split() for r in csv.DictReader((ROOT / "data/brand_sites.csv").open())}
     key, context, credits = api_key(), ssl_context(), Credits(args.max_credits)
     run_info = {"run_id": "round-a", "model": llm.model_id(), "prompt_version": PROMPT_VERSION}
     page_info = {**run_info, "prompt_version": PROMPT_VERSION + "-page"}
@@ -254,7 +331,7 @@ def main():
         text_out = review_by_level(add_levels(process_row(row, llm.ask, run_info)))
         write_rows(text_path, [text_out])
         text_s = time.monotonic() - start
-        used, search_s, download_s, found_by, pos = find_page(row, credits, key, context, sites)
+        used, search_s, download_s, found_by, pos = find_page(row, credits, key, context)
         t = time.monotonic()
         out, page_used = read_page(row, dict(text_out, prompt_version=page_info["prompt_version"]), page_info)
         page_s = time.monotonic() - t
