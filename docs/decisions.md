@@ -4,6 +4,13 @@ One line per decision: what, why, status, result. IDs never change (other docs p
 
 **Status:** In force, Done (a one-off step that is finished), Parked, Open, Withdrawn, Changed by or Replaced by another decision.
 
+### Phase 6: agent version vs pipeline (2026-12-16 onward)
+
+| ID | Date | Decision | Why | Status | Result |
+|---|---|---|---|---|---|
+| D103 | 2026-12-16 | Build and tune the agent on the old 40 (Round B's 30 plus the 10 test monitors); score the fresh 45 once, at the end, for both versions. | VR: every failure in the 45 was studied (D96, D100), so tuning on them would inflate the agent's score. | In force | Furniture stays unseen until the final run. |
+| D102 | 2026-12-16 | The agent and the fixed pipeline get the same tools; any new tool (for example reading a page through Tavily) goes into both. | VR (voice call): otherwise a gain mixes the new tool with the agent's choices, and the comparison can't say which helped. | In force | |
+
 ### Phase 5: validation (2026-12-15 onward)
 
 | ID | Date | Decision | Why | Status | Result |
