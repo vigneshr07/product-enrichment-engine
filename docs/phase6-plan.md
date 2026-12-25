@@ -143,5 +143,20 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **Not fixed on purpose:** "HDMI" with no number (D26), "ribbed collar" as crew (a V-neck can be ribbed), "roomier fit" where the reader said regular.
 - **Beware:** the rules were written from these 40 products, so the gain here will look better than on new ones.
 
+### Why an exact page is not enough (old 40, runs from before D121, 2026-12-25)
+- **"Exact" is our own test (D113):** the page shows our model number or barcode, or at least 80% of the title's product words with nothing against it. Any site can pass; lists, articles and comparison pages can't. The agent has one for 31 of 40 products (fixed pipeline 33): 17 on the brand's own site, 9 on Amazon only, 3 in other shops only, 2 as the brand's spec sheet on another site.
+- **On those 31 the agent has 140 of 178 values right (79%).** The other 38, read by hand on the saved pages:
+
+| Cause | Values |
+|---|---|
+| The page doesn't say it (weight, color, neckline, size without stand) | 9 |
+| The page never mentions noise cancelling; the right answer is "no" | 4 |
+| The page is unclear (which USB port it means) | 2 |
+| The page names the port without a number ("Earphone Jack: Yes") | 5 |
+| The page says it plainly and we lost it | 10 (5 fixed by D121) |
+| The page gives another value: rounded, another version, a customer's review | 8 |
+
+- **Two faults of ours found on the way:** the rule "never mentioned means no" is blocked by any stray "Yes" or "No" on the page (cookie banners, "Detachable: Yes") and by the 0.8 match score; and Gildan's youth, women's and long-sleeve pages passed as our G5000, which gave two wrong values.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
