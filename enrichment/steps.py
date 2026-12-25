@@ -4,6 +4,7 @@ Until now these ran only inside validation/round_b.py, in one fixed order. Here 
 stands alone, so two callers can share them (D102): the fixed pipeline, which calls them in
 its fixed order, and the agent, where a model picks the order.
 
+  Searches.find(pid, query)       one web search in any words; a saved one is free
   rank_results(row, results)      search results -> the ones worth opening, best source first
   Pages.get(pid, url, context)    one page's content, from disk or the web
   check_page(row, candidate, ...) open one page: is it one page about our product, with specs?
@@ -17,36 +18,86 @@ the category's settings once, when it is imported.
 
 import csv
 import hashlib
+import json
 import re
 import time
 from urllib.parse import urlparse
 
 from enrichment import fixes
 from enrichment import matching as mt
+from enrichment import page_search
 from enrichment import page_checks as pc
 from enrichment import page_tier as pt
 from enrichment.category import CATEGORY
 from enrichment.confidence import add_levels
 from enrichment.extract import process_row
 from enrichment.library_fetch import fetch
-from enrichment.page_search import off_limits
 from enrichment.page_verify import parts
 
 PASS = 0.55    # set on 116 labeled dev monitor pages (validation/tune_pass_mark.py): 64 accepted, 1 wrong
 STRONG = 0.8   # below this, values are capped at medium (they go to review)
+RESULTS = 20   # Tavily's maximum per search, same 1 credit (D82)
 REFUSED = {"401", "403", "429"}
 PAUSE_SECONDS = 2   # between downloads, to be polite
+RETRIES = 1         # D107 (VR): extra tries after a timeout. Refusals are never retried
+RETRY_SECONDS = 5   # wait before trying again
 STATUS_FIELDS = ["product_id", "url", "file", "http", "result"]
 
 
-# --- after a search --------------------------------------------------------
+# --- searching -------------------------------------------------------------
+class NoCredits(Exception):
+    """The search was not made: it would pass the credit limit."""
+
+
+class Searches:
+    """Web searches by their exact words. The same words are paid for once, ever.
+
+    known: files of saved searches to reuse (open searches only: older files do not say which
+    site a one-site search was limited to). save_to: the file new ones are added to.
+    credits: an object with .used and .cap (1 search = 1 credit). offline: saved ones only.
+    """
+
+    def __init__(self, known, save_to, credits, key="", context=None, offline=False):
+        self.save_to, self.credits, self.key, self.context, self.offline = save_to, credits, key, context, offline
+        self.saved = {}
+        for path in known:
+            if path.exists():
+                with path.open() as f:
+                    for r in map(json.loads, f):
+                        if r["kind"] == "open":
+                            self.saved.setdefault(self.words(r["query"]), r["results"])
+
+    @staticmethod
+    def words(query):
+        return " ".join(query.lower().split())
+
+    def find(self, pid, query):
+        """(results, credits spent). Raises NoCredits instead of passing the limit."""
+        words = self.words(query)
+        if words in self.saved:
+            return self.saved[words], 0
+        if self.offline:
+            raise NoCredits("offline: this search was never made")
+        if self.credits.used >= self.credits.cap:
+            raise NoCredits(f"credit limit of {self.credits.cap} reached")
+        self.credits.used += 1   # counted before the call: a failed search may still be charged
+        found = page_search.search(query, self.key, self.context, None, RESULTS)
+        results = [{"url": r.get("url"), "title": r.get("title"), "score": r.get("score"),
+                    "content": r.get("content") or ""} for r in found]
+        self.saved[words] = results
+        with self.save_to.open("a") as f:
+            f.write(json.dumps({"product_id": pid, "query_type": "agent", "kind": "open", "query": query,
+                                "results": results}, ensure_ascii=False) + "\n")
+        return results, 1
+
+
 def rank_results(row, results):
     """The results worth opening: brand and enough of our identity words, or a real code.
     Brand's own site first, then spec pages and PDFs, then the rest."""
     out, seen = [], set()
     for r in results:
         url = r.get("url") or ""
-        if not url or url in seen or off_limits(url):
+        if not url or url in seen or page_search.off_limits(url):
             continue
         seen.add(url)
         kept, why = mt.keep_result(row, r)
@@ -66,19 +117,28 @@ class Pages:
 
     folder: where page files live. known: status files to read at the start. status: the file
     new downloads are written to. offline: saved pages only, no network.
+
+    A refusal (401, 403, 429) skips the site for everyone. A timeout is tried once more, then
+    skips the site for this product only (D107, VR): one slow John Lewis page used to shut out
+    all of John Lewis, also in later runs. An offline replay skips what the recorded run skipped.
     """
 
     def __init__(self, folder, known, status, offline=False):
         self.folder, self.status, self.offline = folder, status, offline
-        self.files, self.http, self.skip = {}, {}, set()
+        self.files, self.http, self.skip, self.slow = {}, {}, set(), set()   # slow: (product, site)
         for path in known:
             if path.exists():
                 for r in csv.DictReader(path.open()):
                     if r.get("file"):
                         self.files[r["url"]] = r["file"]
                     self.http[r["url"]] = r.get("http", "")
-                    if str(r.get("http")) in REFUSED or str(r.get("result", "")).startswith("blocked"):
-                        self.skip.add(host(r["url"]))
+                    result, slow = str(r.get("result", "")), "timed out" in str(r.get("http"))
+                    if slow and not offline:
+                        continue   # a new run gives a slow site a new chance
+                    if result == "timed out":
+                        self.slow.add((r["product_id"], host(r["url"])))
+                    elif str(r.get("http")) in REFUSED or result.startswith("blocked"):
+                        self.skip.add(host(r["url"]))   # before D107 a timeout was saved as "blocked"
 
     def get(self, pid, url, context):
         """(body or None, http). http says why when there is no body."""
@@ -89,20 +149,28 @@ class Pages:
         # pages used all 5 tries offline, and the saved quill.com page was never reached)
         if host(url) in self.skip:
             return None, "skipped: site blocked earlier"
+        if (pid, host(url)) in self.slow:
+            return None, "skipped: site timed out for this product"
         if self.offline:
             return None, "offline: not saved"
-        http, _, body = fetch(url, context)
+        for attempt in range(RETRIES + 1):
+            http, _, body = fetch(url, context)
+            if "timed out" not in str(http) or attempt == RETRIES:
+                break
+            time.sleep(RETRY_SECONDS)
         time.sleep(PAUSE_SECONDS)
         name = ""
         if body:
             name = f"{pid}__{hashlib.sha1(url.encode()).hexdigest()[:10]}.{'pdf' if body[:5] == b'%PDF-' else 'html'}"
             (self.folder / name).write_bytes(body)
             self.files[url] = name
-        elif str(http) in REFUSED or "timed out" in str(http):
+        elif str(http) in REFUSED:
             self.skip.add(host(url))
+        elif "timed out" in str(http):
+            self.slow.add((pid, host(url)))
         self.http[url] = http
-        self.save(pid, url, name, http, "" if body else
-                  ("blocked" if host(url) in self.skip else f"no content ({http})"))
+        self.save(pid, url, name, http, "" if body else "blocked" if str(http) in REFUSED else
+                  "timed out" if "timed out" in str(http) else f"no content ({http})")
         return (body or None), http
 
     def save(self, pid, url, file, http, result):
@@ -124,7 +192,7 @@ def check_page(row, candidate, pages, context, icecat=None):
     body, http = pages.get(row["product_id"], url, context)
     rec = {"url": url, "kind": kind, "file": pages.files.get(url, ""), "http": http}
     if str(http).startswith("skipped"):
-        return {**rec, "result": "skipped: site blocked earlier"}
+        return {**rec, "result": http}
     if not body:
         return {**rec, "result": f"no content ({http})"}
     head, text = parts(body)
