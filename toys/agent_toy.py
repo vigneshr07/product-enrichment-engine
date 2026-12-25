@@ -18,7 +18,8 @@ The widths here are invented on purpose. The real chair has other numbers, so if
 the model answers with a width that is on no page, it remembered instead of read.
 
 Things to try (predict first):
-  1. --break crash      the first page read fails with a timeout. Does it try again?
+  1. --break crash      the first page read times out. Our code tries it once more (VR, D107).
+                        Add --retries 0 to see it without that: the model ended on 26.5.
   2. --steps 2          too few steps. What do we get back?
   3. --break ghost      we offer a tool that does not exist. What happens when it asks for it?
   4. --break rules      our first wording of RULES. Same tools, same task: what changes?
@@ -26,6 +27,7 @@ Things to try (predict first):
 
 import argparse
 import json
+import time
 import urllib.request
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
@@ -41,6 +43,8 @@ RULES = ("You have two tools: search and read_page. Start by calling search, the
 # fine; both together were not. Kept for --break rules.
 OLD_RULES = ("You find product facts using the tools. Only state what a page you have read says. "
              "When you know the answer, reply with the value and the address of the page.")
+RETRIES = 1        # VR: safe to change. Extra tries after a timeout, made by our code.
+WAIT_SECONDS = 2   # pause before trying again
 REMINDER = ("You have not used a tool yet. You can: call search now, then read_page. "
             "Do not answer before you have read a page.")
 RIGHT, WRONG_SIZES, SHOP = "29.4", ("26.1", "31.8"), "26.5"
@@ -168,6 +172,24 @@ def verdict(answer):
     return "right" if RIGHT in answer else "WRONG or no value: Size B's width is not in the answer"
 
 
+def with_retry(tool, retries, wait=WAIT_SECONDS):
+    """A timeout often means "not right now", so our code tries again before the model hears of it.
+
+    It costs no step: a step is one decision by the model. Only timeouts are retried. A refusal
+    (403) or a missing page comes back as text and goes straight to the model.
+    """
+    def wrapped(url):
+        for attempt in range(retries + 1):
+            try:
+                return tool(url)
+            except TimeoutError:
+                if attempt == retries:
+                    raise
+                print(f"\n  (our code: {url} timed out, trying again in {wait} s)")
+                time.sleep(wait)
+    return wrapped
+
+
 def crash_once(tool):
     """--break crash: the first call fails like a real timeout, later calls work."""
     state = {"failed": False}
@@ -183,6 +205,7 @@ def crash_once(tool):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--steps", type=int, default=MAX_STEPS)
+    parser.add_argument("--retries", type=int, default=RETRIES)
     parser.add_argument("--break", dest="break_it", choices=["crash", "ghost", "rules"])
     args = parser.parse_args()
 
@@ -191,6 +214,7 @@ def main():
         tools["read_page"] = crash_once(read_page)
     if args.break_it == "ghost":
         menu.append(GHOST)      # on the menu, but no code behind it
+    tools["read_page"] = with_retry(tools["read_page"], args.retries)
 
     print("TASK:", TASK)
     rules = OLD_RULES if args.break_it == "rules" else RULES

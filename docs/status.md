@@ -17,7 +17,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
 
 ## Carry-overs (open items)
-- **One timeout blocks a site for good (2026-12-25):** `round_b.py` saves a timed-out site as "blocked" and skips it in every later run. John Lewis (1 timeout on NH7) was then never tried for NB4, NB5 and NB9; Dell the same (NM1, then NM8). 8 of 200 downloads in the fresh run timed out. Cost not measured: most skipped John Lewis addresses were listing pages. Fix belongs in the shared download tool (D102), VR to design.
+- **One timeout blocks a site for good (2026-12-25):** `round_b.py` saves a timed-out site as "blocked" and skips it in every later run. John Lewis (1 timeout on NH7) was then never tried for NB4, NB5 and NB9; Dell the same (NM1, then NM8). 8 of 200 downloads in the fresh run timed out. Cost not measured: most skipped John Lewis addresses were listing pages. Fix decided (D107: one retry, then skip for that product only), to build in the shared download tool (D102).
 - **A size-less value passes as the asked size (2026-12-25, toy):** the agent took a shop's width with no size named as Size B's. The quote check can't see it. Same family as the wrong-variant reads (D100).
 - **Confidence on new categories (2026-12-16):** high 91%, medium 82%, low 93% on the fresh 45; order does not hold; high trusts the brand page even when it reads the wrong variant. A fix belongs with the variant check (Phase 6 agent or Phase 7).
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
