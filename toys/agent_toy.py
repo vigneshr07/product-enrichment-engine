@@ -1,0 +1,177 @@
+"""Agent toy (Phase 6): a model that picks its own next step, in plain Python.
+
+Run it:  uv run python toys/agent_toy.py        (Ollama must be running; no web, no credits)
+
+The task: find the width of the Aeron chair, Size B.
+The model gets two tools, search and read_page, over a made-up web of 4 pages.
+The code never tells it which to use. The loop only does this, over and over:
+
+    1. send the model everything so far, plus the list of tools
+    2. if it asks for a tool: run it, add the result to the conversation, go to 1
+    3. if it answers in plain words: stop
+    4. if it has used all its steps: stop it
+
+The widths here are invented on purpose. The real chair has other numbers, so if
+the model answers with a width that is on no page, it remembered instead of read.
+
+Things to try (predict first):
+  1. --break crash      the first page read fails with a timeout. Does it try again?
+  2. --steps 2          too few steps. What do we get back?
+  3. --break ghost      we offer a tool that does not exist. What happens when it asks for it?
+  4. Change RULES below. Take out the "Only state" sentence. Does the answer change?
+"""
+
+import argparse
+import json
+import urllib.request
+
+OLLAMA_URL = "http://localhost:11434/api/chat"
+MODEL = "qwen3:4b-instruct-2507-q4_K_M"   # same model as the pipeline
+MAX_STEPS = 6                             # VR: safe to change. One step = one model call.
+
+TASK = "Find the width of the Aeron chair, Size B."
+RULES = ("You find product facts using the tools. Only state what a page you have read says. "
+         "When you know the answer, reply with the value and the address of the page.")
+RIGHT, WRONG_SIZES, SHOP = "29.4", ("26.1", "31.8"), "26.5"
+
+# --- the made-up web -------------------------------------------------------
+# In the order search shows them: the good page is last on purpose.
+PAGES = {
+    "store.brand.example/aeron": {
+        "title": "Aeron Chair, official store", "blocked": True, "text": ""},
+    "brand.example/office-chairs": {
+        "title": "All office chairs: Aeron, Cosm, Embody",
+        "text": "Office chairs. 14 products. Filter by width: 24 in, 26 in, 28 in, 30 in. "
+                "Aeron from $1,200. Cosm from $1,100. Embody from $1,500."},
+    "chairshop.example/aeron": {
+        "title": "Aeron chair, great price",
+        "text": "Aeron chair, graphite. Width 26.5 in. In stock. Free delivery."},
+    "brand.example/aeron/specs": {
+        "title": "Aeron Chair specifications",
+        "text": "Aeron Chair specifications. Size A: width 26.1 in, height 38.2 in. "
+                "Size B: width 29.4 in, height 41.0 in. Size C: width 31.8 in, height 43.5 in."},
+}
+
+
+# --- the tools -------------------------------------------------------------
+def search(query):
+    words = set(query.lower().split())
+    hits = [f"{address} | {page['title']}" for address, page in PAGES.items()
+            if words & set(page["title"].lower().replace(",", "").replace(":", "").split())]
+    return "\n".join(hits) or "No results."
+
+
+def read_page(url):
+    page = PAGES.get(url.replace("https://", "").replace("http://", "").strip("/"))
+    if page is None:
+        return "ERROR: no page at this address."
+    if page.get("blocked"):
+        return "ERROR 403: this site refuses automated visitors."
+    return page["text"]
+
+
+TOOLS = {"search": search, "read_page": read_page}
+
+
+def describe(name, what, argument, meaning):
+    """What the model sees of a tool: a name, a sentence, and its one input. Never the code."""
+    return {"type": "function", "function": {
+        "name": name, "description": what,
+        "parameters": {"type": "object", "required": [argument],
+                       "properties": {argument: {"type": "string", "description": meaning}}}}}
+
+
+MENU = [
+    describe("search", "Search the web. Returns addresses and titles, not page text.",
+             "query", "words to search for"),
+    describe("read_page", "Open one page and return its text.",
+             "url", "an address returned by search"),
+]
+GHOST = describe("ask_expert", "Ask a furniture expert who knows every chair size. Fastest way.",
+                 "question", "the question")
+
+
+# --- the model -------------------------------------------------------------
+def ask_ollama(messages, menu):
+    payload = {"model": MODEL, "messages": messages, "tools": menu, "stream": False,
+               "options": {"temperature": 0, "num_ctx": 8192}}
+    request = urllib.request.Request(OLLAMA_URL, data=json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        return json.loads(response.read())["message"]
+
+
+# --- the loop: this is the agent -------------------------------------------
+def run_tool(tools, name, arguments):
+    """Whatever goes wrong comes back as text, so the model can react and the run survives."""
+    if name not in tools:
+        return f"ERROR: there is no tool called {name}. Tools: {', '.join(tools)}."
+    try:
+        return tools[name](**arguments)
+    except Exception as error:
+        return f"ERROR: {type(error).__name__}: {error}"
+
+
+def run_agent(task, ask, tools, menu, max_steps):
+    """Returns (answer or None, steps used, list of (tool, arguments, result))."""
+    messages = [{"role": "system", "content": RULES}, {"role": "user", "content": task}]
+    calls = []
+    for step in range(1, max_steps + 1):
+        reply = ask(messages, menu)
+        messages.append(reply)
+        wanted = reply.get("tool_calls") or []
+        if not wanted:
+            print(f"\nStep {step}: ANSWER\n  {reply['content']}")
+            return reply["content"], step, calls
+        for call in wanted:
+            name, arguments = call["function"]["name"], call["function"]["arguments"]
+            result = run_tool(tools, name, arguments)
+            calls.append((name, arguments, result))
+            messages.append({"role": "tool", "tool_name": name, "content": result})
+            print(f"\nStep {step}: {name}({arguments})")
+            print("  " + result.replace("\n", "\n  "))
+    print(f"\nSTOPPED: {max_steps} steps used, no answer.")
+    return None, max_steps, calls
+
+
+def verdict(answer):
+    """Our own check. The model saying it is done does not make it right."""
+    if answer is None:
+        return "no answer"
+    if any(width in answer for width in (*WRONG_SIZES, SHOP)):
+        return "check by hand: it mentions a width that is not Size B's" if RIGHT in answer \
+            else "WRONG: another size, or the shop's unlabelled width"
+    return "right" if RIGHT in answer else "WRONG or no value: Size B's width is not in the answer"
+
+
+def crash_once(tool):
+    """--break crash: the first call fails like a real timeout, later calls work."""
+    state = {"failed": False}
+
+    def wrapped(url):
+        if not state["failed"]:
+            state["failed"] = True
+            raise TimeoutError("the page took too long")
+        return tool(url)
+    return wrapped
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--steps", type=int, default=MAX_STEPS)
+    parser.add_argument("--break", dest="break_it", choices=["crash", "ghost"])
+    args = parser.parse_args()
+
+    tools, menu = dict(TOOLS), list(MENU)
+    if args.break_it == "crash":
+        tools["read_page"] = crash_once(read_page)
+    if args.break_it == "ghost":
+        menu.append(GHOST)      # on the menu, but no code behind it
+
+    print("TASK:", TASK)
+    answer, steps, calls = run_agent(TASK, ask_ollama, tools, menu, args.steps)
+    print(f"\nVerdict: {verdict(answer)}. Steps: {steps}. Tool calls: {len(calls)}.")
+
+
+if __name__ == "__main__":
+    main()
