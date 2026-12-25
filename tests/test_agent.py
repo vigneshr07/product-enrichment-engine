@@ -1,8 +1,9 @@
 """The agent loop with a scripted model: what the loop does whatever the model decides. No network, no Ollama."""
 
 import unittest
+from unittest.mock import patch
 
-from enrichment import agent, steps
+from enrichment import agent, fixes, steps
 from enrichment.normalize import FIELDS
 from tests.test_extract import RUN_INFO, answer, fake
 from tests.test_steps import ROW
@@ -174,6 +175,18 @@ class Loop(unittest.TestCase):
                               pages={"a.com": self.INCH, "b.com": self.INCH24})
         self.assertIn("in doubt: screen size (one page says", self.heard[2])
         self.assertEqual(out["screen_size_confidence"], "low")
+
+    def test_a_page_that_may_not_be_ours_is_told_as_a_doubt(self):   # D120
+        nothing = steps.process_row(ROW, fake(answer()), RUN_INFO)
+        page = {"result": "pass", "score": 0.8, "recall": 0.8, "precision": 0.8, "exact": False,
+                "text": "Dell monitor. Screen size: 27 inch."}
+        script, heard = iter([call("open_page", number=1), DONE, DONE]), []
+        with patch.object(fixes, "ON", {"unsure_page"}):
+            agent.run_product(ROW, nothing, results("a.com", "b.com"), None, lambda c: {**c, **page},
+                              lambda p: steps.read_values(ROW, p, fake(answer(**self.INCH)), RUN_INFO),
+                              lambda m, t: heard.append(m[-1]["content"]) or next(script))
+        self.assertIn("in doubt: screen size (only on a page that may be another product)", heard[1])
+        self.assertTrue(heard[2].startswith("Not finished"))
 
     def test_the_menu_and_the_fields(self):
         self.assertEqual([t["function"]["name"] for t in agent.MENU], ["open_page", "search"])

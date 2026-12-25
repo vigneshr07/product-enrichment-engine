@@ -98,6 +98,8 @@ class Product:
         title = self.text_out.get(f"{field}_value")
         if "other pages: " in conflict:
             return f"{_plain(field)} (one page says {value}, others {conflict.split('other pages: ', 1)[1]})"
+        if combine.UNSURE_NOTE in self.out[f"{field}_reason"] and steps.FAR_NOTE not in self.out[f"{field}_reason"]:
+            return f"{_plain(field)} (only on a page that may be another product)"   # D120
         return f"{_plain(field)} (the title says {title}, the page {value}: maybe another product)"
 
     def left(self):

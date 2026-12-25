@@ -61,6 +61,39 @@ class CombinePages(unittest.TestCase):
         nothing = steps.process_row(ROW, fake(answer()), RUN_INFO)
         self.assertEqual(combine.combine_pages(nothing, [(p, read)]), (steps.add_values(nothing, read, p), []))
 
+    def unsure(self, *read, text=None):
+        """D120, switched on. text: what the seller's own text says."""
+        nothing = steps.process_row(ROW, fake(answer(**(text or {}))), RUN_INFO)
+        with patch.object(fixes, "ON", {"unsure_page"}):
+            return combine.combine_pages(nothing, list(read))
+
+    def test_a_blank_filled_by_a_page_that_may_not_be_ours_is_kept_low_and_reviewed(self):   # D120
+        maybe = page("a.com", exact=False, screen_size=SIZE["27"])
+        for read in ([maybe], [maybe, page("b.com", refresh_rate=("Refresh rate: 60 Hz", "60"))]):
+            out, unsettled = self.unsure(*read)
+            self.assertEqual((out["screen_size_value"], out["screen_size_confidence"], unsettled),
+                             ("27.0", "low", ["screen_size"]))
+            self.assertIn(combine.UNSURE_NOTE, out["screen_size_reason"])
+            self.assertEqual(review_by_level(out)["needs_review"], "true")
+        self.assertNotEqual(out["refresh_rate_confidence"], "low")   # from the page that is ours
+
+    def test_a_sure_page_with_the_same_value_settles_it(self):   # D120
+        out, unsettled = self.unsure(page("a.com", exact=False, score=1.0, screen_size=SIZE["27"]),
+                                     page("b.com", score=0.8, screen_size=SIZE["27"]))
+        self.assertEqual((out["screen_size_confidence"] == "low", unsettled), (False, []))
+
+    def test_a_value_the_seller_gives_too_is_not_in_doubt(self):   # D120
+        row = {**ROW, "description": "Screen size: 27 inch"}
+        text = steps.process_row(row, fake(answer(screen_size=SIZE["27"])), RUN_INFO)
+        with patch.object(fixes, "ON", {"unsure_page"}):
+            out, unsettled = combine.combine_pages(text, [page("a.com", exact=False, screen_size=SIZE["27"])])
+        self.assertEqual((out["screen_size_source"], out["screen_size_confidence"] == "low", unsettled), ("page", False, []))
+
+    def test_off_means_as_before(self):   # D120
+        p, read = page("a.com", exact=False, screen_size=SIZE["27"])
+        nothing = steps.process_row(ROW, fake(answer()), RUN_INFO)
+        self.assertEqual(combine.combine_pages(nothing, [(p, read)]), (steps.add_values(nothing, read, p), []))
+
     def test_pages_fill_each_others_gaps(self):
         out, unsettled = combine_all(page("a.com", screen_size=SIZE["27"]),
                                      page("b.com", score=0.8, refresh_rate=("Refresh rate: 60 Hz", "60")))

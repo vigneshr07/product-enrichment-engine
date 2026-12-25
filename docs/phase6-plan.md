@@ -116,7 +116,7 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 
 - **The 8B seems to pick better pages:** 61% usable, against 35% in the 4B's rerun and 50% (14 of 28) in its first run. A hint, not proof, on 8 products.
 - **3 of its 5 extra right values are luck:** the Fruit of the Loom Valueweight's material, fit and sleeve come from another product's page (a US undershirt 3-pack), which happens to have the same specs. Without them: 34.
-- **A hole in our rules:** a page that is not surely our product may fill a blank at medium confidence, so it can go out unseen. Both versions share this. To decide.
+- **A hole in our rules:** a page that is not surely our product may fill a blank at medium confidence, so it could go out unseen. Closed by D120: kept, low, always reviewed. Replayed on these 8: same 37 values, with the three lucky ones and the Bose weight now low.
 - **Second wrong value:** Bose weight 250 g from a shop, key 254 (1.6% off, just outside our 1%).
 - Thinking off for the 8B, as for the 4B. About 2 seconds per decision; both models nearly fill the Mac's memory, so products run one at a time.
 

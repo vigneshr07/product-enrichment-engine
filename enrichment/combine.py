@@ -11,14 +11,18 @@ Shared by both versions (D102). For each field, when two pages give different va
   4. No brand page      (or a size far from our title's, D112.) The field is "unsettled": the caller should keep looking, up to
                         MAX_PAGES. The best page's value goes in meanwhile, low, sent to review.
 
-A field only one page has is simply taken from that page: that is no disagreement.
+A field only one page has is simply taken from that page: that is no disagreement. But when no
+page with a value for it is surely our product, the value is kept, low, sent to review, and the
+field is unsettled (D120): a US undershirt 3-pack once filled three blanks of our T-shirt. A
+value the seller's own text gives too is not in doubt.
 Not here yet: a value whose page names no size (D108), a box size read as the product's size.
 Import this module only after the category is set, like steps.py.
 """
 
 from enrichment import matching as mt
 from enrichment import page_tier as pt
-from enrichment import steps
+from enrichment import fixes, steps
+from enrichment.category import CATEGORY
 from enrichment.compare import same_value
 from enrichment.extract import FIELD_COLUMNS
 from enrichment.normalize import FIELDS
@@ -39,6 +43,22 @@ def _sure(entry):
 def _far(out):
     """Sizes far from the title's (D112): the page may be another product, so keep looking."""
     return [f for f in FIELDS if steps.FAR_NOTE in out.get(f"{f}_reason", "")]
+
+
+UNSURE_NOTE = "only on a page that may be another product (note)"
+
+
+def _mark_unsure(out, field, entry, text_out):
+    """D120: True when this field's value rests on a page that is not surely our product."""
+    if not fixes.on("unsure_page") or _sure(entry) or CATEGORY.type_of(field) == "brand" or \
+            not out.get(f"{field}_value") or out.get(f"{field}_source") != "page":
+        return False
+    ours, value = text_out.get(f"{field}_value"), out[f"{field}_value"]
+    if ours and (ours == value if CATEGORY.type_of(field) == "counts" else same_value(field, ours, value)):
+        return False   # the seller says so too
+    out[f"{field}_confidence"] = "low"
+    out[f"{field}_reason"] = "; ".join(filter(None, [out.get(f"{field}_reason", ""), f"{field}: {UNSURE_NOTE}"]))
+    return True
 
 
 def _rank(entry):
@@ -63,7 +83,8 @@ def combine_pages(row_out, read):
     entries.sort(key=_rank, reverse=True)
     out, unsettled = dict(entries[0][2]), []   # a copy: _sure() still reads the page's own row
     if len(entries) == 1:
-        return out, _far(out)
+        far = _far(out)
+        return out, far + [f for f in FIELDS if f not in far and _mark_unsure(out, f, entries[0], row_out)]
 
     for field in FIELDS:
         have = [e for e in entries if pt.from_this_page(field, e[2], e[1])]
@@ -83,6 +104,8 @@ def combine_pages(row_out, read):
             note = f"{field}: ignored, not surely our product: {_say(ignored, field)} (note)"
             out[f"{field}_reason"] = "; ".join(filter(None, [out[f"{field}_reason"], note]))
         if not against:
+            if _mark_unsure(out, field, winner, row_out):
+                unsettled.append(field)
             continue
         brand_wins = sure and _brand(winner[0])
         settled = brand_wins and not any(_brand(e[0]) for e in against)
