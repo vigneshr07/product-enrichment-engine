@@ -163,7 +163,7 @@ class Pages:
             return None, "offline: not saved"
         for attempt in range(RETRIES + 1):
             http, _, body = fetch(url, context)
-            if "timed out" not in str(http) or attempt == RETRIES:
+            if not re.search("timed out|connection dropped", str(http)) or attempt == RETRIES:
                 break
             time.sleep(RETRY_SECONDS)
         time.sleep(PAUSE_SECONDS)

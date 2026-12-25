@@ -1,6 +1,18 @@
+import http.client
 import unittest
+from unittest.mock import MagicMock, patch
 
+from enrichment import library_fetch
 from enrichment.library_fetch import classify
+
+
+class Fetch(unittest.TestCase):
+    def test_a_download_that_stops_half_way_is_a_failed_page_not_a_crash(self):
+        response = MagicMock()
+        response.__enter__.return_value.read.side_effect = http.client.IncompleteRead(b"half", 100)
+        with patch.object(library_fetch.urllib.request, "urlopen", return_value=response):
+            self.assertEqual(library_fetch.fetch("https://a.example", None),
+                             ("failed: connection dropped (IncompleteRead)", "https://a.example", b""))
 
 
 class ClassifyTest(unittest.TestCase):

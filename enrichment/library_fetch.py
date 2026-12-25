@@ -27,6 +27,7 @@ Retry:  uv run python -m enrichment.library_fetch --split dev --retry ic-123 ic-
 
 import argparse
 import csv
+import http.client
 import ssl
 import time
 import urllib.error
@@ -62,6 +63,8 @@ def fetch(url, context):
             return response.status, response.url, response.read()
     except urllib.error.HTTPError as error:
         return error.code, url, b""
+    except http.client.HTTPException as error:   # the site stopped sending half way (fresh 45, 2026-12-25)
+        return f"failed: connection dropped ({type(error).__name__})", url, b""
     except (urllib.error.URLError, OSError) as error:
         reason = getattr(error, "reason", error)
         return f"failed: {str(reason)[:60]}", url, b""
