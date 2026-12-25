@@ -35,3 +35,6 @@ Toy (plain Python and Ollama, no project code, no credits), `toys/agent_toy.py`:
 - Task: "Find the width of the Aeron chair, Size B." The loop sends the task and the tool list to the 4B model, runs whatever tool it asks for, sends the result back, and repeats until it answers or hits 6 steps.
 - Watch: does it pick tools sensibly, recover from the blocked page, read Size B and not A, and stop?
 - Break-it: a tool that raises an error; a step limit of 2; a made-up tool name.
+
+## After the verdict (D109, VR 2026-12-25)
+Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
