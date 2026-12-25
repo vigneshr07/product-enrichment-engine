@@ -69,8 +69,40 @@ def value_from_quote(field, value, quote):
         found = label_unit_value(field, value, quote)
         if found is not None:
             USED.add("unit in the label")
-        return found
-    return None
+            return found
+    return plain_no(field, value, quote) or size_in_quote(field, value, quote)
+
+
+NONE_WORDS = r"(?:none|no|nein|keine?r?|non|aucune?|nessun[oa]?|ningun[oa]|nee|geen|なし)"
+
+
+def plain_no(field, value, quote):
+    """D121: a yes/no field whose own label ends in "none": "Noise control None" is no.
+
+    The label must hold a word of the field's name, so a "None" about something else says nothing.
+    "N/A" is not a no: it can mean nobody filled it in.
+    """
+    from enrichment.normalize import USED
+    values = {v["value"] for v in CATEGORY.fields[field].get("values", [])}
+    if not fixes.on("none_is_no") or values != {"yes", "no"} or not re.fullmatch(NONE_WORDS, _squash(value)):
+        return None
+    label = "|".join(w for w in field.split("_") if len(w) > 3)
+    if not re.search(rf"\b(?:{label})\b.{{0,25}}?[\s:•|]{NONE_WORDS}\W*$", _squash(quote)):
+        return None
+    USED.add("none means no")
+    return "no"
+
+
+def size_in_quote(field, value, quote):
+    """D121: the reader quoted a W x H x D size but left the value empty. The three numbers are in
+    the quote. The category's own check (without the stand) still has to accept that quote."""
+    from enrichment.normalize import USED
+    if not fixes.on("size_in_quote") or CATEGORY.type_of(field) != "size3d" or (value or "").strip():
+        return None
+    found = normalize(field, quote)
+    if found is not None:
+        USED.add("size in the quote")
+    return found
 
 
 LABEL_UNIT = r"\(\s*([^\d()]{1,12}?)\s*\)"

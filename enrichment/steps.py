@@ -143,6 +143,11 @@ class Pages:
                     elif str(r.get("http")) in REFUSED or result.startswith("blocked"):
                         self.skip.add(host(r["url"]))   # before D107 a timeout was saved as "blocked"
 
+    def refuses(self, pid, url):
+        """We already know this page can't be had: nothing saved, and its site refused us before."""
+        saved = url in self.files and (self.folder / self.files[url]).exists()
+        return not saved and (host(url) in self.skip or (pid, host(url)) in self.slow)
+
     def get(self, pid, url, context):
         """(body or None, http). http says why when there is no body."""
         if url in self.files and (self.folder / self.files[url]).exists():

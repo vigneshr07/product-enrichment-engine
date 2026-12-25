@@ -132,11 +132,12 @@ def run_agent(row, text_out, first, searches, pages, context, icecat, tag, chat,
     before = searches.credits.used
     product, ended, taken = agent.run_product(
         row, text_out, first, find=lambda q: searches.find(row["product_id"], q)[0], look=look,
-        read=lambda page: steps.read_values(row, page, ask, page_info), ask=chat)
+        read=lambda page: steps.read_values(row, page, ask, page_info), ask=chat,
+        refuses=lambda url: pages.refuses(row["product_id"], url))
     with AGENT_LOG.open("a") as f:
         f.write(json.dumps({"tag": tag, "decider": chat.model, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
                             "searches": product.searches_used, "credits": searches.credits.used - before,
-                            "missing": product.missing(), "passed_over": product.passed_over,
+                            "missing": product.missing(), "passed_over": product.passed_over, "hidden": product.hidden,
                             "steps": taken}, ensure_ascii=False) + "\n")
     print(f"  agent: {ended}, {taken[-1]['step'] if taken else 0} steps, {product.pages_used} pages, "
           f"{product.searches_used} searches")

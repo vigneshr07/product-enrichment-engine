@@ -25,6 +25,10 @@ ALL = {
     "own_code_ending",   # 21: our code without its ending is ours, not a sibling
     "spec_words",        # 21b: spec-looking title words ("144hz", "1ms") count little
     "unsure_page",       # D120: a value only a page that may be another product has is low, so always reviewed
+    "other_languages",   # D121: "ohne Standfuß" = without stand, "schwarzen" = black, Japanese port words
+    "port_words",        # D121: "2DP", "USB3.0"; the quote decides the port's type ("D-Sub" is VGA, not DVI)
+    "none_is_no",        # D121: "Noise control None" = no, for yes/no fields
+    "size_in_quote",     # D121: a size written in the quote, though the reader left the value or unit out
     "title_rounding",    # D112: a title's 77 cm and a page's 76.5 cm agree; a big gap makes the page doubtful
 }
 

@@ -142,6 +142,12 @@ def _counts(out, row, field, items):
             rejected = True
             reasons.append(f"{field} {port_type}: quote not in text")
             continue
+        if hasattr(RULES, "port_kind"):   # D121: the quote decides the type, unless the model listed that one too
+            kind = RULES.port_kind(port_type, quote)
+            if kind != port_type and not any(i.get("type") == kind and i.get("quote", "").strip() for i in items) \
+                    and RULES.count_supported(field, kind, count, quote):
+                reasons.append(f"{field} {port_type}: the quote says {kind}: read by its quote (note)")
+                port_type = kind
         if not RULES.count_supported(field, port_type, count, quote):
             rejected = True
             reasons.append(f"{field} {port_type}: count or type not supported by quote")

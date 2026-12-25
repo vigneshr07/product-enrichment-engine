@@ -55,7 +55,26 @@ COLOR_WORDS = [
     (r"シルバー|\bsilber\b|\bargent[eé]?\b|\bplata\b|\bargento\b", "silver"),
     (r"グレー|\bgrau\b|\bgris\b|\bgrigio\b", "grey"),
 ]
+# D121: the same with word endings ("schwarzen Rückseite"), more languages, and the colors that
+# only matter for spotting two-tone products ("schwarz/rot"). Used for choice fields only.
+MORE_COLOR_WORDS = [
+    (r"\b(?:schwarz(?:e[nrsm]?)?|noire?s?|negr[oa]s?|ner[oaie]|pret[oa]s?|zwarte?|czarn[yae])\b", "black"),
+    (r"\b(?:wei(?:ß|ss)(?:e[nrsm]?)?|blanc(?:he)?s?|blanc[oa]s?|bianc(?:[oa]|hi|he)|branc[oa]s?|witte?|biał[yae])\b", "white"),
+    (r"\b(?:silber(?:ne[nrsm]?|farben(?:e[nrsm]?)?)?|argent[eé]{0,2}s?|plata|plateado|argento|prata|zilver(?:en|kleurig)?|srebrn[yae])\b", "silver"),
+    (r"\b(?:grau(?:e[nrsm]?)?|gris(?:e|es)?|grigi[oae]?|cinza|grijze?|szar[yae])\b", "grey"),
+    (r"\b(?:rot(?:e[nrsm]?)?|rouges?|roj[oa]s?|ross[oaie]|vermelh[oa]s?|rood|rode)\b", "red"),
+    (r"\b(?:blau(?:e[nrsm]?|w|we)?|bleue?s?|azul(?:es)?|blu)\b", "blue"),
+    (r"\b(?:grün(?:e[nrsm]?)?|verte?s?|verdes?|groene?)\b", "green"),
+]
 FRACTIONS = {"½": 0.5, "¼": 0.25, "¾": 0.75, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875}
+
+
+def english_colors(text):
+    """Color words of other languages, read as the English ones (D121)."""
+    if fixes.on("other_languages"):
+        for pattern, word in COLOR_WORDS + MORE_COLOR_WORDS:
+            text = re.sub(pattern, word, text or "", flags=re.I)
+    return text
 
 
 def _number_text(n):
@@ -68,6 +87,8 @@ def _clean(spec_type, text):
             text = re.sub(pattern, word, text, flags=re.I)
         if spec_type in ("number", "pair", "size3d"):
             text = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})(?![\d])", r"\1\2", text)   # "1,920" -> 1920
+    if spec_type == "choice":
+        text = english_colors(text)
     if fixes.on("inch_fractions"):
         # finding 10: "34-1/2 in." and "35 3/8" are 34.5 and 35.375, not 2 and 8
         text = re.sub(r"(\d+)(?:\s*-\s*|\s+)(\d+)\s*/\s*(\d+)(?![\d/])",
@@ -291,6 +312,6 @@ def normalize(field, raw):
     spec = CATEGORY.fields[field]
     if spec["type"] == "brand":
         return brand(raw)
-    if raw and (fixes.ON & {"unit_words", "inch_fractions"}):
+    if raw and (fixes.ON & {"unit_words", "inch_fractions", "other_languages"}):
         raw = _clean(spec["type"], raw)
     return TYPES[spec["type"]](spec, raw)

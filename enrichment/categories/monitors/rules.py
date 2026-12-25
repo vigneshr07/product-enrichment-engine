@@ -17,10 +17,11 @@ Decisions behind each rule: docs/decisions.md and docs/requirements.md.
 
 import re
 
+from enrichment import fixes
 from enrichment.category import CATEGORY
 from enrichment.checks import with_quote_unit
 from enrichment.evidence import _squash
-from enrichment.normalize import normalize
+from enrichment.normalize import english_colors, normalize
 
 NOTES = ("panel_type: not one of",)   # VR, 2026-12-07: left empty, noted, not flagged
 
@@ -64,13 +65,26 @@ WITHOUT_STAND = r"without (the )?(stand|base)|w/o (stand|base)|no stand|head onl
 WITH_STAND = r"\bwith (the )?(stand|base)\b|\b(lowest|highest) position\b"  # positions: height-adjustable stand (VR, 2026-12-07)
 
 
+# D121: the same two in other languages. "Dimensioni senza base", "ohne Standfuß", "スタンドなし"
+STAND = (r"(?:stand)?fu(?:ß|ss)|ständer|sockel|base|supporto|piedistallo|pied|socle|support|soporte|peana|pie|"
+         r"voet|standaard|suporte|podstaw\w*|stopy")
+ARTICLE = r"(?:(?:den|der|dem|la|le|lo|il|el|de|het|o|a)\s+|l')?"
+WITHOUT_OTHER = rf"\b(?:ohne|senza|sans|sin|zonder|sem|bez)\s+{ARTICLE}(?:{STAND})\b|スタンド(?:なし|を?除く|(?:を|は)?含まず|(?:を|は)?含まない)"
+WITH_OTHER = rf"\b(?:mit|inkl\.?|con|avec|met|com|ze?)\s+{ARTICLE}(?:{STAND})\b|スタンド(?:あり|付き?|を?含む|装着)"
+
+
+def _with_other(english, other):
+    return f"{english}|{other}" if fixes.on("other_languages") else english
+
+
 def says_without_stand(quote):
     """True only if the quote clearly gives the size without stand (VR, 2026-12-06).
 
     "with stand", both, or neither = unclear, so the value is not used.
     """
     text = _squash(quote)
-    return bool(re.search(WITHOUT_STAND, text)) and not re.search(WITH_STAND, text)
+    return bool(re.search(_with_other(WITHOUT_STAND, WITHOUT_OTHER), text)) \
+        and not re.search(_with_other(WITH_STAND, WITH_OTHER), text)
 
 
 def without_stand_row(quote):
@@ -78,7 +92,7 @@ def without_stand_row(quote):
 
     "544.3 x 374.5 x 213.9; Without stand: 544.3 x 322.2 x 53.3" -> "without stand: 544.3 x 322.2 x 53.3"
     """
-    match = re.search(WITHOUT_STAND, quote or "", re.I)
+    match = re.search(_with_other(WITHOUT_STAND, WITHOUT_OTHER), quote or "", re.I)
     if not match:
         return ""
     return re.split(r"[;|\n]", quote[match.start():], maxsplit=1)[0]
@@ -158,9 +172,38 @@ def _downstream_numbers(text):
     return {int(n) for n in re.findall(r"(?<![\d.])(\d+)\s*(?:x\s*)?(?:[a-z0-9 .-]{0,20}?\s)?downstream", text)}
 
 
+def _port_text(quote):
+    """The quote as the port rules read it. D121: "2DP" and "USB3.0" get their missing space,
+    Japanese and other headphone and down/upstream words become the English ones."""
+    text = _squash(quote)
+    if fixes.on("port_words"):
+        text = re.sub(r"(?<![\d.])(\d)(?=(?:dp|hdmi|vga|dvi|usb|displayport)(?![a-z]))", r"\1 ", text)
+        text = re.sub(r"\busb(?=\d)", "usb ", text)
+    if fixes.on("other_languages"):
+        text = text.replace("\xad", "")   # a soft hyphen: a line-break hint, not a letter
+        for pattern, word in [(r"ダウンストリーム", " downstream "), (r"アップストリーム", " upstream "),
+                              (r"kopfhörer|casque|cuffi[ae]|auricular(?:es)?|hoofdtelefoon|słuchawk\w*|"
+                               r"ヘッド(?:ホン|フォン)|イヤ(?:ホン|フォン)", " headphone ")]:
+            text = re.sub(pattern, word, text)
+    return text
+
+
+def port_kind(port_type, quote):
+    """D121: the quote decides the type. The reader filed "D-Sub 1 EA" under DVI; D-Sub is VGA.
+
+    Only when the quote does not name the reader's type and names exactly one other. An upstream
+    port is left alone: which plug it has is not in the word.
+    """
+    text = _port_text(quote)
+    if not fixes.on("port_words") or re.search(PORT_WORDS[port_type], text) or re.search(r"up[- ]?stream", text):
+        return port_type
+    named = [kind for kind, words in PORT_WORDS.items() if re.search(words, text)]
+    return named[0] if len(named) == 1 else port_type
+
+
 def port_from_quote(port_type, count, quote):
     """True if the quote names this port type and, if a count is given, states it."""
-    text = _squash(quote)
+    text = _port_text(quote)
     if not re.search(PORT_WORDS[port_type], text):
         return False
     if count is None:
@@ -220,6 +263,8 @@ def unitless_value(field, value, quote, source_text):
     if not m:
         return None
     number = float(m.group(1).replace(",", "."))
+    if fixes.on("size_in_quote"):   # D121: the reader adds the inch mark itself: 43"
+        value = re.sub(r"\s*(?:\"|''|”|″|-?inch(?:es)?|zoll)\s*$", "", value or "", flags=re.I)
     try:
         if abs(number - float(value)) > 0.05:
             return None
@@ -242,6 +287,8 @@ def quote_check(field, value, quote):
         # resolution (the 4B filled 3840x2160 for a 1920x1080 Acer). The prompt asks the model to
         # ignore it; this check makes sure.
         return "rejected", "resolution: quote is an \"up to\" claim"
+    if field == "color":
+        value, quote = english_colors(value), english_colors(quote)   # D121
     if field == "color" and not names_a_color(value):
         return "rejected", "color: value is not a color"
     if field == "color" and len(base_colors(quote)) > 1:
@@ -261,7 +308,7 @@ def value_check(field, value, quote, normalized, source_text):
     if field == "dimensions":
         if not says_without_stand(quote):   # VR, 2026-12-06: unclear = blank and flagged
             return "rejected", "dimensions: quote does not clearly say without stand"
-        if not dimensions_from_stand_row(value, quote):
+        if not dimensions_from_stand_row(value.strip() or quote, quote):   # empty: read from the quote (D121)
             return "rejected", "dimensions: value is not the without-stand row of the quote"
     if field == "resolution" and not fits_aspect_ratio(normalized, source_text):
         return "rejected", "resolution: does not fit the aspect ratio the text states"

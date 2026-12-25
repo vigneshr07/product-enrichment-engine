@@ -138,5 +138,10 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **At least 8 of the values our checks threw away were right** (read by hand): sizes "ohne Standfuß" and "senza base" (without stand), "2DP", "Noise control None", ports in a Japanese table. The checks know English wording only. Shared by both versions, so it lifts both.
 - **So page choice is not the main limit.** Bottleneck now: our own checks on non-English and unusual wording.
 
+### The checks fixed (D121, 2026-12-25)
+- **How it was tested so far:** the saved reader answers of the old 40's 108 usable pages went through the checks before and after. 22 values appear or grow; none disappears or changes to something else. They sit on 5 monitors and 1 pair of headphones.
+- **Not fixed on purpose:** "HDMI" with no number (D26), "ribbed collar" as crew (a V-neck can be ribbed), "roomier fit" where the reader said regular.
+- **Beware:** the rules were written from these 40 products, so the gain here will look better than on new ones.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

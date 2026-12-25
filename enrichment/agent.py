@@ -76,10 +76,12 @@ class Product:
     find(query) -> search results, may raise steps.NoCredits
     look(candidate) -> steps.check_page's record
     read(page) -> steps.read_values' row
+    refuses(url) -> True when we know the site won't give us this page: never listed (D121)
     """
 
-    def __init__(self, row, text_out, find, look, read):
+    def __init__(self, row, text_out, find, look, read, refuses=lambda url: False):
         self.row, self.text_out, self.find, self.look, self.read = row, text_out, find, look, read
+        self.refuses, self.hidden = refuses, []
         self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
         self.pages_used, self.searches_used = 0, 0
         self.asked = set()   # the words of every search so far
@@ -125,7 +127,9 @@ class Product:
         self.searches_used += 1
         titles = {r.get("url"): " ".join((r.get("title") or "").split())[:90] for r in results}
         known = {c["url"] for c in self.results}
-        new = [c for c in steps.rank_results(self.row, results) if c["url"] not in known][:LISTED]
+        new = [c for c in steps.rank_results(self.row, results) if c["url"] not in known]
+        self.hidden += [c["url"] for c in new if self.refuses(c["url"])]
+        new = [c for c in new if not self.refuses(c["url"])][:LISTED]
         new = [{**c, "marked": fingerprint.result_has_id(self.row, titles.get(c["url"], ""), c["url"])} for c in new]
         lines = [f"{len(self.results) + i}. [{c['kind']}] {titles.get(c['url'], '')} ({urlparse(c['url']).hostname})"
                  + (MARK if c["marked"] else "") for i, c in enumerate(new, 1)]
@@ -169,7 +173,10 @@ class Product:
         self.pages_used += not skipped   # as in the pipeline: a site we already know refuses us costs no try
         if page["result"] != "pass":
             self.opened[number] = "this site refuses us" if skipped else f"not usable, {page['result']}"
-            return f"Result {number}: {self.opened[number]}.\n{self.state()}"
+            closed = [n for n, c in enumerate(self.results, 1) if n not in self.opened and self.refuses(c["url"])]
+            self.opened.update({n: "this site refuses us" for n in closed})   # the site just refused: its other pages too
+            also = f" Closed too, same site: {', '.join(map(str, closed))}." if closed else ""
+            return f"Result {number}: {self.opened[number]}.{also}\n{self.state()}"
         before = {f for f in FIELDS if self.out.get(f"{f}_value")}
         self.pages.append((page, self.read(page)))
         self.out, self.unsettled = combine.combine_pages(self.text_out, self.pages)
@@ -190,13 +197,14 @@ def _run_tool(product, call):
     return tool(arguments[wanted])
 
 
-def run_product(row, text_out, first_results, find, look, read, ask, max_steps=MAX_STEPS):
+def run_product(row, text_out, first_results, find, look, read, ask, max_steps=MAX_STEPS,
+                refuses=lambda url: False):
     """(the product, how it ended, the steps taken). ask(messages, menu) -> the model's message.
 
     How it ended: "done" (the model stopped), "page limit", "out of steps",
     "gave up without trying" (never used a tool). Each needs a different fix, so they are kept apart.
     """
-    product = Product(row, text_out, find, look, read)
+    product = Product(row, text_out, find, look, read, refuses)
     listed = product.add_results(first_results)
     messages = [{"role": "system", "content": RULES},
                 {"role": "user", "content": f"Product: {row['name']}\nBrand: {row['brand']}\n"
