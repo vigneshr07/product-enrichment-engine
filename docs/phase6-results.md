@@ -146,3 +146,28 @@ A usable page: downloaded, about our product (matching score 0.55 or more), with
 1. Monitors: are the "on a page, not read" values (ports, color, dimensions) really there? A hand check of about 10 would say whether reading and our checks are worth more than a better search.
 2. Should bookcases publish anything at medium (33% to 40% right), or does a category need its own review rule until it is measured?
 3. The agent runs into the page limit on 33 of 45 products. Is it deciding when to stop, or only which page comes next?
+
+## 8. Design review: why the agent did not beat the fixed pipeline (2026-12-26, VR asked)
+
+From the saved final run, no credits. What the agent decides: which listed result to open, when and how to search again, when to stop. Everything else is the same code as the fixed pipeline (D102).
+
+**How close the two runs are**
+- Right in both 140 values, only the agent 10, only the fixed pipeline 4. Taking the better one value by value gives 154 of 276 (56%).
+- Both chose the same best page on 22 of the 31 products where each had one. The agent's first open was result 1 of our own ranking on 34 of 45 products.
+- Of the agent's 301 steps, 69 read a usable page. 122 opened a page that was no use (54 another product, 35 failed downloads, 25 a list or review page, 8 too thin). 27 were calls our code turned down (11 searches with none left, 8 the same search words again, 8 a page already opened).
+
+**Causes, biggest first**
+1. **No new ability.** Same tools, so the agent can only reorder steps the fixed pipeline already takes. What limits both is sites that refuse us, and a refusal is final (D30). On its 12 products without a page, the seller's or brand's own site refused us or failed on at least 9 (Crate & Barrel, West Elm, John Lewis, Argos, Sunspel, Safco, Ralph Lauren, Loaf, Bloomingdale's); what was left to choose from was Pinterest, Facebook, eBay and other products on Amazon. No choice fixes that. The phase start had measured it: better searches reach at most 5 of 11.
+2. **Its choices cannot reach half the misses.** Of the agent's 126 values not right, 58 are reading and checking (14 on a page but not read, 19 rejected by our checks, 25 wrong). The model never reads a page or writes a value, by design, so it cannot say "this page lists three sizes, read size B" or ask for one blank field again.
+3. **It chooses almost blind.** Per result it sees a title cut to 90 characters, the site's name and our label. Not the search engine's text for the result (about 900 characters, already paid for), not the address. After a failure it is told "low score" and nothing more. The list is already in our ranking's order, so the simplest move is to follow it.
+4. **The fixed pipeline got the agent's advantages too.** Reading every usable page, settling pages that disagree (D111) and the check fixes (D121, D122) went into both. Fair, and the reason 7 check rules added more than the agent did.
+5. **The budget punishes bad luck.** 5 pages per product, failed downloads included; the fixed pipeline gets 5 per search, up to 10. Ralph Lauren shirt (NA1): all 5 pages went on four certificate errors and one refusal. Only a refusal closes a site: ercol.com was opened 3 times for 3 list pages, amazon.com 4 times for 4 other products.
+6. **A small model decides** (8B, local, no thinking). 41 of its searches named one blank fact ("Dell U2723QE color"), which mostly brings back the same sites; one product (NB5) spent 6 steps asking for searches it no longer had.
+7. **45 products cannot show a small gain:** the 95% range for the coverage gap is -1.0 to +5.4 points.
+
+**What this result does and does not say.** It says: a small model reordering the same steps, on the same pages, adds little. It does not say an agent cannot help. Agents pay off where the next step cannot be planned ahead and the tools give real options; here the path is known (search, rank, open, read) and the tools give none.
+
+**Checked and dropped:** the search engine's short text for results on refusing sites does not hold the sizes (read by hand for 3 bookcases), so "read the snippet when the site refuses" is not a way round. A rough text search said 49 of 55; false matches on common numbers.
+
+**Ruled out by D30:** reading a refusing site's page through the search provider.
+
