@@ -11,6 +11,8 @@ item is compared on its own, and wording may differ.
           also a lone capital letter ("Uniqlo U")
   size    a size or count in the title and another one in the page's name: not ours
   extra   the page's name says "with doors" and our title doesn't: another version
+  version the page's name says youth, long sleeve or G5400 and our title says men's, short sleeve
+          or G5000: another version, even if our number is somewhere on the page (D122)
 
 Color and material are left out on purpose: another color has the same specs, and a different
 material on the page may be the very thing we are here to find out.
@@ -19,6 +21,7 @@ Import this module only after the category is set, like steps.py.
 
 import re
 
+from enrichment import fixes
 from enrichment import matching as mt
 from enrichment.category import CATEGORY
 from enrichment.compare import SMALL, TOLERANCE, same_value
@@ -113,6 +116,44 @@ def extra_part(title, product_words, segments):
     return found[0] if found else ""
 
 
+WHO = {"men": {"men", "mens", "man"}, "women": {"women", "womens", "ladies", "woman"},
+       "kids": {"youth", "kids", "kid", "boys", "girls", "junior", "toddler", "infant", "baby", "children", "childrens"}}
+BOTH = {"unisex", "adult", "adults"}   # men and women, not children
+
+
+def _who(text):
+    words = set(mt.tokens(text))
+    return {who for who, said in WHO.items() if words & said} | ({"men", "women"} if words & BOTH else set())
+
+
+def _shape(code):
+    return re.sub(r"\d", "9", re.sub(r"[a-z]", "a", code))
+
+
+def other_version(row, name):
+    """What in the page's name says it is a sister product of ours, or "" (D122).
+
+    Only a clash counts: both our title and the page's name must say something. Gildan's page for
+    the long-sleeve G5400 lists the G5000 below, so "our number is on the page" is not enough.
+    """
+    title, words = row["name"], set(mt.tokens(name))
+    ours, theirs = _who(title), _who(name)
+    if ours and theirs and not ours & theirs:
+        return " and ".join(sorted(theirs))
+    codes = [c for c in ids(row) if re.search(r"[a-z]", c) and re.search(r"\d", c)]
+    if any(mt._has(c, words) for c in ids(row)):
+        return ""   # our number in its name: a shop that calls the on-ear WH-CH520 "over-ear" is just wrong
+    sister = [w for w in words if len(w) >= 4 and _shape(w) in {_shape(c) for c in codes}]
+    if sister:
+        return sorted(sister)[0]
+    for field, spec in CATEGORY.fields.items():
+        if spec["type"] == "choice" and field not in ("material", "color", "frame_material"):
+            a, b = normalize(field, title), normalize(field, name)
+            if a and b and a != b and spec.get("default") not in (a, b):
+                return f"{field.replace('_', ' ')} {b}"
+    return ""
+
+
 def check(row, head, text, url, raw="", other_code=""):
     """(surely our product, the checklist in words)."""
     title, start = row["name"], (text or "")[:mt.TEXT_START]
@@ -124,6 +165,8 @@ def check(row, head, text, url, raw="", other_code=""):
     barcode, theirs = (row.get("gtin") or "").strip().lstrip("0"), set(BARCODE.findall(raw or ""))
     if barcode and barcode in theirs:
         return True, "same barcode"
+    if fixes.on("other_version") and (version := other_version(row, name)):
+        return False, f"another version: {version}"
     codes = ids(row)
     # not the web address: a shop sends a dead product address on to a list of headphones
     if id_found(row, f"{name} {start}") and not other_code:

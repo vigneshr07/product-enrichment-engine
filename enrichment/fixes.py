@@ -29,6 +29,9 @@ ALL = {
     "port_words",        # D121: "2DP", "USB3.0"; the quote decides the port's type ("D-Sub" is VGA, not DVI)
     "none_is_no",        # D121: "Noise control None" = no, for yes/no fields
     "size_in_quote",     # D121: a size written in the quote, though the reader left the value or unit out
+    "silent_no",         # D122: a stray "Yes" or "No" on the page no longer blocks say_no; an exact page is enough
+    "other_version",     # D122: a page whose name says youth, long sleeve or a sister code is not surely ours
+    "always_one",        # D122: VGA and headphone ports named without a number count as one
     "title_rounding",    # D112: a title's 77 cm and a page's 76.5 cm agree; a big gap makes the page doubtful
 }
 

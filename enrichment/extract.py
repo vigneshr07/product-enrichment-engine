@@ -152,6 +152,9 @@ def _counts(out, row, field, items):
             rejected = True
             reasons.append(f"{field} {port_type}: count or type not supported by quote")
             continue
+        if hasattr(RULES, "named_once") and count in (None, 1) and RULES.named_once(port_type, quote):
+            count = 1
+            reasons.append(f"{field} {port_type}: no number, read by its name (note)")   # D122: medium at most
         quotes.append(quote)
         sources.add(find_source(quote, row))
         if count is None:

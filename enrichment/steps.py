@@ -261,7 +261,9 @@ def add_values(out, page_out, page):
         pt.cap_other_source(out, page_out)   # high -> medium for values from this page
     for field in far:
         out[f"{field}_confidence"] = "low"
-    if fixes.on("say_no") and strong_brand_page:
+    # D122: an exact page is ours whatever its match score (the shop's long title lowers it)
+    if fixes.on("say_no") and (strong_brand_page or
+                               fixes.on("silent_no") and page["kind"] == "brand site" and page.get("exact")):
         say_no(out, mt.spec_window(page["text"]))
     return out
 
@@ -287,6 +289,25 @@ def title_check(merged, text_out, page_out):
     return far
 
 
+def mentions(field, values, page_text):
+    """D122: the page talks about this yes/no field. A lone "Yes" or "No" says nothing about it
+    ("Cable detachable: Yes", "Was this review helpful? Yes No"), so those two words are left out.
+    The field's own words near each other count too, in any form ("cancels noise")."""
+    text = page_text or ""
+    if any(m.group(0).lower() not in ("yes", "no") for p in values.values() for m in re.finditer(p, text, re.I)):
+        return True
+    stems = [re.escape(w[:6]) for w in field.split("_") if len(w) > 3]
+    return len(stems) == 2 and bool(re.search(f"{stems[0]}.{{0,30}}{stems[1]}|{stems[1]}.{{0,30}}{stems[0]}", text, re.I | re.S))
+
+
+def in_english(text):
+    """Silence only means "no" on a page whose words we can read: a German page says
+    "Geräuschunterdrückung". English pages are full of these small words."""
+    words = re.findall(r"[^\W\d_]+", (text or "").lower())
+    small = sum(w in {"the", "and", "with", "for", "of", "to", "you", "your", "is"} for w in words)
+    return bool(words) and small / len(words) >= 0.05
+
+
 def say_no(out, page_text):
     """D92 finding 15: a yes/no field that the brand's own full spec page never mentions is "no"
     (pages say "noise cancelling" when there is some, rarely "no noise cancelling"). Medium at
@@ -298,7 +319,10 @@ def say_no(out, page_text):
         values = {v["value"]: v["pattern"] for v in field.get("values", [])}
         if set(values) != {"yes", "no"} or out.get(f"{name}_value"):
             continue
-        if re.search(values["yes"], page_text or "", re.I) or re.search(values["no"], page_text or "", re.I):
+        if fixes.on("silent_no"):
+            if mentions(name, values, page_text) or not in_english(page_text):
+                continue
+        elif re.search(values["yes"], page_text or "", re.I) or re.search(values["no"], page_text or "", re.I):
             continue   # the page talks about it: only a quote may fill it
         out.update({f"{name}_value": "no", f"{name}_status": "found", f"{name}_source": "page",
                     f"{name}_evidence": "(not mentioned on the brand's full spec page)",

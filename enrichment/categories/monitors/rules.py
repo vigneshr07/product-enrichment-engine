@@ -201,6 +201,22 @@ def port_kind(port_type, quote):
     return named[0] if len(named) == 1 else port_type
 
 
+# D122: a monitor has one of these or none (dev answer key: VGA 55 of 55, audio 20 of 20), so naming
+# it is enough. HDMI is 2 or 3 in 31 of 72, DP 2 in 4 of 57: those still need a number (D26).
+ALWAYS_ONE = {"VGA": r"\bvga\b|d-sub", "Audio": r"headphone|earphone|line[- ]out|audio (?:jack|out)"}
+NOT_THERE = r"\b(?:no|none|nein|non|nee|without|ohne|not|cable|adapter|optional)\b|kabel"
+
+
+def named_once(port_type, quote):
+    """The quote names a VGA or headphone port, with no number and no "no"."""
+    text = _port_text(quote)
+    if not fixes.on("always_one") or port_type not in ALWAYS_ONE or not re.search(ALWAYS_ONE[port_type], text):
+        return False
+    text = re.sub(r"\d+[- ]?pin|\d[.,]\d ?mm", " ", text)
+    return not re.search(NOT_THERE, text) and not re.search(r"(?<![\d.])\d+(?![\d.])", text) \
+        and not any(re.search(rf"\b{w}\b", text) for w in NUMBER_WORDS)
+
+
 def port_from_quote(port_type, count, quote):
     """True if the quote names this port type and, if a count is given, states it."""
     text = _port_text(quote)
@@ -216,7 +232,7 @@ def port_from_quote(port_type, count, quote):
     # whole numbers only: skips version numbers like "HDMI 2.0"
     numbers = {int(n) for n in re.findall(r"(?<![\d.])(\d+)(?![\d.])", text)}
     numbers |= {n for word, n in NUMBER_WORDS.items() if re.search(rf"\b{word}\b", text)}
-    return count in numbers   # "HDMI and DP inputs" states no count: the model should say none
+    return count in numbers or (count == 1 and named_once(port_type, quote))   # "HDMI and DP inputs" states no count: the model should say none
 
 
 # ---------- page doubt and unitless sizes (Claude's rules, handed over by VR 2026-12-15) ----------
