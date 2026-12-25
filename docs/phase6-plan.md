@@ -158,5 +158,11 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 
 - **Two faults of ours found on the way:** the rule "never mentioned means no" is blocked by any stray "Yes" or "No" on the page (cookie banners, "Detachable: Yes") and by the 0.8 match score; and Gildan's youth, women's and long-sleeve pages passed as our G5000, which gave two wrong values.
 
+### What combining pages adds (agent's old-40 run, before D121, 2026-12-25)
+- 18 products had two or more usable pages (108 key values). Right values: first usable page alone 64, best single page 78, all pages together 83.
+- On the 19 products with a usable brand page (113 key values): best brand page alone 77, all pages together 85.
+- **The agent often stays on one site:** five ASUS pages gave the same 9 values as the first one; four Nike pages gave no more than the best one. Only 10 of the 18 had pages from two different companies' sites, and there combining added 2 values over the best page. Too few to say whether mixing sources helps.
+- **Idea from VR, not decided:** aim for one brand page, one big shop, one other shop and one spec sheet per product.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
