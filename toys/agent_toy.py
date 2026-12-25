@@ -28,6 +28,8 @@ Things to try (predict first):
      --break dead       the spec page never loads. The shop's 26.5 is all there is: what happens?
   2. --steps 2          too few steps. What do we get back?
   3. --break ghost      we offer a tool that does not exist. What happens when it asks for it?
+                        (With RULES as they are it never asks. Cut RULES down to "You find
+                        product facts using the tools." and it does.)
   4. --break rules      our first wording of RULES. Same tools, same task: what changes?
 """
 
