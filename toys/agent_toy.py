@@ -18,7 +18,7 @@ Things to try (predict first):
   1. --break crash      the first page read fails with a timeout. Does it try again?
   2. --steps 2          too few steps. What do we get back?
   3. --break ghost      we offer a tool that does not exist. What happens when it asks for it?
-  4. Change RULES below. Take out the "Only state" sentence. Does the answer change?
+  4. --break rules      our first wording of RULES. Same tools, same task: what changes?
 """
 
 import argparse
@@ -30,8 +30,14 @@ MODEL = "qwen3:4b-instruct-2507-q4_K_M"   # same model as the pipeline
 MAX_STEPS = 6                             # VR: safe to change. One step = one model call.
 
 TASK = "Find the width of the Aeron chair, Size B."
-RULES = ("You find product facts using the tools. Only state what a page you have read says. "
+RULES = ("You have two tools: search and read_page. Start by calling search, then read pages until "
+         "you find the answer. Only state what a page you have read says. "
          "When you know the answer, reply with the value and the address of the page.")
+# The first version. With it the 4B said "I don't have the capability to search" and called no
+# tool, although the tools were sent (2026-12-25). Any one of its last two sentences alone was
+# fine; both together were not. Kept for --break rules.
+OLD_RULES = ("You find product facts using the tools. Only state what a page you have read says. "
+             "When you know the answer, reply with the value and the address of the page.")
 RIGHT, WRONG_SIZES, SHOP = "29.4", ("26.1", "31.8"), "26.5"
 
 # --- the made-up web -------------------------------------------------------
@@ -112,9 +118,9 @@ def run_tool(tools, name, arguments):
         return f"ERROR: {type(error).__name__}: {error}"
 
 
-def run_agent(task, ask, tools, menu, max_steps):
+def run_agent(task, ask, tools, menu, max_steps, rules=RULES):
     """Returns (answer or None, steps used, list of (tool, arguments, result))."""
-    messages = [{"role": "system", "content": RULES}, {"role": "user", "content": task}]
+    messages = [{"role": "system", "content": rules}, {"role": "user", "content": task}]
     calls = []
     for step in range(1, max_steps + 1):
         reply = ask(messages, menu)
@@ -159,7 +165,7 @@ def crash_once(tool):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--steps", type=int, default=MAX_STEPS)
-    parser.add_argument("--break", dest="break_it", choices=["crash", "ghost"])
+    parser.add_argument("--break", dest="break_it", choices=["crash", "ghost", "rules"])
     args = parser.parse_args()
 
     tools, menu = dict(TOOLS), list(MENU)
@@ -169,7 +175,8 @@ def main():
         menu.append(GHOST)      # on the menu, but no code behind it
 
     print("TASK:", TASK)
-    answer, steps, calls = run_agent(TASK, ask_ollama, tools, menu, args.steps)
+    rules = OLD_RULES if args.break_it == "rules" else RULES
+    answer, steps, calls = run_agent(TASK, ask_ollama, tools, menu, args.steps, rules)
     print(f"\nVerdict: {verdict(answer)}. Steps: {steps}. Tool calls: {len(calls)}.")
 
 
