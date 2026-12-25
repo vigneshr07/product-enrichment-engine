@@ -179,5 +179,30 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **The fixed pipeline's 42 remaining blanks** (by script, approximate): 20 our checks rejected the reader's value (several rightly: "ribbed collar", garbled quotes), 11 not on the page, 9 no usable page, 2 missed by the reader.
 - **Left over:** a sister product's page can still overwrite what the seller's title says (Gildan: title "Short Sleeve", page "long"), low and reviewed.
 
+### Final run: the fresh 45, once (2026-12-25 and 26, tags `fresh6fixed` and `fresh6agent`)
+
+| Of 276 key values | Phase 5 | Fixed pipeline now | Agent (8B decides) |
+|---|---|---|---|
+| Right (coverage) | 138 (50%) | 144 (52%) | 150 (54%) |
+| Accuracy of filled values | 138 of 162 (85%) | 144 of 172 (84%) | 150 of 175 (86%) |
+| Products to review / wrong values out unseen | 26 / 6 | 25 / 4 | 28 / 2 |
+| High / medium / low values that are right | 91% / 82% / 93% | 92% / 83% / 71% | 94% / 87% / 68% |
+| New credits / seconds per product | | 0 / about 29 | 68 (1.5 each) / about 64 |
+
+| Coverage | Monitors | Headphones | Bookcases | Clothing | Furniture |
+|---|---|---|---|---|---|
+| Phase 5 | 62% | 78% | 12% | 52% | 20% |
+| Fixed pipeline now | 57% | 85% | 12% | 68% | 20% |
+| Agent | 61% | 83% | 12% | 72% | 24% |
+
+- **By our rule a tie:** the agent is 6 values ahead, 2.2 points (D51: under 3 is a tie). Paired bootstrap over products, 95% range: coverage -1.0 to +5.4 points, accuracy -1.8 to +6.3. Same number right on 34 products, agent ahead on 8, fixed pipeline on 3. The verdict is VR's.
+- **D121 and D122 helped much less here:** the fixed pipeline gained 18 values on the old 40, 6 on these (range -2.3 to +7.9 points, so maybe nothing). The rules were written from the old 40. It also reads every usable page now, so the 6 is not from the rules alone.
+- **Finding a usable page is the limit.** Agent: 144 of 216 right (67%) on the 33 products with a usable page, 6 of 60 on the 12 without; 8 of those 12 are bookcases.
+- **The agent's own searches rarely pay:** 69 searches, 81 pages opened from them, 24 usable, 10 with a new fact, on 8 products.
+- **Reading more pages can lose values:** monitors fell from 65 right to 60 in the fixed pipeline. Dell P2425H: ports from another page left out all the USB ports that Phase 5 had right.
+- **Values checked by hand:** 12 where both versions agree with the key; 11 are backed by their quote. One is right by luck: Skullcandy (NH10), fixed pipeline, noise cancelling "no" from the quote "no data".
+- **Some "wrong" values are arguable, key left as it was:** HP OMEN 32 (NM7) has two USB-C ports, the key counts one as upstream; Herman Miller Aeron and Steelcase Leap frames are part metal, part plastic; John Lewis Calia (NB4), the page and the key give different sizes, maybe two versions. Too few to turn the tie into a win for either side by themselves.
+- **How it ran:** stopped once after 7 products on a download cut half way; fixed (one retry, then a failed page) and resumed. The fixed pipeline ran second, on saved searches, with the agent's downloads available. The run cost 68 credits, not 50 to 60; VR approved the extra. About 282 left in December.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
