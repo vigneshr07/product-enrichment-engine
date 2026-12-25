@@ -181,6 +181,8 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 
 ### Final run: the fresh 45, once (2026-12-25 and 26, tags `fresh6fixed` and `fresh6agent`)
 
+Per category (values, confidence, review, pages, causes of the missing values): `docs/phase6-results.md`.
+
 | Of 276 key values | Phase 5 | Fixed pipeline now | Agent (8B decides) |
 |---|---|---|---|
 | Right (coverage) | 138 (50%) | 144 (52%) | 150 (54%) |

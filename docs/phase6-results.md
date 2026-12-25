@@ -1,0 +1,148 @@
+# Phase 6 results: breakdown of the final run
+
+The fresh 45, both versions, from the saved runs (`fresh6fixed`, `fresh6agent`). No search and no model call.
+Every table, plus the list of values behind section 4: `uv run python validation/report_phase6.py`.
+How the phase was built, and the headline comparison: `docs/phase6-plan.md`.
+
+## 1. Values per category
+
+Of the values the key knows. Coverage = right / key values. Accuracy = right / filled.
+
+| Category | Version | Key values | Filled | Right | Wrong | Rejected by our checks | Blank | Coverage | Accuracy |
+|---|---|---|---|---|---|---|---|---|---|
+| Monitors | Fixed | 105 | 68 | 60 | 8 | 10 | 27 | 57% | 88% |
+| | Agent | 105 | 72 | 64 | 8 | 14 | 19 | 61% | 89% |
+| Headphones | Fixed | 46 | 40 | 39 | 1 | 3 | 3 | 85% | 98% |
+| | Agent | 46 | 38 | 38 | 0 | 3 | 5 | 83% | 100% |
+| Bookcases | Fixed | 50 | 18 | 6 | 12 | 5 | 27 | 12% | 33% |
+| | Agent | 50 | 15 | 6 | 9 | 3 | 32 | 12% | 40% |
+| Apparel | Fixed | 50 | 35 | 34 | 1 | 1 | 14 | 68% | 97% |
+| | Agent | 50 | 37 | 36 | 1 | 0 | 13 | 72% | 97% |
+| Furniture | Fixed | 25 | 11 | 5 | 6 | 0 | 14 | 20% | 45% |
+| | Agent | 25 | 13 | 6 | 7 | 0 | 12 | 24% | 46% |
+| **All** | Fixed | 276 | 172 | 144 | 28 | 19 | 85 | 52% | 84% |
+| | Agent | 276 | 175 | 150 | 25 | 20 | 81 | 54% | 86% |
+
+- **The category decides the score, not the version.** Between categories coverage runs from 12% to 85%; between the two versions it never differs by more than 4 points.
+- **The 84% and 86% accuracy are an average of two groups:** 88% to 100% in monitors, headphones and apparel, 33% to 46% in bookcases and furniture.
+- **Values read from the seller's title** (18 and 17 values): 72% and 71% right. Bookcases: 5 of 10 and 4 of 9, a size in the title taken for the width ('76" bookcase' gave width 193 cm).
+
+## 2. Confidence: how often each level is right
+
+Right / filled.
+
+| Category | Version | High | Medium | Low |
+|---|---|---|---|---|
+| Monitors | Fixed | 36/40 (90%) | 15/18 (83%) | 9/10 (90%) |
+| | Agent | 29/32 (91%) | 24/25 (96%) | 11/15 (73%) |
+| Headphones | Fixed | 8/8 | 28/29 (97%) | 3/3 |
+| | Agent | 15/15 | 19/19 | 4/4 |
+| Bookcases | Fixed | none | 5/15 (33%) | 1/3 |
+| | Agent | none | 6/15 (40%) | none |
+| Apparel | Fixed | 5/5 | 21/21 | 8/9 (89%) |
+| | Agent | 7/7 | 22/22 | 7/8 (88%) |
+| Furniture | Fixed | none | 1/1 | 4/10 (40%) |
+| | Agent | none | 5/6 (83%) | 1/7 (14%) |
+| **All** | Fixed | 49/53 (92%) | 70/84 (83%) | 25/35 (71%) |
+| | Agent | 51/54 (94%) | 76/87 (87%) | 23/34 (68%) |
+
+- **Overall the order holds** (high above medium above low), which it did not in Phase 5.
+- **"Medium" means two different things:** 97% to 100% right in headphones and apparel, 33% to 40% in bookcases. One review rule for all categories cannot be right for both.
+- **Monitors, high: 90%.** 4 and 3 wrong values carry the top level; Phase 3 measured 98.7% on the golden monitors.
+
+## 3. Review, and the two samples
+
+| Category | Version | To review | of those, with a wrong value | Published | of those, with a wrong value |
+|---|---|---|---|---|---|
+| Monitors | Fixed | 7 | 4 | 3 | 1 |
+| | Agent | 10 | 5 | 0 | 0 |
+| Headphones | Fixed | 3 | 0 | 7 | 1 |
+| | Agent | 5 | 0 | 5 | 0 |
+| Bookcases | Fixed | 6 | 3 | 4 | 2 |
+| | Agent | 5 | 4 | 5 | 2 |
+| Apparel | Fixed | 5 | 1 | 5 | 0 |
+| | Agent | 4 | 1 | 6 | 0 |
+| Furniture | Fixed | 4 | 3 | 1 | 0 |
+| | Agent | 4 | 3 | 1 | 0 |
+| **All** | Fixed | 25 | 11 | 20 | 4 |
+| | Agent | 28 | 13 | 17 | 2 |
+
+Each published product with a wrong value has one wrong value (4 and 2 out unseen).
+
+| Main reason (first rule that fires) | Fixed: products / with a wrong value | Agent |
+|---|---|---|
+| A low value | 15 / 7 | 15 / 6 |
+| Rejected fields | 3 / 2 | 3 / 3 |
+| Conflict or partial field | 0 | 3 / 1 |
+| Medium 20% sample | 4 / 1 (NB3, NB6, NB10, NA3) | 4 / 2 (NB6, NB10, NA3, NF5) |
+| Random 10% sample | 3 / 1 (NM2, NH3, NA6) | 3 / 1 (same three) |
+| Published | 20 / 4 | 17 / 2 |
+
+- **The agent's "2 unseen against 4" is partly more review, not better values.** It sends all 10 monitors to review and publishes none; the fixed pipeline publishes 3 monitors, one with a wrong value. In headphones it reviews 5 against 3. Both versions let out the same 2 bookcase widths, read from the seller's title (NB1, NB7). The fixed pipeline's other 2: the HP OMEN's USB-C count (NM7, where the key itself is arguable) and a headphone weight of 308 g against 312 (NH10, a near miss).
+- **The samples are too small to read here:** 7 products per version, 2 and 3 with a wrong value. They are built to measure an error rate on thousands of products, not to catch errors in 45.
+
+## 4. Pages: from search result to usable page
+
+A usable page: downloaded, about our product (matching score 0.55 or more), with at least 2 of our fields.
+
+| Category | Version | Looked at | Skipped: site refuses us | Download failed | Downloaded | Rejected: review, list or comparison page | Rejected: not our product | Rejected: under 2 fields | Usable | Products with a usable page |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Monitors | Fixed | 48 | 17 | 5 | 26 | 2 | 10 | 0 | 14 | 9 of 10 |
+| | Agent | 48 | 0 | 5 | 43 | 5 | 9 | 0 | 29 | 10 of 10 |
+| Headphones | Fixed | 68 | 29 | 11 | 28 | 3 | 10 | 1 | 14 | 10 of 10 |
+| | Agent | 42 | 0 | 7 | 35 | 7 | 12 | 4 | 12 | 10 of 10 |
+| Bookcases | Fixed | 191 | 125 | 19 | 47 | 10 | 31 | 2 | 4 | 3 of 10 |
+| | Agent | 46 | 0 | 12 | 34 | 7 | 21 | 4 | 2 | 2 of 10 |
+| Apparel | Fixed | 106 | 68 | 8 | 30 | 5 | 11 | 0 | 14 | 8 of 10 |
+| | Agent | 32 | 0 | 7 | 25 | 4 | 8 | 0 | 13 | 7 of 10 |
+| Furniture | Fixed | 32 | 12 | 2 | 18 | 1 | 6 | 0 | 11 | 4 of 5 |
+| | Agent | 25 | 0 | 5 | 20 | 2 | 4 | 0 | 14 | 4 of 5 |
+| **All** | Fixed | 445 | 251 | 45 | 149 | 21 | 68 | 3 | 57 | 34 of 45 |
+| | Agent | 193 | 0 | 36 | 157 | 25 | 54 | 8 | 70 | 33 of 45 |
+
+- The agent skips nothing because sites known to refuse us are taken out of its list first (D121): 346 results hidden, 114 of them in apparel and 91 in bookcases.
+- **Failed downloads** (45 and 36): refused or bot check 17 and 16, timed out 14 and 8, certificate or address error 9 and 7, page gone 5 and 5.
+- **Bookcases:** the fixed pipeline looked at 191 results; 125 sat on sites that refuse us, 47 were downloaded, 31 of those were another product, 4 were usable.
+- **The agent read more usable pages (70 against 57) and got 6 more values.** Monitors: 29 usable pages against 14, 4 more values.
+- **The agent rarely stops by itself:** 10 of 45 products; 33 ran into the 5-page limit, 2 ran out of steps. 69 searches of its own.
+
+## 5. The values we did not get right, by cause
+
+"A page states it" is a rough text search of the usable pages for the key's value: the number in cm, inches or mm, a word for a choice, a port's name (not its count), and color words that sit on most pages. Read those two columns as an upper limit.
+
+| Category | Version | Not right | No usable page | Blank: no page read states it | Blank: a page states it, not read | Rejected by our checks, a page states it | Rejected, no page states it | Wrong value |
+|---|---|---|---|---|---|---|---|---|
+| Monitors | Fixed | 45 | 9 | 5 | 13 | 8 | 2 | 8 |
+| | Agent | 41 | 0 | 5 | 14 | 12 | 2 | 8 |
+| Headphones | Fixed | 7 | 0 | 3 | 0 | 1 | 2 | 1 |
+| | Agent | 8 | 0 | 5 | 0 | 1 | 2 | 0 |
+| Bookcases | Fixed | 44 | 27 | 0 | 0 | 3 | 2 | 12 |
+| | Agent | 44 | 31 | 2 | 0 | 1 | 1 | 9 |
+| Apparel | Fixed | 16 | 10 | 1 | 3 | 0 | 1 | 1 |
+| | Agent | 14 | 13 | 0 | 0 | 0 | 0 | 1 |
+| Furniture | Fixed | 20 | 5 | 8 | 1 | 0 | 0 | 6 |
+| | Agent | 19 | 5 | 7 | 0 | 0 | 0 | 7 |
+| **All** | Fixed | 132 | 51 | 17 | 17 | 12 | 7 | 28 |
+| | Agent | 126 | 49 | 19 | 14 | 14 | 5 | 25 |
+
+- **Two different problems.** Bookcases and apparel lose values because no page is found (27 to 31 of 44, 10 to 13 of 14 to 16). Monitors have a page for 9 and 10 products of 10 and still miss 41 to 45 values: about half are on a page we read, left blank or thrown away by our own checks (21 and 26), mostly ports, color and dimensions.
+- **Furniture:** the pages we read do not state the sizes and weights the key has (7 and 8), and 6 and 7 values are wrong (the Aeron and Leap pages list several sizes).
+- **Headphones** have little left to gain.
+
+## 6. The phase against its done criteria (`phase6-plan.md`)
+
+| Criterion | State |
+|---|---|
+| 1. Steps as separate tools, each tested | Done (D110); old 40 identical before and after |
+| 2. Agent loop with limits, every call saved | Done (D115); runs replay for free |
+| 3. Both versions on the old 40, agent tuned only there | Done: 160 against 161, a tie; 173 against 179 after D121 and D122 |
+| 4. Final run on the fresh 45, full standard report | Run done. The per-category report was missing until this file |
+| 5. Verdict, logged as a decision | **Open** (VR) |
+| 6. Learning: toy, explain-backs, break-its, predictions, story | Toy, 3 break-its and predictions done. Open: explain-backs for D121 and D122, the story, the LangGraph toy |
+| 7. Budget | 68 credits for the final run against 50 to 60 planned, approved by VR |
+
+## 7. Open questions these numbers raise
+
+1. Monitors: are the "on a page, not read" values (ports, color, dimensions) really there? A hand check of about 10 would say whether reading and our checks are worth more than a better search.
+2. Should bookcases publish anything at medium (33% to 40% right), or does a category need its own review rule until it is measured?
+3. The agent runs into the page limit on 33 of 45 products. Is it deciding when to stop, or only which page comes next?
