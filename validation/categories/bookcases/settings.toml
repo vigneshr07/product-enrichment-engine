@@ -63,6 +63,7 @@ units = [
 [[fields]]
 name = "shelves"
 type = "number"
+exact = true   # two pages must give the same number (D111)
 prompt = '''the number of shelves or tiers, with the word.'''
 decimals = 0
 decimal_comma = true

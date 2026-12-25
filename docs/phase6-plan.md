@@ -52,5 +52,7 @@ Gaps Claude filled, VR can change them:
 
 Start the size tolerance at 1%, or 0.5 for small numbers (the grader's own line), and tune it on the old 40. Not covered yet: box size read as product size.
 
+Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (`round_b.py --read all`, off by default). "Surely our product" means one of our codes is on the page (28 of 30 pages for products with a code), or a strong name match (12 of 36 without). A size in the title (77x147) is not a code. If no page is surely ours, even the brand's page does not settle a disagreement.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

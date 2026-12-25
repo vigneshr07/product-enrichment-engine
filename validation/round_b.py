@@ -182,7 +182,7 @@ def look(row, cands, pages, context, icecat, tag, query_type):
             break
         page = steps.check_page(row, c, pages, context, icecat)
         append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": query_type,
-                                        **{k: v for k, v in page.items() if k != "text"}})
+                                        **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
         if page["result"].startswith("skipped"):
             continue   # costs no download try
         downloads += 1
@@ -193,13 +193,15 @@ def look(row, cands, pages, context, icecat, tag, query_type):
     return passing, downloads
 
 
-def read_best(row, text_out, best, run_info, ask):
+def read_best(row, text_out, best, run_info, ask, others=()):
+    """others: more passing pages to read as well (--read all, D111). Default: the best one only."""
     from enrichment import page_tier as pt
-    from enrichment import steps
+    from enrichment import combine, steps
     from enrichment.confidence import add_levels
     if best is None:
         return add_levels(pt.flag(text_out, ["page: none passed"]))
-    return steps.add_values(text_out, steps.read_values(row, best, ask, run_info), best)
+    read = [(page, steps.read_values(row, page, ask, run_info)) for page in [best, *others]]
+    return combine.combine_pages(text_out, read)[0]
 
 
 def main():
@@ -211,6 +213,8 @@ def main():
     parser.add_argument("--offline", action="store_true", help="saved searches and pages only (D92)")
     parser.add_argument("--fixes", default="", help="D92 switches: all, or a comma list (default: none)")
     parser.add_argument("--model", default="", help="D92 finding 16: another Ollama model, e.g. qwen3:8b-q4_K_M")
+    parser.add_argument("--read", choices=["best", "all"], default="best",
+                        help="read the best passing page, or all of them and settle disagreements (D111)")
     args = parser.parse_args()
     import os
     os.environ["ENRICH_FIXES"] = args.fixes   # read by enrichment/fixes.py at import
@@ -274,7 +278,8 @@ def main():
                 passing, found_by = found, query_type
                 break
         best = steps.best_page(passing)
-        out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info, ask)
+        out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info, ask,
+                        [p for p in passing if p is not best] if args.read == "all" else ())
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" and random_review(pid):
             out["needs_review"] = "true"

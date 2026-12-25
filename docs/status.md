@@ -17,6 +17,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
 
 ## Carry-overs (open items)
+- **Rounding between the seller's title and the page still counts as a conflict (2026-12-25):** IKEA KALLAX, 77 in the title and 76.5 on the page, goes to review. D111's tolerance covers page against page only. Changing it changes the fixed pipeline's review numbers, so decide before the dev run.
 - **A size-less value passes as the asked size (2026-12-25, toy):** the agent took a shop's width with no size named as Size B's. The quote check can't see it. Same family as the wrong-variant reads (D100). Rule decided (D108: hold it, keep looking, else review); built in the toy only.
 - **Confidence on new categories (2026-12-16):** high 91%, medium 82%, low 93% on the fresh 45; order does not hold; high trusts the brand page even when it reads the wrong variant. A fix belongs with the variant check (Phase 6 agent or Phase 7).
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.

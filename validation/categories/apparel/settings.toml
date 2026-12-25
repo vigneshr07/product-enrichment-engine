@@ -29,6 +29,7 @@ values = [
 [[fields]]
 name = "material_percent"
 type = "number"
+exact = true   # two pages must give the same number (D111)
 prompt = '''the share of the main material in percent, with the % sign (for example 100% or 60%).'''
 decimals = 0
 decimal_comma = true

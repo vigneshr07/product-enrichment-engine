@@ -59,6 +59,7 @@ prompt = '''the diagonal screen size, with unit (e.g. 27", 68.6 cm).'''
 [[fields]]
 name = "refresh_rate"
 type = "number"
+exact = true   # two pages must give the same number (D111)
 decimals = 0
 range = '(\d+(?:\.\d+)?)\s*(?:hz)?\s*(?:-|–|~|to)\s*(\d+(?:\.\d+)?)\s*hz'   # a range gives its top (VR, 2026-12-07)
 units = [ { pattern = '(\d+(?:\.\d+)?)\s*hz' } ]

@@ -40,6 +40,8 @@ COLORS = {"black", "white", "blue", "red", "green", "grey", "gray", "silver", "n
           "pink", "purple", "yellow", "orange", "gold", "ivory", "cream", "charcoal", "heather", "oak",
           "walnut", "cherry", "natural", "stain", "rustic", "graphite", "midnight", "sand"}
 VARIANT_ENDING = 4           # TAH4205 matches TAH4205BK; at most this many extra letters or digits
+EXACT_NAME = 0.8             # name match needed to be "our exact product" when we have no code (D111)
+SIZE_CODE = re.compile(r"\d+(x\d+)+(cm|mm|in)?")
 TEXT_START = 3000            # characters of the page text also searched (PDFs: the code is in the text)
 TRUST = {"brand site": 1.0, "spec page": 0.9, "other": 0.8}
 
@@ -321,7 +323,8 @@ def score(row, head, text, url, is_pdf=False):
     codes = [squash(c) for c in real_codes(row) if squash(c)]
     words = [w for w in our_words(row) if w not in codes]
     if not words and not codes:
-        return {"score": 0.0, "recall": 0.0, "precision": 0.0, "brand": brand_in, "why": "no identity words"}
+        return {"score": 0.0, "recall": 0.0, "precision": 0.0, "brand": brand_in, "exact": False,
+                "why": "no identity words"}
     units = words + (["<code>"] if codes else [])
     found = [_has(w, page_words) for w in words]
     code_found = any(_has(c, page_words) for c in codes)
@@ -348,8 +351,14 @@ def score(row, head, text, url, is_pdf=False):
     why = (f"recall {recall:.2f} (missing: {' '.join(missing) or '-'}), precision {precision:.2f} "
            f"(extra in title: {' '.join(extra[:6]) or '-'})" + ("" if brand_in else ", brand not on page")
            + (f", other code {other} (halved)" if other else ""))
+    # D111: provably our exact product. One of our codes is there; or, when we have no code, the
+    # name matches strongly both ways. A near copy of our code is another product.
+    # A size in the title ("77x147") is no code here: IKEA's shelf with doors has it too.
+    proof = [c for c in codes if not SIZE_CODE.fullmatch(c)]
+    exact = brand_in and not other and (any(_has(c, page_words) for c in proof) if proof
+                                        else min(recall, precision) >= EXACT_NAME)
     return {"score": value, "recall": round(recall, 3), "precision": round(precision, 3),
-            "brand": brand_in, "why": why}
+            "brand": brand_in, "exact": exact, "why": why}
 
 
 def useful(text, minimum=2):

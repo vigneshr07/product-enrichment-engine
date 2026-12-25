@@ -10,6 +10,7 @@ its fixed order, and the agent, where a model picks the order.
   check_page(row, candidate, ...) open one page: is it one page about our product, with specs?
   read_values(row, page, ...)     the model reads our fields from a page (one call, all fields)
   add_values(out, page_out, ...)  put a page's values into the product's row, with their caps
+  combine.combine_pages(...)      several pages read: one row, disagreements settled (D111)
 
 None of them decides what happens next. That is the caller's job.
 Import this module only after the category is set (round_a.use_category): the engine reads
@@ -211,7 +212,7 @@ def check_page(row, candidate, pages, context, icecat=None):
     ok, hits = mt.useful(text)
     result = "pass" if s["score"] >= PASS and ok else ("not useful" if s["score"] >= PASS else "low score")
     rec.update({"result": result, "score": s["score"], "recall": s["recall"],
-                "precision": s["precision"], "useful": hits, "why": s["why"]})
+                "precision": s["precision"], "useful": hits, "why": s["why"], "exact": s["exact"]})
     return {**rec, "text": text} if result == "pass" else rec
 
 
