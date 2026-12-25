@@ -187,7 +187,8 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 | Accuracy of filled values | 138 of 162 (85%) | 144 of 172 (84%) | 150 of 175 (86%) |
 | Products to review / wrong values out unseen | 26 / 6 | 25 / 4 | 28 / 2 |
 | High / medium / low values that are right | 91% / 82% / 93% | 92% / 83% / 71% | 94% / 87% / 68% |
-| New credits / seconds per product | | 0 / about 29 | 68 (1.5 each) / about 64 |
+| Credits if nothing had been saved, all 45 | 80 | 80 | about 132 |
+| Seconds per product | | about 29 | about 64 |
 
 | Coverage | Monitors | Headphones | Bookcases | Clothing | Furniture |
 |---|---|---|---|---|---|
@@ -202,7 +203,9 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **Reading more pages can lose values:** monitors fell from 65 right to 60 in the fixed pipeline. Dell P2425H: ports from another page left out all the USB ports that Phase 5 had right.
 - **Values checked by hand:** 12 where both versions agree with the key; 11 are backed by their quote. One is right by luck: Skullcandy (NH10), fixed pipeline, noise cancelling "no" from the quote "no data".
 - **Some "wrong" values are arguable, key left as it was:** HP OMEN 32 (NM7) has two USB-C ports, the key counts one as upstream; Herman Miller Aeron and Steelcase Leap frames are part metal, part plastic; John Lewis Calia (NB4), the page and the key give different sizes, maybe two versions. Too few to turn the tie into a win for either side by themselves.
-- **How it ran:** stopped once after 7 products on a download cut half way; fixed (one retry, then a failed page) and resumed. The fixed pipeline ran second, on saved searches, with the agent's downloads available. The run cost 68 credits, not 50 to 60; VR approved the extra. About 282 left in December.
+- **Did the fixed pipeline lean on the agent's searches? No (VR's question).** It spent 0 new credits because its own searches were saved in Phase 5. All 57 usable pages it read were found by those searches; none came only from the agent's.
+- **Real cost, from the logs:** both start with the same first search (64 credits, including 12 lookups of a brand's own site). The fixed pipeline adds its second search for products without a page (16): 80, or 1.8 per product. The agent adds its own searches (68): about 132, or 2.9. So the agent costs about 1.2 credits more per product.
+- **How it ran:** stopped once after 7 products on a download cut half way; fixed (one retry, then a failed page) and resumed. The run cost 68 credits, not 50 to 60; VR approved the extra. About 282 left in December.
 
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
