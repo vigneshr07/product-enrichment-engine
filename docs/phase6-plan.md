@@ -36,5 +36,21 @@ Toy (plain Python and Ollama, no project code, no credits), `toys/agent_toy.py`:
 - Watch: does it pick tools sensibly, recover from the blocked page, read Size B and not A, and stop?
 - Break-it: a tool that raises an error; a step limit of 2; a made-up tool name.
 
+## When two pages disagree (D111, VR 2026-12-25)
+1. **Same product?** The model number and part number must match. A page for another variant is dropped, not counted as a disagreement.
+2. **Really different?** Convert units first, then compare by field type:
+   - measured sizes (width, weight, battery life): the same if within 1 to 2%;
+   - exact specs (refresh rate, resolution, number of shelves): must match exactly;
+   - text (material, color): same meaning.
+3. **The brand's page wins.** If other sites disagree, its value goes in, marked as disputed, with lower confidence, and is flagged for review.
+4. **No brand page, and the others disagree:** keep looking, up to 5 pages opened per product in total (pages, not searches; the fixed pipeline also opens 5 per search). Then the value goes in, flagged for review.
+
+Gaps Claude filled, VR can change them:
+- **No model number** (30 of the 45 fresh products have none): the product name must match strongly instead, by the page score we already have (0.8 or more on both halves). D108 still holds a value whose page names no size.
+- **Two pages of the brand disagree:** the page that matches our product best wins, flagged for review. Real case: IKEA KALLAX Shelf Unit, 4x2 Cubes, White, 77x147 cm. One IKEA page gives width 146.5 and height 76.5 (lying down), four give 76.5 and 146.5 (standing).
+- **Which value goes in for rule 4:** the one from the page with the highest match score x source trust, as the pipeline does today.
+
+Start the size tolerance at 1%, or 0.5 for small numbers (the grader's own line), and tune it on the old 40. Not covered yet: box size read as product size.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
