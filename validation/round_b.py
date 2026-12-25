@@ -46,6 +46,9 @@ RAW_A = ra.RAW                                   # Round A searches (short title
 RAW_LONG = DATA / "tavily_results_long.jsonl"    # new searches for the full seller titles (D89)
 PAGES_LOG = DATA / "round_b_pages.csv"
 LOG = DATA / "round_b_log.csv"
+RAW_AGENT = DATA / "tavily_results_agent.jsonl"  # searches the agent made in its own words (Phase 6)
+DECISIONS = DATA / "agent_decisions.jsonl"       # the agent's model answers by conversation, so runs replay
+AGENT_LOG = DATA / "agent_log.jsonl"             # every step of every product
 STATUS_A = ra.STATUS
 STATUS_B = DATA / "round_b_status.csv"
 SHORT_TITLES = HERE / "products_short_titles.csv"
@@ -92,6 +95,53 @@ def append(path, fields, row):
         if new:
             writer.writeheader()
         writer.writerow(row)
+
+
+class CachedChat:
+    """llm.chat with a cache keyed by model and whole conversation, like CachedAsk."""
+
+    def __init__(self, chat, model):
+        self.chat, self.model, self.calls, self.hits = chat, model, 0, 0
+        self.saved = {r["key"]: r["reply"] for r in map(json.loads, DECISIONS.open())} if DECISIONS.exists() else {}
+
+    def __call__(self, messages, menu):
+        key = hashlib.sha256(json.dumps([self.model, messages, menu], sort_keys=True).encode()).hexdigest()
+        if key in self.saved:
+            self.hits += 1
+            return self.saved[key]
+        self.calls += 1
+        self.saved[key] = reply = self.chat(messages, menu)
+        with DECISIONS.open("a") as f:
+            f.write(json.dumps({"key": key, "reply": reply}, ensure_ascii=False) + "\n")
+        return reply
+
+
+def run_agent(row, text_out, first, searches, pages, context, icecat, tag, chat, ask, page_info):
+    """One product with the model deciding (--agent). Returns (the row, its best page, pages opened,
+    results worth opening, pages that passed)."""
+    from enrichment import agent, steps
+    from enrichment.confidence import add_levels
+    from enrichment import page_tier as pt
+
+    def look(candidate):
+        page = steps.check_page(row, candidate, pages, context, icecat)
+        append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": "agent",
+                                        **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
+        return page
+
+    before = searches.credits.used
+    product, ended, taken = agent.run_product(
+        row, text_out, first, find=lambda q: searches.find(row["product_id"], q)[0], look=look,
+        read=lambda page: steps.read_values(row, page, ask, page_info), ask=chat)
+    with AGENT_LOG.open("a") as f:
+        f.write(json.dumps({"tag": tag, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
+                            "searches": product.searches_used, "credits": searches.credits.used - before,
+                            "missing": product.missing(), "steps": taken}, ensure_ascii=False) + "\n")
+    print(f"  agent: {ended}, {taken[-1]['step'] if taken else 0} steps, {product.pages_used} pages, "
+          f"{product.searches_used} searches")
+    passed = [page for page, _ in product.pages]
+    out = product.out if passed else add_levels(pt.flag(text_out, ["page: none passed"]))
+    return out, steps.best_page(passed), product.pages_used, len(product.results), passed
 
 
 def saved_results(raw, pid, query_type):
@@ -215,6 +265,7 @@ def main():
     parser.add_argument("--model", default="", help="D92 finding 16: another Ollama model, e.g. qwen3:8b-q4_K_M")
     parser.add_argument("--read", choices=["best", "all"], default="best",
                         help="read the best passing page, or all of them and settle disagreements (D111)")
+    parser.add_argument("--agent", action="store_true", help="a model decides which pages and searches (Phase 6)")
     args = parser.parse_args()
     import os
     os.environ["ENRICH_FIXES"] = args.fixes   # read by enrichment/fixes.py at import
@@ -253,6 +304,8 @@ def main():
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
     print(f"word rarity from {len(titles)} search-result titles")
     ask = CachedAsk(llm.ask, llm.model_id())
+    chat = CachedChat(llm.chat, llm.model_id())
+    searches = steps.Searches([RAW_LONG, RAW_A, RAW_AGENT], RAW_AGENT, credits, key, context, args.offline)
     run_info = {"run_id": f"round-b-{args.tag}", "model": llm.model_id(), "prompt_version": PROMPT_VERSION}
     page_info = {**run_info, "prompt_version": PROMPT_VERSION + "-page"}
 
@@ -267,19 +320,27 @@ def main():
         icecat = page_checks.load_icecat(icecat_id) if icecat_id else None
         text_out = review_by_level(add_levels(process_row(row, ask, run_info)))
         used, n_results, n_kept, n_down, passing, found_by = 0, 0, 0, 0, [], "-"
-        for query_type in ("first", "loose"):
-            results, c = results_for(row, query_type, args.titles, credits, key, context)
-            used += c
-            cands = steps.rank_results(row, results)
-            n_results, n_kept = n_results + len(results), n_kept + len(cands)
-            found, d = look(row, cands, pages, context, icecat, args.tag, query_type)
-            n_down += d
-            if found:
-                passing, found_by = found, query_type
-                break
-        best = steps.best_page(passing)
-        out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info, ask,
-                        [p for p in passing if p is not best] if args.read == "all" else ())
+        page_text_out = dict(text_out, prompt_version=page_info["prompt_version"])
+        if args.agent:
+            first, used = results_for(row, "first", args.titles, credits, key, context)
+            before = credits.used
+            out, best, n_down, n_kept, passing = run_agent(row, page_text_out, first, searches, pages, context,
+                                                           icecat, args.tag, chat, ask, page_info)
+            used, n_results, found_by = used + credits.used - before, len(first), "agent" if best else "-"
+        else:
+            for query_type in ("first", "loose"):
+                results, c = results_for(row, query_type, args.titles, credits, key, context)
+                used += c
+                cands = steps.rank_results(row, results)
+                n_results, n_kept = n_results + len(results), n_kept + len(cands)
+                found, d = look(row, cands, pages, context, icecat, args.tag, query_type)
+                n_down += d
+                if found:
+                    passing, found_by = found, query_type
+                    break
+            best = steps.best_page(passing)
+            out = read_best(row, page_text_out, best, page_info, ask,
+                            [p for p in passing if p is not best] if args.read == "all" else ())
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" and random_review(pid):
             out["needs_review"] = "true"
@@ -293,7 +354,8 @@ def main():
         append(LOG, LOG_FIELDS, log)
         print(f"  results {n_results}, kept {n_kept}, downloads {n_down}, passing {len(passing)}, "
               f"chosen: {log['kind'] or 'none'} {log['score']} {log['chosen'][:80]}")
-    print(f"credits used: {credits.used}; model calls {ask.calls}, cached answers {ask.hits}; output: {out_path}")
+    decided = f"; decisions {chat.calls} new, {chat.hits} saved" if args.agent else ""
+    print(f"credits used: {credits.used}; model calls {ask.calls}, cached answers {ask.hits}{decided}; output: {out_path}")
 
 
 if __name__ == "__main__":

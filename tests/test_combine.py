@@ -146,6 +146,16 @@ class TitleAgainstPage(unittest.TestCase):
                          ("conflict", "low", "true"))
         self.assertIn("maybe another product", out["screen_size_reason"])
 
+    def test_a_big_gap_means_keep_looking_until_another_page_agrees_with_the_title(self):
+        title = steps.process_row(TITLED, fake(answer(screen_size=('27"', "27"))), RUN_INFO)
+        far = page("dell.com", "brand site", screen_size=SIZE["24"])
+        self.assertEqual(combine.combine_pages(title, [far])[1], ["screen_size"])
+        self.assertEqual(combine.combine_pages(title, [far, page("a.com", screen_size=SIZE["27"])])[1], [])
+        # also when neither page is surely ours (IKEA KALLAX: every page found is the shelf with doors)
+        out, unsettled = combine.combine_pages(title, [page("dell.com", "brand site", 1.0, exact=False, screen_size=SIZE["24"]),
+                                                       page("a.com", exact=False, screen_size=SIZE["27"])])
+        self.assertEqual((out["screen_size_value"], out["screen_size_status"], unsettled), ("27.0", "found", []))
+
     def test_a_page_far_from_the_title_has_no_say_even_the_brands(self):
         out = self.rows(page("dell.com", "brand site", 1.0, screen_size=SIZE["24"]),
                         page("a.com", score=0.8, screen_size=SIZE["27"]))

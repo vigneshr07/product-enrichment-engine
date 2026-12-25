@@ -121,6 +121,31 @@ def ask(prompt, model=None, timeout=None, schema=None):
     }
 
 
+def chat(messages, tools, model=None, timeout=None):
+    """One turn of a conversation with tools (the agent, Phase 6): the model's message, either
+    plain words or tool calls. Same model, temperature and window as ask()."""
+    timeout = timeout or TIMEOUT_SECONDS
+    payload = {"model": model or MODEL, "messages": messages, "tools": tools, "stream": False,
+               "options": {"temperature": 0, "num_ctx": CONTEXT_TOKENS}}
+    try:
+        reply = _post("/api/chat", payload, timeout)
+    except TimeoutError as error:
+        raise LLMError(f"timed out after {timeout} s") from error
+    except urllib.error.HTTPError as error:
+        raise LLMError(f"Ollama error {error.code}: {error.read()[:200]!r}") from error
+    except (urllib.error.URLError, OSError) as error:
+        raise LLMUnavailable(f"{UNAVAILABLE_PREFIX}: {error}") from error
+    used = (reply.get("prompt_eval_count") or 0) + (reply.get("eval_count") or 0)
+    if used >= CONTEXT_TOKENS:
+        raise LLMError(f"context too small: used {used} tokens, limit {CONTEXT_TOKENS}")
+    message = reply["message"]
+    # Ollama gives each call a random id; without it the same conversation is the same text,
+    # so saved decisions replay
+    calls = [{"function": {"name": c["function"]["name"], "arguments": c["function"].get("arguments") or {}}}
+             for c in message.get("tool_calls") or []]
+    return {"role": "assistant", "content": message.get("content", ""), **({"tool_calls": calls} if calls else {})}
+
+
 if __name__ == "__main__":
     # One real call on one dev product, to see the raw answer.
     # Usage: uv run python -m enrichment.llm ic-122733615

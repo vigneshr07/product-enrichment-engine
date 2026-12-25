@@ -68,5 +68,14 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **New wrong value, unseen:** beyerdynamic DT 770 Pro (H7), 345 g from a shop page, the only page with a weight; the key has 270 g without the cable.
 - So more coverage needs new pages, which means new searches. That is what the agent can do and the fixed pipeline can't. By D102 both versions read every usable page in the comparison.
 
+## The agent loop (built 2026-12-25, `enrichment/agent.py`, D115)
+- **Start:** the model gets the title, what is blank, and the results of our standard first search as a numbered list.
+- **Each step it picks one:** open a result, search again in its own words, or stop. Our code runs it and answers in a few lines: what the page gave, what is blank or in doubt, how many pages and searches are left. Never the page text.
+- **It never writes a value.** Values come from the reader with quotes, and are combined by D111 to D113.
+- **Stops:** the model says so (one nudge if something is missing), 5 pages, 3 searches, or 12 steps. Never using a tool is logged apart ("gave up without trying").
+- **Saved:** every decision, search, page and step, so a run replays with no credits and no model calls.
+- **Run it:** `round_b.py --agent` (same runner, output and scorers as the fixed pipeline).
+- **First try, saved pages only:** VASAGLE bookcase (B7) got 60 x 30 cm, which the fixed pipeline gets wrong; IKEA KALLAX (B2) ended on the right size after a nudge. Two products, so no proof.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

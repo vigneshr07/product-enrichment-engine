@@ -1,0 +1,188 @@
+"""The agent (Phase 6, done criterion 2): a model decides each product's next step.
+
+The fixed pipeline (validation/round_b.py) opens pages in our order. Here the model picks:
+open one of the search results, search again in its own words, or stop. Everything else is
+the same code for both versions (D102): search, page checks, reading, combining.
+
+One step = one decision by the model. The loop:
+  1. The model sees the product, what is blank, and the results of our standard first search.
+  2. It asks for a tool. Our code runs it and answers in a few lines: what the page gave,
+     what is blank, what disagrees, what is left. Never the page's text: a page can be
+     10,000 tokens, and reading is the reader's job.
+  3. It answers without a tool: it wants to stop. If something is still missing and there is
+     something left to try, our code nudges it once (D106, D115), then accepts.
+  4. Limits, whatever the model wants: 5 pages, 3 searches, 12 steps.
+
+The model never writes a value. Values come from the reader, with quotes, and are combined
+by combine.py, so a wrong decision can cost a page but can't invent a fact.
+Import this module only after the category is set, like steps.py.
+"""
+
+from urllib.parse import urlparse
+
+from enrichment import combine, steps
+from enrichment.normalize import FIELDS
+
+MAX_STEPS = 12       # VR: safe to change. 5 pages + 2 searches + a nudge, and some room
+MAX_SEARCHES = 3     # VR (D115): our first search counts as one
+LISTED = 10          # results shown per search
+
+RULES = ("You complete the facts of one product from web pages. You have two tools: open_page and search. "
+         "Start by calling open_page on the result most likely to be this exact product with full specifications; "
+         "the brand's own site is best. After each page you are told what is filled and what is still blank. "
+         "While something is blank, open another result, or call search with different words. "
+         "When nothing is blank, or you are sure nothing more can be found, reply DONE.")
+NUDGE = ("Not finished: {missing}. You have {left}. Call open_page on a result you have not opened, or call search "
+         "with different words. If you are sure nothing more can be found, reply DONE.")
+
+
+def _tool(name, what, argument, kind, meaning):
+    return {"type": "function", "function": {
+        "name": name, "description": what,
+        "parameters": {"type": "object", "required": [argument],
+                       "properties": {argument: {"type": kind, "description": meaning}}}}}
+
+
+MENU = [
+    _tool("open_page", "Open one search result. Its facts are read and saved for you.",
+          "number", "integer", "the number of the result in the list"),
+    _tool("search", "Search the web again with other words. Adds results to the list.",
+          "query", "string", "words to search for"),
+]
+
+
+class Product:
+    """What is known about one product so far, and the two tools that add to it.
+
+    find(query) -> search results, may raise steps.NoCredits
+    look(candidate) -> steps.check_page's record
+    read(page) -> steps.read_values' row
+    """
+
+    def __init__(self, row, text_out, find, look, read):
+        self.row, self.text_out, self.find, self.look, self.read = row, text_out, find, look, read
+        self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
+        self.pages_used, self.searches_used = 0, 0
+        self.out, self.unsettled = text_out, []
+
+    # --- what the model is told ---
+    def missing(self):
+        blank = [f for f in FIELDS if not self.out.get(f"{f}_value")]
+        parts = [f"blank: {', '.join(blank)}"] if blank else []
+        return parts + ([f"in doubt: {', '.join(map(self.doubt, self.unsettled))}"] if self.unsettled else [])
+
+    def doubt(self, field):
+        """"width (title says 77.0, page says 146.5)" or "width (pages say 60.0 and 30.0)"."""
+        value, conflict = self.out[f"{field}_value"], self.out[f"{field}_conflict"]
+        title = self.text_out.get(f"{field}_value")
+        if "other pages: " in conflict:
+            return f"{field} (one page says {value}, others {conflict.split('other pages: ', 1)[1]})"
+        return f"{field} (the title says {title}, the page {value}: maybe another product)"
+
+    def left(self):
+        return f"{combine.MAX_PAGES - self.pages_used} pages and {MAX_SEARCHES - self.searches_used} searches left"
+
+    def state(self):
+        filled = [f"{f} = {self.out[f'{f}_value']}" for f in FIELDS if self.out.get(f"{f}_value")]
+        return (f"Filled: {'; '.join(filled) or 'nothing'}.\n"
+                f"Still {'; still '.join(self.missing()) or 'missing: nothing. Reply DONE'}.\n{self.left()}.")
+
+    def can_go_on(self):
+        return self.pages_used < combine.MAX_PAGES and \
+            (len(self.opened) < len(self.results) or self.searches_used < MAX_SEARCHES)
+
+    # --- the tools ---
+    def add_results(self, results):
+        """New results worth opening join the list, best source first; numbers never change."""
+        self.searches_used += 1
+        titles = {r.get("url"): " ".join((r.get("title") or "").split())[:90] for r in results}
+        known = {c["url"] for c in self.results}
+        new = [c for c in steps.rank_results(self.row, results) if c["url"] not in known][:LISTED]
+        lines = [f"{len(self.results) + i}. [{c['kind']}] {titles.get(c['url'], '')} ({urlparse(c['url']).hostname})"
+                 for i, c in enumerate(new, 1)]
+        self.results += new
+        return "\n".join(lines) or "No new result names this product."
+
+    def search(self, query):
+        if self.searches_used >= MAX_SEARCHES:
+            return f"No searches left. {self.left()}."
+        if not str(query).strip():
+            return "ERROR: give words to search for."
+        try:
+            return f"{self.add_results(self.find(str(query)))}\n{self.left()}."
+        except steps.NoCredits as error:
+            self.searches_used = MAX_SEARCHES
+            return f"No more searches are possible ({error}). {self.left()}."
+
+    def open_page(self, number):
+        try:
+            number = int(number)
+            candidate = self.results[number - 1] if number > 0 else None
+        except (TypeError, ValueError, IndexError):
+            candidate = None
+        if candidate is None:
+            return f"ERROR: there is no result {number}. The list has {len(self.results)}."
+        if number in self.opened:
+            return f"You already opened result {number}: {self.opened[number]}. Choose another one."
+        if self.pages_used >= combine.MAX_PAGES:
+            return "No pages left."
+        page = self.look(candidate)
+        skipped = page["result"].startswith("skipped")
+        self.pages_used += not skipped   # as in the pipeline: a site we already know refuses us costs no try
+        if page["result"] != "pass":
+            self.opened[number] = "this site refuses us" if skipped else f"not usable, {page['result']}"
+            return f"Result {number}: {self.opened[number]}.\n{self.state()}"
+        before = {f for f in FIELDS if self.out.get(f"{f}_value")}
+        self.pages.append((page, self.read(page)))
+        self.out, self.unsettled = combine.combine_pages(self.text_out, self.pages)
+        new = [f for f in FIELDS if self.out.get(f"{f}_value") and f not in before]
+        self.opened[number] = f"read, new facts: {', '.join(new) or 'none'}"
+        return f"Result {number}: {self.opened[number]}.\n{self.state()}"
+
+
+def _run_tool(product, call):
+    """Whatever goes wrong comes back as text, so the model can react and the run survives."""
+    name, arguments = call["function"]["name"], call["function"].get("arguments") or {}
+    tool = {"open_page": product.open_page, "search": product.search}.get(name)
+    if tool is None:
+        return f"ERROR: there is no tool called {name}. Tools: open_page, search."
+    wanted = "number" if name == "open_page" else "query"
+    if wanted not in arguments:
+        return f"ERROR: {name} needs {wanted}."
+    return tool(arguments[wanted])
+
+
+def run_product(row, text_out, first_results, find, look, read, ask, max_steps=MAX_STEPS):
+    """(the product, how it ended, the steps taken). ask(messages, menu) -> the model's message.
+
+    How it ended: "done" (the model stopped), "page limit", "out of steps",
+    "gave up without trying" (never used a tool). Each needs a different fix, so they are kept apart.
+    """
+    product = Product(row, text_out, find, look, read)
+    listed = product.add_results(first_results)
+    messages = [{"role": "system", "content": RULES},
+                {"role": "user", "content": f"Product: {row['name']}\nBrand: {row['brand']}\n"
+                                            f"Search results:\n{listed}\n\n{product.state()}"}]
+    taken, nudged = [], False
+    for step in range(1, max_steps + 1):
+        reply = ask(messages, MENU)
+        messages.append(reply)
+        wanted = reply.get("tool_calls") or []
+        if not wanted:
+            taken.append({"step": step, "said": reply.get("content", "")})
+            if product.missing() and product.can_go_on() and not nudged:
+                nudged = True
+                messages.append({"role": "user", "content": NUDGE.format(missing="; ".join(product.missing()),
+                                                                         left=product.left())})
+                taken[-1]["nudged"] = True
+                continue
+            tried = any("tool" in t for t in taken)
+            return product, "done" if tried or not product.missing() else "gave up without trying", taken
+        for call in wanted:
+            result = _run_tool(product, call)
+            messages.append({"role": "tool", "tool_name": call["function"]["name"], "content": result})
+            taken.append({"step": step, "tool": call["function"]["name"],
+                          "arguments": call["function"].get("arguments"), "result": result})
+        if product.pages_used >= combine.MAX_PAGES:
+            return product, "page limit", taken
+    return product, "out of steps", taken

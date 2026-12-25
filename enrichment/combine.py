@@ -8,7 +8,7 @@ Shared by both versions (D102). For each field, when two pages give different va
   2. Really different?  compare.same_value(): sizes may differ a little, exact specs may not.
   3. Brand page wins    Its value goes in, marked "conflict", medium at most, sent to review.
                         Two of the brand's own pages disagree: the best match goes in, low.
-  4. No brand page      The field is "unsettled": the caller should keep looking, up to
+  4. No brand page      (or a size far from our title's, D112.) The field is "unsettled": the caller should keep looking, up to
                         MAX_PAGES. The best page's value goes in meanwhile, low, sent to review.
 
 A field only one page has is simply taken from that page: that is no disagreement.
@@ -33,13 +33,19 @@ def _brand(page):
 def _sure(entry):
     """Surely our exact product: the page proves it, and no size on it is far from our title's (D112)."""
     page, _, out = entry
-    return page.get("exact", False) and not any(steps.FAR_NOTE in out.get(f"{f}_reason", "") for f in FIELDS)
+    return page.get("exact", False) and not _far(out)
+
+
+def _far(out):
+    """Sizes far from the title's (D112): the page may be another product, so keep looking."""
+    return [f for f in FIELDS if steps.FAR_NOTE in out.get(f"{f}_reason", "")]
 
 
 def _rank(entry):
-    """Who is believed first: our exact product, then the brand's own page, then the best match."""
+    """Who is believed first: our exact product, then the brand's own page, then a page whose sizes
+    fit our title, then the best match."""
     page, sure = entry[0], _sure(entry)
-    return sure, sure and _brand(page), page["score"] * mt.TRUST[page["kind"]]
+    return sure, sure and _brand(page), not _far(entry[2]), page["score"] * mt.TRUST[page["kind"]]
 
 
 def _say(entries, field):
@@ -57,7 +63,7 @@ def combine_pages(row_out, read):
     entries.sort(key=_rank, reverse=True)
     out, unsettled = dict(entries[0][2]), []   # a copy: _sure() still reads the page's own row
     if len(entries) == 1:
-        return out, unsettled
+        return out, _far(out)
 
     for field in FIELDS:
         have = [e for e in entries if pt.from_this_page(field, e[2], e[1])]
@@ -70,7 +76,8 @@ def combine_pages(row_out, read):
             out[f"{field}_{column}"] = winner[2].get(f"{field}_{column}", "")
         differ = [e for e in have[1:] if not same_value(field, winner[2][f"{field}_value"], e[2][f"{field}_value"])]
         sure = _sure(winner)
-        against = [e for e in differ if _sure(e)] if sure else differ
+        against = [e for e in differ if _sure(e)] if sure else \
+            [e for e in differ if _far(winner[2]) or not _far(e[2])]   # far from the title: no say either
         ignored = [e for e in differ if e not in against]
         if ignored:
             note = f"{field}: ignored, not surely our product: {_say(ignored, field)} (note)"
@@ -92,7 +99,7 @@ def combine_pages(row_out, read):
     for column in ("seconds", "prompt_tokens", "answer_tokens"):   # the cost of all pages read
         out[column] = round(sum(float(e[1].get(column) or 0) for e in entries), 1) or ""
     pt.flag(out, [f"page: {p['kind']} score {p['score']}: {p['url']}" for p, _, _ in entries])
-    return out, unsettled
+    return out, unsettled + [f for f in _far(out) if f not in unsettled]
 
 
 def keep_looking(unsettled, pages_opened):
