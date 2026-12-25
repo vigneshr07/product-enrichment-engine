@@ -63,13 +63,13 @@ class Loop(unittest.TestCase):
     def test_it_is_told_facts_and_what_is_left_never_page_text(self):
         self.run_script(call("open_page", number=1), DONE, DONE, pages={"a.com": self.INCH})
         self.assertIn("1. [other] Dell U2717D at a.com (a.com)", self.heard[0])
-        self.assertIn("screen_size = 27.0", self.heard[1])
+        self.assertIn("screen size = 27.0", self.heard[1])
         self.assertIn("4 pages and 2 searches left", self.heard[1])
         self.assertNotIn("Screen size: 27 inch", " ".join(self.heard))
 
     def test_stopping_early_is_nudged_once_then_accepted(self):   # D115
         self.run_script(call("open_page", number=1), DONE, DONE, pages={"a.com": self.INCH})
-        self.assertTrue(self.heard[2].startswith("Not finished: blank: refresh_rate"))
+        self.assertTrue(self.heard[2].startswith("Not finished: blank: refresh rate"))
         self.assertEqual((self.ended, len(self.taken)), ("done", 3))
 
     def test_never_using_a_tool_is_its_own_ending(self):   # D106
@@ -108,6 +108,17 @@ class Loop(unittest.TestCase):
         self.assertEqual(len(self.asked), 2)   # our own first search is the third
         self.assertIn("No searches left", self.heard[4])
 
+    def test_the_same_search_twice_is_not_paid_twice(self):
+        self.run_script(call("search", query="Dell weight"), call("search", query=" dell  WEIGHT"), DONE, DONE)
+        self.assertEqual((self.asked, self.product.searches_used), (["Dell weight"], 2))
+        self.assertIn("already searched", self.heard[2])
+
+    def test_the_angle_is_logged_and_never_required(self):   # D116
+        self.run_script(call("search", query="dell u2717d weight kg", angle="blank_fact"), call("search", query="u2717d"),
+                        DONE, DONE)
+        self.assertEqual([s["arguments"].get("angle") for s in self.taken if "tool" in s], ["blank_fact", None])
+        self.assertEqual(len(self.asked), 2)
+
     def test_five_pages_is_the_end_whatever_the_model_wants(self):
         sites = [f"s{i}.com" for i in range(7)]
         self.run_script(*[call("open_page", number=i) for i in range(1, 8)], first=sites,
@@ -134,7 +145,7 @@ class Loop(unittest.TestCase):
     def test_disagreeing_pages_are_told_and_nudged(self):   # D111 rule 4
         out = self.run_script(call("open_page", number=1), call("open_page", number=2), DONE, DONE,
                               pages={"a.com": self.INCH, "b.com": self.INCH24})
-        self.assertIn("in doubt: screen_size (one page says", self.heard[2])
+        self.assertIn("in doubt: screen size (one page says", self.heard[2])
         self.assertEqual(out["screen_size_confidence"], "low")
 
     def test_the_menu_and_the_fields(self):

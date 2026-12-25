@@ -30,25 +30,41 @@ LISTED = 10          # results shown per search
 RULES = ("You complete the facts of one product from web pages. You have two tools: open_page and search. "
          "Start by calling open_page on the result most likely to be this exact product with full specifications; "
          "the brand's own site is best. After each page you are told what is filled and what is still blank. "
-         "While something is blank, open another result, or call search with different words. "
+         "While something is blank, open another result. When no good result is left unopened, call search "
+         "with different words. "
          "When nothing is blank, or you are sure nothing more can be found, reply DONE.")
 NUDGE = ("Not finished: {missing}. You have {left}. Call open_page on a result you have not opened, or call search "
          "with different words. If you are sure nothing more can be found, reply DONE.")
 
 
-def _tool(name, what, argument, kind, meaning):
+# D116 (VR): three ways to word a new search. The model picks one and writes the words; the pick
+# is logged, so a run shows which one fills blanks.
+ANGLES = {
+    "blank_fact": "brand, model and the fact that is still blank, with its unit",
+    "source": "brand, model and a place that has full specifications: the brand's site, a datasheet, a manual",
+    "short_name": "only brand and model or product line, without color, size, pack or feature words",
+}
+
+
+def _tool(name, what, **arguments):
     return {"type": "function", "function": {
         "name": name, "description": what,
-        "parameters": {"type": "object", "required": [argument],
-                       "properties": {argument: {"type": kind, "description": meaning}}}}}
+        "parameters": {"type": "object", "required": list(arguments), "properties": arguments}}}
 
 
 MENU = [
     _tool("open_page", "Open one search result. Its facts are read and saved for you.",
-          "number", "integer", "the number of the result in the list"),
-    _tool("search", "Search the web again with other words. Adds results to the list.",
-          "query", "string", "words to search for"),
+          number={"type": "integer", "description": "the number of the result in the list"}),
+    _tool("search", "Search the web again with other words. Adds results to the list. Costs money: use it only after "
+          "you have opened the good results already in the list.",
+          angle={"type": "string", "enum": list(ANGLES),
+                 "description": "how to word it. " + "; ".join(f"{k}: {v}" for k, v in ANGLES.items())},
+          query={"type": "string", "description": "the words to search for, worded that way"}),
 ]
+
+
+def _plain(field):
+    return field.replace("_", " ")   # the model puts these words in its searches
 
 
 class Product:
@@ -63,12 +79,13 @@ class Product:
         self.row, self.text_out, self.find, self.look, self.read = row, text_out, find, look, read
         self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
         self.pages_used, self.searches_used = 0, 0
+        self.asked = set()   # the words of every search so far
         self.out, self.unsettled = text_out, []
 
     # --- what the model is told ---
     def missing(self):
         blank = [f for f in FIELDS if not self.out.get(f"{f}_value")]
-        parts = [f"blank: {', '.join(blank)}"] if blank else []
+        parts = [f"blank: {', '.join(map(_plain, blank))}"] if blank else []
         return parts + ([f"in doubt: {', '.join(map(self.doubt, self.unsettled))}"] if self.unsettled else [])
 
     def doubt(self, field):
@@ -76,14 +93,14 @@ class Product:
         value, conflict = self.out[f"{field}_value"], self.out[f"{field}_conflict"]
         title = self.text_out.get(f"{field}_value")
         if "other pages: " in conflict:
-            return f"{field} (one page says {value}, others {conflict.split('other pages: ', 1)[1]})"
-        return f"{field} (the title says {title}, the page {value}: maybe another product)"
+            return f"{_plain(field)} (one page says {value}, others {conflict.split('other pages: ', 1)[1]})"
+        return f"{_plain(field)} (the title says {title}, the page {value}: maybe another product)"
 
     def left(self):
         return f"{combine.MAX_PAGES - self.pages_used} pages and {MAX_SEARCHES - self.searches_used} searches left"
 
     def state(self):
-        filled = [f"{f} = {self.out[f'{f}_value']}" for f in FIELDS if self.out.get(f"{f}_value")]
+        filled = [f"{_plain(f)} = {self.out[f'{f}_value']}" for f in FIELDS if self.out.get(f"{f}_value")]
         return (f"Filled: {'; '.join(filled) or 'nothing'}.\n"
                 f"Still {'; still '.join(self.missing()) or 'missing: nothing. Reply DONE'}.\n{self.left()}.")
 
@@ -106,8 +123,12 @@ class Product:
     def search(self, query):
         if self.searches_used >= MAX_SEARCHES:
             return f"No searches left. {self.left()}."
-        if not str(query).strip():
+        words = " ".join(str(query).lower().split())
+        if not words:
             return "ERROR: give words to search for."
+        if words in self.asked:
+            return f"You already searched for exactly that. Use other words. {self.left()}."
+        self.asked.add(words)
         try:
             return f"{self.add_results(self.find(str(query)))}\n{self.left()}."
         except steps.NoCredits as error:
@@ -136,7 +157,7 @@ class Product:
         self.pages.append((page, self.read(page)))
         self.out, self.unsettled = combine.combine_pages(self.text_out, self.pages)
         new = [f for f in FIELDS if self.out.get(f"{f}_value") and f not in before]
-        self.opened[number] = f"read, new facts: {', '.join(new) or 'none'}"
+        self.opened[number] = f"read, new facts: {', '.join(map(_plain, new)) or 'none'}"
         return f"Result {number}: {self.opened[number]}.\n{self.state()}"
 
 
@@ -146,7 +167,7 @@ def _run_tool(product, call):
     tool = {"open_page": product.open_page, "search": product.search}.get(name)
     if tool is None:
         return f"ERROR: there is no tool called {name}. Tools: open_page, search."
-    wanted = "number" if name == "open_page" else "query"
+    wanted = "number" if name == "open_page" else "query"   # a missing angle is only logged
     if wanted not in arguments:
         return f"ERROR: {name} needs {wanted}."
     return tool(arguments[wanted])
