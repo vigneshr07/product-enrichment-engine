@@ -77,5 +77,20 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **Run it:** `round_b.py --agent` (same runner, output and scorers as the fixed pipeline).
 - **First try, saved pages only:** VASAGLE bookcase (B7) got 60 x 30 cm, which the fixed pipeline gets wrong; IKEA KALLAX (B2) ended on the right size after a nudge. Two products, so no proof.
 
+### First live run: 8 of the old 40 (2026-12-25, 6 credits)
+
+| | Agent | Fixed pipeline, same saved pages |
+|---|---|---|
+| Right, of 45 | 32 | 30 |
+| Wrong | 2 | 0 |
+| Blank | 11 | 15 |
+
+- The fixed pipeline had 29 in the earlier replay; one of its pages had never been downloaded. With the agent's downloads available it gets 30, so 30 is the fair number.
+- **One search paid off:** Philips 229C4QHSW, angle "source", found the maker's datasheet (screen size and dimensions). The other 5 searches (4 blank fact, 1 source) filled nothing.
+- **Both wrong values are on that monitor:** HDMI 2 was read from a customer's review on the maker's page; "white" is what the maker's datasheet says (front bezel), the key says black, so the key may be wrong.
+- **It passed over the best page:** Samsung M70F, results 1 and 2 carried our exact model number; it opened the US pages of another version first and lost the color.
+- **Few pages left after a search:** 3 or 4 of the 5 were already used before the first new search on 4 of the 5 products that searched.
+- Eight products can't show which version is better.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
