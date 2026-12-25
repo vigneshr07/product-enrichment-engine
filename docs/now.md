@@ -11,5 +11,5 @@ Read this first. Rewritten (never appended) at the end of every session; at most
 - **The fresh 45 are used up as a clean test:** changes made from these results need new products to prove them.
 - **After the verdict:** the 2-minute Phase 6 story, the LangGraph toy (D109), then Phase 7 with its phase start checks (rule 10).
 - **Owed by VR:** explain-backs for D94, D95, the two-pass method, the offline fix, the grader, and D121/D122 (due 2026-12-28). Weekly review overdue since 2026-12-21; daily quiz at the first session of the day.
-- **Git:** the repo is public. Pushed up to `d69680d`; 14 later commits are local. Each push needs VR's yes. Tavily: about 282 credits left in December.
+- **Git:** the repo is public. Everything up to this handoff was pushed on 2026-12-26. Each push needs VR's yes. Tavily: about 282 credits left in December.
 - **Pace (VR):** one step at a time; short replies; docs short and simple. Predictions before scored runs (rule 3).
