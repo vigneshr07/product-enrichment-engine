@@ -14,12 +14,18 @@ The code never tells it which to use. The loop only does this, over and over:
 One exception to 3 (VR, 2026-12-25): if it answers without having used any tool, it gave up
 without trying. Remind it once; if it does that again, stop and flag it.
 
+And one check on every answer (VR, 2026-12-25): the page must say the value is for OUR size.
+If the page names no size, the value is held and the model is told to keep looking. If nothing
+better turns up, the held value goes to review with low confidence. A value for another size,
+or one that is on no page the model read, is never used.
+
 The widths here are invented on purpose. The real chair has other numbers, so if
 the model answers with a width that is on no page, it remembered instead of read.
 
 Things to try (predict first):
   1. --break crash      the first page read times out. Our code tries it once more (VR, D107).
                         Add --retries 0 to see it without that: the model ended on 26.5.
+     --break dead       the spec page never loads. The shop's 26.5 is all there is: what happens?
   2. --steps 2          too few steps. What do we get back?
   3. --break ghost      we offer a tool that does not exist. What happens when it asks for it?
   4. --break rules      our first wording of RULES. Same tools, same task: what changes?
@@ -27,6 +33,7 @@ Things to try (predict first):
 
 import argparse
 import json
+import re
 import time
 import urllib.request
 
@@ -47,6 +54,14 @@ RETRIES = 1        # VR: safe to change. Extra tries after a timeout, made by ou
 WAIT_SECONDS = 2   # pause before trying again
 REMINDER = ("You have not used a tool yet. You can: call search now, then read_page. "
             "Do not answer before you have read a page.")
+KEEP_LOOKING = {
+    "no size named": "The page with that value does not say which size it is for. Keep looking: read a "
+                     "page you have not read yet, or try one that failed again. If no page names "
+                     "Size B, reply NOT FOUND.",
+    "another size": "That value is for another size, not Size B. Keep looking, or reply NOT FOUND.",
+    "on no page": "That value is on no page you have read. Read a page, or reply NOT FOUND.",
+}
+OUR_SIZE = "size b"
 RIGHT, WRONG_SIZES, SHOP = "29.4", ("26.1", "31.8"), "26.5"
 
 # --- the made-up web -------------------------------------------------------
@@ -127,30 +142,71 @@ def run_tool(tools, name, arguments):
         return f"ERROR: {type(error).__name__}: {error}"
 
 
+def numbers(text):
+    return set(re.findall(r"\d+(?:\.\d+)?", text))
+
+
+def check_size(answer, calls):
+    """Which size does the page give this value for? Plain text matching, no model."""
+    pages = [result for name, _, result in calls if name == "read_page" and not result.startswith("ERROR")]
+    if not numbers(answer):
+        return "no value"
+    found = []
+    for value in numbers(answer):
+        kinds = set()
+        for page in pages:
+            everywhere = set(re.findall(r"size [a-z]\b", page.lower()))
+            for sentence in re.split(r"\.\s+", page):
+                if value in numbers(sentence):
+                    # the size in the same sentence; else the page's only size, if it has just one
+                    sizes = set(re.findall(r"size [a-z]\b", sentence.lower())) or everywhere
+                    kinds.add("ours" if sizes == {OUR_SIZE} else
+                              "another size" if len(sizes) == 1 else "no size named")
+        found.append(next((k for k in ("ours", "no size named", "another size") if k in kinds), "on no page"))
+    return next(k for k in ("on no page", "another size", "no size named", "ours") if k in found)
+
+
 def run_agent(task, ask, tools, menu, max_steps, rules=RULES):
     """Returns (answer or None, how it ended, steps used, list of (tool, arguments, result)).
 
-    How it ended: "answered", "gave up without trying" or "out of steps". The last two are kept
-    apart from "looked and found nothing", because each needs a different fix.
+    How it ended: "answered", "to review: no size named", "looked, not found",
+    "gave up without trying" or "out of steps". Kept apart because each needs a different fix.
     """
     messages = [{"role": "system", "content": rules}, {"role": "user", "content": task}]
-    calls, reminded = [], False
+    calls, reminded, held, turned_down = [], False, None, []
+
+    def finish(ended, step):
+        if held:
+            ended = "to review: no size named"
+        print(f"\nSTOPPED: {ended}." + (f" Held value: {held}" if held else ""))
+        return held, ended, step, calls
+
     for step in range(1, max_steps + 1):
         reply = ask(messages, menu)
         messages.append(reply)
-        wanted = reply.get("tool_calls") or []
+        wanted, text = reply.get("tool_calls") or [], reply["content"]
         if not wanted and not calls:
-            print(f"\nStep {step}: NO TOOL USED\n  {reply['content']}")
+            print(f"\nStep {step}: NO TOOL USED\n  {text}")
             if reminded:
-                print("\nSTOPPED: gave up twice without using a tool.")
-                return None, "gave up without trying", step, calls
+                return finish("gave up without trying", step)
             reminded = True
             messages.append({"role": "user", "content": REMINDER})
             print("  -> reminded once")
             continue
         if not wanted:
-            print(f"\nStep {step}: ANSWER\n  {reply['content']}")
-            return reply["content"], "answered", step, calls
+            print(f"\nStep {step}: ANSWER\n  {text}")
+            size = check_size(text, calls)
+            print(f"  (our check: {size})")
+            if size == "ours":
+                return text, "answered", step, calls
+            if size == "no value" or numbers(text) in turned_down:   # nothing new to say: stop
+                return finish("looked, not found", step)
+            turned_down.append(numbers(text))
+            if size == "no size named":
+                held = text
+            messages.append({"role": "user", "content": KEEP_LOOKING[size]})
+            print("  -> told to keep looking" if step < max_steps else "  -> no steps left to keep looking")
+            continue
         for call in wanted:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
             result = run_tool(tools, name, arguments)
@@ -158,8 +214,7 @@ def run_agent(task, ask, tools, menu, max_steps, rules=RULES):
             messages.append({"role": "tool", "tool_name": name, "content": result})
             print(f"\nStep {step}: {name}({arguments})")
             print("  " + result.replace("\n", "\n  "))
-    print(f"\nSTOPPED: {max_steps} steps used, no answer.")
-    return None, "out of steps", max_steps, calls
+    return finish("out of steps", max_steps)
 
 
 def verdict(answer):
@@ -202,16 +257,27 @@ def crash_once(tool):
     return wrapped
 
 
+def dead_page(tool, dead="brand.example/aeron/specs"):
+    """--break dead: the spec page times out every time, other pages work."""
+    def wrapped(url):
+        if dead in url:
+            raise TimeoutError("the page took too long")
+        return tool(url)
+    return wrapped
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--steps", type=int, default=MAX_STEPS)
     parser.add_argument("--retries", type=int, default=RETRIES)
-    parser.add_argument("--break", dest="break_it", choices=["crash", "ghost", "rules"])
+    parser.add_argument("--break", dest="break_it", choices=["crash", "dead", "ghost", "rules"])
     args = parser.parse_args()
 
     tools, menu = dict(TOOLS), list(MENU)
     if args.break_it == "crash":
         tools["read_page"] = crash_once(read_page)
+    if args.break_it == "dead":
+        tools["read_page"] = dead_page(read_page)
     if args.break_it == "ghost":
         menu.append(GHOST)      # on the menu, but no code behind it
     tools["read_page"] = with_retry(tools["read_page"], args.retries)
