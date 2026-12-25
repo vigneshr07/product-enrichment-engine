@@ -120,5 +120,23 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **Second wrong value:** Bose weight 250 g from a shop, key 254 (1.6% off, just outside our 1%).
 - Thinking off for the 8B, as for the 4B. About 2 seconds per decision; both models nearly fill the Mac's memory, so products run one at a time.
 
+### All of the old 40, 8B deciding (2026-12-25)
+- **To win:** 168 or more of 229 values right (fixed pipeline: 161; gaps under 3 points are a tie, D51).
+- **End goal, set by VR, not expected from this run:** coverage of 90 to 95%.
+
+| Of 229 key values | Agent (8B decides) | Fixed pipeline, same saved pages |
+|---|---|---|
+| Right (coverage) | 160 (69.9%) | 161 (70.3%) |
+| Accuracy of filled values | 160 of 169 (95%) | 161 of 169 (95%) |
+| Products to review / wrong values out unseen | 29 / 0 | 32 / 1 |
+| New credits | 46 (51 new searches) | 0 |
+
+- **A tie.** 148 values are right in both, 12 only with the agent, 13 only with the fixed pipeline; the better of the two each time would be 173 (75.5%).
+- **New searches rarely pay:** they gave new facts on 6 products. 16 of the 66 pages opened from them were usable.
+- **Wasted steps:** 69 of the agent's opens went to sites already known to refuse us (free in pages, not in steps); 5 products ran out of steps.
+- **Why the agent's 60 empty values are empty** (approximate, by script): 18 a usable page had the field but our checks threw the reader's value away; 26 no usable page (12 mostly refused or empty, 14 not our product); 9 the page doesn't say; 7 the reader seems to have missed it. For the fixed pipeline the first group is 32 of 60.
+- **At least 8 of the values our checks threw away were right** (read by hand): sizes "ohne Standfuß" and "senza base" (without stand), "2DP", "Noise control None", ports in a Japanese table. The checks know English wording only. Shared by both versions, so it lifts both.
+- **So page choice is not the main limit.** Bottleneck now: our own checks on non-English and unusual wording.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
