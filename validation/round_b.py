@@ -15,6 +15,9 @@ Per product:
      densest spec part (16,384-token window); values from a page that is not the brand's own
      site, or that matched below STRONG, are capped at medium
 
+Steps 3 to 5 and 7 are enrichment/steps.py, shared with the Phase 6 agent (D102); this file
+only fixes their order.
+
 Monitors (D86) keep their descriptions, the built-in settings and the Icecat copy check.
 Outputs under data/validation/ (local): round_b_<tag>_<category>.csv, round_b_pages.csv (one row
 per page looked at, with its score and why), round_b_log.csv (one row per product).
@@ -44,13 +47,11 @@ RAW_LONG = DATA / "tavily_results_long.jsonl"    # new searches for the full sel
 PAGES_LOG = DATA / "round_b_pages.csv"
 LOG = DATA / "round_b_log.csv"
 STATUS_A = ra.STATUS
+STATUS_B = DATA / "round_b_status.csv"
 SHORT_TITLES = HERE / "products_short_titles.csv"
 
-PASS = 0.55    # set on 116 labeled dev monitor pages (validation/tune_pass_mark.py): 64 accepted, 1 wrong
-STRONG = 0.8   # below this, values are capped at medium (they go to review)
 MAX_DOWNLOADS = 5
 RESULTS = 20
-OFFLINE = False   # --offline (D92): saved searches and saved pages only, no network
 ANSWERS = DATA / "answer_cache.jsonl"   # model answers by prompt, so fix runs need no model call
 
 
@@ -172,168 +173,33 @@ def results_for(row, query_type, mode, credits, key, context):
     return results, credits.used - before
 
 
-def candidates(row, results):
-    from enrichment import matching as mt
-    from enrichment.page_search import off_limits
-    out, seen = [], set()
-    for r in results:
-        url = r.get("url") or ""
-        if not url or url in seen or off_limits(url):
-            continue
-        seen.add(url)
-        kept, why = mt.keep_result(row, r)
-        if kept:
-            kind = mt.kind_of_source(url, row["brand"])
-            out.append({"url": url, "kind": kind, "why": why})
-    rank = {"brand site": 0, "spec page": 1, "other": 2}
-    return sorted(out, key=lambda c: rank[c["kind"]])   # stable: search order within a rank
-
-
-class Pages:
-    """Pages already downloaded (Round A or B), and sites that refused us."""
-
-    def __init__(self):
-        self.files, self.http, self.skip = {}, {}, set()
-        for path in (STATUS_A, DATA / "round_b_status.csv"):
-            if path.exists():
-                for r in csv.DictReader(path.open()):
-                    if r.get("file"):
-                        self.files[r["url"]] = r["file"]
-                    self.http[r["url"]] = r.get("http", "")
-                    if str(r.get("http")) in {"401", "403", "429"} or str(r.get("result", "")).startswith("blocked"):
-                        self.skip.add(self.host(r["url"]))
-
-    @staticmethod
-    def host(url):
-        from urllib.parse import urlparse
-        return urlparse(url).hostname or ""
-
-    def get(self, pid, url, context):
-        """(body or None, http, fetched_now)."""
-        from enrichment.library_fetch import fetch
-        if url in self.files and (PAGES / self.files[url]).exists():
-            return (PAGES / self.files[url]).read_bytes(), self.http.get(url, "200"), False
-        # a blocked site is skipped before the offline check, so an offline rerun spends its
-        # download tries like the online run did (found 2026-12-16: skullcandy.com's unsaved
-        # pages used all 5 tries offline, and the saved quill.com page was never reached)
-        if self.host(url) in self.skip:
-            return None, "skipped: site blocked earlier", False
-        if OFFLINE:
-            return None, "offline: not saved", False
-        http, _, body = fetch(url, context)
-        time.sleep(2)
-        name = ""
-        if body:
-            name = f"{pid}__{hashlib.sha1(url.encode()).hexdigest()[:10]}.{'pdf' if body[:5] == b'%PDF-' else 'html'}"
-            (PAGES / name).write_bytes(body)
-            self.files[url] = name
-        elif str(http) in {"401", "403", "429"} or "timed out" in str(http):
-            self.skip.add(self.host(url))
-        self.http[url] = http
-        append(DATA / "round_b_status.csv", ["product_id", "url", "file", "http", "result"],
-               {"product_id": pid, "url": url, "file": name, "http": http,
-                "result": "" if body else ("blocked" if self.host(url) in self.skip else f"no content ({http})")})
-        return (body or None), http, True
-
-
 def look(row, cands, pages, context, icecat, tag, query_type):
     """Steps 4 and 5 for one list of candidates. Returns (passing pages, downloads)."""
-    from enrichment import matching as mt
-    from enrichment import page_checks as pc
-    from enrichment.page_verify import parts
+    from enrichment import steps
     passing, downloads = [], 0
     for c in cands:
         if downloads >= MAX_DOWNLOADS:
             break
-        body, http, _ = pages.get(row["product_id"], c["url"], context)
-        rec = {"tag": tag, "product_id": row["product_id"], "query_type": query_type, "url": c["url"],
-               "kind": c["kind"], "file": pages.files.get(c["url"], ""), "http": http}
-        if str(http).startswith("skipped"):
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "skipped: site blocked earlier"})
-            continue
+        page = steps.check_page(row, c, pages, context, icecat)
+        append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": query_type,
+                                        **{k: v for k, v in page.items() if k != "text"}})
+        if page["result"].startswith("skipped"):
+            continue   # costs no download try
         downloads += 1
-        if not body:
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": f"no content ({http})"})
-            continue
-        head, text = parts(body)
-        is_pdf = body[:5] == b"%PDF-"
-        if pc.is_bot_check(head, text):
-            pages.skip.add(pages.host(c["url"]))
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "blocked: bot check"})
-            continue
-        if pc.is_search_results(head):
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "rejected: search results"})
-            continue
-        if c["kind"] != "brand site" and pc.is_review_page(head, c["url"]):
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "rejected: review or blog"})
-            continue
-        if icecat is not None and pc.icecat_copy_score(text, icecat) >= pc.COPY_THRESHOLD:
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": "rejected: Icecat copy"})
-            continue
-        from enrichment import fixes
-        if fixes.on("one_product") and (why_not := mt.not_one_product(head, c["url"])):
-            append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": f"rejected: {why_not}"})
-            continue
-        s = mt.score(row, head, text, c["url"], is_pdf)
-        ok, hits = mt.useful(text)
-        result = "pass" if s["score"] >= PASS and ok else ("not useful" if s["score"] >= PASS else "low score")
-        append(PAGES_LOG, PAGE_FIELDS, {**rec, "result": result, "score": s["score"], "recall": s["recall"],
-                                        "precision": s["precision"], "useful": hits, "why": s["why"]})
-        if result == "pass":
-            passing.append({**c, "score": s["score"], "why": s["why"], "text": text, "file": rec["file"],
-                            "recall": s["recall"], "precision": s["precision"]})
-            if c["kind"] == "brand site" and s["score"] >= STRONG:
+        if page["result"] == "pass":
+            passing.append(page)
+            if page["kind"] == "brand site" and page["score"] >= steps.STRONG:
                 break   # a clear brand-site match: no need to look further
     return passing, downloads
 
 
 def read_best(row, text_out, best, run_info, ask):
     from enrichment import page_tier as pt
-    from enrichment import matching as mt
+    from enrichment import steps
     from enrichment.confidence import add_levels
-    from enrichment.extract import process_row
     if best is None:
         return add_levels(pt.flag(text_out, ["page: none passed"]))
-    note = f"page: {best['kind']} score {best['score']}: {best['url']}"
-    page_row = {"product_id": row["product_id"], "brand": row["brand"], "model_number": row["model_number"],
-                "page": mt.spec_window(best["text"])}
-    page_out = process_row(page_row, ask, run_info)
-    if page_out["overall_status"] == "error":
-        out = add_levels(pt.flag(text_out, [note, f"page error: {page_out['error']}"]))
-        out["needs_review"] = "true"
-        return out
-    out = add_levels(pt.flag(pt.merge(text_out, page_out), [note]), page_found=True)
-    from enrichment import fixes
-    weak_half = fixes.on("variant_cap") and min(best.get("recall", 1), best.get("precision", 1)) < STRONG
-    if best["kind"] != "brand site" or best["score"] < STRONG or weak_half:
-        # D92 finding 4: both halves must be strong for high; one perfect half no longer
-        # carries a missing "Club" or an extra "with doors"
-        pt.cap_other_source(out, page_out)   # high -> medium for values from this page
-    if fixes.on("say_no") and best["kind"] == "brand site" and best["score"] >= STRONG:
-        say_no(out, page_row["page"])
-    return out
-
-
-def say_no(out, page_text):
-    """D92 finding 15: a yes/no field that the brand's own full spec page never mentions is "no"
-    (pages say "noise cancelling" when there is some, rarely "no noise cancelling"). Medium at
-    most: it is read from silence, not from a quote."""
-    import re
-    from enrichment import matching as mt
-    from enrichment.category import CATEGORY
-    full, _ = mt.useful(page_text, 3)
-    if not full:
-        return
-    for name, field in CATEGORY.fields.items():
-        values = {v["value"]: v["pattern"] for v in field.get("values", [])}
-        if set(values) != {"yes", "no"} or out.get(f"{name}_value"):
-            continue
-        if re.search(values["yes"], page_text or "", re.I) or re.search(values["no"], page_text or "", re.I):
-            continue   # the page talks about it: only a quote may fill it
-        out.update({f"{name}_value": "no", f"{name}_status": "found", f"{name}_source": "page",
-                    f"{name}_evidence": "(not mentioned on the brand's full spec page)",
-                    f"{name}_confidence": "medium",
-                    f"{name}_reason": "no: not mentioned on the brand's full spec page (D92)"})
+    return steps.add_values(text_out, steps.read_values(row, best, ask, run_info), best)
 
 
 def main():
@@ -348,15 +214,13 @@ def main():
     args = parser.parse_args()
     import os
     os.environ["ENRICH_FIXES"] = args.fixes   # read by enrichment/fixes.py at import
-    global OFFLINE
-    OFFLINE = args.offline
     if args.titles == "short":
         ra.PRODUCTS = SHORT_TITLES
     rows = ra.products(args.products)
     category = rows[0]["category"]
     ra.use_category(category)
 
-    from enrichment import llm, page_checks
+    from enrichment import llm, page_checks, steps
     from enrichment.confidence import add_levels, review_by_level
     from enrichment.extract import process_row
     from enrichment.library_fetch import ssl_context
@@ -370,7 +234,7 @@ def main():
     out_path = DATA / f"round_b_{args.tag}_{category}.csv"
     done = {r["product_id"] for r in csv.DictReader(out_path.open())} if out_path.exists() else set()
     key, context, credits = api_key(), ssl_context(), ra.Credits(args.max_credits)
-    pages = Pages()
+    pages = steps.Pages(PAGES, [STATUS_A, STATUS_B], STATUS_B, args.offline)
     from enrichment import matching as mt
     # word rarity from the same set only: the fresh products (ids "N...", D92 rerun) never change
     # the scores of the old 30 and the 10 test monitors, so the regression check stays clean
@@ -402,15 +266,14 @@ def main():
         for query_type in ("first", "loose"):
             results, c = results_for(row, query_type, args.titles, credits, key, context)
             used += c
-            cands = candidates(row, results)
+            cands = steps.rank_results(row, results)
             n_results, n_kept = n_results + len(results), n_kept + len(cands)
             found, d = look(row, cands, pages, context, icecat, args.tag, query_type)
             n_down += d
             if found:
                 passing, found_by = found, query_type
                 break
-        trust = __import__("enrichment.matching", fromlist=["TRUST"]).TRUST
-        best = max(passing, key=lambda p: p["score"] * trust[p["kind"]]) if passing else None
+        best = steps.best_page(passing)
         out = read_best(row, dict(text_out, prompt_version=page_info["prompt_version"]), best, page_info, ask)
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" and random_review(pid):
