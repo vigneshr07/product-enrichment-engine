@@ -46,13 +46,13 @@ Toy (plain Python and Ollama, no project code, no credits), `toys/agent_toy.py`:
 4. **No brand page, and the others disagree:** keep looking, up to 5 pages opened per product in total (pages, not searches; the fixed pipeline also opens 5 per search). Then the value goes in, flagged for review.
 
 Gaps Claude filled, VR can change them:
-- **No model number** (30 of the 45 fresh products have none): the product name must match strongly instead, by the page score we already have (0.8 or more on both halves). D108 still holds a value whose page names no size.
+- **No model number** (30 of the 45 fresh products have none): the title's checklist decides instead (D113). D108 still holds a value whose page names no size.
 - **Two pages of the brand disagree:** the page that matches our product best wins, flagged for review. Real case: IKEA KALLAX Shelf Unit, 4x2 Cubes, White, 77x147 cm. One IKEA page gives width 146.5 and height 76.5 (lying down), four give 76.5 and 146.5 (standing).
 - **Which value goes in for rule 4:** the one from the page with the highest match score x source trust, as the pipeline does today.
 
 Start the size tolerance at 1%, or 0.5 for small numbers (the grader's own line), and tune it on the old 40. Not covered yet: box size read as product size.
 
-Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (`round_b.py --read all`, off by default). "Surely our product" means one of our codes is on the page (28 of 30 pages for products with a code), or a strong name match (12 of 36 without). A size in the title (77x147) is not a code. If no page is surely ours, even the brand's page does not settle a disagreement.
+Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (`round_b.py --read all`, off by default). "Surely our product" is the title's checklist in `enrichment/fingerprint.py` (D113). If no page is surely ours, even the brand's page does not settle a disagreement.
 
 ### Measured: the fixed pipeline reads every usable page (old 40, 2026-12-25, 0 credits, 25 extra model calls)
 

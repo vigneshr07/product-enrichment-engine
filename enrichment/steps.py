@@ -25,6 +25,7 @@ import time
 from urllib.parse import urlparse
 
 from enrichment import compare
+from enrichment import fingerprint
 from enrichment import fixes
 from enrichment import matching as mt
 from enrichment import page_search
@@ -213,8 +214,12 @@ def check_page(row, candidate, pages, context, icecat=None):
     ok, hits = mt.useful(text)
     result = "pass" if s["score"] >= PASS and ok else ("not useful" if s["score"] >= PASS else "low score")
     rec.update({"result": result, "score": s["score"], "recall": s["recall"],
-                "precision": s["precision"], "useful": hits, "why": s["why"], "exact": s["exact"]})
-    return {**rec, "text": text} if result == "pass" else rec
+                "precision": s["precision"], "useful": hits, "why": s["why"]})
+    if result != "pass":
+        return rec
+    raw = "" if body[:5] == b"%PDF-" else body.decode("utf-8", "replace")
+    exact, why = fingerprint.check(row, head, text, url, raw, s["other_code"])
+    return {**rec, "text": text, "exact": exact, "exact_why": why}
 
 
 def best_page(passing):

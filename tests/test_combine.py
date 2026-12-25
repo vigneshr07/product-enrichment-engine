@@ -5,7 +5,6 @@ import unittest
 from unittest.mock import patch
 
 from enrichment import combine, compare, fixes, steps
-from enrichment import matching as mt
 from enrichment.confidence import review_by_level
 from tests.test_extract import RUN_INFO, answer, fake
 from tests.test_steps import ROW
@@ -166,26 +165,6 @@ class TitleAgainstPage(unittest.TestCase):
             self.assertFalse(near("screen_size", "76.2", "30.0 in", "77.4"))
             self.assertFalse(near("screen_size", "76.2", "30 in", "78.5"))
         self.assertFalse(near("refresh_rate", "144", "144 Hz", "143"))
-
-
-class ExactProduct(unittest.TestCase):
-    def exact(self, row, title):
-        return mt.score(row, title, title, "https://shop.example/x")["exact"]
-
-    def test_by_model_number(self):
-        self.assertTrue(self.exact(ROW, "Dell UltraSharp U2717D monitor"))
-        self.assertFalse(self.exact(ROW, "Dell UltraSharp monitor"))
-
-    def test_by_name_when_there_is_no_number(self):
-        row = {"product_id": "p2", "name": "Dell Alto Breeze lamp", "brand": "Dell", "model_number": "", "description": ""}
-        self.assertTrue(self.exact(row, "Dell Alto Breeze lamp"))
-        self.assertFalse(self.exact(row, "Dell Alto Storm Quartz lamp"))
-
-    def test_a_size_in_the_title_is_not_a_model_number(self):   # IKEA KALLAX, found on the old 40
-        row = {"product_id": "p3", "name": "Dell Alto Shelf Unit 77x147 cm", "brand": "Dell", "model_number": "",
-               "description": ""}
-        self.assertTrue(self.exact(row, "Dell Alto Shelf Unit 77x147 cm"))
-        self.assertFalse(self.exact(row, "Dell Alto Shelf Unit doors oak drawers inserts baskets 77x147 cm"))
 
 
 if __name__ == "__main__":
