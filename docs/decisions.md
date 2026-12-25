@@ -8,6 +8,7 @@ One line per decision: what, why, status, result. IDs never change (other docs p
 
 | ID | Date | Decision | Why | Status | Result |
 |---|---|---|---|---|---|
+| D106 | 2026-12-25 | When the agent answers without having used any tool, remind it once; if it does it again, stop and record "gave up without trying", apart from "no page found". | VR: one extra model call may save the product. Found in the toy: one wording of the rules made the 4B say it could not search. | In force | Toy: the reminder worked, 29.4 in 4 steps instead of no answer (one task). To carry into the real loop. |
 | D105 | 2026-12-16 | Phase 6 done criteria set (7 items, `docs/phase6-plan.md`); the 95% coverage target is not this phase's pass mark; time box about 5 working days. | VR confirmed Claude's draft: the phase asks agent vs fixed steps, and a tie is a result. | In force | |
 | D104 | 2026-12-16 | Rule 3 predictions resume in Phase 6, with all the learning rules (explain-backs, hands-on, break-it, quizzes). | VR (voice call): "predictions, learning, everything comes back"; D88 paused them for Phase 5 only. | In force | |
 | D103 | 2026-12-16 | Build and tune the agent on the old 40 (Round B's 30 plus the 10 test monitors); score the fresh 45 once, at the end, for both versions. | VR: every failure in the 45 was studied (D96, D100), so tuning on them would inflate the agent's score. | In force | Furniture stays unseen until the final run. |

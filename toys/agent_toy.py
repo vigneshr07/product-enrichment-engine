@@ -11,6 +11,9 @@ The code never tells it which to use. The loop only does this, over and over:
     3. if it answers in plain words: stop
     4. if it has used all its steps: stop it
 
+One exception to 3 (VR, 2026-12-25): if it answers without having used any tool, it gave up
+without trying. Remind it once; if it does that again, stop and flag it.
+
 The widths here are invented on purpose. The real chair has other numbers, so if
 the model answers with a width that is on no page, it remembered instead of read.
 
@@ -38,6 +41,8 @@ RULES = ("You have two tools: search and read_page. Start by calling search, the
 # fine; both together were not. Kept for --break rules.
 OLD_RULES = ("You find product facts using the tools. Only state what a page you have read says. "
              "When you know the answer, reply with the value and the address of the page.")
+REMINDER = ("You have not used a tool yet. You can: call search now, then read_page. "
+            "Do not answer before you have read a page.")
 RIGHT, WRONG_SIZES, SHOP = "29.4", ("26.1", "31.8"), "26.5"
 
 # --- the made-up web -------------------------------------------------------
@@ -119,16 +124,29 @@ def run_tool(tools, name, arguments):
 
 
 def run_agent(task, ask, tools, menu, max_steps, rules=RULES):
-    """Returns (answer or None, steps used, list of (tool, arguments, result))."""
+    """Returns (answer or None, how it ended, steps used, list of (tool, arguments, result)).
+
+    How it ended: "answered", "gave up without trying" or "out of steps". The last two are kept
+    apart from "looked and found nothing", because each needs a different fix.
+    """
     messages = [{"role": "system", "content": rules}, {"role": "user", "content": task}]
-    calls = []
+    calls, reminded = [], False
     for step in range(1, max_steps + 1):
         reply = ask(messages, menu)
         messages.append(reply)
         wanted = reply.get("tool_calls") or []
+        if not wanted and not calls:
+            print(f"\nStep {step}: NO TOOL USED\n  {reply['content']}")
+            if reminded:
+                print("\nSTOPPED: gave up twice without using a tool.")
+                return None, "gave up without trying", step, calls
+            reminded = True
+            messages.append({"role": "user", "content": REMINDER})
+            print("  -> reminded once")
+            continue
         if not wanted:
             print(f"\nStep {step}: ANSWER\n  {reply['content']}")
-            return reply["content"], step, calls
+            return reply["content"], "answered", step, calls
         for call in wanted:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
             result = run_tool(tools, name, arguments)
@@ -137,7 +155,7 @@ def run_agent(task, ask, tools, menu, max_steps, rules=RULES):
             print(f"\nStep {step}: {name}({arguments})")
             print("  " + result.replace("\n", "\n  "))
     print(f"\nSTOPPED: {max_steps} steps used, no answer.")
-    return None, max_steps, calls
+    return None, "out of steps", max_steps, calls
 
 
 def verdict(answer):
@@ -176,8 +194,8 @@ def main():
 
     print("TASK:", TASK)
     rules = OLD_RULES if args.break_it == "rules" else RULES
-    answer, steps, calls = run_agent(TASK, ask_ollama, tools, menu, args.steps, rules)
-    print(f"\nVerdict: {verdict(answer)}. Steps: {steps}. Tool calls: {len(calls)}.")
+    answer, ended, steps, calls = run_agent(TASK, ask_ollama, tools, menu, args.steps, rules)
+    print(f"\nEnded: {ended}. Verdict: {verdict(answer)}. Steps: {steps}. Tool calls: {len(calls)}.")
 
 
 if __name__ == "__main__":
