@@ -87,7 +87,7 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 
 - The fixed pipeline had 29 in the earlier replay; one of its pages had never been downloaded. With the agent's downloads available it gets 30, so 30 is the fair number.
 - **One search paid off:** Philips 229C4QHSW, angle "source", found the maker's datasheet (screen size and dimensions). The other 5 searches (4 blank fact, 1 source) filled nothing.
-- **Both wrong values are on that monitor:** HDMI 2 was read from a customer's review on the maker's page; "white" is what the maker's datasheet says (front bezel), the key says black, so the key may be wrong.
+- **Both wrong values are on that monitor:** HDMI 2 was read from a customer's review on the maker's page; "white" was right: Philips' spec page says so (checked by VR), and the answer key is corrected. **With the corrected key: agent 33 right, 1 wrong; fixed pipeline still 30 and 0.**
 - **It passed over the best page:** Samsung M70F, results 1 and 2 carried our exact model number; it opened the US pages of another version first and lost the color.
 - **Few pages left after a search:** 3 or 4 of the 5 were already used before the first new search on 4 of the 5 products that searched.
 - Eight products can't show which version is better.

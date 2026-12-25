@@ -29,6 +29,7 @@ Plus VR's earlier check: Dell S2719DGF refresh rate (Icecat 60 Hz, correct 144 H
 | HP P19b G4 | dimensions | 441.4 x 27.8 x 5.07 mm (mixed units) | 441.4 x 277.8 x 50.7 mm | HP support / QuickSpecs |
 | Acer V193HQb | dimensions | 444 x 335 x 176.5 mm | dropped from key | Icecat value is the size with stand |
 | Philips 241B7QPJEB | ports | HDMI: 1.4, DP: 1.2 (version numbers as counts) | HDMI: 1, DP: 1 | Philips spec sheet |
+| Philips 229C4QHSW/69 (test set) | color | black | white | Philips spec page, checked 2026-12-25 after the agent's answer disagreed with the key; the Phase 4b test runs had answered white too and were marked wrong (their published numbers are not restated) |
 
 ### Doubtful, not corrected
 
