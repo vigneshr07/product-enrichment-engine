@@ -164,5 +164,20 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **The agent often stays on one site:** five ASUS pages gave the same 9 values as the first one; four Nike pages gave no more than the best one. Only 10 of the 18 had pages from two different companies' sites, and there combining added 2 values over the best page. Too few to say whether mixing sources helps.
 - **Idea from VR, not decided:** aim for one brand page, one big shop, one other shop and one spec sheet per product.
 
+### Replay of the old 40 with D121 and D122 (2026-12-25, saved pages, no credits)
+
+| Of 229 key values | Fixed, before | Fixed, now | Agent, before | Agent, now (same pages) |
+|---|---|---|---|---|
+| Right (coverage) | 161 (70.3%) | 179 (78.2%) | 160 (69.9%) | 173 (75.5%) |
+| Accuracy of filled values | 161 of 169 (95%) | 179 of 187 (96%) | 160 of 169 (95%) | 173 of 181 (96%) |
+| Products to review / wrong values out unseen | 32 / 1 | 31 / 1 | 29 / 0 | 29 / 0 |
+
+- **Still a tie:** 6 values apart, 2.6 points (D51: under 3 is a tie). Right in both 162, only fixed 17, only agent 11.
+- **No right value lost and no new wrong one** in either version. 14 of the fixed pipeline's 18 gains are on monitors, 4 on headphones, none on T-shirts or bookcases.
+- **How the agent was replayed:** its opened pages, read and combined with the new checks (`validation/replay_agent_pages.py`; with the new rules off it gives the original 160 exactly). It made no new decisions, so hiding refusing sites is not tested here.
+- **The rules were written from these 40 products,** so expect a smaller gain on new ones.
+- **The fixed pipeline's 42 remaining blanks** (by script, approximate): 20 our checks rejected the reader's value (several rightly: "ribbed collar", garbled quotes), 11 not on the page, 9 no usable page, 2 missed by the reader.
+- **Left over:** a sister product's page can still overwrite what the seller's title says (Gildan: title "Short Sleeve", page "long"), low and reviewed.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.
