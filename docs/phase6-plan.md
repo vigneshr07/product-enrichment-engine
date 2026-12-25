@@ -54,5 +54,19 @@ Start the size tolerance at 1%, or 0.5 for small numbers (the grader's own line)
 
 Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (`round_b.py --read all`, off by default). "Surely our product" means one of our codes is on the page (28 of 30 pages for products with a code), or a strong name match (12 of 36 without). A size in the title (77x147) is not a code. If no page is surely ours, even the brand's page does not settle a disagreement.
 
+### Measured: the fixed pipeline reads every usable page (old 40, 2026-12-25, 0 credits, 25 extra model calls)
+
+| | Best page only | Every usable page |
+|---|---|---|
+| Accuracy | 95.8% (158/165) | 95.2% (160/168) |
+| Coverage | 69.0% (158/229) | 69.9% (160/229) |
+| Wrong out unseen | 2 | 1 |
+| Products to review | 29 | 31 |
+
+- **Coverage barely moves (3 blanks filled, 2 right).** Of the 61 blanks left, 39 are on products with one usable page or none, so there was nothing more to read. On the other products the extra pages mostly lack the same fields.
+- **It catches wrong values.** VASAGLE bookcase (B7): width 30 and depth 33.8, both wrong, went out unseen; another page said 60 and 30, so it now goes to review.
+- **New wrong value, unseen:** beyerdynamic DT 770 Pro (H7), 345 g from a shop page, the only page with a weight; the key has 270 g without the cable.
+- So more coverage needs new pages, which means new searches. That is what the agent can do and the fixed pipeline can't. By D102 both versions read every usable page in the comparison.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

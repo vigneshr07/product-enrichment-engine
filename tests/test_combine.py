@@ -2,7 +2,9 @@
 
 import unittest
 
-from enrichment import combine, steps
+from unittest.mock import patch
+
+from enrichment import combine, compare, fixes, steps
 from enrichment import matching as mt
 from enrichment.confidence import review_by_level
 from tests.test_extract import RUN_INFO, answer, fake
@@ -120,6 +122,50 @@ class CombinePages(unittest.TestCase):
         self.assertTrue(combine.keep_looking(["width"], 4))
         self.assertFalse(combine.keep_looking(["width"], 5))
         self.assertFalse(combine.keep_looking([], 1))
+
+
+TITLED = {**ROW, "name": 'Dell UltraSharp U2717D 27" monitor'}
+
+
+@patch.object(fixes, "ON", {"title_rounding"})
+class TitleAgainstPage(unittest.TestCase):
+    """D112: the seller's title says 27 inch; what does the page say?"""
+
+    def rows(self, *read):
+        title = steps.process_row(TITLED, fake(answer(screen_size=('27"', "27"))), RUN_INFO)
+        return combine.combine_pages(title, list(read))[0]
+
+    def test_rounding_is_no_conflict_and_the_page_value_goes_in(self):
+        out = self.rows(page("dell.com", "brand site", screen_size=SIZE["26.8"]))
+        self.assertEqual((out["screen_size_value"], out["screen_size_status"], out["screen_size_conflict"]),
+                         ("26.8", "found", ""))
+        self.assertEqual((out["screen_size_confidence"], out["needs_review"]), ("high", "false"))
+
+    def test_a_big_gap_is_low_and_says_maybe_another_product(self):
+        out = self.rows(page("dell.com", "brand site", screen_size=SIZE["24"]))
+        self.assertEqual((out["screen_size_status"], out["screen_size_confidence"], out["needs_review"]),
+                         ("conflict", "low", "true"))
+        self.assertIn("maybe another product", out["screen_size_reason"])
+
+    def test_a_page_far_from_the_title_has_no_say_even_the_brands(self):
+        out = self.rows(page("dell.com", "brand site", 1.0, screen_size=SIZE["24"]),
+                        page("a.com", score=0.8, screen_size=SIZE["27"]))
+        self.assertEqual((out["screen_size_value"], out["screen_size_status"]), ("27.0", "found"))
+
+    def test_switched_off_nothing_changes(self):
+        with patch.object(fixes, "ON", set()):
+            out = self.rows(page("dell.com", "brand site", screen_size=SIZE["26.8"]))
+        self.assertEqual((out["screen_size_status"], out["screen_size_conflict"]), ("conflict", "text: 27.0"))
+
+    def test_the_titles_own_rounding(self):   # a title in cm for a field in inches: 1 cm steps
+        near = compare.near_title
+        self.assertTrue(near("screen_size", "4.0", "4 inch", "4.5"))
+        self.assertFalse(near("screen_size", "4.0", "4.0 inch", "4.6"))
+        with patch.dict(compare.CATEGORY.fields["screen_size"], units=[{"pattern": "", "multiply": 2.54}]):
+            self.assertTrue(near("screen_size", "76.2", "30 in", "77.4"))    # 30 in may be 30.47 in
+            self.assertFalse(near("screen_size", "76.2", "30.0 in", "77.4"))
+            self.assertFalse(near("screen_size", "76.2", "30 in", "78.5"))
+        self.assertFalse(near("refresh_rate", "144", "144 Hz", "143"))
 
 
 class ExactProduct(unittest.TestCase):

@@ -24,6 +24,7 @@ ALL = {
     "variant_cap",       # 4: a missing or extra rare model word caps the page at medium
     "own_code_ending",   # 21: our code without its ending is ours, not a sibling
     "spec_words",        # 21b: spec-looking title words ("144hz", "1ms") count little
+    "title_rounding",    # D112: a title's 77 cm and a page's 76.5 cm agree; a big gap makes the page doubtful
 }
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()

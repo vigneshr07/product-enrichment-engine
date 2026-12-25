@@ -24,6 +24,7 @@ import re
 import time
 from urllib.parse import urlparse
 
+from enrichment import compare
 from enrichment import fixes
 from enrichment import matching as mt
 from enrichment import page_search
@@ -239,16 +240,41 @@ def add_values(out, page_out, page):
         out = add_levels(pt.flag(out, [note, f"page error: {page_out['error']}"]))
         out["needs_review"] = "true"
         return out
-    out = add_levels(pt.flag(pt.merge(out, page_out), [note]), page_found=True)
+    merged = pt.merge(out, page_out)
+    far = title_check(merged, out, page_out) if fixes.on("title_rounding") else []
+    out = add_levels(pt.flag(merged, [note]), page_found=True)
     strong_brand_page = page["kind"] == "brand site" and page["score"] >= STRONG
     # D92 finding 4: both halves must be strong for high; one perfect half no longer
     # carries a missing "Club" or an extra "with doors"
     weak_half = fixes.on("variant_cap") and min(page.get("recall", 1), page.get("precision", 1)) < STRONG
     if not strong_brand_page or weak_half:
         pt.cap_other_source(out, page_out)   # high -> medium for values from this page
+    for field in far:
+        out[f"{field}_confidence"] = "low"
     if fixes.on("say_no") and strong_brand_page:
         say_no(out, mt.spec_window(page["text"]))
     return out
+
+
+FAR_NOTE = "far from the size in the title, maybe another product (note)"
+
+
+def title_check(merged, text_out, page_out):
+    """D112 (VR): the seller's title against the page. Rounding is no conflict: the page's value
+    stays and nothing is flagged. A big gap is: returns those fields, and marks them with FAR_NOTE."""
+    far = []
+    for field in CATEGORY.fields:
+        if not merged.get(f"{field}_conflict", "").startswith("text: "):
+            continue
+        title, page, note = text_out[f"{field}_value"], page_out[f"{field}_value"], ""
+        if compare.near_title(field, title, text_out[f"{field}_evidence"], page):
+            merged[f"{field}_status"], merged[f"{field}_conflict"] = "found", page_out[f"{field}_conflict"]
+            note = f"title says {title} (note)"
+        elif compare.far_apart(field, title, page):
+            far.append(field)
+            note = f"{field}: {FAR_NOTE}"
+        merged[f"{field}_reason"] = "; ".join(filter(None, [merged[f"{field}_reason"], note]))
+    return far
 
 
 def say_no(out, page_text):

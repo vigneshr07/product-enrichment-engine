@@ -5,7 +5,7 @@ Shared by both versions (D102). For each field, when two pages give different va
   1. Same product?      A page that is not provably our exact product (its model number, or a
                         strong name match when we have no number) does not get a say against
                         one that is. Its value is noted, not counted as a disagreement.
-  2. Really different?  same_value(): sizes may differ a little, exact specs may not.
+  2. Really different?  compare.same_value(): sizes may differ a little, exact specs may not.
   3. Brand page wins    Its value goes in, marked "conflict", medium at most, sent to review.
                         Two of the brand's own pages disagree: the best match goes in, low.
   4. No brand page      The field is "unsettled": the caller should keep looking, up to
@@ -19,47 +19,27 @@ Import this module only after the category is set, like steps.py.
 from enrichment import matching as mt
 from enrichment import page_tier as pt
 from enrichment import steps
-from enrichment.category import CATEGORY
+from enrichment.compare import same_value
 from enrichment.extract import FIELD_COLUMNS
 from enrichment.normalize import FIELDS
 
 MAX_PAGES = 5        # pages opened per product, in total (VR)
-TOLERANCE = 0.01     # sizes within 1% are the same (VR: 1 to 2%); to be tuned on the old 40
-SMALL = 0.5          # or within half a unit, for small numbers: the grader's own line
-
-
-def _close(a, b, small=SMALL):
-    return abs(a - b) <= max(small, TOLERANCE * max(abs(a), abs(b)))
-
-
-def same_value(field, a, b):
-    """Two values of one field that say the same thing. Units are already converted by then.
-
-    Exact on purpose: resolution, words (already mapped to one wording, so "same meaning" is
-    "same word"), and number fields marked `exact = true` in the category's settings.
-    """
-    if a == b:
-        return True
-    spec = CATEGORY.fields[field]
-    if spec["type"] == "number":
-        return not spec.get("exact") and _close(float(a), float(b))
-    if spec["type"] == "size3d":
-        pairs = zip(a.split(" x "), b.split(" x "))
-        return all(_close(float(x), float(y), spec.get("tolerance", SMALL)) for x, y in pairs)
-    if spec["type"] == "counts":   # a port type one page leaves out is not a disagreement
-        x, y = (dict(part.split(":") for part in v.split("; ")) for v in (a, b))
-        return all(x[kind] == y[kind] for kind in x.keys() & y.keys())
-    return a.strip().lower() == b.strip().lower()
 
 
 def _brand(page):
     return page["kind"] == "brand site"
 
 
-def _rank(page):
+def _sure(entry):
+    """Surely our exact product: the page proves it, and no size on it is far from our title's (D112)."""
+    page, _, out = entry
+    return page.get("exact", False) and not any(steps.FAR_NOTE in out.get(f"{f}_reason", "") for f in FIELDS)
+
+
+def _rank(entry):
     """Who is believed first: our exact product, then the brand's own page, then the best match."""
-    exact = page.get("exact", False)
-    return exact, exact and _brand(page), page["score"] * mt.TRUST[page["kind"]]
+    page, sure = entry[0], _sure(entry)
+    return sure, sure and _brand(page), page["score"] * mt.TRUST[page["kind"]]
 
 
 def _say(entries, field):
@@ -73,9 +53,9 @@ def combine_pages(row_out, read):
     confidence.review_by_level still runs after it, as in the fixed pipeline.
     """
     good = [r for r in read if r[1]["overall_status"] != "error"] or read[:1]
-    good = sorted(good, key=lambda r: _rank(r[0]), reverse=True)
     entries = [(page, page_out, steps.add_values(dict(row_out), page_out, page)) for page, page_out in good]
-    out, unsettled = entries[0][2], []
+    entries.sort(key=_rank, reverse=True)
+    out, unsettled = dict(entries[0][2]), []   # a copy: _sure() still reads the page's own row
     if len(entries) == 1:
         return out, unsettled
 
@@ -89,8 +69,8 @@ def combine_pages(row_out, read):
         for column in FIELD_COLUMNS:
             out[f"{field}_{column}"] = winner[2].get(f"{field}_{column}", "")
         differ = [e for e in have[1:] if not same_value(field, winner[2][f"{field}_value"], e[2][f"{field}_value"])]
-        sure = winner[0].get("exact", False)
-        against = [e for e in differ if e[0].get("exact", False)] if sure else differ
+        sure = _sure(winner)
+        against = [e for e in differ if _sure(e)] if sure else differ
         ignored = [e for e in differ if e not in against]
         if ignored:
             note = f"{field}: ignored, not surely our product: {_say(ignored, field)} (note)"
