@@ -105,5 +105,20 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **So the decider is the limit now**, not when it searches. Next: the 8B decides (D110's fallback), the 4B keeps reading.
 - Some blanks can't be won by choosing better: sony.ca, officesupply.com and sauder.com refuse us or return nothing.
 
+### The 8B decides, the 4B reads: same 8 products (2026-12-25, 5 credits, `--decider`)
+
+| | 4B decides (rerun) | 8B decides | Fixed pipeline, same saved pages |
+|---|---|---|---|
+| Right, of 45 | 32 | 37 | 30 |
+| Wrong | 1 | 2 | 0 |
+| Blank | 12 | 6 | 15 |
+| Opened pages that were usable | 11 of 31 | 17 of 28 | |
+
+- **The 8B seems to pick better pages:** 61% usable, against 35% in the 4B's rerun and 50% (14 of 28) in its first run. A hint, not proof, on 8 products.
+- **3 of its 5 extra right values are luck:** the Fruit of the Loom Valueweight's material, fit and sleeve come from another product's page (a US undershirt 3-pack), which happens to have the same specs. Without them: 34.
+- **A hole in our rules:** a page that is not surely our product may fill a blank at medium confidence, so it can go out unseen. Both versions share this. To decide.
+- **Second wrong value:** Bose weight 250 g from a shop, key 254 (1.6% off, just outside our 1%).
+- Thinking off for the 8B, as for the 4B. About 2 seconds per decision; both models nearly fill the Mac's memory, so products run one at a time.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

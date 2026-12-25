@@ -134,7 +134,7 @@ def run_agent(row, text_out, first, searches, pages, context, icecat, tag, chat,
         row, text_out, first, find=lambda q: searches.find(row["product_id"], q)[0], look=look,
         read=lambda page: steps.read_values(row, page, ask, page_info), ask=chat)
     with AGENT_LOG.open("a") as f:
-        f.write(json.dumps({"tag": tag, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
+        f.write(json.dumps({"tag": tag, "decider": chat.model, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
                             "searches": product.searches_used, "credits": searches.credits.used - before,
                             "missing": product.missing(), "passed_over": product.passed_over,
                             "steps": taken}, ensure_ascii=False) + "\n")
@@ -266,6 +266,7 @@ def main():
     parser.add_argument("--model", default="", help="D92 finding 16: another Ollama model, e.g. qwen3:8b-q4_K_M")
     parser.add_argument("--read", choices=["best", "all"], default="best",
                         help="read the best passing page, or all of them and settle disagreements (D111)")
+    parser.add_argument("--decider", default="", help="with --agent: another Ollama model decides, --model still reads")
     parser.add_argument("--agent", action="store_true", help="a model decides which pages and searches (Phase 6)")
     args = parser.parse_args()
     import os
@@ -305,7 +306,8 @@ def main():
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
     print(f"word rarity from {len(titles)} search-result titles")
     ask = CachedAsk(llm.ask, llm.model_id())
-    chat = CachedChat(llm.chat, llm.model_id())
+    decider = args.decider or llm.MODEL
+    chat = CachedChat(lambda messages, menu: llm.chat(messages, menu, model=decider), llm.model_id(decider))
     searches = steps.Searches([RAW_LONG, RAW_A, RAW_AGENT], RAW_AGENT, credits, key, context, args.offline)
     run_info = {"run_id": f"round-b-{args.tag}", "model": llm.model_id(), "prompt_version": PROMPT_VERSION}
     page_info = {**run_info, "prompt_version": PROMPT_VERSION + "-page"}

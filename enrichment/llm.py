@@ -123,9 +123,10 @@ def ask(prompt, model=None, timeout=None, schema=None):
 
 def chat(messages, tools, model=None, timeout=None):
     """One turn of a conversation with tools (the agent, Phase 6): the model's message, either
-    plain words or tool calls. Same model, temperature and window as ask()."""
+    plain words or tool calls. Same temperature, window and no thinking as ask(); model: another
+    one may decide while MODEL reads (--decider)."""
     timeout = timeout or TIMEOUT_SECONDS
-    payload = {"model": model or MODEL, "messages": messages, "tools": tools, "stream": False,
+    payload = {"model": model or MODEL, "think": THINK, "messages": messages, "tools": tools, "stream": False,
                "options": {"temperature": 0, "num_ctx": CONTEXT_TOKENS}}
     try:
         reply = _post("/api/chat", payload, timeout)
