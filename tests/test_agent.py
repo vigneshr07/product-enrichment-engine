@@ -121,9 +121,36 @@ class Loop(unittest.TestCase):
 
     def test_five_pages_is_the_end_whatever_the_model_wants(self):
         sites = [f"s{i}.com" for i in range(7)]
-        self.run_script(*[call("open_page", number=i) for i in range(1, 8)], first=sites,
+        self.run_script(call("search", query="x"), *[call("open_page", number=i) for i in range(1, 8)], first=sites,
                         pages={s: "low score" for s in sites})
         self.assertEqual((self.ended, len(self.looked)), ("page limit", 5))
+
+    def test_a_fourth_page_needs_a_search_first(self):   # D118
+        sites = [f"s{i}.com" for i in range(7)]
+        opens = [call("open_page", number=i) for i in range(1, 6)]
+        self.run_script(*opens[:4], call("search", query="x"), *opens[3:], first=sites, pages={s: "low score" for s in sites})
+        self.assertTrue(self.heard[3].endswith("2 pages and 2 searches left, but call search before opening another page."))
+        self.assertTrue(self.heard[4].startswith("Not opened. Still blank: "))
+        self.assertNotIn("but call search", self.heard[5])
+        self.assertEqual((self.ended, self.looked), ("page limit", sites[:5]))   # an old result is fine after the search
+
+    def test_no_credits_left_does_not_lock_the_last_pages(self):   # D118
+        sites = [f"s{i}.com" for i in range(5)]
+        opens = [call("open_page", number=i) for i in range(1, 6)]
+        self.run_script(*opens[:3], call("search", query="x"), *opens[3:], first=sites, found=None,
+                        pages={s: "low score" for s in sites})
+        self.assertEqual(len(self.looked), 5)
+
+    def test_exact_model_numbers_are_marked_and_passing_one_over_is_logged(self):   # D117
+        nothing = steps.process_row(ROW, fake(answer()), RUN_INFO)
+        first = [{"url": "https://a.com/dell-u2718q", "title": "Dell U2718Q or U2717D", "content": ""},
+                 {"url": "https://b.com/x", "title": "Dell UltraSharp monitor", "content": "Dell UltraSharp U2717D"}]
+        script, heard = iter([call("open_page", number=2), call("open_page", number=1), DONE, DONE]), []
+        product, _, _ = agent.run_product(ROW, nothing, first, None, lambda c: {**c, "result": "low score"}, None,
+                                          lambda m, t: heard.append(m[-1]["content"]) or next(script))
+        listed = [l for l in heard[0].splitlines() if l[:2] in ("1.", "2.")]
+        self.assertEqual([agent.MARK in l for l in listed], [True, False])
+        self.assertEqual(product.passed_over, [{"opened": 2, "marked": [1]}])
 
     def test_a_site_that_refused_before_costs_no_page(self):
         self.run_script(call("open_page", number=1), DONE, DONE, pages={"a.com": "skipped: site blocked earlier"})

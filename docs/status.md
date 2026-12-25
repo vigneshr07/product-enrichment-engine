@@ -34,6 +34,6 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 
 ## Tools in use
 - Ollama (local): `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:8b-q4_K_M` and `gemma3:12b` (benchmarks), `nomic-embed-text` (embeddings). Start Ollama before runs.
-- Tavily web search, free tier (1,000 credits a month; 591 used in December). Key in `.env`, never printed.
+- Tavily web search, free tier (1,000 credits a month; 599 used in December). Key in `.env`, never printed.
 - Python with uv; numpy, pypdf. Tests: `uv run python -m unittest discover -s tests -q`.
-- Repo: GitHub (`vigneshr07/product-enrichment-engine`), **public** (checked 2026-12-25; this file said private until then); last push 2026-12-16. Nothing private in docs.
+- Repo: GitHub (`vigneshr07/product-enrichment-engine`), **public** (checked 2026-12-25; this file said private until then); last push 2026-12-25. Nothing private in docs.

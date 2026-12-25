@@ -58,6 +58,14 @@ def id_found(row, text):
         any(re.search(r"\b" + r"[\s\-]*".join(map(re.escape, c.split())) + r"\b", text, re.I) for c in spaced)
 
 
+def result_has_id(row, title, url):
+    """A search result that names our exact model number, in its title or web address (D117). The
+    number the seller gave decides when there is one: "M70F" is a whole series, LS43FM702UUXEN is ours."""
+    given = squash(row.get("model_number") or "")
+    text = f"{title} {re.sub(r'[/?=&%_]+', ' ', url)}"
+    return mt._has(given, _words(text)) if len(given) >= 3 else id_found(row, text)
+
+
 LONE = re.compile(r"(?<![\w'\u2019&.-])[B-Z](?![\w'\u2019&.-])")   # the U in "Uniqlo U", not in "U.S."
 
 

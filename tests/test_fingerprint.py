@@ -95,5 +95,20 @@ class Versions(unittest.TestCase):
             self.assertFalse(check("Acme Cabot 5-Shelf Bookcase", "Acme Cabot 2 Shelf Bookcase", "Acme")[0])
 
 
+class Results(unittest.TestCase):   # D117: which search results are marked for the agent
+    def marked(self, title, brand, model, name, url="https://shop.example/x"):
+        row = {"product_id": "p", "name": title, "brand": brand, "model_number": model, "gtin": "", "description": ""}
+        return fingerprint.result_has_id(row, name, url)
+
+    def test_the_sellers_number_decides_not_the_series_name(self):
+        samsung = ("Samsung Smart Monitor M70F", "Samsung", "LS43FM702UUXEN")
+        self.assertTrue(self.marked(*samsung, "Smart Monitor M7 43", "https://samsung.example/it/smart-tv-ls43fm702uuxen/"))
+        self.assertFalse(self.marked(*samsung, 'M7 M70F 43" 4K UHD Smart AI Monitor', "https://samsung.example/us/ls43fm700unxza"))
+
+    def test_short_numbers_and_sizes(self):
+        self.assertTrue(self.marked("Carhartt Men's K87 T-Shirt", "Carhartt", "K87", "Pocket T-Shirt", "https://c.example/product/K87-BLK"))
+        self.assertFalse(self.marked("IKEA KALLAX Shelf Unit, 77x147 cm", "IKEA", "", "KALLAX with doors, 77x147 cm"))
+
+
 if __name__ == "__main__":
     unittest.main()

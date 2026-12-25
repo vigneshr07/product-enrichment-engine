@@ -92,5 +92,18 @@ Built 2026-12-25 in `enrichment/combine.py`; the fixed pipeline can use it too (
 - **Few pages left after a search:** 3 or 4 of the 5 were already used before the first new search on 4 of the 5 products that searched.
 - Eight products can't show which version is better.
 
+### Rerun of the same 8 with D117 and D118 (2026-12-25, 8 credits)
+
+| | Agent, first run | Agent, rerun | Fixed pipeline, same saved pages |
+|---|---|---|---|
+| Right, of 45 | 33 | 32 | 30 |
+| Wrong | 1 | 1 | 0 |
+| Blank | 11 | 12 | 15 |
+
+(Corrected key, all three.) One value apart is a tie: the two changes did not help.
+- **None of the 8 new searches filled a blank**, though good pages were in the lists. The 4B chose badly: for the Bose QuietComfort Ultra it took a Facebook post and the 2nd generation's page, not Bose's own specifications page for our model (result 25); for the Samsung M70F it passed marked pages over 3 times.
+- **So the decider is the limit now**, not when it searches. Next: the 8B decides (D110's fallback), the 4B keeps reading.
+- Some blanks can't be won by choosing better: sony.ca, officesupply.com and sauder.com refuse us or return nothing.
+
 ## After the verdict (D109, VR 2026-12-25)
 Rebuild the toy agent in LangGraph (a framework for agent loops), same task and break-its, and compare with our own loop: lines of code, what it gives for free (saving, replay), what it hides. Learning only; it does not change the Phase 6 result.

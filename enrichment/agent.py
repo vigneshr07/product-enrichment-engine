@@ -11,7 +11,8 @@ One step = one decision by the model. The loop:
      10,000 tokens, and reading is the reader's job.
   3. It answers without a tool: it wants to stop. If something is still missing and there is
      something left to try, our code nudges it once (D106, D115), then accepts.
-  4. Limits, whatever the model wants: 5 pages, 3 searches, 12 steps.
+  4. Limits, whatever the model wants: 5 pages, 3 searches, 12 steps; and with something still
+     missing after 3 pages, it must have searched once itself before it opens a 4th (D118).
 
 The model never writes a value. Values come from the reader, with quotes, and are combined
 by combine.py, so a wrong decision can cost a page but can't invent a fact.
@@ -20,12 +21,14 @@ Import this module only after the category is set, like steps.py.
 
 from urllib.parse import urlparse
 
-from enrichment import combine, steps
+from enrichment import combine, fingerprint, steps
 from enrichment.normalize import FIELDS
 
 MAX_STEPS = 12       # VR: safe to change. 5 pages + 2 searches + a nudge, and some room
 MAX_SEARCHES = 3     # VR (D115): our first search counts as one
 LISTED = 10          # results shown per search
+SEARCH_AFTER = 3     # VR (D118): still something missing after this many pages: search before the next one
+MARK = " (has our exact model number)"   # D117: a fact in the list, not an order; passing one over is logged
 
 RULES = ("You complete the facts of one product from web pages. You have two tools: open_page and search. "
          "Start by calling open_page on the result most likely to be this exact product with full specifications; "
@@ -80,6 +83,7 @@ class Product:
         self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
         self.pages_used, self.searches_used = 0, 0
         self.asked = set()   # the words of every search so far
+        self.passed_over = []   # opened an unmarked result while marked ones were unopened (D117)
         self.out, self.unsettled = text_out, []
 
     # --- what the model is told ---
@@ -97,7 +101,12 @@ class Product:
         return f"{_plain(field)} (the title says {title}, the page {value}: maybe another product)"
 
     def left(self):
-        return f"{combine.MAX_PAGES - self.pages_used} pages and {MAX_SEARCHES - self.searches_used} searches left"
+        return (f"{combine.MAX_PAGES - self.pages_used} pages and {MAX_SEARCHES - self.searches_used} searches left"
+                + (", but call search before opening another page" if self.must_search() else ""))
+
+    def must_search(self):
+        """D118: keep pages for what a new search finds. One search of its own, at any point, is enough."""
+        return bool(self.pages_used >= SEARCH_AFTER and self.searches_used == 1 and self.missing())
 
     def state(self):
         filled = [f"{_plain(f)} = {self.out[f'{f}_value']}" for f in FIELDS if self.out.get(f"{f}_value")]
@@ -115,8 +124,9 @@ class Product:
         titles = {r.get("url"): " ".join((r.get("title") or "").split())[:90] for r in results}
         known = {c["url"] for c in self.results}
         new = [c for c in steps.rank_results(self.row, results) if c["url"] not in known][:LISTED]
+        new = [{**c, "marked": fingerprint.result_has_id(self.row, titles.get(c["url"], ""), c["url"])} for c in new]
         lines = [f"{len(self.results) + i}. [{c['kind']}] {titles.get(c['url'], '')} ({urlparse(c['url']).hostname})"
-                 for i, c in enumerate(new, 1)]
+                 + (MARK if c["marked"] else "") for i, c in enumerate(new, 1)]
         self.results += new
         return "\n".join(lines) or "No new result names this product."
 
@@ -147,7 +157,12 @@ class Product:
             return f"You already opened result {number}: {self.opened[number]}. Choose another one."
         if self.pages_used >= combine.MAX_PAGES:
             return "No pages left."
-        page = self.look(candidate)
+        if self.must_search():
+            return f"Not opened. Still {'; still '.join(self.missing())}. {self.left()}."
+        marked = [n for n, c in enumerate(self.results, 1) if c["marked"] and n not in self.opened]
+        if marked and not candidate["marked"]:
+            self.passed_over.append({"opened": number, "marked": marked})
+        page = self.look({k: v for k, v in candidate.items() if k != "marked"})
         skipped = page["result"].startswith("skipped")
         self.pages_used += not skipped   # as in the pipeline: a site we already know refuses us costs no try
         if page["result"] != "pass":

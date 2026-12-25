@@ -136,7 +136,8 @@ def run_agent(row, text_out, first, searches, pages, context, icecat, tag, chat,
     with AGENT_LOG.open("a") as f:
         f.write(json.dumps({"tag": tag, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
                             "searches": product.searches_used, "credits": searches.credits.used - before,
-                            "missing": product.missing(), "steps": taken}, ensure_ascii=False) + "\n")
+                            "missing": product.missing(), "passed_over": product.passed_over,
+                            "steps": taken}, ensure_ascii=False) + "\n")
     print(f"  agent: {ended}, {taken[-1]['step'] if taken else 0} steps, {product.pages_used} pages, "
           f"{product.searches_used} searches")
     passed = [page for page, _ in product.pages]
