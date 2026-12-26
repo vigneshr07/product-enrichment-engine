@@ -181,8 +181,8 @@ Every value the agent did not get right, checked against the saved pages and the
 | No usable page: the search found nothing that names the product (Reiss sweater) | 5 | Search |
 | **No usable page, but one existed** and the agent did not reach it (3 products; the fixed pipeline found it) | 11 | Page choice. The fixed pipeline got 2 of these 11 right |
 | **Reading: the value is on a page the agent read**, the reader missed it or took the wrong row or size | 18 | A reading step |
-| **Our code lost a value the reader had right** (checks 10, "never mentioned means no" 3, combining 1) | 14 | Code, no model needed |
-| No page it read states it (10 of them a monitor's color; 5 ports named without a number) | 27 | Another page, if one exists |
+| **Our code lost a value the reader had right** (checks 6, combining pages 5, "never mentioned means no" 3) | 14 | Code, no model needed |
+| No page it read states it (7 of them a monitor's color; 5 ports named without a number) | 27 | Another page, if one exists |
 | The page was another version of the product (new Studio Display, stretch shirt, a second-hand ad) | 6 | Page identity |
 | The answer key or a definition is arguable (USB-C direction 4, frame material 2, mixed wood 1) | 7 | Definitions (carry-over) |
 | Wrong value from the seller's title (bookcases: '76" bookcase' read as width) | 5 | A title rule |
@@ -195,7 +195,7 @@ Every value the agent did not get right, checked against the saved pages and the
 - All 18 right would lift the agent from 150 to 168 of 276 (54% to 61%); 8 of the 18 are wrong values today, so accuracy would rise too. This is a ceiling: whether the 4B reads them right when asked again is not tested, and 5 of the 18 come from one chair.
 - **A reading step is not an agent ability by itself.** Giving the reader the title, or reading blank fields a second time, can be a fixed step too.
 
-**The 14 our code lost, for both versions:** "80+ hours" and "100 小时" rejected as battery life; "5120-by-2880" as resolution; "five" shelves; width, depth and height written with labels (Dell U2723QE); "Black, Silver" as several colors; a full port list replaced by the brand page's shorter one (Dell U2723QE, 4 ports); noise cancelling never mentioned on Shure, Koss and Grado pages.
+**The 14 our code lost, for both versions:** "80+ hours" and "100 小时" rejected as battery life; "5120-by-2880" as resolution; "five" shelves; width, depth and height written with labels (Dell U2723QE); "Black, Silver" as several colors; a full port list replaced by the brand page's shorter one (Dell U2723QE, 4 ports) and a right USB-A count outvoted by another page (Alienware); noise cancelling never mentioned on Shure, Koss and Grado pages.
 
 **Predictions (rule 3), before the result was shown:** VR "10 to 20, think so": right. Claude "18, think so", written before reading the pages: right.
 
