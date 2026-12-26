@@ -47,6 +47,17 @@ Every change goes behind its own switch in `enrichment/fixes.py`, for both versi
 | | A bare size in the seller's title ('76" Bookcase') is not read as the width | 5 wrong values |
 | **5. What the agent is shown** | The full result title and the search snippet; its rules say which pages our code rejects; it is told when a page was a wall | page choice |
 
+**Batch 6, added by VR on 2026-12-26 ("add all five"), each starting with a one-product try:**
+
+| Change | First try | Needs |
+|---|---|---|
+| The search itself: today always the title plus "specifications"; the agent's own searches were narrow | Other wordings for one product with no usable page, counted by usable pages found | Search credits: VR's yes first |
+| The search snippet as a source of values when the page comes back empty | Shure SRH440A: the snippet says "Weight. 268 g" | Nothing: snippets are saved |
+| Pages in other languages | ViewSonic's Turkish sheet read by the reader (7 missing values on it) | Nothing: the page is saved; after the match score fix |
+| Certificate errors (Walmart, Ralph Lauren): our setup or a refusal? | One download of each with the certificate details printed | Network: VR's yes first |
+
+**The blocked-site route (a third party's copy, D124) is not part of Phase 6b.** VR, 2026-12-26: it "stays a separate step and needs a separate plan and implementation". No credits are spent on it until that plan exists and VR says go.
+
 **VR's calls, with Claude's default if VR says nothing:**
 1. Review pages: stay rejected. A try at "blank fields only, low, always reviewed" comes after batch 4, as its own measured step.
 2. The "half the words" filter before the download: stays as it is; batch 1 removes most of what it lets through.
@@ -54,7 +65,7 @@ Every change goes behind its own switch in `enrichment/fixes.py`, for both versi
 
 **For later, to revisit (VR, 2026-12-26):** the "half the words" filter (a free replay on saved searches shows what a stricter cut would cost); a second look with a stronger reader or on a cut-down page; reading the search snippet as a source when the page comes back empty; the data block for the version check.
 
-**Not in this plan (on hold or later):** reading a blocked site through a third party's copy (D124, probe on hold); the certificate errors (Walmart, Ralph Lauren: needs a network probe); a search aimed at sites that let us in; a bigger model; the three-version test.
+**Not in this plan:** the blocked-site route (see above); a bigger model; the three-version test.
 
 ## What this test can show (rule 18, for VR's sign-off)
 The test after each batch: both versions replayed on the old 40 and the fresh 45 from saved pages and saved model answers, switch off against switch on. No credits. New model calls only where a prompt changes (batch 3), on the local model.
