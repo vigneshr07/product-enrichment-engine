@@ -46,10 +46,16 @@ ALL = {
     "title_size",        # 6b: a size in the seller's title that names no side is low, so reviewed
     "plain_quotes",      # 6b: a backslash the reader puts before an inch mark is dropped before the quote check
     "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
+    "agent_sees_more",   # 6b: the agent sees each result's whole title and what the page says, and is told
+                         #     what our checks turn away
+    "third_party_copy",  # 6b, TEST ONLY (D124): a page we could not download is read from what the search
+                         #     provider holds of it (the passages it matched and the start of its page text)
 }
+TEST_ONLY = {"third_party_copy"}   # "all" never turns these on: name them too, "all,third_party_copy"
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()
-ON = set(ALL) if _raw == "all" else {n.strip() for n in _raw.split(",") if n.strip()}
+_names = {n.strip() for n in _raw.split(",") if n.strip()}
+ON = ((ALL - TEST_ONLY) if "all" in _names else set()) | (_names - {"all"})
 _unknown = ON - ALL
 if _unknown:
     raise ValueError(f"unknown fix names: {', '.join(sorted(_unknown))}")

@@ -29,6 +29,8 @@ MAX_SEARCHES = 3     # VR (D115): our first search counts as one
 LISTED = 10          # results shown per search
 SEARCH_AFTER = 3     # VR (D118): still something missing after this many pages: search before the next one
 MARK = " (has our exact model number)"   # D117: a fact in the list, not an order; passing one over is logged
+TITLE_CHARS = 90     # of a result's title shown
+MORE_TITLE_CHARS, SAYS_CHARS = 160, 200   # 6b, agent_sees_more: the whole title, and the start of what the page says
 
 RULES = ("You complete the facts of one product from web pages. You have two tools: open_page and search. "
          "Start by calling open_page on the result most likely to be this exact product with full specifications; "
@@ -36,6 +38,16 @@ RULES = ("You complete the facts of one product from web pages. You have two too
          "While something is blank, open another result. When no good result is left unopened, call search "
          "with different words. "
          "When nothing is blank, or you are sure nothing more can be found, reply DONE.")
+# 6b, agent_sees_more: until now it chose from 90 characters of title and a site name, and was never
+# told which pages our code turns away (assumption #58)
+SEES_MORE = (" After each result's site, the words after the dash are what that page says. "
+             "Pages that are a review, a comparison, a forum post, a list of several products, or about another "
+             "model or size are turned away by our checks and give nothing: open a result whose title and words "
+             "name exactly this product.")
+
+
+def rules():
+    return RULES + (SEES_MORE if fixes.on("agent_sees_more") else "")
 NUDGE = ("Not finished: {missing}. You have {left}. Call open_page on a result you have not opened, or call search "
          "with different words. If you are sure nothing more can be found, reply DONE.")
 
@@ -126,14 +138,20 @@ class Product:
     def add_results(self, results):
         """New results worth opening join the list, best source first; numbers never change."""
         self.searches_used += 1
-        titles = {r.get("url"): " ".join((r.get("title") or "").split())[:90] for r in results}
+        more = fixes.on("agent_sees_more")
+        titles = {r.get("url"): " ".join((r.get("title") or "").split())[:MORE_TITLE_CHARS if more else TITLE_CHARS]
+                  for r in results}
+        says = {r.get("url"): " ".join((r.get("content") or "").split())[:SAYS_CHARS] for r in results} if more else {}
         known = {c["url"] for c in self.results}
         new = [c for c in steps.rank_results(self.row, results) if c["url"] not in known]
-        self.hidden += [c["url"] for c in new if self.refuses(c["url"])]
-        new = [c for c in new if not self.refuses(c["url"])][:LISTED]
+        # a site that refuses us is not listed, unless a third party's copy of the page can be read (6b, test only)
+        closed = [c for c in new if self.refuses(c["url"]) and not c.get("held")]
+        self.hidden += [c["url"] for c in closed]
+        new = [c for c in new if c not in closed][:LISTED]
         new = [{**c, "marked": fingerprint.result_has_id(self.row, titles.get(c["url"], ""), c["url"])} for c in new]
         lines = [f"{len(self.results) + i}. [{c['kind']}] {titles.get(c['url'], '')} ({urlparse(c['url']).hostname})"
-                 + (MARK if c["marked"] else "") for i, c in enumerate(new, 1)]
+                 + (MARK if c["marked"] else "") + (f" - {says[c['url']]}" if says.get(c["url"]) else "")
+                 for i, c in enumerate(new, 1)]
         self.results += new
         return "\n".join(lines) or "No new result names this product."
 
@@ -173,7 +191,7 @@ class Product:
         skipped = page["result"].startswith("skipped")
         # as in the pipeline: a site we already know refuses us costs no page; with the 6b switch
         # on, neither does a wall or a failed download (steps.costs_a_page)
-        free = not steps.costs_a_page(page["result"], self.failures)
+        free = not steps.costs_a_page(page["result"], self.failures, page.get("copy"))
         self.failures += steps.failed(page["result"])
         self.pages_used += not free
         if page["result"] != "pass":
@@ -181,7 +199,8 @@ class Product:
             self.opened[number] = "this site refuses us" if refused else f"not usable, {page['result']}"
             if free and not skipped:
                 self.opened[number] += ", it cost no page"
-            closed = [n for n, c in enumerate(self.results, 1) if n not in self.opened and self.refuses(c["url"])]
+            closed = [n for n, c in enumerate(self.results, 1)
+                      if n not in self.opened and self.refuses(c["url"]) and not c.get("held")]
             self.opened.update({n: "this site refuses us" for n in closed})   # the site just refused: its other pages too
             also = f" Closed too, same site: {', '.join(map(str, closed))}." if closed else ""
             return f"Result {number}: {self.opened[number]}.{also}\n{self.state()}"
@@ -214,7 +233,7 @@ def run_product(row, text_out, first_results, find, look, read, ask, max_steps=M
     """
     product = Product(row, text_out, find, look, read, refuses)
     listed = product.add_results(first_results)
-    messages = [{"role": "system", "content": RULES},
+    messages = [{"role": "system", "content": rules()},
                 {"role": "user", "content": f"Product: {row['name']}\nBrand: {row['brand']}\n"
                                             f"Search results:\n{listed}\n\n{product.state()}"}]
     taken, nudged = [], False

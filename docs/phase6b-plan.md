@@ -135,3 +135,46 @@ VR: "that is 6, 7, 8, 9, batch 5, 6, and the clean test", after asking that each
 
 **Size of the gap (rule 20, 2026-12-26):** agent's pages 164 of 276 right (59%); the goal of 95% is 262; the gap is about 98 values. In it: blocked sites or nothing found about 38, no read page states it about 27, reading and checking still left about 15, page choice at most 11, key arguable or another version about 13. Best case with everything working: roughly 75 to 80%, not 95%. Whether 95% can be reached by reading shop pages at all is a product question for VR.
 
+
+## Results of the free checks and the probe (2026-12-26, evening)
+
+**Order changed by VR (80/20 principle):** the blocked-site probe first, then the rest of the package; no scored run until everything is built; explain-backs move to later; Claude works through to the clean test alone.
+
+| Check | Guess | Result | So |
+|---|---|---|---|
+| Blocked-site probe, NB1 (2 credits) | none taken | The search can return each result's page text at no extra credit; all 20 results came with it, also Crate & Barrel's own pages, which refuse us. NB1's own product page is not among the copies held. A designer shop's page (Havenly, not blocked) states width and height right; its depth is 14.5", the key says 20.5" | The route works as a source, not for every product. Text is cut at about 10,000 characters |
+| 70% word filter instead of 50% | VR 1 to 5 usable pages lost; Claude over 5 | 20 of 188 usable pages lost, 61 useless downloads saved | Dropped |
+| Missing values stated in saved snippets | VR 0 to 5; Claude 6 to 15 | About 40 of the 112 not right (read by hand, right product only; someone who knows the key reads generously) | The largest finding: pages we pay to find already state them, and we do not read them |
+
+**What this means:** the page text that comes with a search reaches both big blocks at once: sites that refuse us (38) and values no read page states (27).
+
+**Seen, not built (touches 2 of 45 products, VR's rule on small fixes):** a brand written "Crate and Barrel" does not match "Crate & Barrel", so good results are dropped before they are opened.
+| Local model as a second opinion on values our checks reject | VR almost nothing; Claude rescues some, lets in a few wrong | It says "supported" to 21 of 23, also to "No Pocket" as a closure. 13 right, 3 wrong (sizes with stand); most of the right ones were already filled from another page | Dropped, as agreed: it lets wrong values in and cannot tell them apart |
+| The reader on a page in another language (ViewSonic's Turkish sheet) | none taken | The reader reads it: refresh rate, resolution, panel type and 2 port counts right. Our checks then reject the size ("inç") and the dimensions ("Stant Hariç"), and the match score turns the page away (0.2) | Not built: the fix would be word lists per language (a small fix), or a translate step (a design change). Left open |
+| The provider's page-extract call, 5 pages on sites that refuse us (0 credits charged) | none taken | 3 came back in full (15,000 to 22,000 characters, with the sizes), 2 failed | **Not used.** It may fetch the page for us now, which is more than "a third party that holds a copy" (D124). VR's call (D131) |
+
+## Built after the checks (2026-12-26, evening)
+- **`third_party_copy`, test only (D124, D131):** when we could not get a page (the site refuses us, a wall, a failed download), what the search provider already holds of it is judged by the same checks: the passages it matched to our search, and the start of its saved page text. Saved copies only; the provider is never asked to fetch for us. A copy is never "high", never feeds "never mentioned means no", and costs a page only when it passes and is read. "all" never turns it on; it must be named. This also covers "the snippet as a source when the page comes back empty" from batch 6.
+- **`agent_sees_more` (batch 5):** the agent sees each result's whole title and the start of what the page says, and its rules name what our checks turn away. It was already told why a page failed.
+- **Batch 6, search wording:** not run. "Nothing found" is 5 of the 98 missing values; the credits go to the clean test.
+- 408 tests pass (`tests/test_copy_6b.py`, 19 new). With the new switches off nothing changes.
+
+## The clean test (signed off by VR, 2026-12-26)
+**Products: 40 that nobody has worked on.** 10 monitors drawn at random (seed 20261226) from the 90 unused test monitors, with Icecat's key as in Phase 4. 30 others (7 headphones, 8 bookcases, 8 apparel, 7 furniture) picked by a separate helper, which also made their key from the makers' pages and never saw our code, runs or pages (assumption #60). `validation/make_clean_set.py`. Credits: at most 150 in all (VR).
+
+| Run | Version | Rules |
+|---|---|---|
+| A | Fixed pipeline | Phase 6 rules (the 25 switches of the Phase 6 final run) |
+| B | Fixed pipeline | Today's rules (all 6b switches) |
+| C | Fixed pipeline | Today's rules plus the third party's copy (test only) |
+| G | Agent | As C, plus what the agent is shown |
+
+All four share the same searches, made once before the first run. Order per category: C, B, A, G.
+
+### What this test can show (rule 18)
+- **(a) The most each can gain.** B over A: on the products the fixes were written from they gained 15 of 276 values (5 points), about 9 of them case-specific, so on new products expect 1 to 3 points. C over B: at most the values on pages we could not get, 38 of 276 (14 points) on the fresh 45; the provider's text is cut at about 10,000 characters and the one probe product gave 2 of 5, so expect a few points.
+- **(b) What differs.** A, B and C differ only in switches: same searches, reader, page budget. G differs from C in who chooses the pages and searches.
+- **(c) Is the result decided by the setup?** B against A and C against B: no, the products are new. G against C: likely a tie again, as in Phase 6 (same tools); it runs because the agent now has more to choose from. Two things lean the numbers up: the monitors come with a description and a model number, and the helper may have picked products whose makers publish specs (it was told to pick before looking anything up).
+- **(d) What each result makes us do.** B no better than A (under 3 points, D51): fixes of that kind do not carry over, and we stop making them. C well above B: check the terms (assumption #57) and decide on the fuller text (D131). C about equal to B: this route does not open the block, so the next talk is about another data source or the goal. Best run under about 65%: reading shop pages does not reach the goal on new products, and the direction talk with VR comes before more building.
+
+**Predictions (rule 3), before any run.** VR: the best run reaches under 55% coverage (how sure: not said). Claude: best run 55 to 62% coverage, accuracy 82 to 88% (think so); B over A 1 to 3 points, a tie (think so); C over B 3 to 6 points (guessing); G within 3 points of C (think so).

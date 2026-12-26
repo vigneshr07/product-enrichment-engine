@@ -14,6 +14,7 @@ Accuracy = right / (right + wrong); coverage = right / values the key knows.
 Per value grades go to data/validation/fresh_grades_<tag>.csv.
 
 Run:  uv run python validation/score_fresh.py fresh freshb
+      uv run python validation/score_fresh.py cleanC --key validation/labels/answer_key_clean.csv   (Phase 6b)
 """
 import csv
 import re
@@ -29,10 +30,11 @@ NUMBER = {"screen_size", "refresh_rate", "battery_life", "weight", "width", "hei
           "material_percent"}
 
 
-def load_key():
+def load_key(path=None):
+    """VR's key for the fresh 45 (ids N...), or every product of another key file (--key)."""
     key = defaultdict(dict)
-    for r in csv.DictReader(KEY.open()):
-        if r["product_id"].startswith("N"):
+    for r in csv.DictReader((path or KEY).open()):
+        if path or r["product_id"].startswith("N"):
             key[r["product_id"]][r["field"]] = r["value"].strip()
     return key
 
@@ -144,8 +146,9 @@ def review_reasons(tag, details):
     """Why products went to review (first trigger in rule order), and where the wrong values landed."""
     import re
     wrong = {d["product_id"] for d in details if d["outcome"] in ("wrong", "near miss")}
+    graded = {d["product_id"] for d in details}
     rows = [r for cat in CATS if (DATA / f"round_b_{tag}_{cat}.csv").exists()
-            for r in csv.DictReader((DATA / f"round_b_{tag}_{cat}.csv").open()) if r["product_id"].startswith("N")]
+            for r in csv.DictReader((DATA / f"round_b_{tag}_{cat}.csv").open()) if r["product_id"] in graded]
     count, bad = Counter(), Counter()
     for r in rows:
         if r["needs_review"] != "true":
@@ -161,9 +164,14 @@ def review_reasons(tag, details):
 
 
 def main():
-    key = load_key()
-    for tag in sys.argv[1:]:
-        print(f"\n===== {tag} (fresh 45, VR's key) =====")
+    args, path = sys.argv[1:], None
+    if "--key" in args:   # another key file, same columns and rules (the clean test, Phase 6b)
+        at = args.index("--key")
+        path = Path(args[at + 1])
+        del args[at:at + 2]
+    key = load_key(path)
+    for tag in args:
+        print(f"\n===== {tag} ({path.name if path else "fresh 45, VR's key"}) =====")
         print(f"{'':<11}{'accuracy':>16}{'coverage':>15}{'filled':>10}{'rej':>5}{'high':>6}{'med':>5}{'low':>5}"
               f"{'review':>7}{'publish':>8}{'unseen':>8}{'near':>6}")
         total, everything = Counter(), []

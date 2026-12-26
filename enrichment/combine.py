@@ -148,7 +148,7 @@ def combine_pages(row_out, read):
 
     for column in ("seconds", "prompt_tokens", "answer_tokens"):   # the cost of all pages read
         out[column] = round(sum(float(e[1].get(column) or 0) for e in entries), 1) or ""
-    pt.flag(out, [f"page: {p['kind']} score {p['score']}: {p['url']}" for p, _, _ in entries])
+    pt.flag(out, [steps.page_note(p) for p, _, _ in entries])
     return out, unsettled + [f for f in _far(out) if f not in unsettled]
 
 

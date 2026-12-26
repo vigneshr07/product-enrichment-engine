@@ -63,9 +63,14 @@ def api_key():
     raise SystemExit("TAVILY_API_KEY not set")
 
 
-def search(query, key, context, include=None, max_results=10):
+def search(query, key, context, include=None, max_results=10, page_text=False):
+    """page_text (6b, test only, D124): each result also carries the page text the provider already
+    holds ("raw_content", cut at about 10,000 characters). Same 1 credit. max_age_hours -1 means a
+    saved copy only: the provider is never asked to fetch a page for us now (D123)."""
     body = {"query": query, "search_depth": "basic", "max_results": max_results,
             "exclude_domains": EXCLUDE}
+    if page_text:
+        body.update({"include_raw_content": "markdown", "max_age_hours": -1})
     if include:
         body["include_domains"] = include
     request = urllib.request.Request(API, data=json.dumps(body).encode(), method="POST",

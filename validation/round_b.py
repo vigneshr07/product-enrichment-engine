@@ -52,6 +52,9 @@ AGENT_LOG = DATA / "agent_log.jsonl"             # every step of every product
 STATUS_A = ra.STATUS
 STATUS_B = DATA / "round_b_status.csv"
 SHORT_TITLES = HERE / "products_short_titles.csv"
+CLEAN = HERE / "products_clean.csv"              # the clean test's products (Phase 6b): never seen before the test
+RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the provider's page text (--held, D124)
+HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
 
 MAX_DOWNLOADS = 5
 RESULTS = 20
@@ -161,7 +164,8 @@ def log_raw(raw, pid, query_type, kind, query, results):
     with raw.open("a") as f:
         f.write(json.dumps({"product_id": pid, "query_type": query_type, "kind": kind, "query": query,
                             "results": [{"url": r.get("url"), "title": r.get("title"),
-                                         "score": r.get("score"), "content": r.get("content") or ""}
+                                         "score": r.get("score"), "content": r.get("content") or "",
+                                         **({"raw_content": r["raw_content"]} if r.get("raw_content") else {})}
                                         for r in results]}, ensure_ascii=False) + "\n")
 
 
@@ -170,7 +174,7 @@ def official_site(brand, credits, key, context):
     from enrichment import matching as mt
     from enrichment import page_search as ps
     from urllib.parse import urlparse
-    for raw in (RAW_A, RAW_LONG):
+    for raw in ((RAW_HELD,) if HELD else (RAW_A, RAW_LONG)):
         if raw.exists():
             for line in raw.open():
                 r = json.loads(line)
@@ -182,7 +186,7 @@ def official_site(brand, credits, key, context):
     query = f"{brand} official website"
     results = ps.search(query, key, context, None, RESULTS)
     credits.used += 1
-    log_raw(RAW_LONG, brand, "official", "official", query, results)
+    log_raw(RAW_HELD if HELD else RAW_LONG, brand, "official", "official", query, results)
     hit = next((x["url"] for x in results if mt.brand_site(x["url"], brand)), "")
     return ps.root(urlparse(hit).hostname or "") if hit else ""
 
@@ -200,24 +204,24 @@ def results_for(row, query_type, mode, credits, key, context):
     from enrichment import matching as mt
     from enrichment import page_search as ps
     pid = row["product_id"]
-    raw = RAW_LONG if mode == "long" else RAW_A
+    raw = RAW_HELD if HELD else RAW_A if mode == "short" else RAW_LONG
     saved = saved_results(raw, pid, query_type)
     if saved is not None:
         return saved, 0
-    if mode != "long":
+    if mode == "short":
         return [], 0   # never pay for a search on the old titles
     if credits.used >= credits.cap:
         print(f"  credit cap {credits.cap} reached: {query_type} search not made")
         return [], 0
     before = credits.used
     query = query_for(row, query_type)
-    results = ps.search(query, key, context, None, RESULTS)
+    results = ps.search(query, key, context, None, RESULTS, HELD)
     credits.used += 1
     log_raw(raw, pid, query_type, "open", query, results)
     if not any(mt.brand_site(r["url"], row["brand"]) for r in results):
         domain = official_site(row["brand"], credits, key, context)
         if domain and credits.used < credits.cap:
-            more = ps.search(query, key, context, [domain], RESULTS)
+            more = ps.search(query, key, context, [domain], RESULTS, HELD)
             credits.used += 1
             log_raw(raw, pid, query_type, "manufacturer", query, more)
             results = results + more
@@ -235,10 +239,11 @@ def look(row, cands, pages, context, icecat, tag, query_type):
         page = steps.check_page(row, c, pages, context, icecat)
         append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": query_type,
                                         **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
-        free = not steps.costs_a_page(page["result"], failures)
+        free = not steps.costs_a_page(page["result"], failures, page.get("copy"))
         failures += steps.failed(page["result"])
         if free:
-            continue   # costs no download try: a site known to refuse us; with the 6b switch, a wall or a failed download
+            continue   # costs no download try: a site known to refuse us; with the 6b switches, a wall, a failed
+            #            download, or a third party's copy that did not pass (nothing was downloaded)
         downloads += 1
         if page["result"] == "pass":
             passing.append(page)
@@ -263,7 +268,14 @@ def read_best(row, text_out, best, run_info, ask, others=()):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--products", nargs="+", required=True)
-    parser.add_argument("--titles", choices=["short", "long"], required=True)
+    parser.add_argument("--titles", choices=["short", "long", "clean"], required=True,
+                        help="clean: the clean test's products (validation/products_clean.csv)")
+    parser.add_argument("--held", action="store_true",
+                        help="6b, test only (D124): searches are read from and saved to their own file, and new "
+                             "ones also carry the page text the provider holds. Used only with the fix "
+                             "third_party_copy; without it the runs just share these searches")
+    parser.add_argument("--search-only", action="store_true",
+                        help="make each product's first search and stop, so every later run starts from the same results")
     parser.add_argument("--tag", required=True, help="names the output, e.g. short or long")
     parser.add_argument("--max-credits", type=int, default=0)
     parser.add_argument("--offline", action="store_true", help="saved searches and pages only (D92)")
@@ -278,6 +290,10 @@ def main():
     os.environ["ENRICH_FIXES"] = args.fixes   # read by enrichment/fixes.py at import
     if args.titles == "short":
         ra.PRODUCTS = SHORT_TITLES
+    if args.titles == "clean":
+        ra.PRODUCTS = CLEAN
+    global HELD
+    HELD = args.held
     rows = ra.products(args.products)
     category = rows[0]["category"]
     ra.use_category(category)
@@ -296,6 +312,11 @@ def main():
     out_path = DATA / f"round_b_{args.tag}_{category}.csv"
     done = {r["product_id"] for r in csv.DictReader(out_path.open())} if out_path.exists() else set()
     key, context, credits = api_key(), ssl_context(), ra.Credits(args.max_credits)
+    if args.search_only:
+        for row in rows:
+            results_for(row, "first", args.titles, credits, key, context)
+        print(f"credits used: {credits.used}")
+        return
     pages = steps.Pages(PAGES, [STATUS_A, STATUS_B], STATUS_B, args.offline)
     from enrichment import matching as mt
     # word rarity from the same set only: the fresh products (ids "N...", D92 rerun) never change
@@ -306,14 +327,15 @@ def main():
     fresh = fresh.pop()
     ids = {r["product_id"] for r in rows} | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
                                               if r["category"] == category and r["product_id"].startswith("N") == fresh}
-    titles = [x.get("title") or "" for raw in (RAW_A, RAW_LONG) if raw.exists()
+    titles = [x.get("title") or "" for raw in ((RAW_HELD,) if HELD else (RAW_A, RAW_LONG)) if raw.exists()
               for line in raw.open() for r in [json.loads(line)] if r["product_id"] in ids for x in r["results"]]
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
     print(f"word rarity from {len(titles)} search-result titles")
     ask = CachedAsk(llm.ask, llm.model_id())
     decider = args.decider or llm.MODEL
     chat = CachedChat(lambda messages, menu: llm.chat(messages, menu, model=decider), llm.model_id(decider))
-    searches = steps.Searches([RAW_LONG, RAW_A, RAW_AGENT], RAW_AGENT, credits, key, context, args.offline)
+    searches = steps.Searches([RAW_HELD], RAW_HELD, credits, key, context, args.offline, True) if HELD else \
+        steps.Searches([RAW_LONG, RAW_A, RAW_AGENT], RAW_AGENT, credits, key, context, args.offline)
     run_info = {"run_id": f"round-b-{args.tag}", "model": llm.model_id(), "prompt_version": PROMPT_VERSION}
     page_info = {**run_info, "prompt_version": PROMPT_VERSION + "-page"}
 

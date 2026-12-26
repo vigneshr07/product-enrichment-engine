@@ -60,8 +60,9 @@ class Searches:
     credits: an object with .used and .cap (1 search = 1 credit). offline: saved ones only.
     """
 
-    def __init__(self, known, save_to, credits, key="", context=None, offline=False):
+    def __init__(self, known, save_to, credits, key="", context=None, offline=False, page_text=False):
         self.save_to, self.credits, self.key, self.context, self.offline = save_to, credits, key, context, offline
+        self.page_text = page_text   # 6b, test only: new searches also ask for the page text the provider holds
         self.saved = {}
         for path in known:
             if path.exists():
@@ -84,9 +85,10 @@ class Searches:
         if self.credits.used >= self.credits.cap:
             raise NoCredits(f"credit limit of {self.credits.cap} reached")
         self.credits.used += 1   # counted before the call: a failed search may still be charged
-        found = page_search.search(query, self.key, self.context, None, RESULTS)
+        found = page_search.search(query, self.key, self.context, None, RESULTS, self.page_text)
         results = [{"url": r.get("url"), "title": r.get("title"), "score": r.get("score"),
-                    "content": r.get("content") or ""} for r in found]
+                    "content": r.get("content") or "",
+                    **({"raw_content": r["raw_content"]} if r.get("raw_content") else {})} for r in found]
         self.saved[words] = results
         with self.save_to.open("a") as f:
             f.write(json.dumps({"product_id": pid, "query_type": "agent", "kind": "open", "query": query,
@@ -108,9 +110,31 @@ def rank_results(row, results):
         if kept and fixes.on("skip_hopeless") and pc.never_a_product_page(r.get("title") or "", url, kind):
             continue   # 6b: check_page would reject it after the download anyway, so the download is saved
         if kept:
-            out.append({"url": url, "kind": kind, "why": why})
+            candidate = {"url": url, "kind": kind, "why": why}
+            if fixes.on("third_party_copy"):
+                candidate.update(title=r.get("title") or "", held=held_text(r))
+            out.append(candidate)
     rank = {"brand site": 0, "spec page": 1, "other": 2}
     return sorted(out, key=lambda c: rank[c["kind"]])   # stable: search order within a rank
+
+
+# --- a third party's copy of a page we could not get (6b, test only, D124) ---
+_IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+
+
+def plain(markdown):
+    """Markdown as plain text: images dropped, a link kept as its words, the marks removed."""
+    text = _LINK.sub(r"\1", _IMAGE.sub(" ", markdown or ""))
+    text = re.sub(r"\\([_*\[\]()#.!~|-])", r"\1", text)   # a backslash before a mark is dropped
+    text = re.sub(r"\*{1,3}|`+|^#{1,6}\s*", " ", text, flags=re.M)
+    return re.sub(r" *\n *", "\n", re.sub(r"[ \t]+", " ", text)).strip()
+
+
+def held_text(result):
+    """What the search provider holds of a result's page: the passages it matched to our search,
+    then the start of the page as it saved it (cut at about 10,000 characters)."""
+    return plain("\n".join(filter(None, [result.get("content"), result.get("raw_content")])))
 
 
 # --- opening a page --------------------------------------------------------
@@ -202,27 +226,54 @@ def check_page(row, candidate, pages, context, icecat=None):
     is one page about our product, with enough of our fields. Only then is the text kept.
 
     icecat: the answer key's own text, for the copy check (the 10 golden monitors only).
+
+    6b, test only (third_party_copy, D124): when we could not get the page ourselves (the site
+    refuses us, a wall, a failed download), what the search provider holds of it is judged by the
+    same checks instead. Nothing is downloaded for that look; the record carries "copy".
     """
     url, kind = candidate["url"], candidate["kind"]
     body, http = pages.get(row["product_id"], url, context)
     rec = {"url": url, "kind": kind, "file": pages.files.get(url, ""), "http": http}
+    head = text = ""
     if str(http).startswith("skipped"):
-        return {**rec, "result": http}
-    if not body:
-        return {**rec, "result": f"no content ({http})"}
-    head, text = parts(body)
+        no_page = http
+    elif not body:
+        no_page = f"no content ({http})"
+    else:
+        head, text = parts(body)
+        no_page = _wall(row, url, head, text, pages)
+    if not no_page:
+        is_pdf = body[:5] == b"%PDF-"
+        return _judge(row, rec, head, text, is_pdf, "" if is_pdf else body.decode("utf-8", "replace"), icecat)
+    held = candidate.get("held") if fixes.on("third_party_copy") else ""
+    if not held or pc.is_wall("", held) or pc.is_bot_check("", held) or \
+            (len(held) < pc.EMPTY_PAGE_MAX and mt.useful(held)[1] == 0):
+        return {**rec, "result": no_page}
+    return _judge(row, {**rec, "http": f"copy ({no_page})", "copy": True}, candidate.get("title") or "", held,
+                  False, "", icecat)
+
+
+def _wall(row, url, head, text, pages):
+    """Why a downloaded page is no page at all ("" when it is one): a bot check, a wall, an empty shell."""
     if pc.is_bot_check(head, text):
         pages.skip.add(host(url))
-        return {**rec, "result": "blocked: bot check"}
+        return "blocked: bot check"
     if fixes.on("walls"):
         # Not the whole site, as above: amazon.com showed a wall on 37 of 44 saved pages and a
         # real page on the other 7, so only this product stops asking it.
         if pc.is_wall(head, text):
             pages.walled.add((row["product_id"], host(url)))
-            return {**rec, "result": "blocked: wall"}
+            return "blocked: wall"
         if len(text or "") < pc.EMPTY_PAGE_MAX and mt.useful(text)[1] == 0:
             pages.walled.add((row["product_id"], host(url)))
-            return {**rec, "result": "no content (empty page)"}
+            return "no content (empty page)"
+    return ""
+
+
+def _judge(row, rec, head, text, is_pdf, raw, icecat):
+    """Is this text one page about our product, with enough of our fields? The same checks for a
+    page we downloaded and for a third party's copy of one."""
+    url, kind = rec["url"], rec["kind"]
     if pc.is_search_results(head):
         return {**rec, "result": "rejected: search results"}
     if kind != "brand site" and pc.is_review_page(head, url):
@@ -231,14 +282,13 @@ def check_page(row, candidate, pages, context, icecat=None):
         return {**rec, "result": "rejected: Icecat copy"}
     if fixes.on("one_product") and (why_not := mt.not_one_product(head, url, mt.our_words(row))):
         return {**rec, "result": f"rejected: {why_not}"}
-    s = mt.score(row, head, text, url, body[:5] == b"%PDF-")
+    s = mt.score(row, head, text, url, is_pdf)
     ok, hits = mt.useful(text)
     result = "pass" if s["score"] >= PASS and ok else ("not useful" if s["score"] >= PASS else "low score")
-    rec.update({"result": result, "score": s["score"], "recall": s["recall"],
-                "precision": s["precision"], "useful": hits, "why": s["why"]})
+    rec = {**rec, "result": result, "score": s["score"], "recall": s["recall"],
+           "precision": s["precision"], "useful": hits, "why": s["why"]}
     if result != "pass":
         return rec
-    raw = "" if body[:5] == b"%PDF-" else body.decode("utf-8", "replace")
     exact, why = fingerprint.check(row, head, text, url, raw, s["other_code"])
     return {**rec, "text": text, "exact": exact, "exact_why": why}
 
@@ -252,15 +302,18 @@ def failed(result):
     return result.startswith(("blocked", "no content"))
 
 
-def costs_a_page(result, failures_so_far):
+def costs_a_page(result, failures_so_far, copy=False):
     """Does this look use up one of the product's pages? (Phase 6b, for both versions.)
+
+    copy: the look was judged from a third party's copy. Nothing was downloaded, so it costs a
+    page only when it passes and is read.
 
     A site we already know refuses us never did. With the switch on, a wall or a failed
     download does not either, for the first FREE_FAILURES of a product: the budget is for
     pages we could read. In a replay from saved files, a page that was never saved still
     costs one, so the replay spends its pages as the recorded run did.
     """
-    if result.startswith("skipped"):
+    if result.startswith("skipped") or (copy and result != "pass"):
         return False
     free = fixes.on("free_failures") and failed(result) and "offline" not in result
     return not (free and failures_so_far < FREE_FAILURES)
@@ -284,12 +337,18 @@ def read_values(row, page, ask, run_info):
     return process_row(page_row, ask, run_info)
 
 
+def page_note(page):
+    """The line that says which page a product's values came from."""
+    return f"page: {page['kind']} score {page['score']}: {page['url']}" + \
+        (" (a third party's copy)" if page.get("copy") else "")
+
+
 def add_values(out, page_out, page):
     """The product's row with this page's values put in. A page value replaces a text value.
 
     Values are capped at medium unless the page is the brand's own site and a strong match.
     """
-    note = f"page: {page['kind']} score {page['score']}: {page['url']}"
+    note = page_note(page)
     if page_out["overall_status"] == "error":
         out = add_levels(pt.flag(out, [note, f"page error: {page_out['error']}"]))
         out["needs_review"] = "true"
@@ -297,7 +356,8 @@ def add_values(out, page_out, page):
     merged = pt.merge(out, page_out)
     far = title_check(merged, out, page_out) if fixes.on("title_rounding") else []
     out = add_levels(pt.flag(merged, [note]), page_found=True)
-    strong_brand_page = page["kind"] == "brand site" and page["score"] >= STRONG
+    # a third party's copy is never "high": it may be old, and it is cut short
+    strong_brand_page = page["kind"] == "brand site" and page["score"] >= STRONG and not page.get("copy")
     # D92 finding 4: both halves must be strong for high; one perfect half no longer
     # carries a missing "Club" or an extra "with doors"
     weak_half = fixes.on("variant_cap") and min(page.get("recall", 1), page.get("precision", 1)) < STRONG
@@ -306,8 +366,9 @@ def add_values(out, page_out, page):
     for field in far:
         out[f"{field}_confidence"] = "low"
     # D122: an exact page is ours whatever its match score (the shop's long title lowers it)
-    if fixes.on("say_no") and (strong_brand_page or
-                               fixes.on("silent_no") and page["kind"] == "brand site" and page.get("exact")):
+    # never from a copy: a page cut short is silent about most things
+    if fixes.on("say_no") and not page.get("copy") and (
+            strong_brand_page or fixes.on("silent_no") and page["kind"] == "brand site" and page.get("exact")):
         say_no(out, mt.spec_window(page["text"]))
     return out
 
