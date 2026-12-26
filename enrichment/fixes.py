@@ -33,6 +33,9 @@ ALL = {
     "other_version",     # D122: a page whose name says youth, long sleeve or a sister code is not surely ours
     "always_one",        # D122: VGA and headphone ports named without a number count as one
     "title_rounding",    # D112: a title's 77 cm and a page's 76.5 cm agree; a big gap makes the page doubtful
+    "walls",             # 6b: a "continue shopping" or "robot or human" page is a wall, an empty shell is no page;
+                         #     the site is left alone for that product
+    "free_failures",     # 6b: walls and failed downloads cost no page of the budget (the first few per product)
 }
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()

@@ -21,7 +21,7 @@ Import this module only after the category is set, like steps.py.
 
 from urllib.parse import urlparse
 
-from enrichment import combine, fingerprint, steps
+from enrichment import combine, fingerprint, fixes, steps
 from enrichment.normalize import FIELDS
 
 MAX_STEPS = 12       # VR: safe to change. 5 pages + 2 searches + a nudge, and some room
@@ -84,6 +84,7 @@ class Product:
         self.refuses, self.hidden = refuses, []
         self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
         self.pages_used, self.searches_used = 0, 0
+        self.failures = 0    # walls and failed downloads so far (6b: the first few cost no page)
         self.asked = set()   # the words of every search so far
         self.passed_over = []   # opened an unmarked result while marked ones were unopened (D117)
         self.out, self.unsettled = text_out, []
@@ -170,9 +171,16 @@ class Product:
             self.passed_over.append({"opened": number, "marked": marked})
         page = self.look({k: v for k, v in candidate.items() if k != "marked"})
         skipped = page["result"].startswith("skipped")
-        self.pages_used += not skipped   # as in the pipeline: a site we already know refuses us costs no try
+        # as in the pipeline: a site we already know refuses us costs no page; with the 6b switch
+        # on, neither does a wall or a failed download (steps.costs_a_page)
+        free = not steps.costs_a_page(page["result"], self.failures)
+        self.failures += steps.failed(page["result"])
+        self.pages_used += not free
         if page["result"] != "pass":
-            self.opened[number] = "this site refuses us" if skipped else f"not usable, {page['result']}"
+            refused = skipped or (fixes.on("walls") and page["result"].startswith("blocked"))
+            self.opened[number] = "this site refuses us" if refused else f"not usable, {page['result']}"
+            if free and not skipped:
+                self.opened[number] += ", it cost no page"
             closed = [n for n, c in enumerate(self.results, 1) if n not in self.opened and self.refuses(c["url"])]
             self.opened.update({n: "this site refuses us" for n in closed})   # the site just refused: its other pages too
             also = f" Closed too, same site: {', '.join(map(str, closed))}." if closed else ""

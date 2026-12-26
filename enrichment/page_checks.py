@@ -47,6 +47,17 @@ BOT_SIGNS = re.compile(r"verify you are human|are you a robot|just a moment|capt
                        r"attention required|request blocked|unusual traffic", re.I)
 BOT_PAGE_MAX = 6000      # characters of head plus text
 
+# Phase 6b (VR, 2026-12-26): walls the words above miss. Amazon answers most requests with
+# "Click the button below to continue shopping" and HTTP 200; our code filed 21 of the agent's
+# 24 Amazon pages as "not our product" and kept trying. Whole phrases only: a bare "continue
+# shopping" also sits in the cart box of real shop pages (3 usable pages had it).
+# On the 447 pages saved in Phases 5 and 6: 63 walls and 30 empty shells, all filed as
+# "not our product" or "not useful" before; none of the 201 usable pages is caught.
+WALL_SIGNS = re.compile(r"click the button below to continue shopping|client challenge|robot or human|"
+                        r"we like real shoppers|request unsuccessful\. incapsula|pardon our interruption|"
+                        r"press (&|&amp;|and) hold", re.I)
+EMPTY_PAGE_MAX = 400     # characters of text: under this, with none of our fields, a page is an empty shell
+
 
 # A search-results page lists many products, so it is never one product's page
 # (VR, 2026-12-15; on 513 saved pages: 0 usable, 1 held, 2 already rejected).
@@ -73,6 +84,12 @@ def is_search_results(head):
 def is_bot_check(head, text):
     page = (head or "") + " " + (text or "")
     return len(page) < BOT_PAGE_MAX and BOT_SIGNS.search(page) is not None
+
+
+def is_wall(head, text):
+    """A short page that only asks us to prove we are a person (Phase 6b)."""
+    page = (head or "") + " " + (text or "")
+    return len(page) < BOT_PAGE_MAX and WALL_SIGNS.search(page) is not None
 
 
 def spec_count(text):

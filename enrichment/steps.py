@@ -129,6 +129,7 @@ class Pages:
     def __init__(self, folder, known, status, offline=False):
         self.folder, self.status, self.offline = folder, status, offline
         self.files, self.http, self.skip, self.slow = {}, {}, set(), set()   # slow: (product, site)
+        self.walled = set()   # (product, site): it showed a wall or an empty shell in this run (6b)
         for path in known:
             if path.exists():
                 for r in csv.DictReader(path.open()):
@@ -146,7 +147,8 @@ class Pages:
     def refuses(self, pid, url):
         """We already know this page can't be had: nothing saved, and its site refused us before."""
         saved = url in self.files and (self.folder / self.files[url]).exists()
-        return not saved and (host(url) in self.skip or (pid, host(url)) in self.slow)
+        return not saved and (host(url) in self.skip or (pid, host(url)) in self.slow
+                              or (pid, host(url)) in self.walled)
 
     def get(self, pid, url, context):
         """(body or None, http). http says why when there is no body."""
@@ -159,6 +161,8 @@ class Pages:
             return None, "skipped: site blocked earlier"
         if (pid, host(url)) in self.slow:
             return None, "skipped: site timed out for this product"
+        if (pid, host(url)) in self.walled:
+            return None, "skipped: site showed a wall for this product"
         if self.offline:
             return None, "offline: not saved"
         for attempt in range(RETRIES + 1):
@@ -207,6 +211,15 @@ def check_page(row, candidate, pages, context, icecat=None):
     if pc.is_bot_check(head, text):
         pages.skip.add(host(url))
         return {**rec, "result": "blocked: bot check"}
+    if fixes.on("walls"):
+        # Not the whole site, as above: amazon.com showed a wall on 37 of 44 saved pages and a
+        # real page on the other 7, so only this product stops asking it.
+        if pc.is_wall(head, text):
+            pages.walled.add((row["product_id"], host(url)))
+            return {**rec, "result": "blocked: wall"}
+        if len(text or "") < pc.EMPTY_PAGE_MAX and mt.useful(text)[1] == 0:
+            pages.walled.add((row["product_id"], host(url)))
+            return {**rec, "result": "no content (empty page)"}
     if pc.is_search_results(head):
         return {**rec, "result": "rejected: search results"}
     if kind != "brand site" and pc.is_review_page(head, url):
@@ -225,6 +238,28 @@ def check_page(row, candidate, pages, context, icecat=None):
     raw = "" if body[:5] == b"%PDF-" else body.decode("utf-8", "replace")
     exact, why = fingerprint.check(row, head, text, url, raw, s["other_code"])
     return {**rec, "text": text, "exact": exact, "exact_why": why}
+
+
+FREE_FAILURES = 5   # VR: safe to change. Walls and failed downloads that cost no page, per product
+
+
+def failed(result):
+    """The look gave no page at all: a wall, a refusal, a timeout, an empty shell."""
+    return result.startswith(("blocked", "no content"))
+
+
+def costs_a_page(result, failures_so_far):
+    """Does this look use up one of the product's pages? (Phase 6b, for both versions.)
+
+    A site we already know refuses us never did. With the switch on, a wall or a failed
+    download does not either, for the first FREE_FAILURES of a product: the budget is for
+    pages we could read. In a replay from saved files, a page that was never saved still
+    costs one, so the replay spends its pages as the recorded run did.
+    """
+    if result.startswith("skipped"):
+        return False
+    free = fixes.on("free_failures") and failed(result) and "offline" not in result
+    return not (free and failures_so_far < FREE_FAILURES)
 
 
 def best_page(passing):

@@ -228,15 +228,17 @@ def results_for(row, query_type, mode, credits, key, context):
 def look(row, cands, pages, context, icecat, tag, query_type):
     """Steps 4 and 5 for one list of candidates. Returns (passing pages, downloads)."""
     from enrichment import steps
-    passing, downloads = [], 0
+    passing, downloads, failures = [], 0, 0
     for c in cands:
         if downloads >= MAX_DOWNLOADS:
             break
         page = steps.check_page(row, c, pages, context, icecat)
         append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": query_type,
                                         **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
-        if page["result"].startswith("skipped"):
-            continue   # costs no download try
+        free = not steps.costs_a_page(page["result"], failures)
+        failures += steps.failed(page["result"])
+        if free:
+            continue   # costs no download try: a site known to refuse us; with the 6b switch, a wall or a failed download
         downloads += 1
         if page["result"] == "pass":
             passing.append(page)

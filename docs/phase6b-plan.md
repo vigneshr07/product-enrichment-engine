@@ -91,3 +91,4 @@ The test after each batch: both versions replayed on the old 40 and the fresh 45
 
 ## Progress
 - 2026-12-26: step 0 done (4 tries). D125 recorded. Batch 1 started.
+- 2026-12-26: **batch 1a built** (switches `walls` and `free_failures`; `tests/test_walls.py`, 14 tests; 363 pass in all). A wall or an empty shell is named as one, the site is left alone for that product only, and walls and failed downloads cost no page (the first 5 per product). On the 447 saved pages: 63 walls and 30 empty shells found, none of the 201 usable pages caught. Not done yet: the replay of both sets with the switches on and off, and batch 1b (results that can never pass).
