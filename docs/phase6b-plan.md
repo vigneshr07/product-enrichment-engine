@@ -19,7 +19,7 @@ VR: last time the numbers that said "this will not help" came after the build. S
 **Needs no try, the hand-check already is the proof:** walls (25 counted), results that can never pass (counted), the 14 values our code lost (the reader's own answer is right in each), the 5 title sizes. A replay confirms them exactly.
 
 ## The work, in batches
-Every change goes behind its own switch in `enrichment/fixes.py`, for both versions (D102), with tests. Core rules are VR's to confirm before they are built (rule 1); Claude's proposal is given for each.
+Every change goes behind its own switch in `enrichment/fixes.py`, for both versions (D125), with tests. Core rules are VR's to confirm before they are built (rule 1); Claude's proposal is given for each.
 
 | Batch | Change | Aims at |
 |---|---|---|
@@ -63,5 +63,5 @@ The test after each batch: both versions replayed on the old 40 and the fresh 45
 ## Assumptions this leans on
 - #54: the fresh 45 are no longer a clean test. Now certain: they become a second dev set.
 - #58: the agent can choose from a title and a site name. Doubtful; batch 5 changes it.
-- D102: every fix goes to both versions, so this plan does not answer "agent or fixed pipeline". The verdict stays open.
+- D125 (VR, 2026-12-26, changes D102): one set of tools and rules for both versions, every fix in both; the flow may differ. The fixed pipeline uses a new tool by a fixed rule (a second look at every blank field), the agent decides when (which field, which page, whether at all). So the clean test at the end can compare rule against judgment. The verdict stays open until then.
 - New, #59: a second look at blank fields by the same small model finds values it missed the first time. Not tested; one product first (HP 734pm ports).
