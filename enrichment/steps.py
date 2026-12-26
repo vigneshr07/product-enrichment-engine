@@ -132,9 +132,14 @@ def plain(markdown):
 
 
 def held_text(result):
-    """What the search provider holds of a result's page: the passages it matched to our search,
-    then the start of the page as it saved it (cut at about 10,000 characters)."""
-    return plain("\n".join(filter(None, [result.get("content"), result.get("raw_content")])))
+    """What the search provider holds of a result's page: the start of the page as it saved it (cut
+    at about 10,000 characters), then the passages it matched to our search, which may come from
+    further down. The page comes first: the match checks read a page's start, and passages picked
+    because they hold our search words would make any page look like ours. Without the page text
+    there is nothing to judge whose page it is, so there is no copy."""
+    if not result.get("raw_content"):
+        return ""
+    return plain(result["raw_content"] + "\n\n" + (result.get("content") or ""))
 
 
 # --- opening a page --------------------------------------------------------
@@ -249,8 +254,13 @@ def check_page(row, candidate, pages, context, icecat=None):
     if not held or pc.is_wall("", held) or pc.is_bot_check("", held) or \
             (len(held) < pc.EMPTY_PAGE_MAX and mt.useful(held)[1] == 0):
         return {**rec, "result": no_page}
-    return _judge(row, {**rec, "http": f"copy ({no_page})", "copy": True}, candidate.get("title") or "", held,
+    page = _judge(row, {**rec, "http": f"copy ({no_page})", "copy": True}, candidate.get("title") or "", held,
                   False, "", icecat)
+    if page["result"] == "pass":
+        # A cut and maybe old copy never proves the page is our exact product. So a value that only
+        # copies give is low and reviewed (D120), and a page we downloaded ourselves has the say (D111).
+        page.update(exact=False, exact_why="a third party's copy: " + page["exact_why"])
+    return page
 
 
 def _wall(row, url, head, text, pages):

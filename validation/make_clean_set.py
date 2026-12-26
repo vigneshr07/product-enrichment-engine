@@ -25,7 +25,7 @@ from enrichment.score import load_answers  # noqa: E402
 SEED, MONITORS = 20261226, 10
 LABELS = ROOT / "validation" / "labels"
 NEW_PRODUCTS, NEW_KEY = LABELS / "clean_new30_products.csv", LABELS / "clean_new30_key.csv"
-FIELDS = ["product_id", "category", "name", "brand", "model_number", "description"]
+FIELDS = ["product_id", "category", "name", "brand", "model_number", "description", "gtin"]   # gtin: as the D86 monitors had it
 
 
 def as_text(field, value):
@@ -48,7 +48,7 @@ def main():
     key = [{"product_id": p, "field": field, "value": as_text(field, value), "source": "Icecat (golden test set)",
             "notes": ""} for p in drawn for field, value in answers[p].items() if field != "brand"]
     if NEW_PRODUCTS.exists():
-        products += list(csv.DictReader(NEW_PRODUCTS.open()))
+        products += [{**r, "gtin": ""} for r in csv.DictReader(NEW_PRODUCTS.open())]
         key += list(csv.DictReader(NEW_KEY.open()))
     with (ROOT / "validation" / "products_clean.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")

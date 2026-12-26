@@ -25,7 +25,8 @@ ON = {"third_party_copy"}
 class HeldText(unittest.TestCase):
     def test_markdown_becomes_plain_words(self):
         text = steps.held_text(RESULT)
-        self.assertTrue(text.startswith("Refresh rate: 60 Hz\nDell UltraSharp U2717D monitor"))
+        self.assertTrue(text.startswith("Dell UltraSharp U2717D monitor"))   # the page's own start comes first
+        self.assertTrue(text.endswith("Refresh rate: 60 Hz"))                # then the passages matched to our search
         self.assertIn("Screen size: 27 inch", text)
         self.assertIn("Resolution: 2560 x 1440", text)
         for mark in ("**", "](", "data:image", "#"):
@@ -33,6 +34,10 @@ class HeldText(unittest.TestCase):
 
     def test_a_result_with_nothing_held_gives_nothing(self):
         self.assertEqual(steps.held_text({"url": SHOP, "title": "Dell U2717D"}), "")
+
+    def test_matched_passages_alone_are_no_copy(self):
+        # they were picked because they hold our search words: no way to tell whose page it is
+        self.assertEqual(steps.held_text({"url": SHOP, "title": "Dell U2717D", "content": SAYS}), "")
 
     def test_switch_off_a_result_carries_no_copy(self):
         with patch.object(fixes, "ON", set()):
@@ -64,6 +69,13 @@ class CopyInsteadOfThePage(WebPages):
         self.assertEqual((page["result"], page["copy"]), ("pass", True))
         self.assertEqual(page["http"], "copy (no content (403))")
         self.assertIn("Resolution: 2560 x 1440", page["text"])
+
+    @patch.object(fixes, "ON", ON)
+    def test_a_copy_never_proves_it_is_our_exact_product(self):
+        self.web(REFUSED)
+        page = steps.check_page(ROW, self.candidate(), self.pages(), None)
+        self.assertFalse(page["exact"])
+        self.assertTrue(page["exact_why"].startswith("a third party's copy: "))
 
     @patch.object(fixes, "ON", ON)
     def test_a_site_known_to_refuse_us_is_not_asked_again_and_the_copy_is_read(self):

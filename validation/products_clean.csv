@@ -1,12 +1,12 @@
-product_id,category,name,brand,model_number,description
+product_id,category,name,brand,model_number,description,gtin
 ic-120589481,monitors,ASUS ROG Strix XG259CMS,ASUS,90LM0A40-B01370,"ROG Strix XG259CMS
  UTILITY REDEFINED 
 Elevate your gaming experience with the ROG Strix XG259CMS, meticulously crafted for utility and performance. Immerse yourself in smooth, ultra-fast 310Hz (OC) refresh rate, and lightning-fast 1ms response time. Conquer challenges effortlessly with AI-powered features, and enhance your connectivity options with the inclusion of a versatile Type-C connection, ensuring you stay ahead while enjoying the convenience of modern connectivity.
  FAST, RESPONSE & VIVID - ASUS FAST IPS DISPLAY 
 ASUS Fast IPS panel technology allows liquid crystal elements in the display to turn on and off up to four times faster than conventional IPS panels, giving ROG Strix XG259CMS a 1 ms GTG response time and little-to-no smearing or motion blur.
  Seamless Speed and Precision 
-Decimate lag and motion blur with 310Hz refresh rate and lightning-fast 1ms (GTG) response time. This combination ensures smooth, responsive gameplay, giving you the edge in fast-paced titles like first-person shooters, racing games, and real-time strategy games. React instantly to on-screen action and land those critical shots with confidence."
-ic-121567893,monitors,Acer Vero B7 B247W E5,Acer,UM.QB7EE.501,
+Decimate lag and motion blur with 310Hz refresh rate and lightning-fast 1ms (GTG) response time. This combination ensures smooth, responsive gameplay, giving you the edge in fast-paced titles like first-person shooters, racing games, and real-time strategy games. React instantly to on-screen action and land those critical shots with confidence.",4711387547038
+ic-121567893,monitors,Acer Vero B7 B247W E5,Acer,UM.QB7EE.501,,4711121925184
 ic-131625192,monitors,Lenovo ThinkVision T34WD-40 Monitor,Lenovo,64AEGAR1EU,"Perfect Ergonomic Comfort 
 Work comfortably for long hours in a perfect working posture by adjusting the monitor stand to lift, tilt, and swivel it to your preferred position.
  Lenovo Display Fleet Manager 
@@ -15,7 +15,7 @@ Empower IT administrators with remote asset management and full control of your 
 Allow for remote optimization of your displays for work, entertainment, or any other use case with Lenovo ThinkColour (Lenovo Accessory and Display Manager).
  Environmentally Friendly 
 Champion environmental sustainability by choosing this monitor with its pulp cushion packaging and its 95% PCC, TCO10, Energy Star 8.0 certifications.
-Save the environment with a display that comes in 100% paper box and pulp cushion packaging."
+Save the environment with a display that comes in 100% paper box and pulp cushion packaging.",0198155878510
 ic-140241622,monitors,Lenovo ThinkVision P32UD-40 Monitor,Lenovo,64A8XAT2CH,"Elevates Your Working Experience
 ThinkVision P32UD-40 
 Commit to sustainability without compromising performance. The ThinkVision P32UD-40 monitor is designed with the environment in mind, featuring a reduced environmental impact throughout the product lifecycle. 
@@ -26,23 +26,23 @@ Lenovo Display Fleet Manager
 Smooth Firmware Upgrades and Easy Remote Asset 
 Lenovo Display Fleet Manager software offers IT managers better asset management and control of monitor assets, with convenient firmware upgrades and quick access to settings. Lenovo Display Fleet Manager provides easy customization and adjustments to display settings.
  User-Friendly Ergonomic Design 
-Enjoy an upgraded user experience that makes comfort and ease a priority with the ThinkVision P32UD-40 Monitor. Save space and reduce clutter with cleaner cable management. A full-function ergonomic stand with wider adjustable ranges, including lift and tilt, ensure you position the monitor perfectly for maximum comfort. The P32UD-40 also provides a phone holder for enhanced flexibility."
+Enjoy an upgraded user experience that makes comfort and ease a priority with the ThinkVision P32UD-40 Monitor. Save space and reduce clutter with cleaner cable management. A full-function ergonomic stand with wider adjustable ranges, including lift and tilt, ensure you position the monitor perfectly for maximum comfort. The P32UD-40 also provides a phone holder for enhanced flexibility.",0199274965020
 ic-18639109,monitors,Acer Professional B276HUL,Acer,UM.HB6EE.005,"Flexible 
 Find the working angle that's perfect for you with a monitor that tilts, swivels, pivots and can be adjusted for height. The stand also has a magnetic area, perfect for holding paperclips and keeping your desk uncluttered. These monitors are also wall-mountable, giving you clear views with more room.
  Connective 
 Collaborating with others is faster and more productive when you have ample ports available. Professional Series monitors allow you to connect to a wide variety of devices like notebooks and tablets, thanks to VGA, DVI, HDMI®, USB 3.0, DisplayPort™ and MHL ports.
  Ecological 
-Professional Series monitors are RoHS compliant and mercury free. In addition, the advanced Acer EcoDisplay design plus white LED backlighting yield significant power savings. More than 10% of the material used in these monitors is post-consumer recycled (PCR) plastic,2 further reducing environmental impact."
+Professional Series monitors are RoHS compliant and mercury free. In addition, the advanced Acer EcoDisplay design plus white LED backlighting yield significant power savings. More than 10% of the material used in these monitors is post-consumer recycled (PCR) plastic,2 further reducing environmental impact.",4712196744571
 ic-26615,monitors,Philips 17IN 26MM 1280X1024,Philips,170B2Y/40C,"Designed to satisfy display requirements of the most demanding professional users, the 170B2Y is part of our new generation LCD monitors, that comes with a host of innovative features. They are tailored to suit the needs of customers demanding ultimate flexibility in placing and positioning their display devices.
 The super slim cabinet of the 170B2Y allows a small footprint even with the power supply embedded in the monitor body.The smart combination of tilt and swivel functions is coupled with a Wide Viewing Angle panel.
-The 170B2Y has a silver front and a black back, which gives your desk a sleek look."
+The 170B2Y has a silver front and a black back, which gives your desk a sleek look.",
 ic-31982624,monitors,HP V197,HP,V5J61AA#ABB,"Get quality presentation features at a price point that doesn’t break the bank with the HP V197 47 cm (18.5"") Monitor, a sleek, thin-profile monitor in a compact, space-saving screen size with an unbelievably low price point. 
  Business-class presentation features 
 - Enjoy crisp, clear views of your documents and e-mail with 1366 x 768 resolution, 5M:1 dynamic contrast ratio, and 5 ms response time on an 47 cm (18.5"") inch diagonal screen.1 Quickly and easily connect to your devices with DVI and VGA inputs.
  Create an efficient workspace 
 - Mount your HP Desktop Mini 260 directly behind the display for an integrated, affordable all-in-one that’s perfect for small spaces. Or, use the integrated VESA mount to place the display on a wall or stand.
  Designed with the environment in mind 
-- Reduce power consumption and help lower your costs with an intelligent, energy-efficient design that is ENERGY STAR® certified and EPEAT® Silver registered. The display also includes mercury-free display backlights and arsenic-free display glass."
+- Reduce power consumption and help lower your costs with an intelligent, energy-efficient design that is ENERGY STAR® certified and EPEAT® Silver registered. The display also includes mercury-free display backlights and arsenic-free display glass.",
 ic-37882587,monitors,Philips Brilliance LCD monitor with PowerSensor 245P2EB/75,Philips,245P2EB/75,"Large eco-friendly Philips Professional 245P2 display with intelligent PowerSensor detects user presence and adjusts power consumption saving up to 80% of energy bills!
  Sustainable Eco-friendly solution 
 - PowerSensor ensures lower operating costs by saving energy
@@ -58,6 +58,6 @@ ic-37882587,monitors,Philips Brilliance LCD monitor with PowerSensor 245P2EB/75,
 - SmartContrast: For incredible rich black details
  Great convenience 
 - Built in stereo audio for multimedia experience
-- USB port for convenient peripheral connections"
-ic-88696494,monitors,Acer B8 B248Y,Acer,UM.QB8EE.001,
-ic-89384008,monitors,Lenovo ThinkVision T23i-20,Lenovo,61F6MAT2U1,"Enhance your work and experience brilliant visuals on the ThinkVision T23i-20. View crystal-clear details from all angles on this 23-inch monitor that has an In-Plane Switching panel and anti-glare display. Its ultra-thin, 3-side NearEdgeless bezels offer wide screen real estate to let you create and collaborate efficiently. Multiple ports on the ThinkVision T23i-20 allow you to connect to peripherals effortlessly. While enabling efficient working, the monitor, with ergonomic stand and TÜV Rheinland Eye Comfort certification, ensures that you work comfortably.."
+- USB port for convenient peripheral connections",8712581556433
+ic-88696494,monitors,Acer B8 B248Y,Acer,UM.QB8EE.001,,4710886259077
+ic-89384008,monitors,Lenovo ThinkVision T23i-20,Lenovo,61F6MAT2U1,"Enhance your work and experience brilliant visuals on the ThinkVision T23i-20. View crystal-clear details from all angles on this 23-inch monitor that has an In-Plane Switching panel and anti-glare display. Its ultra-thin, 3-side NearEdgeless bezels offer wide screen real estate to let you create and collaborate efficiently. Multiple ports on the ThinkVision T23i-20 allow you to connect to peripherals effortlessly. While enabling efficient working, the monitor, with ergonomic stand and TÜV Rheinland Eye Comfort certification, ensures that you work comfortably..",
