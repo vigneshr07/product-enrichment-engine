@@ -1,8 +1,9 @@
-"""Phase 6b clean test: the 40 products nobody has worked on, and their answer key.
+"""Phase 6b clean test: the 40 products and their answer key.
 
   10 monitors: drawn at random (seed below) from the 90 test monitors of the golden set that no
-               run has used (the 10 of D86 are left out). Input as in the golden set: name,
-               description, model number. Key: Icecat's values with our corrections, as in Phase 4.
+               Phase 5 or 6 run has used (the 10 of D86 are left out). Held out, not untouched:
+               all were scored in Phases 3 to 4b. Input as in the golden set: name, description,
+               model number. Key: Icecat's values with our corrections, as in Phase 4.
   30 others:   picked, and their key made from the makers' own pages, by a separate helper that
                never saw this code, its runs or its pages (validation/labels/clean_new30_*.csv,
                as delivered). Titles only, like the fresh 45.

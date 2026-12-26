@@ -160,7 +160,9 @@ VR: "that is 6, 7, 8, 9, batch 5, 6, and the clean test", after asking that each
 - 408 tests pass (`tests/test_copy_6b.py`, 19 new). With the new switches off nothing changes.
 
 ## The clean test (signed off by VR, 2026-12-26)
-**Products: 40 that nobody has worked on.** 10 monitors drawn at random (seed 20261226) from the 90 unused test monitors, with Icecat's key as in Phase 4. 30 others (7 headphones, 8 bookcases, 8 apparel, 7 furniture) picked by a separate helper, which also made their key from the makers' pages and never saw our code, runs or pages (assumption #60). `validation/make_clean_set.py`. Credits: at most 150 in all (VR).
+**Products: 40.** 30 that nobody has worked on (7 headphones, 8 bookcases, 8 apparel, 7 furniture), picked by a separate helper, which also made their key from the makers' pages and never saw our code, runs or pages (assumption #60). And 10 held-out test monitors drawn at random (seed 20261226) from the 90 that no Phase 5 or 6 run has used, with Icecat's key as in Phase 4. `validation/make_clean_set.py`. Credits: at most 150 in all (VR).
+
+**The 10 monitors are held out, not untouched** (corrected 2026-12-27, found by review). All 100 test monitors were scored in Phases 3 to 4b, about two dozen times; 4 of these 10 had a value hand-checked in Phase 4, and two engine rules cite their cases. No 6 or 6b rule was written from them. So the monitors and the 30 new products are reported on separate lines, and only the 30 are a clean level.
 
 | Run | Version | Rules |
 |---|---|---|
@@ -191,3 +193,26 @@ The helper delivered 150 key cells for 30 products: 139 known, 11 unknown. It fl
 The 10 monitors keep Icecat's key with our corrections, as in Phase 4.
 
 **Fairness between the four runs, known before scoring:** all runs weigh words from the first searches only (fixed while the first monitors run was going, before the second started). A site that refuses us in the first run is remembered, so later runs skip it at no cost; with Phase 6 rules a refusal would have cost a page, so run A is helped a little and the gain of B over A is, if anything, understated.
+
+### The first attempt, and what an independent review changed (2026-12-27)
+The first attempt (tags `cleanA` to `cleanG`) ran the monitors' four runs and the headphones' first run. Meanwhile an independent review of the new code ran: four reviewers, each finding checked by a second one who tried to disprove it. It found that the four runs were not comparable and that the copy route did not do what this plan said. The attempt was stopped and is not used.
+
+| Found | Size |
+|---|---|
+| Later runs did not meet the same web as the first one. A site that refused the first run was "already known" and cost the later runs nothing, and a download that failed once was tried again by the later runs | On monitors the Phase 6 rules run was helped by 5 right values, 6 points |
+| A copy that passed took one of the 5 pages and stopped the second search, so "today's rules plus copies" read fewer of our own pages than "today's rules" | On monitors: 17 own pages against 24 |
+| All 4 right values the copies added on monitors came from one spec sheet that we can download ourselves; its site had been left alone for that product after one empty page. Copies from sites that really refuse us added none | 4 of 4 |
+| The scorer would have scored a run that was cut short as if it were complete, and two scorings with two keys would have overwritten each other | Not reached |
+| The 10 monitors were called "products nobody has worked on" | Wording, corrected above |
+| Three monitor key cells look wrong against the makers' own documents: the Philips 245P2EB's resolution (the leaflet and the Phase 4 hand check say 1920x1200, the key 1920x1080), a size given with stand, and a refresh rate that is the overclocked one | 1 right value more in every run; **VR's call**, the golden set is not changed here |
+
+**Changed before the rerun (tags `clean2A` to `clean2G`). Nothing was changed for a product, category or field.**
+- **The same web for every run.** Each address's first outcome in the test (a page, a refusal, a time-out) is recorded once and replayed to every run as if it had happened to that run: the same answer at the same cost. Each run's memory of refusing sites starts from what was known before the test (`steps.Pages`, `data/validation/clean_outcomes.csv`). The order of the runs no longer matters.
+- **A copy comes on top of our own pages, never in their place.** Fixed pipeline: our own pages are found, counted and read exactly as without the switch; then, only while a field is still blank, the copies of the results we could not get are judged, and at most 3 that pass are read. Agent: when its own look at a result gives no page, the copy is read; it costs none of the 5 pages, at most 3 per product.
+- **Among pages that are not surely our product, our own download is believed before a copy.**
+- **The report splits copies by why we had no page of our own:** the site refuses us; a wall or an empty page (site left alone for that product); the download failed. Only the first group answers "does this route open blocked sites".
+- **The scorer stops** when a key product has no row in a run, and keeps two keys' grades apart.
+
+**First attempt's monitor numbers, for the record** (86 key values, runs not comparable): A 41 right, B 58, C 61, G 65.
+
+**The agent's run:** the credits do not cover the agent's own searches for all 40 products (it used 1.8 per product on monitors). It runs on as many products as the credits left allow, the same number per category in id order, fixed before it starts; the comparison of the agent with run C is then made on those products only.

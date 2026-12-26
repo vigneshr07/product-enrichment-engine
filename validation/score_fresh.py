@@ -94,7 +94,11 @@ def score(tag, cat, key):
                 if exp.lower() == "unknown":
                     outcome = "unverifiable" if g else "unknown"
                 elif not g:
-                    outcome = "rejected" if status == "rejected" else "not filled"
+                    # a port type is "rejected" only when the reader offered it and a check removed it;
+                    # one the reader never listed is "not filled" (the whole field's status says nothing about it)
+                    offered = not unit.startswith("ports:") or unit[6:] in {
+                        part.rsplit(":", 1)[0].strip() for part in (row.get("ports_raw") or "").split(";") if ":" in part}
+                    outcome = "rejected" if status == "rejected" and offered else "not filled"
                 else:
                     outcome = grade(field, g, exp)
                 if exp.lower() != "unknown":
@@ -163,14 +167,44 @@ def review_reasons(tag, details):
             print(f"  {reason:<22}{count[reason]:>4}{bad[reason]:>6}")
 
 
+def option(args, name):
+    """The value after --name, taken out of args; None when it is not there."""
+    if name not in args:
+        return None
+    at = args.index(name)
+    value = args[at + 1]
+    del args[at:at + 2]
+    return value
+
+
+def products_of(tag):
+    """Every product that has a row in one of this run's files."""
+    return {r["product_id"] for cat in CATS if (DATA / f"round_b_{tag}_{cat}.csv").exists()
+            for r in csv.DictReader((DATA / f"round_b_{tag}_{cat}.csv").open())}
+
+
 def main():
-    args, path = sys.argv[1:], None
-    if "--key" in args:   # another key file, same columns and rules (the clean test, Phase 6b)
-        at = args.index("--key")
-        path = Path(args[at + 1])
-        del args[at:at + 2]
+    """Options (Phase 6b, the clean test):
+    --key FILE            another key file, same columns and rules
+    --grades PREFIX       the per-value files are PREFIX<tag>.csv (default fresh_grades_), so two
+                          scorings of the same runs with two keys do not overwrite each other
+    --only-products-of T  grade only the products that run T has (to compare runs on a part of the set)
+    A key product with no row in a run is named in a WARNING, and with --key the scoring stops:
+    a run that was cut short must not be scored as if it were complete.
+    """
+    args = sys.argv[1:]
+    path, prefix, only = option(args, "--key"), option(args, "--grades") or "fresh_grades_", option(args, "--only-products-of")
+    path = Path(path) if path else None
     key = load_key(path)
+    if only:
+        key = {p: cells for p, cells in key.items() if p in products_of(only)}
+        print(f"only the {len(key)} products of run {only}")
     for tag in args:
+        missing = sorted(set(key) - products_of(tag))
+        if missing:
+            print(f"WARNING: {len(missing)} of {len(key)} key products have no row in run {tag}: {' '.join(missing)}")
+            if path:
+                raise SystemExit("not scored: the run is not complete (or use --only-products-of)")
         print(f"\n===== {tag} ({path.name if path else "fresh 45, VR's key"}) =====")
         print(f"{'':<11}{'accuracy':>16}{'coverage':>15}{'filled':>10}{'rej':>5}{'high':>6}{'med':>5}{'low':>5}"
               f"{'review':>7}{'publish':>8}{'unseen':>8}{'near':>6}")
@@ -187,7 +221,7 @@ def main():
         if everything:
             calibration(everything)
             review_reasons(tag, everything)
-            out = DATA / f"fresh_grades_{tag}.csv"
+            out = DATA / f"{prefix}{tag}.csv"
             with out.open("w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(everything[0]), lineterminator="\n")
                 w.writeheader()
