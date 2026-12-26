@@ -210,3 +210,32 @@ VR's question: the product is sold by Amazon, Walmart and others, so why do we n
 - **Combining:** both versions read every usable page and combine them (D111). It rarely gets the chance: with 2 or more usable pages, 13 products (fixed) and 17 (agent) of 45; from 2 or more different sites, 9 and 12.
 - **Pages we already have hold data we drop:** 46 of 78 usable pages carry a structured product block (JSON-LD, the summary a shop embeds for search engines), which sits in a script and, as far as the hand-check shows, never reaches the reader. Inside: the shop's number in 66, the maker's part number in 23, a barcode in 7, color in 15, size in 16, material in 9, width and height in 5. Not measured: how many of our missing values it would fill.
 
+## 11. The agent's 87 rejected pages, read one by one (2026-12-26, VR asked)
+
+The agent downloaded 157 pages; our checks kept 70 and rejected 87. Each rejected page was compared by hand with our title and with what the search result had shown (title and snippet). No credits.
+
+**The rules that reject a page, in order** (`steps.check_page`):
+1. Before the download: a result is kept only if it names the brand and at least half of the title's identifying words, or carries our model number (D90). Results on sites known to refuse us are hidden.
+2. The download fails (refused, gone, timed out, certificate error). Not among the 87; these are the 36 failed downloads.
+3. A short page with bot-check words (captcha, "are you a robot", "access denied").
+4. A search-results page.
+5. A review, blog, forum or test page: one of those words in the page's title or address (VR, 2026-12-15, after a review of another model was read). Not applied to the brand's own site.
+6. A forum, a collection or category page, or a comparison page (from the address).
+7. Match score under 0.55: how many of our title's words the page's name has, and how many of the page's words are ours. No brand on the page gives 0.
+8. Fewer than 2 of our fields mentioned on the page.
+
+| What the 87 were | Pages | Rejected rightly? |
+|---|---|---|
+| A wall or an empty page, filed as "not our product" (21 Amazon, 4 others) | 25 | A block, wrongly named; never marked, so tried again |
+| Another product (another size, a drawer chest, a file cart, a generic "3-seater sofa") | 23 | Yes. For most, the title in the agent's list already said so |
+| Our product, rejected by the match score | 6 | **No**: "Short-Sleeve" against "Short Sleeve" (2), a title in another language (2), a spec site's own wording, a second model number on the page |
+| Review, blog or comparison page | 20 | By the rule, yes. About 13 have "review" in the result's title, so the rejection was known before the download. Some hold a clean spec table of our exact product |
+| Collection or category page | 5 | At least 1 **no**: ercol's own page titled "Shalstone Shelving Unit", our product |
+| Fewer than 2 of our fields | 8 | 5 are our product. One held the exact value we lack: Shure's user guide, "Weight 268 g" |
+
+- **15 of the 87 are Pinterest, Facebook or YouTube** (Pinterest alone 10). None was usable.
+- **So about 40 of the 87 downloads were predictable** from what we had before downloading (review in the title 13, social sites 15, another product named in the title about 20, with overlaps), and 25 more were walls.
+- **Why the agent opened them anyway:** its rules say "while something is blank, open another result" and never say which pages our code always rejects. When the good results are gone (refusing sites are hidden), it opens the bad ones, and each costs one of its 5 pages.
+- **The 90-character title and the missing snippet** were Claude's choice when building the loop (2026-12-25), not a recorded decision and never put to VR. No hard reason: 10 snippets are about 2,300 tokens and the model's window is 16,384. For telling our product from another, the title was mostly enough. Where the snippet adds something is content: Shure's snippet shows "Weight. 268 g", the one value missing there.
+- **The "2 fields" rule is in English only** (word patterns), so Apple's Thai page and Shure's Chinese page fail it, and it does not look at which fields are still blank.
+
