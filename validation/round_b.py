@@ -54,6 +54,7 @@ STATUS_B = DATA / "round_b_status.csv"
 SHORT_TITLES = HERE / "products_short_titles.csv"
 CLEAN = HERE / "products_clean.csv"              # the clean test's products (Phase 6b): never seen before the test
 RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the provider's page text (--held, D124)
+OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first outcome, shared by the runs of a test
 HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
 
 MAX_DOWNLOADS = 5
@@ -126,19 +127,29 @@ def run_agent(row, text_out, first, searches, pages, context, icecat, tag, chat,
     from enrichment.confidence import add_levels
     from enrichment import page_tier as pt
 
-    def look(candidate):
-        page = steps.check_page(row, candidate, pages, context, icecat)
-        append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": "agent",
-                                        **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
+    from enrichment import fixes
+
+    def logged(page):
+        if page is not None:
+            append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": "agent",
+                                            **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
         return page
+
+    def look(candidate):
+        return logged(steps.check_page(row, candidate, pages, context, icecat))
+
+    def look_copy(candidate, why):
+        return logged(steps.check_copy(row, candidate, why, icecat))
 
     before = searches.credits.used
     product, ended, taken = agent.run_product(
         row, text_out, first, find=lambda q: searches.find(row["product_id"], q)[0], look=look,
         read=lambda page: steps.read_values(row, page, ask, page_info), ask=chat,
-        refuses=lambda url: pages.refuses(row["product_id"], url))
+        refuses=lambda url: pages.refuses(row["product_id"], url),
+        look_copy=look_copy if fixes.on("third_party_copy") else None)
     with AGENT_LOG.open("a") as f:
         f.write(json.dumps({"tag": tag, "decider": chat.model, "product_id": row["product_id"], "ended": ended, "pages": product.pages_used,
+                            "copies": product.copies_read,
                             "searches": product.searches_used, "credits": searches.credits.used - before,
                             "missing": product.missing(), "passed_over": product.passed_over, "hidden": product.hidden,
                             "steps": taken}, ensure_ascii=False) + "\n")
@@ -230,40 +241,70 @@ def results_for(row, query_type, mode, credits, key, context):
 
 
 def look(row, cands, pages, context, icecat, tag, query_type):
-    """Steps 4 and 5 for one list of candidates. Returns (passing pages, downloads)."""
+    """Steps 4 and 5 for one list of candidates. Returns (passing pages, downloads, the results we
+    asked for and could not get, each with the reason in "why_not")."""
     from enrichment import steps
-    passing, downloads, failures = [], 0, 0
+    passing, downloads, failures, missed = [], 0, 0, []
     for c in cands:
         if downloads >= MAX_DOWNLOADS:
             break
         page = steps.check_page(row, c, pages, context, icecat)
         append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": query_type,
                                         **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
-        free = not steps.costs_a_page(page["result"], failures, page.get("copy"))
+        if steps.could_not_get(page["result"]):
+            missed.append({**c, "why_not": page["result"]})
+        free = not steps.costs_a_page(page["result"], failures)
         failures += steps.failed(page["result"])
         if free:
-            continue   # costs no download try: a site known to refuse us; with the 6b switches, a wall, a failed
-            #            download, or a third party's copy that did not pass (nothing was downloaded)
+            continue   # costs no download try: a site known to refuse us; with the 6b switch, a wall or a failed download
         downloads += 1
         if page["result"] == "pass":
             passing.append(page)
             from enrichment import fixes
             rich = not fixes.on("rich_stop") or int(page.get("useful") or 0) >= steps.RICH_STOP
-            if page["kind"] == "brand site" and page["score"] >= steps.STRONG and rich and not page.get("copy"):
-                break   # a clear brand-site match: no need to look further (6b: unless the page is thin,
-                #         or only a third party's copy of it)
-    return passing, downloads
+            if page["kind"] == "brand site" and page["score"] >= steps.STRONG and rich:
+                break   # a clear brand-site match: no need to look further (6b: unless the page is thin)
+    return passing, downloads, missed
 
 
 def read_best(row, text_out, best, run_info, ask, others=()):
-    """others: more passing pages to read as well (--read all, D111). Default: the best one only."""
+    """(the product's row, the pages read with their values). others: more passing pages to read
+    as well (--read all, D111). Default: the best one only."""
     from enrichment import page_tier as pt
     from enrichment import combine, steps
     from enrichment.confidence import add_levels
     if best is None:
-        return add_levels(pt.flag(text_out, ["page: none passed"]))
+        return add_levels(pt.flag(text_out, ["page: none passed"])), []
     read = [(page, steps.read_values(row, page, ask, run_info)) for page in [best, *others]]
-    return combine.combine_pages(text_out, read)[0]
+    return combine.combine_pages(text_out, read)[0], read
+
+
+def read_copies(row, text_out, out, read, missed, icecat, tag, run_info, ask):
+    """6b, test only (third_party_copy, D124). After our own pages, and only while a field is still
+    blank: judge what the search provider holds of the results we could not get, in their order,
+    and read those that pass (at most steps.COPY_PAGES). Returns (the row, the copies read).
+
+    Our own pages are found, counted and read exactly as without the switch; copies come on top.
+    """
+    from enrichment import combine, steps
+    from enrichment.normalize import FIELDS
+    copies = []
+    if all(out.get(f"{f}_value") for f in FIELDS):
+        return out, copies
+    for c in missed:
+        if len(copies) >= steps.COPY_PAGES:
+            break
+        page = steps.check_copy(row, c, c["why_not"], icecat)
+        if page is None:
+            continue
+        append(PAGES_LOG, PAGE_FIELDS, {"tag": tag, "product_id": row["product_id"], "query_type": "copy",
+                                        **{k: v for k, v in page.items() if k in PAGE_FIELDS}})
+        if page["result"] == "pass":
+            copies.append(page)
+    if copies:
+        read = read + [(page, steps.read_values(row, page, ask, run_info)) for page in copies]
+        out = combine.combine_pages(text_out, read)[0]
+    return out, copies
 
 
 def main():
@@ -272,9 +313,10 @@ def main():
     parser.add_argument("--titles", choices=["short", "long", "clean"], required=True,
                         help="clean: the clean test's products (validation/products_clean.csv)")
     parser.add_argument("--held", action="store_true",
-                        help="6b, test only (D124): searches are read from and saved to their own file, and new "
-                             "ones also carry the page text the provider holds. Used only with the fix "
-                             "third_party_copy; without it the runs just share these searches")
+                        help="6b, the clean test: the runs of one test share their searches (their own file; new "
+                             "ones also carry the page text the provider holds, used only with the fix "
+                             "third_party_copy, test only, D124) and each address's first outcome, so every "
+                             "run meets the same web")
     parser.add_argument("--search-only", action="store_true",
                         help="make each product's first search and stop, so every later run starts from the same results")
     parser.add_argument("--tag", required=True, help="names the output, e.g. short or long")
@@ -318,7 +360,8 @@ def main():
             results_for(row, "first", args.titles, credits, key, context)
         print(f"credits used: {credits.used}")
         return
-    pages = steps.Pages(PAGES, [STATUS_A, STATUS_B], STATUS_B, args.offline)
+    # --held: the runs of one test also share each address's first outcome (see steps.Pages)
+    pages = steps.Pages(PAGES, [STATUS_A, STATUS_B], STATUS_B, args.offline, OUTCOMES if HELD else None)
     from enrichment import matching as mt
     # word rarity from the same set only: the fresh products (ids "N...", D92 rerun) never change
     # the scores of the old 30 and the 10 test monitors, so the regression check stays clean
@@ -363,19 +406,27 @@ def main():
                                                            icecat, args.tag, chat, ask, page_info)
             used, n_results, found_by = used + credits.used - before, len(first), "agent" if best else "-"
         else:
+            missed = []
             for query_type in ("first", "loose"):
                 results, c = results_for(row, query_type, args.titles, credits, key, context)
                 used += c
                 cands = steps.rank_results(row, results)
                 n_results, n_kept = n_results + len(results), n_kept + len(cands)
-                found, d = look(row, cands, pages, context, icecat, args.tag, query_type)
+                found, d, not_had = look(row, cands, pages, context, icecat, args.tag, query_type)
                 n_down += d
+                missed += [c for c in not_had if c["url"] not in {m["url"] for m in missed}]
                 if found:
                     passing, found_by = found, query_type
                     break
             best = steps.best_page(passing)
-            out = read_best(row, page_text_out, best, page_info, ask,
-                            [p for p in passing if p is not best] if args.read == "all" else ())
+            out, read = read_best(row, page_text_out, best, page_info, ask,
+                                  [p for p in passing if p is not best] if args.read == "all" else ())
+            from enrichment import fixes
+            if fixes.on("third_party_copy"):
+                out, copies = read_copies(row, page_text_out, out, read, missed, icecat, args.tag, page_info, ask)
+                if copies and best is None:
+                    best, found_by = steps.best_page(copies), "copy"
+                passing = passing + copies
         review_by_level(out)
         if out["overall_status"] == "done" and out["needs_review"] == "false" and random_review(pid):
             out["needs_review"] = "true"

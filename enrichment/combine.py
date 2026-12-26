@@ -63,9 +63,11 @@ def _mark_unsure(out, field, entry, text_out):
 
 def _rank(entry):
     """Who is believed first: our exact product, then the brand's own page, then a page whose sizes
-    fit our title, then the best match."""
+    fit our title, then a page we downloaded ourselves before a third party's copy (6b, test only),
+    then the best match."""
     page, sure = entry[0], _sure(entry)
-    return sure, sure and _brand(page), not _far(entry[2]), page["score"] * mt.TRUST[page["kind"]]
+    return (sure, sure and _brand(page), not _far(entry[2]), not page.get("copy"),
+            page["score"] * mt.TRUST[page["kind"]])
 
 
 ADDED_NOTE = "read by other pages too"

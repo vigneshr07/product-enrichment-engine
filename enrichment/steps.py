@@ -126,8 +126,9 @@ _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 def plain(markdown):
     """Markdown as plain text: images dropped, a link kept as its words, the marks removed."""
     text = _LINK.sub(r"\1", _IMAGE.sub(" ", markdown or ""))
-    text = re.sub(r"\\([_*\[\]()#.!~|-])", r"\1", text)   # a backslash before a mark is dropped
-    text = re.sub(r"\*{1,3}|`+|^#{1,6}\s*", " ", text, flags=re.M)
+    text = re.sub(r"\*{2,3}|`+|^#{1,6}\s*|^\s*[*+]\s+", " ", text, flags=re.M)   # bold, code, headings, bullets
+    text = re.sub(r"(?<![\d\\])\*(?!\d)", " ", text)          # a lone star, but not 1920*1080 and not an escaped one
+    text = re.sub(r"\\([_*\[\]()#.!~|\"'-])", r"\1", text)    # a backslash before a mark or an inch mark is dropped
     return re.sub(r" *\n *", "\n", re.sub(r"[ \t]+", " ", text)).strip()
 
 
@@ -156,10 +157,22 @@ class Pages:
     A refusal (401, 403, 429) skips the site for everyone. A timeout is tried once more, then
     skips the site for this product only (D107, VR): one slow John Lewis page used to shut out
     all of John Lewis, also in later runs. An offline replay skips what the recorded run skipped.
+
+    shared (6b, the clean test): a record of each address's FIRST outcome in a test (a page file,
+    a refusal, a timeout), read and added to by every run of that test. A run replays a recorded
+    outcome as if it had happened to itself: the same answer, at the same cost, and its own memory
+    of refusing and slow sites starts from what was known before the test (the known files).
+    Without it the runs of one test did not meet the same web: a later run got "this site is
+    known to refuse us" for free where an earlier run had paid a page to find out, and it tried
+    again downloads that had failed once for the earlier run (found by review, 2026-12-27).
     """
 
-    def __init__(self, folder, known, status, offline=False):
+    def __init__(self, folder, known, status, offline=False, shared=None):
         self.folder, self.status, self.offline = folder, status, offline
+        self.shared, self.first = shared, {}   # first: address -> (file, http) from the shared record
+        if shared is not None and shared.exists():
+            for r in csv.DictReader(shared.open()):
+                self.first.setdefault(r["url"], (r.get("file") or "", str(r.get("http") or "")))
         self.files, self.http, self.skip, self.slow = {}, {}, set(), set()   # slow: (product, site)
         self.walled = set()   # (product, site): it showed a wall or an empty shell in this run (6b)
         for path in known:
@@ -178,12 +191,15 @@ class Pages:
 
     def refuses(self, pid, url):
         """We already know this page can't be had: nothing saved, and its site refused us before."""
-        saved = url in self.files and (self.folder / self.files[url]).exists()
+        # with a shared record a site this run has met refusing is not asked again, saved page or not
+        saved = self.shared is None and url in self.files and (self.folder / self.files[url]).exists()
         return not saved and (host(url) in self.skip or (pid, host(url)) in self.slow
                               or (pid, host(url)) in self.walled)
 
     def get(self, pid, url, context):
         """(body or None, http). http says why when there is no body."""
+        if self.shared is not None:
+            return self._get_shared(pid, url, context)
         if url in self.files and (self.folder / self.files[url]).exists():
             return (self.folder / self.files[url]).read_bytes(), self.http.get(url, "200")
         # a blocked site is skipped before the offline check, so an offline rerun spends its
@@ -197,6 +213,12 @@ class Pages:
             return None, "skipped: site showed a wall for this product"
         if self.offline:
             return None, "offline: not saved"
+        body, http, name = self._fetch(pid, url, context)
+        self.save(pid, url, name, http, self._in_words(body, http))
+        return (body or None), http
+
+    def _fetch(self, pid, url, context):
+        """One real download, with its retry: (body, http, file name). Remembers what the site did."""
         for attempt in range(RETRIES + 1):
             http, _, body = fetch(url, context)
             if not re.search("timed out|connection dropped", str(http)) or attempt == RETRIES:
@@ -213,13 +235,48 @@ class Pages:
         elif "timed out" in str(http):
             self.slow.add((pid, host(url)))
         self.http[url] = http
-        self.save(pid, url, name, http, "" if body else "blocked" if str(http) in REFUSED else
-                  "timed out" if "timed out" in str(http) else f"no content ({http})")
-        return (body or None), http
+        return body, http, name
 
-    def save(self, pid, url, file, http, result):
-        new = not self.status.exists()
-        with self.status.open("a", newline="") as f:
+    @staticmethod
+    def _in_words(body, http):
+        return "" if body else "blocked" if str(http) in REFUSED else \
+            "timed out" if "timed out" in str(http) else f"no content ({http})"
+
+    def _get_shared(self, pid, url, context):
+        """get() for the runs of one test (see the class text): what this run has itself met comes
+        first, then the address's recorded first outcome, and only then a real download, which
+        becomes the record for every other run."""
+        site = host(url)
+        if site in self.skip:
+            return None, "skipped: site blocked earlier"
+        if (pid, site) in self.slow:
+            return None, "skipped: site timed out for this product"
+        if (pid, site) in self.walled:
+            return None, "skipped: site showed a wall for this product"
+        if url in self.first:
+            name, http = self.first[url]
+        elif url in self.files and (self.folder / self.files[url]).exists():
+            name, http = self.files[url], str(self.http.get(url) or "200")   # saved before the test
+        elif self.offline:
+            return None, "offline: not saved"
+        else:
+            body, http, name = self._fetch(pid, url, context)
+            self.first[url] = (name, str(http))
+            self.save(pid, url, name, http, self._in_words(body, http), self.shared)
+            return (body or None), http
+        if name and (self.folder / name).exists():
+            self.files[url] = name
+            return (self.folder / name).read_bytes(), http or "200"
+        if http in REFUSED:       # the recorded refusal or timeout, met by this run now
+            self.skip.add(site)
+        elif "timed out" in http:
+            self.slow.add((pid, site))
+        return None, http
+
+    def save(self, pid, url, file, http, result, path=None):
+        path = path or self.status
+        new = not path.exists()
+        with path.open("a", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=STATUS_FIELDS)
             if new:
                 writer.writeheader()
@@ -231,10 +288,6 @@ def check_page(row, candidate, pages, context, icecat=None):
     is one page about our product, with enough of our fields. Only then is the text kept.
 
     icecat: the answer key's own text, for the copy check (the 10 golden monitors only).
-
-    6b, test only (third_party_copy, D124): when we could not get the page ourselves (the site
-    refuses us, a wall, a failed download), what the search provider holds of it is judged by the
-    same checks instead. Nothing is downloaded for that look; the record carries "copy".
     """
     url, kind = candidate["url"], candidate["kind"]
     body, http = pages.get(row["product_id"], url, context)
@@ -247,18 +300,42 @@ def check_page(row, candidate, pages, context, icecat=None):
     else:
         head, text = parts(body)
         no_page = _wall(row, url, head, text, pages)
-    if not no_page:
-        is_pdf = body[:5] == b"%PDF-"
-        return _judge(row, rec, head, text, is_pdf, "" if is_pdf else body.decode("utf-8", "replace"), icecat)
-    held = candidate.get("held") if fixes.on("third_party_copy") else ""
+    if no_page:
+        return {**rec, "result": no_page}
+    is_pdf = body[:5] == b"%PDF-"
+    return _judge(row, rec, head, text, is_pdf, "" if is_pdf else body.decode("utf-8", "replace"), icecat)
+
+
+COPY_PAGES = 3   # VR: safe to change. Third party's copies read per product, on top of our own pages
+
+
+def could_not_get(result):
+    """We have no page of our own for this result: its site refuses us or is left alone, a wall,
+    an empty shell, a failed download."""
+    return result.startswith("skipped") or failed(result)
+
+
+def check_copy(row, candidate, why, icecat=None):
+    """6b, test only (third_party_copy, D124): judge what the search provider holds of a page we
+    could not get (why: check_page's result for it). The same checks as for a page of our own.
+    None when nothing usable is held. Nothing is downloaded.
+
+    The caller decides when a copy is read. In both versions that is after our own pages and on
+    top of them, at most COPY_PAGES per product: a copy never takes the place of a page we can
+    download, and never changes which searches are made.
+    """
+    held = candidate.get("held") or ""
     if not held or pc.is_wall("", held) or pc.is_bot_check("", held) or \
             (len(held) < pc.EMPTY_PAGE_MAX and mt.useful(held)[1] == 0):
-        return {**rec, "result": no_page}
-    page = _judge(row, {**rec, "http": f"copy ({no_page})", "copy": True}, candidate.get("title") or "", held,
-                  False, "", icecat)
+        return None
+    url, title = candidate["url"], candidate.get("title") or ""
+    # a PDF's name is in its first lines; the provider's title for one is mostly just its address
+    is_pdf = urlparse(url).path.lower().endswith(".pdf") or title.upper().startswith("[PDF]")
+    rec = {"url": url, "kind": candidate["kind"], "file": "", "http": f"copy ({why})", "copy": True}
+    page = _judge(row, rec, "" if is_pdf else title, held, is_pdf, "", icecat)
     if page["result"] == "pass":
         # A cut and maybe old copy never proves the page is our exact product. So a value that only
-        # copies give is low and reviewed (D120), and a page we downloaded ourselves has the say (D111).
+        # copies give is low and reviewed (D120), and it has no say against a page that is surely ours (D111).
         page.update(exact=False, exact_why="a third party's copy: " + page["exact_why"])
     return page
 
@@ -312,18 +389,15 @@ def failed(result):
     return result.startswith(("blocked", "no content"))
 
 
-def costs_a_page(result, failures_so_far, copy=False):
+def costs_a_page(result, failures_so_far):
     """Does this look use up one of the product's pages? (Phase 6b, for both versions.)
-
-    copy: the look was judged from a third party's copy. Nothing was downloaded, so it costs a
-    page only when it passes and is read.
 
     A site we already know refuses us never did. With the switch on, a wall or a failed
     download does not either, for the first FREE_FAILURES of a product: the budget is for
     pages we could read. In a replay from saved files, a page that was never saved still
     costs one, so the replay spends its pages as the recorded run did.
     """
-    if result.startswith("skipped") or (copy and result != "pass"):
+    if result.startswith("skipped"):
         return False
     free = fixes.on("free_failures") and failed(result) and "offline" not in result
     return not (free and failures_so_far < FREE_FAILURES)

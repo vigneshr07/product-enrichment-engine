@@ -91,9 +91,13 @@ class Product:
     refuses(url) -> True when we know the site won't give us this page: never listed (D121)
     """
 
-    def __init__(self, row, text_out, find, look, read, refuses=lambda url: False):
+    def __init__(self, row, text_out, find, look, read, refuses=lambda url: False, look_copy=None):
         self.row, self.text_out, self.find, self.look, self.read = row, text_out, find, look, read
         self.refuses, self.hidden = refuses, []
+        # 6b, test only: look_copy(candidate, why) -> steps.check_copy's record or None. A copy is
+        # read when our own look at a result gave no page; it costs none of the 5 pages, and at
+        # most steps.COPY_PAGES are read per product, as in the fixed pipeline
+        self.look_copy, self.copies_read = look_copy, 0
         self.results, self.opened, self.pages = [], {}, []   # opened: number -> what happened
         self.pages_used, self.searches_used = 0, 0
         self.failures = 0    # walls and failed downloads so far (6b: the first few cost no page)
@@ -187,13 +191,25 @@ class Product:
         marked = [n for n, c in enumerate(self.results, 1) if c["marked"] and n not in self.opened]
         if marked and not candidate["marked"]:
             self.passed_over.append({"opened": number, "marked": marked})
-        page = self.look({k: v for k, v in candidate.items() if k != "marked"})
+        asked = {k: v for k, v in candidate.items() if k != "marked"}
+        page = self.look(asked)
         skipped = page["result"].startswith("skipped")
         # as in the pipeline: a site we already know refuses us costs no page; with the 6b switch
         # on, neither does a wall or a failed download (steps.costs_a_page)
-        free = not steps.costs_a_page(page["result"], self.failures, page.get("copy"))
+        free = not steps.costs_a_page(page["result"], self.failures)
         self.failures += steps.failed(page["result"])
         self.pages_used += not free
+        if self.look_copy and steps.could_not_get(page["result"]) and self.copies_read < steps.COPY_PAGES:
+            copy = self.look_copy(asked, page["result"])
+            if copy and copy["result"] == "pass":
+                self.copies_read += 1
+                before = {f for f in FIELDS if self.out.get(f"{f}_value")}
+                self.pages.append((copy, self.read(copy)))
+                self.out, self.unsettled = combine.combine_pages(self.text_out, self.pages)
+                new = [f for f in FIELDS if self.out.get(f"{f}_value") and f not in before]
+                self.opened[number] = (f"the site refuses us; read from a copy, new facts: "
+                                       f"{', '.join(map(_plain, new)) or 'none'}; it cost no page")
+                return f"Result {number}: {self.opened[number]}.\n{self.state()}"
         if page["result"] != "pass":
             refused = skipped or (fixes.on("walls") and page["result"].startswith("blocked"))
             self.opened[number] = "this site refuses us" if refused else f"not usable, {page['result']}"
@@ -225,13 +241,13 @@ def _run_tool(product, call):
 
 
 def run_product(row, text_out, first_results, find, look, read, ask, max_steps=MAX_STEPS,
-                refuses=lambda url: False):
+                refuses=lambda url: False, look_copy=None):
     """(the product, how it ended, the steps taken). ask(messages, menu) -> the model's message.
 
     How it ended: "done" (the model stopped), "page limit", "out of steps",
     "gave up without trying" (never used a tool). Each needs a different fix, so they are kept apart.
     """
-    product = Product(row, text_out, find, look, read, refuses)
+    product = Product(row, text_out, find, look, read, refuses, look_copy)
     listed = product.add_results(first_results)
     messages = [{"role": "system", "content": rules()},
                 {"role": "user", "content": f"Product: {row['name']}\nBrand: {row['brand']}\n"
