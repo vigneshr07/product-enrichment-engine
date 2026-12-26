@@ -9,19 +9,25 @@ a word for a choice; the port type's name, not its count). It tells "the page ha
 lost it" from "no page we read has it"; it is not a grade.
 
 Run:  uv run python validation/report_phase6.py
+Other runs (the clean test, Phase 6b): name them in REPORT_TAGS, in the order to compare, e.g.
+      REPORT_TAGS="cleanA=Fixed, Phase 6 rules;cleanB=Fixed, today's rules" uv run python validation/report_phase6.py
 """
 import csv
 import json
 import logging
+import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "validation"
-TAGS = {"fresh6fixed": "Fixed", "fresh6agent": "Agent"}
+TAGS = dict(pair.split("=", 1) for pair in os.environ["REPORT_TAGS"].split(";")) if os.environ.get("REPORT_TAGS") \
+    else {"fresh6fixed": "Fixed", "fresh6agent": "Agent"}
+AGENT_TAG = next((t for t, name in TAGS.items() if name.startswith("Agent")), None)
 CATS = ["monitors", "headphones", "bookcases", "apparel", "furniture"]
-CAT_OF = {"NM": "monitors", "NH": "headphones", "NB": "bookcases", "NA": "apparel", "NF": "furniture"}
+CAT_OF = {"NM": "monitors", "NH": "headphones", "NB": "bookcases", "NA": "apparel", "NF": "furniture",
+          "ic": "monitors", "CH": "headphones", "CB": "bookcases", "CA": "apparel", "CF": "furniture"}   # the clean test
 csv.field_size_limit(10 ** 9)
 logging.getLogger("pypdf").setLevel(logging.ERROR)   # broken PDFs warn a lot
 
@@ -52,8 +58,8 @@ pages = {t: defaultdict(list) for t in TAGS}
 for r in csv.DictReader((DATA / "round_b_pages.csv").open()):
     if r["tag"] in TAGS:
         pages[r["tag"]][r["product_id"]].append(r)
-rows = {t: {r["product_id"]: r for c in CATS for r in csv.DictReader((DATA / f"round_b_{t}_{c}.csv").open())}
-        for t in TAGS}
+rows = {t: {r["product_id"]: r for c in CATS if (DATA / f"round_b_{t}_{c}.csv").exists()
+            for r in csv.DictReader((DATA / f"round_b_{t}_{c}.csv").open())} for t in TAGS}
 
 
 # ---------- 1. values
@@ -160,14 +166,17 @@ def funnel():
             n = Counter(kind_of(r["result"]) for p in ps for r in pages[t][p])
             looked = sum(n.values())
             got = n["type"] + n["low"] + n["thin"] + n["pass"]
+            copies = [r for p in ps for r in pages[t][p] if r["http"].startswith("copy")]
             out.append([c, name, looked, n["skipped"], n["failed"], got,
                         n["type"], n["low"], n["thin"], n["pass"], pct(n["pass"], got),
-                        f"{sum(int(log[t][p]['passing']) > 0 for p in ps)} of {len(ps)}"])
+                        f"{sum(int(log[t][p]['passing']) > 0 for p in ps)} of {len(ps)}",
+                        f"{sum(r['result'] == 'pass' for r in copies)} of {len(copies)}"])
     table("5a. Pages: from search result to usable page",
           ["Category", "Version", "Pages looked at", "Skipped: site refuses us",
            "Download failed", "Downloaded", "Rejected: review, list or comparison page",
            "Rejected: not our product (low score)", "Rejected: fewer than 2 of our fields", "Usable",
-           "Usable / downloaded", "Products with a usable page"], out)
+           "Usable / downloaded", "Products with a usable page",
+           "Of these, read from a third party's copy: usable of looked at (test only)"], out)
     out = []
     for t, name in TAGS.items():
         n = Counter()
@@ -317,8 +326,51 @@ def lost():
 
 
 # ---------- 7. what the agent did
+def between():
+    """Each run against the one before it: values gained, lost, and newly wrong."""
+    tags = list(TAGS)
+    out = []
+    for before, after in zip(tags, tags[1:]):
+        old = {(r["product_id"], r["field"]): r for r in grades[before]}
+        for c in CATS + ["all"]:
+            n = Counter()
+            for r in grades[after]:
+                was = old.get((r["product_id"], r["field"]))
+                if was is None or c != "all" and r["category"] != c:
+                    continue
+                right, bad = r["outcome"] == "right", r["outcome"] in ("wrong", "near miss")
+                n["gained"] += right and was["outcome"] != "right"
+                n["lost"] += was["outcome"] == "right" and not right
+                n["new wrong"] += bad and was["outcome"] not in ("wrong", "near miss")
+                n["wrong gone"] += was["outcome"] in ("wrong", "near miss") and not bad
+            out.append([f"{TAGS[before]} -> {TAGS[after]}", c, n["gained"], n["lost"], n["gained"] - n["lost"],
+                        n["new wrong"], n["wrong gone"]])
+    table("8. Each run against the one before it (values)",
+          ["From -> to", "Category", "Right values gained", "Right values lost", "Net", "New wrong values",
+           "Wrong values gone"], out)
+
+
+def cost():
+    out = []
+    for t, name in TAGS.items():
+        ps = list(rows[t])
+        if not ps:
+            continue
+        seconds = sorted(int(log[t][p]["seconds"]) for p in ps)
+        searches = sum(int(log[t][p]["results"]) for p in ps) / 20
+        if t == AGENT_TAG:
+            searches += sum(r["searches"] - 1 for line in (DATA / "agent_log.jsonl").open()
+                            for r in [json.loads(line)] if r["tag"] == t)
+        out.append([name, len(ps), f"{searches / len(ps):.1f}", f"{sum(seconds) / len(ps):.0f}", seconds[len(seconds) // 2],
+                    f"{sum(int(log[t][p]['downloads']) for p in ps) / len(ps):.1f}"])
+    table("9. Cost per product", ["Version", "Products", "Searches needed (1 credit each, with nothing saved)",
+                                  "Seconds, average", "Seconds, median", "Pages that cost a page"], out)
+
+
 def agent_steps():
-    runs = [r for line in (DATA / "agent_log.jsonl").open() for r in [json.loads(line)] if r["tag"] == "fresh6agent"]
+    if AGENT_TAG is None:
+        return
+    runs = [r for line in (DATA / "agent_log.jsonl").open() for r in [json.loads(line)] if r["tag"] == AGENT_TAG]
     out = []
     for c in CATS + ["all"]:
         rs = [r for r in runs if c == "all" or cat(r["product_id"]) == c]
@@ -338,3 +390,6 @@ if __name__ == "__main__":
     funnel()
     lost()
     agent_steps()
+    if len(TAGS) > 2:
+        between()
+        cost()

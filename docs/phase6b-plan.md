@@ -81,7 +81,7 @@ The test after each batch: both versions replayed on the old 40 and the fresh 45
 1. Each change has a switch, a test, and a replay line: values gained, right values lost, new wrong values, per set.
 2. No change stays on that loses a right value without VR's yes.
 3. The clean test on new products has run once, for both versions, with the full standard report per category (rule 19).
-4. Explain-backs for the core changes (rule 12): wall detection, the match score, the second look, combining.
+4. Explain-backs for the core changes (rule 12): wall detection, the match score, the second look, combining. **Moved to later by VR (2026-12-26): they stay on the revisit list and no longer hold up the phase.**
 
 ## Assumptions this leans on
 - #54: the fresh 45 are no longer a clean test. Now certain: they become a second dev set.
