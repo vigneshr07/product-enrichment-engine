@@ -77,6 +77,25 @@ def is_review_page(head, url):
     return REVIEW_WORDS.search(head or "") is not None or REVIEW_WORDS.search(path) is not None
 
 
+# Phase 6b (VR, 2026-12-26): results that can never pass are not opened at all. Of the agent's 87
+# rejected downloads, 15 were Pinterest, Facebook or YouTube and 13 had "review" in the result's
+# title. On the 1,026 pages looked at in all runs: 41 with review words in the result's title or
+# address, none usable; 37 on these sites, 2 usable (a Facebook Marketplace ad and a Pinterest
+# pin, neither a product page). A short list of site kinds, not of shops: it holds for any category.
+SOCIAL_SITES = re.compile(r"(^|\.)(pinterest\.[a-z.]+|facebook\.com|instagram\.com|tiktok\.com|"
+                          r"youtube\.com|youtu\.be|twitter\.com|x\.com|linkedin\.com)$", re.I)
+
+
+def never_a_product_page(title, url, kind):
+    """Known from the search result alone: a social or video site, or a review by its title or
+    address (the same words is_review_page looks for after the download; the brand's own site
+    is exempt there, so it is here)."""
+    from urllib.parse import urlparse
+    if SOCIAL_SITES.search(urlparse(url or "").hostname or ""):
+        return True
+    return kind != "brand site" and is_review_page(title, url)
+
+
 def is_search_results(head):
     return SEARCH_RESULTS.search(head or "") is not None
 

@@ -104,8 +104,11 @@ def rank_results(row, results):
             continue
         seen.add(url)
         kept, why = mt.keep_result(row, r)
+        kind = mt.kind_of_source(url, row["brand"])
+        if kept and fixes.on("skip_hopeless") and pc.never_a_product_page(r.get("title") or "", url, kind):
+            continue   # 6b: check_page would reject it after the download anyway, so the download is saved
         if kept:
-            out.append({"url": url, "kind": mt.kind_of_source(url, row["brand"]), "why": why})
+            out.append({"url": url, "kind": kind, "why": why})
     rank = {"brand site": 0, "spec page": 1, "other": 2}
     return sorted(out, key=lambda c: rank[c["kind"]])   # stable: search order within a rank
 

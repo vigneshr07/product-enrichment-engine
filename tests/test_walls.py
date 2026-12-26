@@ -63,6 +63,26 @@ class CheckPageWalls(WebPages):
         self.assertEqual(self.check(CART, url=BRAND, kind="brand site")["result"], "pass")
 
 
+class HopelessResults(unittest.TestCase):
+    """Results that check_page would reject after the download are not opened at all."""
+    RESULTS = [{"url": "https://www.dell.com/u2717d", "title": "Dell UltraSharp U2717D monitor"},
+               {"url": "https://www.pcworld.com/article/1/dell-u2717d.html", "title": "Dell U2717D review: a fine monitor"},
+               {"url": "https://www.pinterest.com/pin/dell-u2717d-monitor-1", "title": "Dell U2717D monitor"},
+               {"url": "https://shop.example/dell-u2717d", "title": "Dell U2717D monitor"},
+               {"url": "https://www.dell.com/reviews/u2717d", "title": "Dell U2717D monitor reviews"}]
+
+    def sites(self):
+        return [c["url"].split("/")[2] for c in steps.rank_results(ROW, self.RESULTS)]
+
+    def test_switch_off_everything_is_listed(self):
+        with patch.object(fixes, "ON", set()):
+            self.assertEqual(len(self.sites()), 5)
+
+    @patch.object(fixes, "ON", {"skip_hopeless"})
+    def test_a_review_and_a_social_site_are_dropped_the_brands_own_page_never(self):
+        self.assertEqual(self.sites(), ["www.dell.com", "www.dell.com", "shop.example"])
+
+
 class PageBudget(unittest.TestCase):
     def test_switch_off_only_a_known_refusing_site_is_free(self):
         with patch.object(fixes, "ON", set()):

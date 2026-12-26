@@ -36,6 +36,7 @@ ALL = {
     "walls",             # 6b: a "continue shopping" or "robot or human" page is a wall, an empty shell is no page;
                          #     the site is left alone for that product
     "free_failures",     # 6b: walls and failed downloads cost no page of the budget (the first few per product)
+    "skip_hopeless",     # 6b: a review (by the result's title or address) or a social site is never opened
 }
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()
