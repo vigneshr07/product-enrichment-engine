@@ -61,5 +61,13 @@ class TitleSize(unittest.TestCase):
             self.assertEqual(confidence.level("width", self.row("77x147 cm"), False), "medium")
 
 
+class PlainQuotes(unittest.TestCase):
+    def test_a_backslash_before_an_inch_mark_is_dropped_everywhere(self):
+        from enrichment.extract import _plain_quotes
+        answer = {"width": {"quote": '31.38\\"W', "value": '31.38\\"W'}, "ports": [{"quote": 'a 27\\" panel', "count": 1}]}
+        self.assertEqual(_plain_quotes(answer), {"width": {"quote": '31.38"W', "value": '31.38"W'},
+                                                 "ports": [{"quote": 'a 27" panel', "count": 1}]})
+
+
 if __name__ == "__main__":
     unittest.main()

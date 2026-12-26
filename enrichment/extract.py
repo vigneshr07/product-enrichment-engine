@@ -179,6 +179,19 @@ def _counts(out, row, field, items):
 
 # ---------- one product ----------
 
+def _plain_quotes(answer):
+    """6b: the reader sometimes writes an inch mark as \\" inside its answer ('31.38\\"W'). The extra
+    backslash is not on the page, so the quote was "not in text" and three right sizes were thrown
+    away (Bush Cabot bookcase, once the reader was shown the title)."""
+    if isinstance(answer, str):
+        return answer.replace('\\"', '"')
+    if isinstance(answer, list):
+        return [_plain_quotes(a) for a in answer]
+    if isinstance(answer, dict):
+        return {k: _plain_quotes(v) for k, v in answer.items()}
+    return answer
+
+
 def process_row(row, ask, run_info):
     out = empty_row(row, run_info)
     try:
@@ -191,6 +204,8 @@ def process_row(row, ask, run_info):
         return out
 
     answer = result["answer"]
+    if fixes.on("plain_quotes"):
+        answer = _plain_quotes(answer)
     out.update({"seconds": result.get("seconds", ""),
                 "prompt_tokens": result.get("prompt_tokens") or "",
                 "answer_tokens": result.get("answer_tokens") or "",

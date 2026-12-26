@@ -44,6 +44,7 @@ ALL = {
     "more_wording",      # 6b: "80+ hours", "100 小时", "5120-by-2880", "five shelves", a size next to a weight
     "fuller_counts",     # 6b: port types the winning page leaves out are taken from the next pages
     "title_size",        # 6b: a size in the seller's title that names no side is low, so reviewed
+    "plain_quotes",      # 6b: a backslash the reader puts before an inch mark is dropped before the quote check
     "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
 }
 
