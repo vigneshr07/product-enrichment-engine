@@ -171,3 +171,33 @@ From the saved final run, no credits. What the agent decides: which listed resul
 
 **Ruled out by D30:** reading a refusing site's page through the search provider.
 
+## 9. The agent's 126 misses by cause, read by hand (2026-12-26, VR asked)
+
+Every value the agent did not get right, checked against the saved pages and the reader's saved answers: `validation/misses_phase6.py`. No search, no model call. Sections 5 and 8 used a rough text search; this replaces their counts for the agent.
+
+| Cause | Values | Who could fix it |
+|---|---|---|
+| **No usable page: the right site refuses us or fails** (Crate & Barrel, West Elm, Safco, Argos, Sunspel, Loaf; 2 more products with only refusing shops or other products) | 33 | Nobody under D30 |
+| No usable page: the search found nothing that names the product (Reiss sweater) | 5 | Search |
+| **No usable page, but one existed** and the agent did not reach it (3 products; the fixed pipeline found it) | 11 | Page choice. The fixed pipeline got 2 of these 11 right |
+| **Reading: the value is on a page the agent read**, the reader missed it or took the wrong row or size | 18 | A reading step |
+| **Our code lost a value the reader had right** (checks 10, "never mentioned means no" 3, combining 1) | 14 | Code, no model needed |
+| No page it read states it (10 of them a monitor's color; 5 ports named without a number) | 27 | Another page, if one exists |
+| The page was another version of the product (new Studio Display, stretch shirt, a second-hand ad) | 6 | Page identity |
+| The answer key or a definition is arguable (USB-C direction 4, frame material 2, mixed wood 1) | 7 | Definitions (carry-over) |
+| Wrong value from the seller's title (bookcases: '76" bookcase' read as width) | 5 | A title rule |
+| **Total** | **126** | |
+
+**How many of the 58 a reading step could fix: 18 at most** (the 58 were: on a page but not read 14, rejected 19, wrong 25).
+- **5 are "which size is ours":** Aeron Size B width, height, depth and weight, Saarinen 42" depth. The page lists every size; the reader took another one. As far as `steps.read_values` shows, the page reader is given the brand and model number but not the seller's title, so it cannot know the size. 30 of the 45 products have no model number.
+- **9 are ports:** HP 734pm (USB-A 5, DisplayPort 2, USB-C 2, Thunderbolt 2 are all on HP's page, the reader counted 1 each), Dell P2425H (2), ViewSonic, Planar and NZXT (1 each).
+- **4 others:** dimensions without stand (Alienware, Dell P2425H), refresh rate (ViewSonic), wearing style (Grado, right value with a quote that is not on the page).
+- All 18 right would lift the agent from 150 to 168 of 276 (54% to 61%); 8 of the 18 are wrong values today, so accuracy would rise too. This is a ceiling: whether the 4B reads them right when asked again is not tested, and 5 of the 18 come from one chair.
+- **A reading step is not an agent ability by itself.** Giving the reader the title, or reading blank fields a second time, can be a fixed step too.
+
+**The 14 our code lost, for both versions:** "80+ hours" and "100 小时" rejected as battery life; "5120-by-2880" as resolution; "five" shelves; width, depth and height written with labels (Dell U2723QE); "Black, Silver" as several colors; a full port list replaced by the brand page's shorter one (Dell U2723QE, 4 ports); noise cancelling never mentioned on Shure, Koss and Grado pages.
+
+**Predictions (rule 3), before the result was shown:** VR "10 to 20, think so": right. Claude "18, think so", written before reading the pages: right.
+
+**What the split says:** 38 of the 126 are out of reach of any version (refusing sites, nothing found). 37 are ours to fix without an agent (reading 18, code 14, title 5). At most 11 were the agent's page choice. The 27 that no read page states are the open part: another page may or may not have them.
+
