@@ -104,5 +104,37 @@ class DeepCollection(unittest.TestCase):
         self.assertTrue(mt.not_one_product("Bookcases", "https://shop.example/category/furniture/bookcases", self.OURS))
 
 
+class TitleToReader(unittest.TestCase):
+    """The page reader is shown the seller's title; a quote still has to come from the page."""
+    ROW = {"product_id": "c", "name": "Herman Miller Aeron Chair (Size B), Graphite", "brand": "Herman Miller",
+           "model_number": "", "description": ""}
+    PAGE = {"text": "Aeron Chair. Size A width 25.7 in. Size B width 27 in. Size C width 28.3 in."}
+
+    def prompt_for(self):
+        seen = []
+
+        def ask(prompt):
+            seen.append(prompt)
+            raise steps.process_row.__globals__["LLMError"]("stop here")
+
+        steps.read_values(self.ROW, self.PAGE, ask, {"run_id": "t", "model": "m", "prompt_version": "v"})
+        return seen[0]
+
+    def test_switch_off_the_reader_is_not_told_which_product(self):
+        with patch.object(fixes, "ON", set()):
+            self.assertNotIn("Size B", self.prompt_for().split("Manufacturer page:")[0])
+
+    @patch.object(fixes, "ON", {"title_to_reader"})
+    def test_switch_on_the_title_is_in_the_prompt_before_the_page(self):
+        self.assertIn("Title: Herman Miller Aeron Chair (Size B), Graphite", self.prompt_for().split("Manufacturer page:")[0])
+
+    @patch.object(fixes, "ON", {"title_to_reader"})
+    def test_a_quote_from_the_title_is_not_accepted_as_evidence(self):
+        from enrichment.checks import find_source
+        page_row = {"brand": "Herman Miller", "model_number": "", "page": self.PAGE["text"], "wanted": self.ROW["name"]}
+        self.assertIsNone(find_source("Size B), Graphite", page_row))
+        self.assertEqual(find_source("Size B width 27 in", page_row), "page")
+
+
 if __name__ == "__main__":
     unittest.main()

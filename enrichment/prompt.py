@@ -75,7 +75,9 @@ SCHEMA = {
 
 def product_text(row):
     """The product text the model sees. Empty parts are left out."""
-    parts = [("Title", row.get("name")),
+    # "wanted" (6b): the seller's title shown to the page reader, so it knows which size or version
+    # is ours on a page that lists several. It is not an input column: a quote can't be taken from it.
+    parts = [("Title", row.get("name") or row.get("wanted")),
              ("Brand", row.get("brand")),
              ("Model number", row.get("model_number")),
              ("Description", row.get("description")),

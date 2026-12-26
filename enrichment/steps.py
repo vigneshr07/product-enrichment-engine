@@ -274,9 +274,14 @@ def best_page(passing):
 # --- reading a page --------------------------------------------------------
 def read_values(row, page, ask, run_info):
     """The model reads all our fields from one page; every value passes the quote and value checks."""
-    return process_row({"product_id": row["product_id"], "brand": row["brand"],
-                        "model_number": row["model_number"], "page": mt.spec_window(page["text"])},
-                       ask, run_info)
+    page_row = {"product_id": row["product_id"], "brand": row["brand"],
+                "model_number": row["model_number"], "page": mt.spec_window(page["text"])}
+    if fixes.on("title_to_reader"):
+        # 6b: without it the reader took Size A or C on all 5 Aeron pages; 30 of the fresh 45 have
+        # no model number, so nothing else told it which one is ours. Tried on one product first:
+        # Size B on all 5 pages, 3 of 4 values right from 0.
+        page_row["wanted"] = row["name"]
+    return process_row(page_row, ask, run_info)
 
 
 def add_values(out, page_out, page):

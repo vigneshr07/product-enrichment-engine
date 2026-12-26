@@ -40,6 +40,7 @@ ALL = {
     "joined_words",      # 6b: the page's "Short Sleeve" matches our "Short-Sleeve"
     "code_in_name",      # 6b: our model number in the page's own name or address makes it our product
     "deep_collection",   # 6b: /collections/<list>/<product> is a product page when <product> names ours
+    "title_to_reader",   # 6b: the page reader is shown the seller's title, to take our size or version
     "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
 }
 
