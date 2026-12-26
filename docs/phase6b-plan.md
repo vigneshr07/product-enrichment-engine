@@ -1,10 +1,22 @@
 # Phase 6b plan: retrieval and reading fixes
 
-Status: **proposed 2026-12-26, waits for VR's sign-off.** Nothing is built.
+Status: **proposed 2026-12-26, waits for VR's sign-off.** Nothing is built. Step 0 comes first.
 VR on the call: "do all the improvements", after going through the extraction step by step. Where each finding comes from: `docs/phase6-results.md`, sections 9 to 11.
 
 ## What limits the numbers today (rule 10, measured)
 The agent's 126 missed values on the fresh 45: sites that block us or nothing found 38; reading 18; our code lost a right value 14; the seller's title misread 5; page choice at most 11; no read page states it 27; another version's page 6; key arguable 7. Of its 157 downloads, 87 were rejected: 25 walls, about 40 predictable before the download, 6 our product wrongly turned away.
+
+## Step 0: one-product tries before anything is built (VR, 2026-12-26; rule 17)
+VR: last time the numbers that said "this will not help" came after the build. So each change whose effect is not already known gets a try on one product first, from saved pages, with the local model. No credits.
+
+| Try | On | Counted by hand | Stop if |
+|---|---|---|---|
+| The reader is given the title | Herman Miller Aeron, Size B (5 saved pages) | Of width, height, depth, weight: how many come out as Size B's | 0 or 1 of 4 |
+| A second look at blank fields | HP 734pm, ports only | Of USB-A 5, DisplayPort 2, USB-C 2, Thunderbolt 2: how many right | 0 or 1 of 4 |
+| The product data block | 3 products with values no page states | How many missing values the block holds | 0 |
+| Pages wrongly turned away | The 6 rejected by the match score and the 5 thin ones | How many missing values they state | 0 |
+
+**Needs no try, the hand-check already is the proof:** walls (25 counted), results that can never pass (counted), the 14 values our code lost (the reader's own answer is right in each), the 5 title sizes. A replay confirms them exactly.
 
 ## The work, in batches
 Every change goes behind its own switch in `enrichment/fixes.py`, for both versions (D102), with tests. Core rules are VR's to confirm before they are built (rule 1); Claude's proposal is given for each.
