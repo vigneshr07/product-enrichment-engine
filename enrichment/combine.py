@@ -68,12 +68,15 @@ def _rank(entry):
     return sure, sure and _brand(page), not _far(entry[2]), page["score"] * mt.TRUST[page["kind"]]
 
 
+ADDED_NOTE = "read by other pages too"
+
+
 def _add_missing_kinds(out, field, winner, others):
     """6b: kinds (port types) the winning page does not give at all are taken from the next pages,
     best first. Dell's own page for the U2723QE kept only "USB-A:4; Audio:1" after our checks; two
     other pages of the same monitor listed HDMI and DisplayPort too, and those were lost. A kind the
     winner does give is never changed here: a different count is a disagreement, settled below.
-    The field is marked, so its level is medium at most."""
+    The field is marked and set to low, so the product always goes to review (D127)."""
     mine = dict(part.split(":") for part in out[f"{field}_value"].split("; ") if ":" in part)
     added = {}
     for page, _, entry in others:
@@ -85,10 +88,9 @@ def _add_missing_kinds(out, field, winner, others):
         return
     mine.update({kind: count for kind, (count, _) in added.items()})
     out[f"{field}_value"] = "; ".join(f"{t}:{mine[t]}" for t in CATEGORY.fields[field]["types"] if t in mine)
-    note = f"{field}: read by other pages too: " + ", ".join(f"{k}:{c} ({h})" for k, (c, h) in added.items()) + " (note)"
+    note = f"{field}: {ADDED_NOTE}: " + ", ".join(f"{k}:{c} ({h})" for k, (c, h) in added.items()) + " (note)"
     out[f"{field}_reason"] = "; ".join(filter(None, [out.get(f"{field}_reason", ""), note]))
-    if out.get(f"{field}_confidence") == "high":
-        out[f"{field}_confidence"] = "medium"   # put together from two pages
+    out[f"{field}_confidence"] = "low"   # D127 (VR): put together from two pages, so always reviewed
 
 
 def _say(entries, field):
@@ -139,7 +141,7 @@ def combine_pages(row_out, read):
         out[f"{field}_status"] = "conflict"   # flag() sends it to review
         if not (settled and out[f"{field}_confidence"] in ("high", "medium")):
             out[f"{field}_confidence"] = "low"
-        else:
+        elif ADDED_NOTE not in out[f"{field}_reason"]:
             out[f"{field}_confidence"] = "medium"
         if not brand_wins:
             unsettled.append(field)
