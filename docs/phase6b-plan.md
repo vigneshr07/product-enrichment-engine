@@ -178,3 +178,16 @@ All four share the same searches, made once before the first run. Order per cate
 - **(d) What each result makes us do.** B no better than A (under 3 points, D51): fixes of that kind do not carry over, and we stop making them. C well above B: check the terms (assumption #57) and decide on the fuller text (D131). C about equal to B: this route does not open the block, so the next talk is about another data source or the goal. Best run under about 65%: reading shop pages does not reach the goal on new products, and the direction talk with VR comes before more building.
 
 **Predictions (rule 3), before any run.** VR: the best run reaches under 55% coverage (how sure: not said). Claude: best run 55 to 62% coverage, accuracy 82 to 88% (think so); B over A 1 to 3 points, a tie (think so); C over B 3 to 6 points (guessing); G within 3 points of C (think so).
+
+### The key for the 30 new products: how doubt is settled (written before any score was seen, 2026-12-26)
+The helper delivered 150 key cells for 30 products: 139 known, 11 unknown. It flagged 17 of its own values as doubtful and 4 as open to two readings, and it read 36 only as search-engine text because the site refused it. Three titles were corrected and one product swapped because the title as first drawn did not exist (CB2, CB8, CA4; CB3). `validation/labels/clean_new30_key.csv` stays as delivered.
+
+1. **Second pass, blind.** One checker per category looks every value up again from the titles alone, without seeing the helper's values.
+2. **Agreed values are graded as they are.** Lengths within 1 cm or 1%, weights within 2%, hours within half an hour, everything else equal.
+3. **An adjudicator settles the rest:** values the two passes disagree on, values only one of them found, and every value the helper marked doubtful. It sees both readings and their sources. One value if the maker's own page or two independent sellers settle it; otherwise "unknown", which is not graded.
+4. **The 4 values open to two readings** under our field definitions are not graded.
+5. **Headline scores use this final key.** A second line gives the scores on the helper's key as delivered, so the effect of the key is visible.
+
+The 10 monitors keep Icecat's key with our corrections, as in Phase 4.
+
+**Fairness between the four runs, known before scoring:** all runs weigh words from the first searches only (fixed while the first monitors run was going, before the second started). A site that refuses us in the first run is remembered, so later runs skip it at no cost; with Phase 6 rules a refusal would have cost a page, so run A is helped a little and the gain of B over A is, if anything, understated.

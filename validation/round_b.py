@@ -328,8 +328,12 @@ def main():
     fresh = fresh.pop()
     ids = {r["product_id"] for r in rows} | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
                                               if r["category"] == category and r["product_id"].startswith("N") == fresh}
+    # --held: the first searches only. They are all made before the first run (--search-only), so every
+    # run of a test weighs words the same; later searches (loose, the agent's own) would shift the
+    # weights from one run to the next.
     titles = [x.get("title") or "" for raw in ((RAW_HELD,) if HELD else (RAW_A, RAW_LONG)) if raw.exists()
-              for line in raw.open() for r in [json.loads(line)] if r["product_id"] in ids for x in r["results"]]
+              for line in raw.open() for r in [json.loads(line)]
+              if r["product_id"] in ids and (not HELD or r["query_type"] == "first") for x in r["results"]]
     mt.use_corpus(titles)   # word rarity from this category's search-result titles
     print(f"word rarity from {len(titles)} search-result titles")
     ask = CachedAsk(llm.ask, llm.model_id())
