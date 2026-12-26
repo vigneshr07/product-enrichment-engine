@@ -239,3 +239,25 @@ The agent downloaded 157 pages; our checks kept 70 and rejected 87. Each rejecte
 - **The 90-character title and the missing snippet** were Claude's choice when building the loop (2026-12-25), not a recorded decision and never put to VR. No hard reason: 10 snippets are about 2,300 tokens and the model's window is 16,384. For telling our product from another, the title was mostly enough. Where the snippet adds something is content: Shure's snippet shows "Weight. 268 g", the one value missing there.
 - **The "2 fields" rule is in English only** (word patterns), so Apple's Thai page and Shure's Chinese page fail it, and it does not look at which fields are still blank.
 
+## 12. Are we asking for the right fields? (2026-12-26, VR asked)
+
+VR's question: do we ask for fields a manufacturer does not publish, and is that why bookcases and furniture are low? Agent, fresh 45, per field. "With a page" leaves out products where no usable page was found.
+
+| Category | Field | Key values | Right | Right with a page |
+|---|---|---|---|---|
+| Monitors | screen size, refresh rate, resolution, panel type | 40 | 36 | 36 of 40 |
+| | color | 10 | 2 | 2 of 10 |
+| | ports (each port type is one value) | 48 | 23 | 23 of 48 |
+| | dimensions without stand | 7 | 3 | 3 of 7 |
+| Headphones | wearing style, connection, battery life, weight | 36 | 31 | 31 of 36 |
+| | noise cancelling | 10 | 7 | 7 of 10 |
+| Bookcases | material, width, height, depth, shelves | 50 | 6 | 6 of 19 |
+| Apparel | material, material percent, fit, closure, care | 50 | 36 | 36 of 37 |
+| Furniture | frame material, width, height, depth, weight | 25 | 6 | 6 of 20 |
+
+- **The fields are published.** Every value in the answer key was taken from the brand's or seller's own page (the key's source column). The key marks only 7 values as unknown: 3 monitor sizes without stand, 3 battery lives (wired headphones have none), 1 weight.
+- **Apparel shows the lists are sound:** 36 of 37 right wherever a page was read. Its misses are all "no page".
+- **Bookcases and furniture are low for other reasons:** no page (31 and 5 values), another version's page, and pages listing several sizes. The fields are plain ones: material, width, height, depth, shelves, weight.
+- **Four fields are shaky by definition, not by availability:** monitor color (pages rarely state it: 2 of 10), noise cancelling "no" (a maker does not write what a product lacks), a chair's frame material (aluminium and plastic), and which way a USB-C port points.
+- **Not changed:** the field lists and the key. Dropping a field after seeing its score would flatter the result.
+
