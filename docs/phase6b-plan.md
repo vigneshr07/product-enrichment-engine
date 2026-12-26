@@ -1,6 +1,6 @@
 # Phase 6b plan: retrieval and reading fixes
 
-Status: **proposed 2026-12-26, waits for VR's sign-off.** Nothing is built. Step 0 comes first.
+Status: **signed off by VR on 2026-12-26** ("I sign off Phase 6b, go ahead and implement all the batches"), after step 0 ran. Built so far: see "Progress" at the end.
 VR on the call: "do all the improvements", after going through the extraction step by step. Where each finding comes from: `docs/phase6-results.md`, sections 9 to 11.
 
 ## What limits the numbers today (rule 10, measured)
@@ -18,6 +18,19 @@ VR: last time the numbers that said "this will not help" came after the build. S
 
 **Needs no try, the hand-check already is the proof:** walls (25 counted), results that can never pass (counted), the 14 values our code lost (the reader's own answer is right in each), the 5 title sizes. A replay confirms them exactly.
 
+### Step 0 results (2026-12-26, saved pages, local reader, no credits)
+
+| Try | Result | Decision by the rule above |
+|---|---|---|
+| The reader is given the title | **Works.** On all 5 Aeron pages it now takes Size B (before: A or C). Against the key: width, height and weight right, depth a near miss (the page gives a range, 27.5 to 28.3 in, and the low end was taken). 3 of 4, from 0 of 4. The title alone is enough; the extra instruction line changed nothing | Build (batch 3) |
+| A second look at blank fields | **Fails.** Asked again for ports only: the same answer, word for word (0 of 4). With the page cut down to its port lines: USB-A 5 right, DisplayPort, USB-C and Thunderbolt still 1 each (1 of 4) | Dropped. #59 broke for this reader |
+| The product data block | **Fails for values:** on the 10 products with one, it held none of the missing values. It holds part numbers, barcodes and which version a page is for (Herman Miller: "Size C - Large") | Dropped for values. Kept as an idea for the version check |
+| Pages wrongly turned away | **Works:** three of them state 12 missing values (ViewSonic's own sheet in Turkish 7, ercol's own product page 3, a spec site 2). The 5 thin pages state none; Shure's "268 g" was only in the search snippet, the page came back empty | Build the match score and collection fixes (batch 2). The "2 fields" change is not built: no gain shown |
+
+Predictions (rule 3): VR "all four work, think so": 2 of 4. Claude "title, second look and turned-away pages work, the data block is weak, think so": 3 of 4.
+
+Also seen in the tries, added to batch 4 to look at: a right value thrown away because the reader's quote joins two places ("Product Weight (kg) Size B - 18.6 kg", "41 lbs"); "16¾" read as 16 when the unit sits in the label; which end of a range counts. Herman Miller's own pages give three different widths for Size B (71.9, 68.6 and 65.8 cm), so pages of one brand do disagree.
+
 ## The work, in batches
 Every change goes behind its own switch in `enrichment/fixes.py`, for both versions (D125), with tests. Core rules are VR's to confirm before they are built (rule 1); Claude's proposal is given for each.
 
@@ -25,12 +38,9 @@ Every change goes behind its own switch in `enrichment/fixes.py`, for both versi
 |---|---|---|
 | **1. Stop wasting pages** | A wall is called a wall (Amazon's "continue shopping", "client challenge", a page with no brand and almost no text): the site is marked, and it costs no page | 25 downloads |
 | | Results that can never pass are not listed: "review" and similar in the result's title or address, Pinterest, Facebook, YouTube | about 28 downloads |
-| **2. Stop turning our own product away** | Match score: "Short-Sleeve" equals "Short Sleeve"; a title in another language is judged on the model number and brand; a second model number on the page halves the score only when ours is missing | 6 pages |
-| | The collection rule no longer catches a product page that sits under a collection address (ercol) | at least 1 page |
-| | "Fewer than 2 fields" becomes "has at least one field that is still blank", in any language | 5 pages; Shure's 268 g |
+| **2. Stop turning our own product away** | Match score: "Short-Sleeve" equals "Short Sleeve"; a title in another language is judged on the model number and brand; a second model number on the page halves the score only when ours is missing | 5 pages, 9 values |
+| | The collection rule no longer catches a product page that sits under a collection address (ercol) | 1 page, 3 values |
 | **3. Read better** | The page reader is given the seller's title, and told to take the size or version named in it | 5 values |
-| | A second look: fields left blank or rejected are asked for again, alone, on the same page | 13 values |
-| | The structured product block (JSON-LD) is added to the text the reader gets | not measured |
 | **4. Stop losing right values** | Checks: "80+ hours", "100 小时", "5120-by-2880", "five" shelves, width, depth and height given with labels, a main color next to a second one | 6 values |
 | | Combining: a longer port list is not replaced by a shorter one from a better-ranked page | 5 values |
 | | "Never mentioned means no" on the brand's own pages (Shure, Koss, Grado) | 3 values |
@@ -41,6 +51,8 @@ Every change goes behind its own switch in `enrichment/fixes.py`, for both versi
 1. Review pages: stay rejected. A try at "blank fields only, low, always reviewed" comes after batch 4, as its own measured step.
 2. The "half the words" filter before the download: stays as it is; batch 1 removes most of what it lets through.
 3. The agent keeps its limit of 5 pages; walls and failed downloads stop counting against it.
+
+**For later, to revisit (VR, 2026-12-26):** the "half the words" filter (a free replay on saved searches shows what a stricter cut would cost); a second look with a stronger reader or on a cut-down page; reading the search snippet as a source when the page comes back empty; the data block for the version check.
 
 **Not in this plan (on hold or later):** reading a blocked site through a third party's copy (D124, probe on hold); the certificate errors (Walmart, Ralph Lauren: needs a network probe); a search aimed at sites that let us in; a bigger model; the three-version test.
 
@@ -65,3 +77,6 @@ The test after each batch: both versions replayed on the old 40 and the fresh 45
 - #58: the agent can choose from a title and a site name. Doubtful; batch 5 changes it.
 - D125 (VR, 2026-12-26, changes D102): one set of tools and rules for both versions, every fix in both; the flow may differ. The fixed pipeline uses a new tool by a fixed rule (a second look at every blank field), the agent decides when (which field, which page, whether at all). So the clean test at the end can compare rule against judgment. The verdict stays open until then.
 - New, #59: a second look at blank fields by the same small model finds values it missed the first time. Not tested; one product first (HP 734pm ports).
+
+## Progress
+- 2026-12-26: step 0 done (4 tries). D125 recorded. Batch 1 started.
