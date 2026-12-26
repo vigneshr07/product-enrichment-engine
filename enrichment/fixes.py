@@ -41,6 +41,9 @@ ALL = {
     "code_in_name",      # 6b: our model number in the page's own name or address makes it our product
     "deep_collection",   # 6b: /collections/<list>/<product> is a product page when <product> names ours
     "title_to_reader",   # 6b: the page reader is shown the seller's title, to take our size or version
+    "more_wording",      # 6b: "80+ hours", "100 小时", "5120-by-2880", "five shelves", a size next to a weight
+    "fuller_counts",     # 6b: port types the winning page leaves out are taken from the next pages
+    "title_size",        # 6b: a size in the seller's title that names no side is low, so reviewed
     "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
 }
 

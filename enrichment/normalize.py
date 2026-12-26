@@ -77,6 +77,10 @@ def english_colors(text):
     return text
 
 
+COUNTED = r"shel|tier|cube|compartment"
+NUMBER_WORDS = {w: i for i, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+
+
 def _number_text(n):
     return f"{n:.3f}".rstrip("0").rstrip(".")
 
@@ -89,6 +93,16 @@ def _clean(spec_type, text):
             text = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})(?![\d])", r"\1\2", text)   # "1,920" -> 1920
     if spec_type == "choice":
         text = english_colors(text)
+    if fixes.on("more_wording"):
+        # 6b: right values our checks threw away on the fresh 45 (docs/phase6-results.md, section 9)
+        if spec_type == "number":
+            text = re.sub(r"(\d)\+(?=\s|$)", r"\1", text)                 # "80+ hours" (Marshall)
+            text = re.sub(r"(\d)\s*(?:小时|小時|時間)", r"\1 hours", text)   # "100 小时" (Cambridge Audio, Chinese page)
+            # "Five spacious shelves" (John Lewis): a number word just before the thing counted
+            text = re.sub(rf"\b({'|'.join(NUMBER_WORDS)})\b(?:\s+[a-z-]+){{0,2}}?\s+((?:{COUNTED})\w*)",
+                          lambda m: f"{NUMBER_WORDS[m.group(1).lower()]} {m.group(2)}", text, flags=re.I)
+        if spec_type == "pair":
+            text = re.sub(r"(\d)\s*-?\s*by\s*-?\s*(\d)", r"\1 x \2", text, flags=re.I)   # "5120-by-2880" (Apple)
     if fixes.on("inch_fractions"):
         # finding 10: "34-1/2 in." and "35 3/8" are 34.5 and 35.375, not 2 and 8
         text = re.sub(r"(\d+)(?:\s*-\s*|\s+)(\d+)\s*/\s*(\d+)(?![\d/])",
@@ -135,7 +149,6 @@ def size_from_string(field, text):
     return _size_string(spec, text)
 
 
-COUNTED = r"shel|tier|cube|compartment"
 
 
 def _count_phrase(spec, text):
@@ -284,6 +297,10 @@ def size3d(spec, raw):
     parts = re.findall(spec["part"], text, re.I)
     if fixes.on("size_pairs") and len(parts) == 6:
         parts = parts[:3]   # "53.96 x 32.22 x 4.46 cm (21.24" x 12.69" x 1.76")": the first three
+    if fixes.on("more_wording") and len(parts) > 3 and sum(bool(u) for _, u in parts) == 3:
+        # 6b: "width: 61.144 cm - depth: 5.433 cm - height: 35.301 cm - weight: 4.48 kg" (Dell): three
+        # lengths with their unit and one number that is not a length
+        parts = [(n, u) for n, u in parts if u]
     if len(parts) != 3:
         return None
     # "540 x 320 x 40 mm": a unit written only once at the end applies to all three
@@ -312,6 +329,6 @@ def normalize(field, raw):
     spec = CATEGORY.fields[field]
     if spec["type"] == "brand":
         return brand(raw)
-    if raw and (fixes.ON & {"unit_words", "inch_fractions", "other_languages"}):
+    if raw and (fixes.ON & {"unit_words", "inch_fractions", "other_languages", "more_wording"}):
         raw = _clean(spec["type"], raw)
     return TYPES[spec["type"]](spec, raw)

@@ -37,12 +37,18 @@ import json
 import re
 
 from enrichment.category import CATEGORY
+from enrichment import fixes
 from enrichment.normalize import FIELDS, normalize
 
 LEVELS = ["high", "medium", "low"]
 MEDIUM_SAMPLE_PERCENT = 20   # VR can change this
 REJECTED_LIMIT = 3           # this many rejected fields send a product to review on their own
 UP_TO = r"\bup\s*to\b"
+# 6b (VR, 2026-12-26): a size in the seller's title with nothing saying which side it is. Read as the
+# width it was wrong for 2 of 3 bookcases ('76" Bookcase' is the height) and went out unseen. The
+# value stays, at low, so the product is reviewed.
+DIMENSIONS = {"width", "height", "depth"}
+DIMENSION_WORD = r"wid|\bW\b|high|height|tall|\bH\b|deep|depth|\bD\b|\d\s*[x×]\s*\d"
 
 
 def _added_up_types(out, field):
@@ -78,6 +84,8 @@ def level(field, out, page_found):
     if source != "page":
         if page_found:
             return "low"                                            # rule 1
+        if fixes.on("title_size") and field in DIMENSIONS and not re.search(DIMENSION_WORD, quote, re.I):
+            return "low"                                            # 6b: '76" Bookcase' says a size, not which one
         if re.search(UP_TO, quote, re.I):
             return "low"                                            # rule 2
         if CATEGORY.rules.weak_quote(field, quote):

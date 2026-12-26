@@ -68,6 +68,29 @@ def _rank(entry):
     return sure, sure and _brand(page), not _far(entry[2]), page["score"] * mt.TRUST[page["kind"]]
 
 
+def _add_missing_kinds(out, field, winner, others):
+    """6b: kinds (port types) the winning page does not give at all are taken from the next pages,
+    best first. Dell's own page for the U2723QE kept only "USB-A:4; Audio:1" after our checks; two
+    other pages of the same monitor listed HDMI and DisplayPort too, and those were lost. A kind the
+    winner does give is never changed here: a different count is a disagreement, settled below.
+    The field is marked, so its level is medium at most."""
+    mine = dict(part.split(":") for part in out[f"{field}_value"].split("; ") if ":" in part)
+    added = {}
+    for page, _, entry in others:
+        for part in (entry.get(f"{field}_value") or "").split("; "):
+            kind, _, count = part.partition(":")
+            if count and kind not in mine and kind not in added:
+                added[kind] = (count, steps.host(page["url"]))
+    if not added:
+        return
+    mine.update({kind: count for kind, (count, _) in added.items()})
+    out[f"{field}_value"] = "; ".join(f"{t}:{mine[t]}" for t in CATEGORY.fields[field]["types"] if t in mine)
+    note = f"{field}: read by other pages too: " + ", ".join(f"{k}:{c} ({h})" for k, (c, h) in added.items()) + " (note)"
+    out[f"{field}_reason"] = "; ".join(filter(None, [out.get(f"{field}_reason", ""), note]))
+    if out.get(f"{field}_confidence") == "high":
+        out[f"{field}_confidence"] = "medium"   # put together from two pages
+
+
 def _say(entries, field):
     return ", ".join(f"{out[f'{field}_value']} ({steps.host(page['url'])})" for page, _, out in entries)
 
@@ -97,6 +120,8 @@ def combine_pages(row_out, read):
             out[f"{field}_{column}"] = winner[2].get(f"{field}_{column}", "")
         differ = [e for e in have[1:] if not same_value(field, winner[2][f"{field}_value"], e[2][f"{field}_value"])]
         sure = _sure(winner)
+        if fixes.on("fuller_counts") and CATEGORY.type_of(field) == "counts":
+            _add_missing_kinds(out, field, winner, [e for e in have[1:] if _sure(e) or not sure])
         against = [e for e in differ if _sure(e)] if sure else \
             [e for e in differ if _far(winner[2]) or not _far(e[2])]   # far from the title: no say either
         ignored = [e for e in differ if e not in against]
