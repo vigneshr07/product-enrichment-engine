@@ -201,3 +201,12 @@ Every value the agent did not get right, checked against the saved pages and the
 
 **What the split says:** 38 of the 126 are out of reach of any version (refusing sites, nothing found). 37 are ours to fix without an agent (reading 18, code 14, title 5). At most 11 were the agent's page choice. The 27 that no read page states are the open part: another page may or may not have them.
 
+## 10. Retrieval: resellers, combining, and what our pages still hold (2026-12-26, VR asked)
+
+VR's question: the product is sold by Amazon, Walmart and others, so why do we not get its content there? From the saved runs, no credits.
+
+- **The big shops refuse us too.** Amazon answered 17 of the fixed pipeline's 25 Amazon pages and 21 of the agent's 24 with a "Click the button below to continue shopping" wall; 6 and 3 Amazon pages were usable. eBay, Argos, Wayfair, Home Depot, Lowe's, B&H, Bed Bath & Beyond, SSENSE and Bloomingdale's answer 403; John Lewis and Best Buy time out; Walmart fails on its certificate.
+- **A fault of ours:** the Amazon wall comes with status 200, so our code files it as "not our product" and never marks Amazon as refusing. Both versions keep spending pages on it (ClosetMaid bookcase: 4 of the agent's 5 pages). So in sections 4 and 8, "not our product" (68 and 54) includes 17 and 21 Amazon walls.
+- **Combining:** both versions read every usable page and combine them (D111). It rarely gets the chance: with 2 or more usable pages, 13 products (fixed) and 17 (agent) of 45; from 2 or more different sites, 9 and 12.
+- **Pages we already have hold data we drop:** 46 of 78 usable pages carry a structured product block (JSON-LD, the summary a shop embeds for search engines), which sits in a script and, as far as the hand-check shows, never reaches the reader. Inside: the shop's number in 66, the maker's part number in 23, a barcode in 7, color in 15, size in 16, material in 9, width and height in 5. Not measured: how many of our missing values it would fill.
+
