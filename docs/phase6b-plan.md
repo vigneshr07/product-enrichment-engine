@@ -115,3 +115,23 @@ The test after each batch: both versions replayed on the old 40 and the fresh 45
 - **All of Phase 6b so far, baseline to everything on** (right values, fresh 45 / old 40): fixed pipeline 144 / 179 to 159 / 185; agent's opened pages 150 / 173 to 164 / 179. Coverage on the fresh 45: 52% to 58% and 54% to 59%. 389 tests.
 - 2026-12-26: VR: the title to the reader is switched on (D128). Open: the John Lewis unit (NB4) going out unseen.
 - 2026-12-26: the certificate-error item is taken out of batch 6 (VR asked why it came back). D33 already decides it: a site's own certificate fault is treated like a block, and D69's test found HP's to be the server's fault. Today's cases are other sites with the same error (ralphlauren.com 14 pages, a Walmart redirect link 5, two more), not the old fix failing. Also withdrawn: the ad-site list (case-specific). VR: no more case-specific fixes.
+
+## The rest of the phase, as signed off by VR on 2026-12-26 (evening)
+VR: "that is 6, 7, 8, 9, batch 5, 6, and the clean test", after asking that each be checked for being case-specific. No more case-specific fixes (VR; `CLAUDE.md` rule 20).
+
+| Item | Case-specific? | What is agreed | State |
+|---|---|---|---|
+| 6. How values are checked | No | A free try: values our rules reject go to the local model for a second opinion; count right values rescued and wrong ones let in. Dropped if it lets wrong values in | Not started. Guess taken |
+| 7. "Never mentioned means no"; "Black, Silver" as a color | Partly; yes | Left as they are | Closed |
+| 8. The blocked-site route (D124) | No | Its own plan, with a one-product probe first (at most 2 credits, VR's yes) | Not started. Claude proposes it goes first: it is the largest block |
+| 9. The "half the words" filter | No | A free count on saved searches of what a stricter cut loses and saves | Started; the count script returned nothing and needs fixing. Guess taken |
+| Batch 5: what the agent is shown | No | Full title, snippet, why a page failed | Not started |
+| Batch 6: search wording; the snippet as a source; other languages | No | Each starts with a one-product try or a free count; search wording needs VR's yes for credits | Not started. Guess taken for the snippet count |
+| Certificate errors | Closer to case-specific | Taken out: D33 covers it | Closed |
+| Second-hand ad pages (NB4 goes out unseen) | Yes | Left as it is; the ad-site list is withdrawn | Closed |
+| The clean test, last | No | Once, after everything is built. Claude's suggestion, not yet agreed: about 20 unused test monitors with their key, plus about 20 new products in the other categories | Not started |
+
+**VR's guesses for the three free checks ("guessing"):** a 70% word filter loses a few usable pages (1 to 5); snippets state 0 to 5 of the about 100 missing values; the second opinion rescues almost nothing. Claude: over 5 lost; 6 to 15; rescues right and lets in a few wrong ("think so").
+
+**Size of the gap (rule 20, 2026-12-26):** agent's pages 164 of 276 right (59%); the goal of 95% is 262; the gap is about 98 values. In it: blocked sites or nothing found about 38, no read page states it about 27, reading and checking still left about 15, page choice at most 11, key arguable or another version about 13. Best case with everything working: roughly 75 to 80%, not 95%. Whether 95% can be reached by reading shop pages at all is a product question for VR.
+
