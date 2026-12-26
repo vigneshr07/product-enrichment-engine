@@ -43,6 +43,10 @@ VARIANT_ENDING = 4           # TAH4205 matches TAH4205BK; at most this many extr
 SIZE_CODE = re.compile(r"\d+(x\d+)+(cm|mm|in)?")
 TEXT_START = 3000            # characters of the page text also searched (PDFs: the code is in the text)
 TRUST = {"brand site": 1.0, "spec page": 0.9, "other": 0.8}
+CODE_IN_NAME = 6             # 6b: a model number at least this long, with letters and digits, in the page's name
+CODE_IN_NAME_SCORE = 0.6     # VR: safe to change. The score such a page gets at least: over the pass mark (0.55),
+                             # under "strong" (0.8). At 0.8 it ended the fixed pipeline's search early on thin
+                             # support pages and cost right values (replay, 2026-12-26)
 
 
 def _patterns(field):
@@ -147,9 +151,9 @@ def our_words(row):
 SPEC_WORD = r"\d+(?:hz|ms|k|p|gb|tb|mah|w|hdmi|dp|usb|nits|cd|bit)"
 
 
-def not_one_product(head, url):
+def not_one_product(head, url, ours=()):
     """D92 finding 1: a page about many products or about a comparison, not one product page.
-    The reason, or "" when it looks like one product."""
+    The reason, or "" when it looks like one product. ours: our identity words (6b)."""
     from urllib.parse import urlparse
     parts = urlparse(url)
     path, host = parts.path.lower(), (parts.hostname or "").lower()
@@ -158,7 +162,15 @@ def not_one_product(head, url):
             host.endswith(("reddit.com", "quora.com")):
         return "a forum or community page"
     if re.search(r"/(collections?|categor(y|ies)|shop-all|search|compare)(/|$)", path) and "/products/" not in path:
-        return "a collection or category page"
+        # 6b: /collections/shalstone is the list, /collections/shalstone/shalstone-shelving-unit is
+        # ercol's own page for one product (3 of our missing values were on it); the score decides
+        # only when the last part of the address names our product: .../shalstone/shalstone-desk passed
+        # the score too (our name is in that page's menu) and gave 3 wrong values (replay, 2026-12-26)
+        deep = re.search(r"/collections?/[^/]+/([^/]+)/?$", path)
+        slug = set(tokens(re.sub(r"[-_.]+", " ", deep.group(1)))) if deep else set()
+        named = ours and sum(_has(w, slug) for w in ours) / len(ours) >= 0.5
+        if not (fixes.on("deep_collection") and deep and named):
+            return "a collection or category page"
     name = " ".join((head or "").split()[:30]).lower()
     if re.search(r"\b(vs\.?|versus|compared|comparison|best \d*|top \d+|review)\b", name):
         return "a comparison, best-of or review page"
@@ -172,6 +184,21 @@ def _has(word, page_words):
     if any(ch.isdigit() for ch in word) and len(word) >= 4:
         return any(p.startswith(word) and len(p) - len(word) <= VARIANT_ENDING for p in page_words)
     return False
+
+
+COMPOUND = re.compile(r"\b([A-Za-z]{3,})-([A-Za-z]{3,})\b")
+
+
+def _compounds(row):
+    """Our title's hyphenated words and their two halves: {"shortsleeve": ("short", "sleeve")} (6b).
+    Only these may match two neighbouring words of a page. Joining every pair of neighbours was
+    tried first and let wrong pages in: it raised scores enough to end the search early on 5
+    products and cost right values."""
+    return {squash(a + b): (a.lower(), b.lower()) for a, b in COMPOUND.findall(row["name"].split(",")[0])}
+
+
+def _pairs(words):
+    return set(zip(words, words[1:]))
 
 
 def site_name(url):
@@ -318,6 +345,11 @@ def score(row, head, text, url, is_pdf=False):
     site = site_name(url)
     start = (text or "")[:TEXT_START]
     page_words = set(tokens(title)) | set(tokens(start)) | set(tokens(url))
+    compounds, page_pairs = {}, set()
+    if fixes.on("joined_words"):
+        # 6b: our "Short-Sleeve" is one word, the page's "Short Sleeve" two; the page was turned away
+        compounds = _compounds(row)
+        page_pairs = _pairs(tokens(title)) | _pairs(tokens(start)) | _pairs(tokens(re.sub(r"[/_\-.?=&]+", " ", url)))
     brand_in = _brand_in(row["brand"], title + " " + start) or brand_site(url, row["brand"])
     codes = [squash(c) for c in real_codes(row) if squash(c)]
     words = [w for w in our_words(row) if w not in codes]
@@ -325,7 +357,7 @@ def score(row, head, text, url, is_pdf=False):
         return {"score": 0.0, "recall": 0.0, "precision": 0.0, "brand": brand_in, "other_code": "",
                 "why": "no identity words"}
     units = words + (["<code>"] if codes else [])
-    found = [_has(w, page_words) for w in words]
+    found = [_has(w, page_words) or compounds.get(w) in page_pairs for w in words]
     code_found = any(_has(c, page_words) for c in codes)
     weights_words = words + ([max(codes, key=CORPUS.weight)] if codes else [])
     recall = _weighted(weights_words, found + ([code_found] if codes else []))
@@ -335,7 +367,8 @@ def score(row, head, text, url, is_pdf=False):
         seg_words = [w for w in _identity(seg, row["brand"], site) if not (w.isdigit() and len(w) <= 2 and w not in ours)]
         if not seg_words:
             continue
-        hits = [any(_has(o, {w}) for o in ours) for w in seg_words]
+        joined = {half for pair in compounds.values() if pair in _pairs(seg_words) for half in pair}
+        hits = [w in joined or any(_has(o, {w}) for o in ours) for w in seg_words]
         key = (sum(hits), _weighted(seg_words, hits))
         if key > best:
             best, precision = key, key[1]
@@ -343,13 +376,28 @@ def score(row, head, text, url, is_pdf=False):
     if best[0] <= 0:
         precision = 0.0   # no piece of the page's name has any of our words
     value = round((recall + precision) / 2, 3) if brand_in else 0.0
-    other = other_code(codes, tokens(title) + tokens(head if is_pdf else "") + tokens(re.sub(r"[/_\-.?=&]+", " ", url)))
+    name_words = tokens(title) + tokens(head if is_pdf else "") + tokens(re.sub(r"[/_\-.?=&]+", " ", url))
+    other = other_code(codes, name_words)
+    named = ""
+    if fixes.on("code_in_name") and brand_in and not other:
+        # 6b (D114: an id weighs more than a matching name): the page's own name carries
+        # our model number, so it is our product even when the rest of its name is in another
+        # language or a spec site's wording (ViewSonic's Turkish sheet for the VP2768a scored 0.2).
+        # Recall and precision stay as measured, so a weak half still caps its values at medium.
+        # in the page's own name, not only its address: a Safco file cart's address carried the
+        # model number our bookcase's title gives, and its 4 values were wrong (replay, 2026-12-26)
+        own_name = set(tokens(title) + tokens(head if is_pdf else ""))
+        named = next((c for c in codes if len(c) >= CODE_IN_NAME and any(ch.isdigit() for ch in c)
+                      and any(ch.isalpha() for ch in c) and _has(c, own_name)), "")
+        if named:
+            value = max(value, CODE_IN_NAME_SCORE)
     if other:
         value = round(value * 0.5, 3)   # the page names a near copy of our code: a sibling or a region variant
     missing = [w for w, f in zip(words, found) if not f] + ([] if code_found or not codes else ["(no code)"])
     why = (f"recall {recall:.2f} (missing: {' '.join(missing) or '-'}), precision {precision:.2f} "
            f"(extra in title: {' '.join(extra[:6]) or '-'})" + ("" if brand_in else ", brand not on page")
-           + (f", other code {other} (halved)" if other else ""))
+           + (f", other code {other} (halved)" if other else "")
+           + (f", our code {named} in the page's name" if named else ""))
     return {"score": value, "recall": round(recall, 3), "precision": round(precision, 3),
             "brand": brand_in, "other_code": other, "why": why}
 

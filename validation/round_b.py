@@ -242,8 +242,10 @@ def look(row, cands, pages, context, icecat, tag, query_type):
         downloads += 1
         if page["result"] == "pass":
             passing.append(page)
-            if page["kind"] == "brand site" and page["score"] >= steps.STRONG:
-                break   # a clear brand-site match: no need to look further
+            from enrichment import fixes
+            rich = not fixes.on("rich_stop") or int(page.get("useful") or 0) >= steps.RICH_STOP
+            if page["kind"] == "brand site" and page["score"] >= steps.STRONG and rich:
+                break   # a clear brand-site match: no need to look further (6b: unless the page is thin)
     return passing, downloads
 
 

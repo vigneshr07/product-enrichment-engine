@@ -229,7 +229,7 @@ def check_page(row, candidate, pages, context, icecat=None):
         return {**rec, "result": "rejected: review or blog"}
     if icecat is not None and pc.icecat_copy_score(text, icecat) >= pc.COPY_THRESHOLD:
         return {**rec, "result": "rejected: Icecat copy"}
-    if fixes.on("one_product") and (why_not := mt.not_one_product(head, url)):
+    if fixes.on("one_product") and (why_not := mt.not_one_product(head, url, mt.our_words(row))):
         return {**rec, "result": f"rejected: {why_not}"}
     s = mt.score(row, head, text, url, body[:5] == b"%PDF-")
     ok, hits = mt.useful(text)
@@ -244,6 +244,7 @@ def check_page(row, candidate, pages, context, icecat=None):
 
 
 FREE_FAILURES = 5   # VR: safe to change. Walls and failed downloads that cost no page, per product
+RICH_STOP = 3       # VR: safe to change. Fields a strong brand page must mention to end the fixed pipeline's search
 
 
 def failed(result):

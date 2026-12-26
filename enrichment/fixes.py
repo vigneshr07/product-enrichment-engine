@@ -37,6 +37,10 @@ ALL = {
                          #     the site is left alone for that product
     "free_failures",     # 6b: walls and failed downloads cost no page of the budget (the first few per product)
     "skip_hopeless",     # 6b: a review (by the result's title or address) or a social site is never opened
+    "joined_words",      # 6b: the page's "Short Sleeve" matches our "Short-Sleeve"
+    "code_in_name",      # 6b: our model number in the page's own name or address makes it our product
+    "deep_collection",   # 6b: /collections/<list>/<product> is a product page when <product> names ours
+    "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
 }
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()
