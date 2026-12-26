@@ -1,0 +1,55 @@
+# Phase 6b plan: retrieval and reading fixes
+
+Status: **proposed 2026-12-26, waits for VR's sign-off.** Nothing is built.
+VR on the call: "do all the improvements", after going through the extraction step by step. Where each finding comes from: `docs/phase6-results.md`, sections 9 to 11.
+
+## What limits the numbers today (rule 10, measured)
+The agent's 126 missed values on the fresh 45: sites that block us or nothing found 38; reading 18; our code lost a right value 14; the seller's title misread 5; page choice at most 11; no read page states it 27; another version's page 6; key arguable 7. Of its 157 downloads, 87 were rejected: 25 walls, about 40 predictable before the download, 6 our product wrongly turned away.
+
+## The work, in batches
+Every change goes behind its own switch in `enrichment/fixes.py`, for both versions (D102), with tests. Core rules are VR's to confirm before they are built (rule 1); Claude's proposal is given for each.
+
+| Batch | Change | Aims at |
+|---|---|---|
+| **1. Stop wasting pages** | A wall is called a wall (Amazon's "continue shopping", "client challenge", a page with no brand and almost no text): the site is marked, and it costs no page | 25 downloads |
+| | Results that can never pass are not listed: "review" and similar in the result's title or address, Pinterest, Facebook, YouTube | about 28 downloads |
+| **2. Stop turning our own product away** | Match score: "Short-Sleeve" equals "Short Sleeve"; a title in another language is judged on the model number and brand; a second model number on the page halves the score only when ours is missing | 6 pages |
+| | The collection rule no longer catches a product page that sits under a collection address (ercol) | at least 1 page |
+| | "Fewer than 2 fields" becomes "has at least one field that is still blank", in any language | 5 pages; Shure's 268 g |
+| **3. Read better** | The page reader is given the seller's title, and told to take the size or version named in it | 5 values |
+| | A second look: fields left blank or rejected are asked for again, alone, on the same page | 13 values |
+| | The structured product block (JSON-LD) is added to the text the reader gets | not measured |
+| **4. Stop losing right values** | Checks: "80+ hours", "100 小时", "5120-by-2880", "five" shelves, width, depth and height given with labels, a main color next to a second one | 6 values |
+| | Combining: a longer port list is not replaced by a shorter one from a better-ranked page | 5 values |
+| | "Never mentioned means no" on the brand's own pages (Shure, Koss, Grado) | 3 values |
+| | A bare size in the seller's title ('76" Bookcase') is not read as the width | 5 wrong values |
+| **5. What the agent is shown** | The full result title and the search snippet; its rules say which pages our code rejects; it is told when a page was a wall | page choice |
+
+**VR's calls, with Claude's default if VR says nothing:**
+1. Review pages: stay rejected. A try at "blank fields only, low, always reviewed" comes after batch 4, as its own measured step.
+2. The "half the words" filter before the download: stays as it is; batch 1 removes most of what it lets through.
+3. The agent keeps its limit of 5 pages; walls and failed downloads stop counting against it.
+
+**Not in this plan (on hold or later):** reading a blocked site through a third party's copy (D124, probe on hold); the certificate errors (Walmart, Ralph Lauren: needs a network probe); a search aimed at sites that let us in; a bigger model; the three-version test.
+
+## What this test can show (rule 18, for VR's sign-off)
+The test after each batch: both versions replayed on the old 40 and the fresh 45 from saved pages and saved model answers, switch off against switch on. No credits. New model calls only where a prompt changes (batch 3), on the local model.
+
+- **(a) The most it can gain:** on the fresh 45, about 37 values for the agent (reading 18, code 14, title 5) and a similar number for the fixed pipeline; plus whatever the roughly 12 newly accepted pages hold, which is not known. Freed pages can add at most the 11 "page choice" values, and only in a new agent run.
+- **(b) What differs between the two sides:** one switch. Everything else is the same code, pages and answers.
+- **(c) Is the result already decided? Largely yes.** Every fix is written from these 85 products, so the replay will show a gain almost by construction. D121 and D122 gained 18 values on the products they were written from and 6 on new ones. The replay is a safety check: no right value lost, no new wrong one, the intended values gained. It does not measure the size of the gain.
+- **(d) What each result makes us do:** a change that loses a right value or adds a wrong one is fixed or dropped. A change that gains what it aimed at stays on. The size of the gain is measured once, at the end, on **new products nobody has looked at**: about 30 products with a hand-made key, about 90 to 130 search credits, with its own rule 18 section and VR's prediction first.
+
+**Not replayable for free:** the agent's own choices. Once its list changes (batches 1 and 5) it decides anew, so it needs a real run: downloads, and credits for its own searches. That run is part of the clean test at the end, not of the replays.
+
+## Done when
+1. Each change has a switch, a test, and a replay line: values gained, right values lost, new wrong values, per set.
+2. No change stays on that loses a right value without VR's yes.
+3. The clean test on new products has run once, for both versions, with the full standard report per category (rule 19).
+4. Explain-backs for the core changes (rule 12): wall detection, the match score, the second look, combining.
+
+## Assumptions this leans on
+- #54: the fresh 45 are no longer a clean test. Now certain: they become a second dev set.
+- #58: the agent can choose from a title and a site name. Doubtful; batch 5 changes it.
+- D102: every fix goes to both versions, so this plan does not answer "agent or fixed pipeline". The verdict stays open.
+- New, #59: a second look at blank fields by the same small model finds values it missed the first time. Not tested; one product first (HP 734pm ports).
