@@ -2,7 +2,7 @@
 
 Read this first. Rewritten (never appended) at the end of every session; at most 15 lines.
 
-**What is left, in order: `docs/todo.md`.** Keep it current.
+**What is left and what is done: the top of `docs/phase6b-plan.md` ("Where the phase stands").** Keep it current.
 
 **Goal: coverage 95% and accuracy at least 95% (D91, D97).** Today, replay on the fresh 45: 164 of 276 right (59%), accuracy 87%. About 98 values short. Work from the top of this list (80/20):
 

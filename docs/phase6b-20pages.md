@@ -730,4 +730,4 @@ Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothi
 About 17 of the 23 are one question: is this page our exact product, and whom do we believe when pages disagree. No cause is tied to one category.
 
 # The list of what is left
-Moved to `docs/todo.md`.
+At the top of `docs/phase6b-plan.md`, "Where the phase stands".

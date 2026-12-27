@@ -1,5 +1,44 @@
 # Phase 6b plan: retrieval and reading fixes
 
+## Where the phase stands (kept current; the one list)
+Goal: 90 to 95% coverage and accuracy, all categories together. Today: 75% coverage with saved copies (70% without), 87% accuracy, on products we have studied. Rule: work on the few big things first (80/20).
+
+**The big items: these carry most of the gap**
+
+| # | Item | State |
+|---|---|---|
+| 1 | Check "read all 20 search results" on the 85 earlier products | **In progress** (2026-12-27), no credits |
+| 2 | VR decides, together, after item 1: the agreement rule (3 or more sites agree and none against: trusted; alone or disputed: to a person); whom to believe when pages disagree; review per value instead of per product. Behind about 17 of the 23 wrong values and the review load | Pending: waits for item 1 |
+| 3 | The 26 values that are simply not found (13 lost in reading or checks, 9 no usable page, 4 on no page we read). Size it first | Pending |
+| 4 | Confirm everything on new products, once, after item 2 is built | Pending; 100 more credits approved by VR |
+
+**Smaller items**
+
+| # | Item | State |
+|---|---|---|
+| 5 | Spec counts for the five products: today's pages against all 20 | Pending (owed by Claude) |
+| 6 | Key specs per category plus open columns (VR's idea; spec names must be merged first) | Pending |
+| 7 | Terms for the provider's saved copies: a written answer before anything beyond testing | Pending |
+| 8 | The Phase 6 verdict: agent or fixed pipeline (now about a tie) | Pending: waits for items 1 and 2 |
+| 9 | Close the phase: the story, the learning log, VR's explain-backs | Pending |
+| 10 | Housekeeping: park the project-detail quiz items; push the local commits (needs VR's yes) | Pending |
+
+**Done**
+
+| Item | Result |
+|---|---|
+| Batches 1 to 4 (walls, match score, title to the reader, lost values) | Built 2026-12-26; +15 values on the products they were written from |
+| Free checks and the blocked-site probe | Done 2026-12-26; three ideas dropped |
+| Third party's copy route and what the agent is shown | Built, test only |
+| The clean test on 40 products | Done 2026-12-27: 42%, 54%, 58% coverage; the 6b fixes carry over to monitors only (`docs/phase6b-results.md`) |
+| The 20-page test (VR's idea) | Done 2026-12-27: 55% to 70%, 75% with saved copies (`docs/phase6b-20pages.md`); now the default (D135) |
+| Agreement between sites, measured | 3 or more agree, none against: 61 of 61 right. Not built |
+| The 23 wrong values by cause | 17 are "is this our product, and whom do we believe" |
+| Five products side by side | Done; pages state far more specs than we ask for |
+| Three monitor key cells | Settled with VR |
+
+**Parked:** the agent's other 15 clean-test products; the provider's extract call (no gain over saved copies). **Later:** the LangGraph toy, Phase 7, Phase 8.
+
 Status: **signed off by VR on 2026-12-26** ("I sign off Phase 6b, go ahead and implement all the batches"), after step 0 ran. Built so far: see "Progress" at the end.
 VR on the call: "do all the improvements", after going through the extraction step by step. Where each finding comes from: `docs/phase6-results.md`, sections 9 to 11.
 
