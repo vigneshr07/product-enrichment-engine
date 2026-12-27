@@ -742,6 +742,19 @@ The 40 older: tshirts 77% to 94%, monitors 78% to 87%, headphones 91% to 94%, bo
 
 Rechecked by a second, separate count in the next session (2026-12-27): all 349 values get the same site counts. The trusted group is 147 or 148 of 150 right, depending on one monitor's screen size (4 sites say 31.5, the key says 32: wrong by the strict rule the 10 test monitors are scored with, right by the half-inch rule). The bar is passed either way. Also seen: 3 or more sites for and someone against, 22 of 22 right; 2 sites and none against, 53 of 56; the trusted group is 49% of filled values on the 45 newer products and 38% on the 40 older.
 
+**The agreement rule in three tiers (D138, VR 2026-12-27).** VR asked why 2 agreeing sites, and 3 or more sites with one against, should go to review: under D137 57% of filled values did. Counted on the 85 (349 filled, graded values; a site family such as amazon.com and amazon.nl counts once):
+
+| Tier | Rule | Right | Share of filled values |
+|---|---|---|---|
+| Trusted, no review | 3 or more sites give it, the brand's own site does not dispute it | 149 of 150 (99%) | 43% |
+| Sampled, 1 in 5 checked | 2 sites give it, nobody disputes | 51 of 55 (93%) | 16% |
+| To a person | Everything else | 117 of 144 (81%) | 41% |
+
+- Why 2 sites are sampled and not trusted: 16 of 18 on the 45 newer products and 6 of 8 on the 40 clean-test products, under the 95% bar; 35 of 37 on the 40 older, which we have tuned on.
+- The brand's site as a guard: where it disputes our value we are right 14 of 19 times. With 3 or more sites for, it was 5 of 5 (the brand's page listed other sizes or versions).
+- Two sites are not always two opinions: one miss was amazon.co.uk and amazon.se, one listing. Shops that copy one supplier feed are not detected (assumption #62).
+- The rule was chosen on the products it is scored on. The clean number comes from the test on new products (item 6).
+
 The 45 newer products in detail:
 
 | The 45 newer products | Up to 5 pages, early stop | All results |
