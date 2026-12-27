@@ -735,7 +735,7 @@ About 17 of the 23 are one question: is this page our exact product, and whom do
 3. **The 26 values that are simply not found** (added by VR, 2026-12-27; with copies: no usable page 9, on no page we read 4, lost in reading or checking 13). Bookcases at 48% are the clearest case. Size it first: which are on a page we could reach, and which need another source. One of the big items for the 90% goal, with 1, 2 and 6.
 4. Spec counts for the five products: today's pages against all 20 (owed).
 5. Key specs per category plus open columns (VR's idea; needs spec names merged).
-6. Confirm on new products: needs search credits (about 9 of the 150 left; VR's call).
+6. Confirm on new products. **VR approved 100 more search credits for this test (2026-12-27).** To run once, after the rules of item 2 are decided and built: new products can be used as a clean test only one time.
 7. Terms for saved copies: a written answer from the provider or a lawyer before anything beyond testing.
 8. The Phase 6 verdict (agent or fixed pipeline; now about a tie).
 9. Close Phase 6b: the story, the learning log, explain-backs (some due 2026-12-28 and 29).
