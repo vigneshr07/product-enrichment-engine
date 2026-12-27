@@ -77,12 +77,12 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 
 **Before run D:** the code is frozen in a local commit, and that commit is written here: ______
 
-**VR's guess and signature** (type it in the chat; Claude copies it here word for word):
-- Row 1, everything written: coverage ___ accuracy ___
-- Row 2, out with no person: coverage ___ accuracy ___
-- Row 3, after review: coverage ___ accuracy ___
-- How sure: ___
-- Signed by VR on: ___
+**VR's guess and signature** (typed by VR in the chat on 2026-12-27, copied word for word):
+- everything the tool writes - Coverage - 70 - 79% Accuracy - 85-88%
+- what goes out with no person - Coverage 30-38% Accuracy above 95%
+- the result after your review - Coverage 85 - 90%  Accuracy - 90% - 92%
+- How sure: not given yet
+- Signed by VR on: 2026-12-27 (the typed guess is the signature)
 
 ## Done criteria (gate 3: ticked against the real output before "done")
 1. One command takes a product file and a field list and writes a filled file, a review list per value and a run report.
