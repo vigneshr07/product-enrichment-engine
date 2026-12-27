@@ -685,3 +685,35 @@ review by main reason (products, with a wrong value):
 | All 20 | 40 | 1.3 | 10.6 | 0.0 |
 | plus saved copies | 40 | 1.3 | 10.6 | 1.8 |
 | plus extracted pages | 40 | 1.3 | 10.6 | 1.8 |
+
+# Agreement between sites (2026-12-27, saved answers only, no credits)
+All 20 results, 130 filled and graded values (ports left out). Sites count once, however many of their pages were read.
+
+| Sites that give our value | Nobody disagrees | Someone disagrees |
+|---|---|---|
+| 3 or more | 61 of 61 right (100%) | 8 of 9 |
+| 2 | 6 of 8 | 2 of 3 |
+| 1 | 21 of 27 (78%) | 6 of 13 (46%) |
+| 0 (from the seller's title or text) | 8 of 9 | - |
+
+- **Agreement is a strong signal for how sure we can be.** Majority voting barely changes which value is picked: 5 gained, 3 lost.
+- Not built. Proposal for VR: 3 or more sites agree and none disagrees: high, no review. One site alone, or a disagreement: low, reviewed.
+- Found on these products; to be checked on the 85 earlier ones.
+
+# Five products side by side (2026-12-27)
+Right values of the graded fields (ports counted as one field). Every spec listed by the local model from the usable pages; a value not found word for word on the page was dropped.
+
+| Product | Today's rules | All 20 results | Agent | Usable pages | Different spec names on them |
+|---|---|---|---|---|---|
+| Lenovo T34WD-40 monitor | 5 of 7 | 5 of 7 | 5 of 7 | 6 | 148 |
+| Fairphone Fairbuds XL | 4 of 4 | 4 of 4 | 3 of 4 | 11 | 214 |
+| Birlea 5 tier bookcase | 1 of 4 | 1 of 4 | 1 of 4 | 1 | 4 |
+| Helly Hansen jacket | 0 of 5 | 4 of 5 | 5 of 5 | 6 | 65 |
+| Stokke Tripp Trapp chair | 5 of 5 | 5 of 5 | 5 of 5 | 6 | 59 |
+
+- The web states far more than we ask for, but under many names: most names appear on one page only (colour and color, weight and chair weight and product weight). Open columns need name matching first.
+- Good open columns are the ones several pages state: monitors brightness, contrast, response time, aspect ratio; headphones impedance, frequency response, battery capacity, charging time, warranty; high chair maximum load, warranty.
+- 703 seconds for 30 pages: about 23 seconds a page.
+
+# Tavily's terms on stored page text (read 2026-12-27; background, not legal advice)
+Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothing clearly allows or forbids putting specs from the returned page text into a catalog, or storing them. The customer carries the rights risk (Platform 6.4, 12, 13.2; AUP 5). AUP section 2 limits automated extraction and storing "except as expressly permitted". Sites that block crawlers are not mentioned. So copies stay test-only (D124); shipping them needs a written answer from Tavily or a lawyer.

@@ -20,7 +20,7 @@ left() { n=0; [ -f "$HELD" ] && n=$(wc -l < "$HELD"); echo $((CAP - n)); }
 ids() { $PY -c "import csv,sys; print(' '.join(r['product_id'] for r in csv.DictReader(open('validation/products_clean.csv')) if r['category']==sys.argv[1]))" "$1"; }
 run() { tag=$1; fix=$2; c=$3; shift 3
   echo "=== $tag $c  $(date '+%H:%M')  credits left $(left)"
-  $PY validation/round_b.py --tag "$tag" --titles clean --held --products $(ids "$c") --fixes "$fix" --read all --max-credits "$(left)" "$@" 2>&1 | grep -v Ignoring
+  $PY validation/round_b.py --tag "$tag" --titles clean --held --products $(ids "$c") --fixes "$fix" --read all --pages 5 --early-stop --max-credits "$(left)" "$@" 2>&1 | grep -v Ignoring
 }
 mode=$1; shift
 for c in "$@"; do

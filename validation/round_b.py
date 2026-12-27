@@ -58,8 +58,8 @@ OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first 
 EXTRACTED = DATA / "tavily_extracted.jsonl"      # --extracted: page text from the provider's extract call (test only, VR 2026-12-27)
 HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
 
-MAX_DOWNLOADS = 5          # --pages changes it (20: every result of the search we paid for)
-EARLY_STOP = True          # --no-early-stop: a strong brand page no longer ends the look
+MAX_DOWNLOADS = 20         # D135 (VR): every result of the search we paid for. Before 2026-12-27: 5 (--pages 5)
+EARLY_STOP = False         # D135: a strong brand page no longer ends the look. Before: True (--early-stop)
 RESULTS = 20
 ANSWERS = DATA / "answer_cache.jsonl"   # model answers by prompt, so fix runs need no model call
 
@@ -323,6 +323,7 @@ def main():
     parser.add_argument("--pages", type=int, default=MAX_DOWNLOADS, help="fixed pipeline: pages opened per search")
     parser.add_argument("--copies", type=int, default=3, help="third party's copies read per product")
     parser.add_argument("--extracted", action="store_true", help="test only: copies from the provider's extract call first")
+    parser.add_argument("--early-stop", action="store_true", help="as before D135: a strong brand page ends the look")
     parser.add_argument("--no-early-stop", action="store_true", help="a strong brand page does not end the look")
     parser.add_argument("--search-only", action="store_true",
                         help="make each product's first search and stop, so every later run starts from the same results")
@@ -342,7 +343,7 @@ def main():
         ra.PRODUCTS = SHORT_TITLES
     if args.titles == "clean":
         ra.PRODUCTS = CLEAN
-    HELD, MAX_DOWNLOADS, EARLY_STOP = args.held, args.pages, not args.no_early_stop
+    HELD, MAX_DOWNLOADS, EARLY_STOP = args.held, args.pages, args.early_stop and not args.no_early_stop
     rows = ra.products(args.products)
     category = rows[0]["category"]
     ra.use_category(category)

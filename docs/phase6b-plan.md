@@ -241,3 +241,9 @@ Same searches, reader, checks and combining rules in all. Also reported: **how m
 
 ### Next on the list, after the 20-page test (VR, 2026-12-27): five products side by side
 One product per category, among the 25 the agent ran. For each: (1) the fields the fixed pipeline got, (2) the fields the agent got, (3) every spec the up to 20 downloaded pages state, also those outside our field list. Saved pages only, no credits. It feeds VR's idea of key specs per category plus open columns, which comes after it. Not started.
+
+## Check of "read all 20" on the 85 earlier products (VR, 2026-12-27)
+Rule D135 was chosen on the 40 clean-test products, not on these. Saved searches, so no credits. Baseline: 159 of 276 (fresh 45) and 185 of 229 (old 40), all 6b rules, up to 5 pages with the early stop.
+- **Shows:** whether the gain of D135 holds on other products, and whether "3 or more sites agree" stays right there. **Does not show:** a clean level; the 6b fixes were written from these products. No page copies (their searches carried no page text).
+- **Can gain at most:** about 117 values on the fresh 45 and 44 on the old 40 are missing. Some sites refuse now that answered before, and the other way round.
+- **Then:** holds (3 points or more on each set): the default stays. No gain: the 15 points were specific to the 40.
