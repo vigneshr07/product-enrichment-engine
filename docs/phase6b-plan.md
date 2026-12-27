@@ -238,3 +238,6 @@ Same searches, reader, checks and combining rules in all. Also reported: **how m
 - **(d) What each result makes us do.** P20 clearly above P5: read all results. About equal: 5 pages without the early stop is enough. Wrong values up: use agreement between pages before reading more. Ceiling under about 85%: search results alone do not reach the goal, another source is needed.
 
 **Signed off by VR (2026-12-27), extract call included.** Guesses for P20 coverage (54% today): VR over 70%; Claude 60 to 65% (think so). Before scoring, three monitor key cells were settled with VR's yes (`data/golden/corrections.csv`): the Philips 245P2EB is 1920x1200; two cells are not graded.
+
+### Next on the list, after the 20-page test (VR, 2026-12-27): five products side by side
+One product per category, among the 25 the agent ran. For each: (1) the fields the fixed pipeline got, (2) the fields the agent got, (3) every spec the up to 20 downloaded pages state, also those outside our field list. Saved pages only, no credits. It feeds VR's idea of key specs per category plus open columns, which comes after it. Not started.
