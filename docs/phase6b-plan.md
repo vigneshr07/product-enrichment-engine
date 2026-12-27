@@ -8,7 +8,8 @@ Goal: 90 to 95% coverage and accuracy, all categories together. Today: 75% cover
 | # | Item | State |
 |---|---|---|
 | 1 | Check "read all 20 search results" on the 85 earlier products | **In progress** (2026-12-27), no credits |
-| 2 | VR decides, together, after item 1: the agreement rule (3 or more sites agree and none against: trusted; alone or disputed: to a person); whom to believe when pages disagree; review per value instead of per product. Behind about 17 of the 23 wrong values and the review load | Pending: waits for item 1 |
+| 2 | Build what VR decided: review per value (D136) and the agreement rule (D137: 3 or more sites agree and none against is trusted; alone or disputed goes to a person; adopted if that group is at least 95% right on the 85). Behind about 17 of the 23 wrong values and the review load | **Decided 2026-12-27**; build waits for item 1 |
+| 2b | Whom to believe when pages disagree (7 wrong values; majority voting fixed 5 and broke 3) | Pending: VR decides after item 1 |
 | 3 | The 26 values that are simply not found (13 lost in reading or checks, 9 no usable page, 4 on no page we read). Size it first | Pending |
 | 4 | Confirm everything on new products, once, after item 2 is built | Pending; 100 more credits approved by VR |
 
