@@ -15,7 +15,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 4 | Model benchmark | 2026-12-14 | 4 models tie; 4B stays (D58) | `phase4-results.md` |
 | 4b | Web search for pages, page checks | 2026-12-15 | accuracy 94.4%, coverage 61.9% | `phase4b-results.md` |
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
-| 6 | Agent version against the fixed pipeline | closed 2026-12-27 (D140) | about a tie on the same 25 products (pipeline 84 right, 14 wrong; agent 80 right, 17 wrong); the fixed pipeline stays the default | `phase6-results.md` |
+| 6 | Agent version against the fixed pipeline | closed 2026-12-27 (D140) | a tie (VR, 2026-12-27) on the same 25 products (pipeline 84 right, 14 wrong; agent 80 right, 17 wrong); the fixed pipeline stays the default | `phase6-results.md` |
 | 6b | Retrieval and reading fixes; read all search results; the clean test | closed 2026-12-27 (D140) | clean 40: coverage 55% to 70% (75% with saved copies), accuracy 87% | `phase6b-results.md`, `phase6b-20pages.md`, `review-and-route-2026-12-27.md` |
 
 ## Carry-overs (open items)

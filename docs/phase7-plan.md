@@ -9,8 +9,8 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 
 | # | Item | What it is for | State |
 |---|---|---|---|
-| 1 | Count agreement between sites in code; replay on the 85 earlier products (free) | The base of the release rule | Next. Waits for VR's signature below |
-| 2 | The hosted judge on ONE product (the Aeron), mid and small model side by side, counted by hand with VR; then a second product of the main wrong-value kind | Does the paid judge help at all, and what does a product cost | Waits for item 1, the account (VR) and the signature |
+| 1 | Count agreement between sites in code; replay on the 85 earlier products (free) | The base of the release rule | **Done 2026-12-27.** `enrichment/agreement.py`, 16 tests, `validation/agreement_replay.py`. The replay gives the earlier count exactly: trusted 149 of 150, sampled 51 of 55, to a person 117 of 144 (349 values) |
+| 2 | The hosted judge on ONE product (the Aeron), mid and small model side by side, counted by hand with VR; then a second product of the main wrong-value kind | Does the paid judge help at all, and what does a product cost | Next. Waits for the account (VR) |
 | 3 | The rest of the build: the judge's claims into our checks, the release rule, review per value, one command, the three-row report with the product count | The tool | Pending |
 | 4 | Development run on 8 of the 85 earlier products, one break on purpose, then the freeze (a local commit) | Proof it runs end to end before the scored run | Pending |
 | 5 | The scored run, once, on the clean 40 | The result | Pending |
@@ -81,7 +81,7 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 - everything the tool writes - Coverage - 70 - 79% Accuracy - 85-88%
 - what goes out with no person - Coverage 30-38% Accuracy above 95%
 - the result after your review - Coverage 85 - 90%  Accuracy - 90% - 92%
-- How sure: not given yet
+- How sure: think so
 - Signed by VR on: 2026-12-27 (the typed guess is the signature)
 
 ## Done criteria (gate 3: ticked against the real output before "done")

@@ -1,0 +1,153 @@
+"""Agreement between sites, replayed on runs we already have (Phase 7, item 1).
+
+Saved pages and saved model answers only: no network, no credits, no model call. For every
+filled value the answer key can grade (port counts left out: they always go to a person, D139):
+the sites for it, the sites against it, the tier (enrichment/agreement.py), and whether it is right.
+
+One category per process (the category is set once), so run it per category, then summarise:
+
+  .venv/bin/python validation/agreement_replay.py run <category> <tag>     e.g. bookcases all20f
+  .venv/bin/python validation/agreement_replay.py summary <tag> [<tag> ...]
+
+Tags of the 85 earlier products: all20f (the 45 newer), all20o (the 40 older).
+Output: data/validation/agreement_<tag>_<category>.csv (local only).
+"""
+import collections
+import csv
+import json
+import os
+import sys
+from pathlib import Path
+
+os.environ.setdefault("ENRICH_FIXES", "all")   # as the runs were made (--fixes all)
+sys.path[:0] = [".", "validation"]
+csv.field_size_limit(10 ** 9)
+
+DATA = Path("data/validation")
+COLUMNS = ["tag", "category", "product_id", "field", "value", "key", "grade", "confidence", "pages",
+           "sites_for", "sites_against", "brand_against", "against_values", "tier"]
+
+
+def grades_for(category, tag, out_rows, fresh):
+    """(product, field) -> (right / wrong / near miss, the key's value), with each set's own scorer."""
+    grades, ids, out = {}, [r["product_id"] for r in out_rows], {r["product_id"]: r for r in out_rows}
+    if not fresh and category == "monitors":   # the 10 test monitors: the Icecat key
+        from enrichment.score import extracted_only, load_answers, score
+        answers = {p: a for p, a in load_answers("test").items() if p in set(ids)}
+        for d in extracted_only(score(out_rows, answers)):
+            if not d["field"].startswith("ports") and d["outcome"] in ("right", "wrong"):
+                grades[d["product_id"], d["field"]] = (d["outcome"], d["expected"])
+        return grades
+    if fresh:
+        import score_fresh as scorer
+    else:
+        import score_round_b as scorer
+    key = scorer.load_key()
+    for pid in ids:
+        for field, expected in key.get(pid, {}).items():
+            got = out[pid].get(field + "_value", "").strip()
+            if field != "ports" and expected.lower() != "unknown" and got:
+                grades[pid, field] = (scorer.grade(field, got, expected), expected)
+    return grades
+
+
+def run(category, tag):
+    import round_a as ra
+    import round_b as rb
+    out_rows = list(csv.DictReader(open(DATA / f"round_b_{tag}_{category}.csv")))
+    ids = [r["product_id"] for r in out_rows]
+    fresh = ids[0].startswith("N")
+    if not fresh and category == "monitors":   # as the runs: only the old monitors used the short titles
+        ra.PRODUCTS = rb.SHORT_TITLES
+    rows = ra.products(ids)
+    ra.use_category(category)
+
+    from enrichment import agreement, llm, page_checks, steps
+    from enrichment import matching as mt
+    from enrichment.category import CATEGORY
+    from enrichment.compare import same_value
+    from enrichment.extract import LLMError
+    from enrichment.normalize import FIELDS
+    from enrichment.prompt import PROMPT_VERSION
+
+    llm.CONTEXT_TOKENS = 16384
+
+    def not_saved(_):
+        raise LLMError("not saved")
+
+    ask = rb.CachedAsk(not_saved, llm.model_id())
+    same_set = set(ids) | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
+                           if r["category"] == category and r["product_id"].startswith("N") == fresh}
+    mt.use_corpus([x.get("title") or "" for raw in (rb.RAW_A, rb.RAW_LONG) if raw.exists()
+                   for line in raw.open() for r in [json.loads(line)] if r["product_id"] in same_set
+                   for x in r["results"]])   # word rarity exactly as round_b.main builds it
+    pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, None)
+    passed = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag and r["result"] == "pass"]
+    out = {r["product_id"]: r for r in out_rows}
+    grades = grades_for(category, tag, out_rows, fresh)
+    counts_fields = [f for f in FIELDS if CATEGORY.type_of(f) == "counts"]
+    run_info = {"run_id": "agreement", "model": llm.model_id(), "prompt_version": PROMPT_VERSION + "-page"}
+
+    written, no_longer_pass = [], 0
+    for row in rows:
+        pid = row["product_id"]
+        icecat_id = ra.icecat_id(row)
+        icecat = page_checks.load_icecat(icecat_id) if icecat_id else None
+        read, seen = [], set()
+        for r in passed:
+            if r["product_id"] != pid or r["url"] in seen:
+                continue
+            seen.add(r["url"])
+            page = steps.check_page(row, {"url": r["url"], "kind": r["kind"]}, pages, None, icecat)
+            if page["result"] != "pass":
+                no_longer_pass += 1
+                continue
+            read.append((page, steps.read_values(row, page, ask, run_info)))
+        found = agreement.for_product(out[pid], read, FIELDS, same_value, steps.host, counts_fields)
+        for (p, field), (grade, expected) in grades.items():
+            if p != pid:
+                continue
+            a = found[field]
+            written.append({"tag": tag, "category": category, "product_id": pid, "field": field,
+                            "value": out[pid][field + "_value"], "key": expected, "grade": grade,
+                            "confidence": out[pid].get(field + "_confidence") or "", "pages": len(seen),
+                            "sites_for": ",".join(a["sites_for"]), "sites_against": ",".join(a["sites_against"]),
+                            "brand_against": a["brand_against"], "against_values": ",".join(a["against_values"]),
+                            "tier": a["tier"]})
+    path = DATA / f"agreement_{tag}_{category}.csv"
+    with path.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(written)
+    print(f"{tag} {category}: products {len(rows)}, graded values {len(written)}, pages that no longer pass "
+          f"{no_longer_pass}, answers not saved {ask.calls}, answers from cache {ask.hits} -> {path}")
+
+
+def summary(tags):
+    rows = [r for tag in tags for path in sorted(DATA.glob(f"agreement_{tag}_*.csv")) for r in csv.DictReader(path.open())]
+    groups = [("all", rows)] + [(tag, [r for r in rows if r["tag"] == tag]) for tag in tags if len(tags) > 1]
+    for name, sub in groups:
+        print(f"\n== {name}: {len(sub)} filled, graded values (port counts left out)")
+        for tier in ("trusted", "sampled", "person"):
+            g = [r for r in sub if r["tier"] == tier]
+            right = sum(r["grade"] == "right" for r in g)
+            share = f"{right / len(g):.0%}" if g else "-"
+            print(f"  {tier:<8} {right:>3} of {len(g):<3} right ({share}); {len(g) / len(sub):.0%} of filled values")
+    print("\nnot right in the trusted and sampled tiers:")
+    for r in rows:
+        if r["grade"] != "right" and r["tier"] != "person":
+            print(f"  {r['tier']:<8} {r['tag']} {r['category']} {r['product_id']} {r['field']}: ours {r['value']}, "
+                  f"key {r['key']} ({r['grade']}); for: {r['sites_for']}; against: {r['against_values'][:100]}")
+    by_cat = collections.Counter((r["category"], r["tier"]) for r in rows)
+    print("\nper category (trusted, sampled, person):")
+    for cat in sorted({r["category"] for r in rows}):
+        print(f"  {cat:<11} {by_cat[cat, 'trusted']:>3} {by_cat[cat, 'sampled']:>3} {by_cat[cat, 'person']:>3}")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 4 and sys.argv[1] == "run":
+        run(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) >= 3 and sys.argv[1] == "summary":
+        summary(sys.argv[2:])
+    else:
+        raise SystemExit(__doc__)
