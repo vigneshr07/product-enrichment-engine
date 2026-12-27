@@ -51,7 +51,10 @@ def grades_for(category, tag, out_rows, fresh):
     return grades
 
 
-def run(category, tag):
+def replayed(category, tag):
+    """The runs replayed from saved pages and saved model answers: (products, their finished rows,
+    read_pages(row) -> [(page, what the reader took from it)], pages that no longer pass, the ask).
+    Sets the category, so one category per process."""
     import round_a as ra
     import round_b as rb
     out_rows = list(csv.DictReader(open(DATA / f"round_b_{tag}_{category}.csv")))
@@ -62,12 +65,9 @@ def run(category, tag):
     rows = ra.products(ids)
     ra.use_category(category)
 
-    from enrichment import agreement, llm, page_checks, steps
+    from enrichment import llm, page_checks, steps
     from enrichment import matching as mt
-    from enrichment.category import CATEGORY
-    from enrichment.compare import same_value
     from enrichment.extract import LLMError
-    from enrichment.normalize import FIELDS
     from enrichment.prompt import PROMPT_VERSION
 
     llm.CONTEXT_TOKENS = 16384
@@ -83,26 +83,40 @@ def run(category, tag):
                    for x in r["results"]])   # word rarity exactly as round_b.main builds it
     pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, None)
     passed = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag and r["result"] == "pass"]
-    out = {r["product_id"]: r for r in out_rows}
-    grades = grades_for(category, tag, out_rows, fresh)
-    counts_fields = [f for f in FIELDS if CATEGORY.type_of(f) == "counts"]
     run_info = {"run_id": "agreement", "model": llm.model_id(), "prompt_version": PROMPT_VERSION + "-page"}
+    dropped = []
 
-    written, no_longer_pass = [], 0
-    for row in rows:
-        pid = row["product_id"]
+    def read_pages(row):
         icecat_id = ra.icecat_id(row)
         icecat = page_checks.load_icecat(icecat_id) if icecat_id else None
         read, seen = [], set()
         for r in passed:
-            if r["product_id"] != pid or r["url"] in seen:
+            if r["product_id"] != row["product_id"] or r["url"] in seen:
                 continue
             seen.add(r["url"])
             page = steps.check_page(row, {"url": r["url"], "kind": r["kind"]}, pages, None, icecat)
             if page["result"] != "pass":
-                no_longer_pass += 1
+                dropped.append(r["url"])
                 continue
             read.append((page, steps.read_values(row, page, ask, run_info)))
+        return read, len(seen)
+
+    return rows, {r["product_id"]: r for r in out_rows}, read_pages, dropped, ask, fresh
+
+
+def run(category, tag):
+    rows, out, read_pages, dropped, ask, fresh = replayed(category, tag)
+    from enrichment import agreement, steps
+    from enrichment.category import CATEGORY
+    from enrichment.compare import same_value
+    from enrichment.normalize import FIELDS
+
+    grades = grades_for(category, tag, list(out.values()), fresh)
+    counts_fields = [f for f in FIELDS if CATEGORY.type_of(f) == "counts"]
+    written = []
+    for row in rows:
+        pid = row["product_id"]
+        read, n_pages = read_pages(row)
         found = agreement.for_product(out[pid], read, FIELDS, same_value, steps.host, counts_fields)
         for (p, field), (grade, expected) in grades.items():
             if p != pid:
@@ -110,7 +124,7 @@ def run(category, tag):
             a = found[field]
             written.append({"tag": tag, "category": category, "product_id": pid, "field": field,
                             "value": out[pid][field + "_value"], "key": expected, "grade": grade,
-                            "confidence": out[pid].get(field + "_confidence") or "", "pages": len(seen),
+                            "confidence": out[pid].get(field + "_confidence") or "", "pages": n_pages,
                             "sites_for": ",".join(a["sites_for"]), "sites_against": ",".join(a["sites_against"]),
                             "brand_against": a["brand_against"], "against_values": ",".join(a["against_values"]),
                             "tier": a["tier"]})
@@ -120,7 +134,7 @@ def run(category, tag):
         writer.writeheader()
         writer.writerows(written)
     print(f"{tag} {category}: products {len(rows)}, graded values {len(written)}, pages that no longer pass "
-          f"{no_longer_pass}, answers not saved {ask.calls}, answers from cache {ask.hits} -> {path}")
+          f"{len(dropped)}, answers not saved {ask.calls}, answers from cache {ask.hits} -> {path}")
 
 
 def summary(tags):
