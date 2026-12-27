@@ -30,7 +30,9 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | A written answer on the terms for saved page copies | Claude | Needed before copies are on in the tool (D144) |
 | A second source for missing values: a supplier or brand feed | Review | The real way past the page ceiling; outside this phase |
 | Erase the answer keys from the public history; an Icecat licence notice | Claude | VR chose the easy-to-undo option (D150); check how much of the key is Icecat data first |
-| Owed from 6b: the 2-minute story, the explain-backs, spec counts for five products | Claude, VR | Moved here at the close of 6b |
+| Values lost in reading or in our checks though a page states them (6b item 5; 10 on the clean 40) | 6b | The hosted judge sees the full page text and may recover some; size what is left after item 5 |
+| Another search provider for products where the search returned no right page (6b item 4) | 6b | Not tried; stage 3 (a second search in other words) comes first |
+| Owed from 6b: the 2-minute story, the explain-backs, spec counts for five products, parking the project-detail quiz items | Claude, VR | Moved here at the close of 6b |
 
 **Done**
 
