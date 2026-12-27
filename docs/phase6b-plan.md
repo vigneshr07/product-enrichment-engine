@@ -1,6 +1,8 @@
 # Phase 6b plan: retrieval and reading fixes
 
 ## Where the phase stands (kept current; the one list)
+**Closed as it stands on 2026-12-27 (D140).** Items 2 to 6 below move into Phase 7 (`docs/phase7-plan.md`); the smaller open items are on its parked list. The text below is the state at the close.
+
 Goal: 90 to 95% coverage and accuracy, all categories together. Today: 75% coverage with saved copies (70% without), 87% accuracy, on products we have studied. Rule: work on the few big things first (80/20).
 
 **The big items: these carry most of the gap** (order proposed by Claude on 2026-12-27 after the first half of item 1; VR has not confirmed it yet)

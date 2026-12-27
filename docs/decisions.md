@@ -4,6 +4,24 @@ One line per decision: what, why, status, result. IDs never change (other docs p
 
 **Status:** In force, Done (a one-off step that is finished), Parked, Open, Withdrawn, Changed by or Replaced by another decision.
 
+### Phase 7: the route to the goal (2026-12-27 onward)
+
+| ID | Date | Decision | Why | Status | Result |
+|---|---|---|---|---|---|
+| D151 | 2026-12-27 | Two rules added: before a phase, the ceiling (the best score if the phase's work were perfect, from data we hold); at each phase end, and when the numbers stall for two runs, a cold review, a re-read of every parked idea (VR's included), and where the limit sits. | The month's pattern: the limit was measured after the building. The page ceiling (about 83%) was first counted on 2026-12-27. | In force | In the rules file, as a fourth gate. |
+| D150 | 2026-12-27 | The answer keys are no longer tracked by git; they stay on the local machine. | They were pushed by default, never by decision. A public key lets a model that searches the web find the answers. | Done (pushed `404f7c3`) | Older versions in the public history still hold them (not erased: VR took the easy-to-undo option). |
+| D149 | 2026-12-27 | After the scored run on the clean 40: one test on products the tool has never seen, with a key checked by hand. | The clean 40 have been studied, so a result on them is at best "reached on studied products, not yet confirmed". | Decided | |
+| D148 | 2026-12-27 | VR works the review list and checks the key when the scored run is done. No fixed time, and no deadlines in this project. | VR: "whenever the work is done, I'll review it." | In force | |
+| D147 | 2026-12-27 | Up to 30 search credits for Phase 7 (development products with no saved copies, and stage 3), with the count printed after every run. | Stage 3 now runs on our own search (D143). | In force | |
+| D146 | 2026-12-27 | The hosted judge gets every page copy we hold for a product (changes D133's "at most 3"). | Its job is to compare sources and count agreement. | In force | |
+| D145 | 2026-12-27 | A third party's live fetch on sites that refuse us is not used. | It gets around a block (keeps D123 and D131). | In force | |
+| D144 | 2026-12-27 | The search provider's saved page copies are used in the scored test, and the report says so; in the tool they are off unless switched on. | The biggest lift for products with no usable page (about 70% to 75% on the clean 40); the provider's terms are still silent (keeps D124). | In force | |
+| D143 | 2026-12-27 | Stage 3, if built: the hosted model steers our own search as a tool (it writes the query, our code runs it and keeps the page text). The provider's built-in paid search is not used, so D66 stays. | VR's challenge. The built-in search returns locked page text with a short quote only, which breaks the quote check, and nothing shows it finds more. | In force | Built only if a one-product try shows a gain. |
+| D142 | 2026-12-27 | A paid hosted model is allowed for one job: judging the pages we already hold (is this our exact product; which value to believe). Anthropic's models, the mid one with the small one beside it on the first product. Budget 20 dollars, spending stopped in code at 18. VR sets up the account and the key; Claude never sees them. Changes D50 and D59. | Wrong product, variant or source is the main cause of wrong values, and the small local models tied on it. The only evidence is one product in an unsigned try, so one product first. | In force | |
+| D141 | 2026-12-27 | The result is always reported as three rows printed together (everything the tool writes; what goes out with no person, the one promise at 95% or more; after a person works the review list), plus a product count per category and in total: ready, one value short, not ready. Every key field counts for now; marks for mandatory fields per category come after the first result. | One number hides the others. A store judges a product, not a field. | In force | |
+| D140 | 2026-12-27 | The project starts again. Phase 6b is closed as it stands; this route is Phase 7; hardening is Phase 8; the upload page, the API and the write-up are Phase 9. | VR. The review of 2026-12-27 counts as 6b's cold review. | In force | |
+| D139 | 2026-12-27 | The route: keep the measured pipeline, count agreement between sites in code, add one hosted-model call that judges held pages, let code alone decide what goes out. Three stages, each leaving a working tool. Out with no person: 3 or more sites and the brand's site not against, or the brand's own page for the exact product that we downloaded ourselves with no page against. | Chosen from three designs by a judge, then attacked by three skeptics (`docs/review-and-route-2026-12-27.md`). No route reaches 90% and 95% from web pages alone: the ceiling is about 83%, about 90% with copies. | In force | |
+
 ### Phase 6: agent version vs pipeline (2026-12-16 onward)
 
 | ID | Date | Decision | Why | Status | Result |

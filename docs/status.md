@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 5 signed off by VR on 2026-12-16 (D101). Next: Phase 6, the agent version, measured against the fixed pipeline on the 45 fresh products (D99). Then Phase 7 (one command, hardening) and Phase 8 (upload page, API).
+**Current:** Phase 7, the route to the goal (D139 to D149), started 2026-12-27. Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
 
 ## Phases
 
@@ -15,6 +15,8 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 4 | Model benchmark | 2026-12-14 | 4 models tie; 4B stays (D58) | `phase4-results.md` |
 | 4b | Web search for pages, page checks | 2026-12-15 | accuracy 94.4%, coverage 61.9% | `phase4b-results.md` |
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
+| 6 | Agent version against the fixed pipeline | closed 2026-12-27 (D140) | about a tie on the same 25 products (pipeline 84 right, 14 wrong; agent 80 right, 17 wrong); the fixed pipeline stays the default | `phase6-results.md` |
+| 6b | Retrieval and reading fixes; read all search results; the clean test | closed 2026-12-27 (D140) | clean 40: coverage 55% to 70% (75% with saved copies), accuracy 87% | `phase6b-results.md`, `phase6b-20pages.md`, `review-and-route-2026-12-27.md` |
 
 ## Carry-overs (open items)
 - **Weight with or without the cable (2026-12-25):** a shop page gave 345 g for the DT 770 Pro and did not say it includes the cable (key: 270 g without); it went out unseen. Fix 14 only catches pages that say "with cable".

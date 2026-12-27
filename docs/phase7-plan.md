@@ -1,51 +1,92 @@
-# Phase 7 plan: the tool path and hardening (EARLY DRAFT)
+# Phase 7 plan: the route to the goal
 
-Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
+Decisions: D139 to D151. Background, the month's review and the evidence: `docs/review-and-route-2026-12-27.md`.
 
-## Goal
-Make the pipeline safe to run unattended on a messy feed: a run can fail, repeat or meet bad rows without losing products, duplicating them or hiding a failure. Accuracy and coverage are **not** the target of this phase; they must stay the same, except where a carry-over fix is measured on purpose (long pages).
+## Where the phase stands (kept current; the one list)
+Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. Today, on the clean 40 (studied products): 70% coverage, 75% with saved copies, 87% accuracy. Product view: 17 of 40 products have every key value right (19 with copies).
 
-## Fixed constraints (rule 17)
-Automated with no manual steps, free, within site rules, not category-specific, shippable to someone else.
+**The big items, in order**
 
-## Fundamentals (rule 6)
-Read before building (about 1 hour in all):
-1. Marc Brooker, "Timeouts, retries, and backoff with jitter" (Amazon Builders' Library). Which errors to retry, why waits grow, why random jitter stops every client retrying at the same moment.
-2. "Making retries safe with idempotent APIs" (Amazon Builders' Library). A retry is only safe if doing the work twice has the same effect as once.
-3. Brandur Leach, "Designing robust and predictable APIs with idempotency" (Stripe blog). Idempotency keys, in a payments setting.
-4. SQLite docs, "UPSERT" (`INSERT ... ON CONFLICT DO UPDATE`). One statement that makes a write idempotent.
-5. Optional: Kleppmann, *Designing Data-Intensive Applications*, chapter 5, "Handling write conflicts" (last write wins and its cost).
+| # | Item | What it is for | State |
+|---|---|---|---|
+| 1 | Count agreement between sites in code; replay on the 85 earlier products (free) | The base of the release rule | Next. Waits for VR's signature below |
+| 2 | The hosted judge on ONE product (the Aeron), mid and small model side by side, counted by hand with VR; then a second product of the main wrong-value kind | Does the paid judge help at all, and what does a product cost | Waits for item 1, the account (VR) and the signature |
+| 3 | The rest of the build: the judge's claims into our checks, the release rule, review per value, one command, the three-row report with the product count | The tool | Pending |
+| 4 | Development run on 8 of the 85 earlier products, one break on purpose, then the freeze (a local commit) | Proof it runs end to end before the scored run | Pending |
+| 5 | The scored run, once, on the clean 40 | The result | Pending |
+| 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | Pending |
+| 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
+| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | After item 5 |
+| 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
 
-Toy (plain Python and SQLite, no project code), `toys/retry_toy.py`:
-- A fake "add stock" service that fails at random (30% timeouts) and sometimes succeeds but loses the reply.
-- Run 100 requests three ways: no retries; retries with plain `INSERT`; retries with an idempotency key and upsert.
-- Count: requests lost, stock double-counted, final total vs the right total.
-- Prediction first (rule 3).
+**Parked or not tried (re-read at the phase end; D151)**
 
-## Scope (proposed, time-boxed to about 3 working days)
-| Part | What | Phase topic |
+| Idea | From | Why parked |
 |---|---|---|
-| A | Break-it baseline on today's code, before building anything: killed run, same feed twice, duplicate SKU, broken rows, Ollama down mid-run, injected timeouts, too-long page. Count lost, duplicated and silently wrong products. | break it first |
-| B | One SQLite store: current values per SKU plus a history row per run; writes by upsert. Replaces "one CSV per run" as the place a SKU's value lives. | idempotency, SQL |
-| C | Conflicting updates on the same SKU: a rule for which write wins (VR designs it). | conflicting updates |
-| D | Retries for passing faults only (timeout, connection drop, server busy), backoff with jitter, a cap; never for a wrong answer or a too-long page (VR designs the split). | retries |
-| E | Bad feed check before a run: required columns, duplicate SKUs with different content, empty names, absurd values; bad rows quarantined with a reason; the run stops if too many are bad (VR sets the limit). | bad supplier feed |
-| F | Run report with rates per reason, including a reason for every rejected value (carry-over), and a warning when a rate jumps against the last run. | monitoring |
-| G | Reconciliation queries in SQL: every feed SKU has a store row, no orphans, counts by status match the run report. | reconciliation, SQL |
-| H | Two carry-overs: long pages (options compared first, rule 17, measured on dev) and the repeating "replayed:" marker (a small idempotency bug). | carry-overs |
+| Remove the title filter, so all 20 search results are read ("all 20 pages") | VR | On hold since 2026-12-27; 2 of 18 no-page products were lost to the filter. Put to VR after item 5 |
+| Marks for mandatory fields per category | VR (the old tool worked this way) | After the first result (D141) |
+| Key specs per category plus open columns | VR | Spec names must be merged first |
+| Compare other providers (Gemini, OpenAI) as the judge, price and terms | VR | Not chosen at D142; open if the first product disappoints or costs too much |
+| A written answer on the terms for saved page copies | Claude | Needed before copies are on in the tool (D144) |
+| A second source for missing values: a supplier or brand feed | Review | The real way past the page ceiling; outside this phase |
+| Erase the answer keys from the public history; an Icecat licence notice | Claude | VR chose the easy-to-undo option (D150); check how much of the key is Icecat data first |
+| Owed from 6b: the 2-minute story, the explain-backs, spec counts for five products | Claude, VR | Moved here at the close of 6b |
 
-## Proposed done criteria (to agree)
-1. Break-it suite runs automatically: every planted failure ends with 0 lost products, 0 duplicate rows, and a recorded reason (no silent fallback). Before and after counts reported.
-2. Same feed run twice: the store is identical (row count and a checksum of values). Replay output does not change when replayed again.
-3. Injected passing faults: all products finish. Permanent faults: retried 0 times.
-4. Bad feed: 100% of planted bad rows quarantined with a reason, 0 good rows quarantined.
-5. Every rejected value has a reason (0 blanks); the run report lists rejection counts per field and reason.
-6. Reconciliation queries return 0 differences on a clean run and find each planted difference.
-7. Dev replay through the new store: accuracy and coverage unchanged (0 differences). The long-page fix is measured separately on dev, with a prediction first. Test is not scored in this phase unless VR decides otherwise.
-8. Phase story told (rule 13); explain-backs on B, C, D done (rule 12).
+**Done**
 
-## Open decisions (one at a time)
-- Scope and time-box above.
-- Assumptions 21, 38 to 41 (`docs/assumptions.md`).
-- Conflict rule for the same SKU (C), retry split (D), bad-feed limit (E): VR designs, Claude builds.
-- Long pages: trim, split into parts, or a larger context window (rule 17 table before building).
+| Item | Result |
+|---|---|
+| The review of the month and the route | 2026-12-27, `docs/review-and-route-2026-12-27.md` |
+| The decisions (D139 to D151) | 2026-12-27 |
+| Answer keys out of the public repo's current version | 2026-12-27, pushed `404f7c3` |
+
+## Before the phase (gate 1)
+
+**Assumptions it leans on:** #62 (agreeing sites are separate opinions), #63 (a strong hosted model judges "our exact product" better), #64 (the page ceiling is about right), #60 and #6 (the keys are right enough; no person has checked them), #61 (a copy is text the provider already held).
+
+**What limits the numbers today:** pages. Of 60 values not right on the clean 40: 23 on products with no usable page, 21 wrong, 10 lost though a page states them, 6 on no page we read.
+
+**The ceiling (D151):** if every page we read were read and judged perfectly, about 83% coverage on the clean 40; about 90 to 91.5% with saved copies, and that leans high. So this phase cannot reach 90% coverage from the tool alone. It can reach 95% accuracy on what goes out with no person, and a higher total after review.
+
+**Open carry-overs that touch this phase:** the two wrong-variant cases in `docs/status.md` (weight with or without the cable; a size-less value passing as the asked size) are exactly the judge's job.
+
+## How one product flows
+1. In: a product file and a field list. Out: a filled file, a review list, a run report.
+2. Find and read, as today: one search, our own download, the provider's saved copy where a site refuses us (test only), the local model reads each page into a value plus a quote, code checks the quote.
+3. Count agreement in code. Three or more sites, and the brand's own site not against: settled, no paid call.
+4. Everything else is open. A product with open fields gets one call to the hosted model, with every candidate value, its site and quote, and the text of every page we hold.
+5. The model says, per open field: the value the evidence supports, the page, the exact quote, and why the page is this exact product. Or that it cannot tell. Never from memory.
+6. Code checks every claim: the quote must be found in text we hold. One site against another and the model cannot tell: blank, both values on the review list.
+7. Release rule, in code (D139). Everything else with a checked quote goes on the review list, value by value. For this test, two-site values and port counts go to review.
+8. Stage 3, only if its one-product try shows a gain: the model may ask for a search through our own search tool (D143). A value seen only in a search summary is a lead, never evidence. GitHub and Icecat hosts are dropped from any such search.
+
+## What this test can show (gate 2: signed by VR before any scored run)
+
+| Run | What it can show | What it cannot show | What we do with the result |
+|---|---|---|---|
+| A. Agreement count in code, replayed on the 85 earlier products. Free: no model, no credits | That the code gives the same count as the earlier hand count: about 149 of 150 right in the 3-site tier, within 1 or 2 | That the rule holds on new products; the rule was shaped on these 85 | Matches: go on. Does not match: find the difference before anything else |
+| B. The hosted judge on one product (the Aeron), mid and small model; then one more product | Whether the judge returns right values with a quote our code can find; the cost of a product | That it helps in general: two products | Go if at least 3 of 5 values are right with a findable quote and the cost fits 20 dollars for the plan. If not: stage 1 only, no more spending |
+| C. Development run on 8 of the 85 earlier products (never the clean 40) | That the command runs end to end; that at most 1 wrong value goes out with no person | A score to quote: these products shaped the rules | Fix what breaks, then freeze in a local commit |
+| D. The scored run, once, on the clean 40, with saved copies | The three rows and the product count on the key as it is, then on the key after VR's check | Whether it holds on products we have not studied; which model is better; anything outside the five categories | Reported as it comes. Not rerun and not tuned on, whatever the result. At best: "reached on studied products, not yet confirmed" until run 8 |
+
+**The most it can move (the ceiling for run D):** coverage of everything written cannot pass about 90%. **Claude's estimate:** everything the tool writes about 83% coverage and 94% accuracy (range 78 to 88% coverage); out with no person 95% accuracy or more, at 35 to 55% coverage; after review about 86% and 97%. Estimates, not measurements.
+
+**What makes the result weaker than it looks:** the clean 40 have been looked at many times; the key was made by a model and no person has checked it; the key was public on GitHub until 2026-12-27 (stages 1 and 2 give the judge no web access, so it cannot reach it; stage 3 drops those hosts); copies are test-only.
+
+**Before run D:** the code is frozen in a local commit, and that commit is written here: ______
+
+**VR's guess and signature** (type it in the chat; Claude copies it here word for word):
+- Row 1, everything written: coverage ___ accuracy ___
+- Row 2, out with no person: coverage ___ accuracy ___
+- Row 3, after review: coverage ___ accuracy ___
+- How sure: ___
+- Signed by VR on: ___
+
+## Done criteria (gate 3: ticked against the real output before "done")
+1. One command takes a product file and a field list and writes a filled file, a review list per value and a run report.
+2. The report prints the three rows together and the product count per category and in total.
+3. Spending is stopped in code at 18 dollars, and the spend is printed after every run.
+4. Runs A to D are done as signed, D once, on a frozen commit.
+5. The result is stated in the allowed words only, with the key as it is and the checked key.
+6. The phase-end gate is done: a cold review, the parked list re-read with VR, where the limit sits with each miss labelled by step.
+7. The 2-minute story, and the learning log, decisions, assumptions and session note are current.
