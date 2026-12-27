@@ -247,3 +247,4 @@ Rule D135 was chosen on the 40 clean-test products, not on these. Saved searches
 - **Shows:** whether the gain of D135 holds on other products, and whether "3 or more sites agree" stays right there. **Does not show:** a clean level; the 6b fixes were written from these products. No page copies (their searches carried no page text).
 - **Can gain at most:** about 117 values on the fresh 45 and 44 on the old 40 are missing. Some sites refuse now that answered before, and the other way round.
 - **Then:** holds (3 points or more on each set): the default stays. No gain: the 15 points were specific to the 40.
+- **Guesses before the result (rule 3):** VR: over 10 points, the gain holds at about the same size. Claude: 5 to 10 points (think so): these sets already read up to 5 pages on most products, and more of their sites refuse us.
