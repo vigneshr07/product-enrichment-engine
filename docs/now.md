@@ -2,6 +2,7 @@
 
 Read this first. Rewritten (never appended) at the end of every session; at most 15 lines.
 
+- **STOPPED by VR on 2026-12-27 (said on a call): the whole project, not only Phase 6b. Do no work from this note unless VR says to start again.** Everything below is the state at the stop.
 - **Where we are:** Phase 6b, still open by VR's decision (2026-12-27) until its big items are done; Phase 7 after that. **The list, with done, in progress and pending, is at the top of `docs/phase6b-plan.md` ("Where the phase stands"). Keep it current.**
 - **Goal:** 90 to 95% coverage and accuracy, all categories together; a direction, not a pass mark (D129). Work on the biggest things first (the 80/20 principle at the top of `CLAUDE.md`).
 - **Numbers today (products we have studied, so not clean scores):** the 40 clean-test products: 55% coverage with 5 pages, 70% reading all results, 75% with the provider's saved copies (test only); accuracy 87%. The 45 newer products: 58% to 63% coverage, accuracy 87% down to 82%. Results: `docs/phase6b-20pages.md`, `docs/phase6b-results.md`.
