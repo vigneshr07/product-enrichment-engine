@@ -13,6 +13,7 @@ The gap on the 40 clean-test products: 49 of 199 values. 36 of them are on pages
 | 2 | Pages for another product or another version (the largest single cause of wrong values) | 10 wrong | Pending: size and propose first |
 | 3 | The values that are not found: lost in reading or in our checks though a page states them (13), no usable page (9), on no page we read (4) | 26 | Pending: size first |
 | 4 | Whom to believe when pages disagree (majority voting fixed 5 and broke 3) | 7 wrong | Pending: VR decides after item 1 |
+| 4b | The agent as judge of the pages we have (VR's idea): all 20 pages are read; where pages disagree or a page may be another product, the agent sees the values and their sources and decides. Free test first on the 40 products: current rule against majority of sites against the agent. Its new searches only for products that still have blanks (about 20 credits). The fair agent test | 17 wrong | **To discuss with VR** when item 1 is done |
 | 5 | Build what VR decided: review per value (D136) and the agreement rule (D137, if the trusted group is at least 95% right on the 85). Handles review, not coverage | | **Decided**; build waits for item 1 |
 | 6 | Confirm everything on new products, once, after items 2 to 5 are built | | Pending; 100 more credits approved by VR |
 
