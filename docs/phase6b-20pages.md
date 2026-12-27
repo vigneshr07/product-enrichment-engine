@@ -717,3 +717,26 @@ Right values of the graded fields (ports counted as one field). Every spec liste
 
 # Tavily's terms on stored page text (read 2026-12-27; background, not legal advice)
 Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothing clearly allows or forbids putting specs from the returned page text into a catalog, or storing them. The customer carries the rights risk (Platform 6.4, 12, 13.2; AUP 5). AUP section 2 limits automated extraction and storing "except as expressly permitted". Sites that block crawlers are not mentioned. So copies stay test-only (D124); shipping them needs a written answer from Tavily or a lawyer.
+
+# The 23 wrong values by cause (all 20 results plus copies; read by hand 2026-12-27)
+| Cause | Values | Examples |
+|---|---|---|
+| The page was another product or another version | 10 | Pendleton's cotton shirt for the wool one; a cushion's size on Fermob's chair page; a 12-inch Mainstays shelf; other Acer and Philips versions |
+| The right value was on other pages, and our rule picked the wrong one | 7 | HAY bookcase: 5 sites say 85.5 cm, we took one page's 83.8; prAna pants: 4 sites say zip, we took "snap button" |
+| Port counts | 3 | USB-C 2 for 1, DisplayPort 1 for 2 |
+| The reader took the wrong sentence | 2 | "What is noise cancelling?" from a help text read as yes |
+| A missing unit | 1 | 521.8 mm read as cm |
+
+About 17 of the 23 are one question: is this page our exact product, and whom do we believe when pages disagree. No cause is tied to one category.
+
+# The list (VR, 2026-12-27), in order
+1. **Running:** the check of "read all 20" on the 85 earlier products.
+2. **Decide after it, together (VR):** the agreement rule (3 or more sites agree, none against: trusted; alone or disputed: to a person); whom to believe when pages disagree (7 wrong values); review per value instead of per product.
+3. Spec counts for the five products: today's pages against all 20 (owed).
+4. Key specs per category plus open columns (VR's idea; needs spec names merged).
+5. Confirm on new products: needs search credits (about 9 of the 150 left; VR's call).
+6. Terms for saved copies: a written answer from the provider or a lawyer before anything beyond testing.
+7. The Phase 6 verdict (agent or fixed pipeline; now about a tie).
+8. Close Phase 6b: the story, the learning log, explain-backs (some due 2026-12-28 and 29).
+9. Housekeeping: park the project-detail quiz items; push the local commits (needs VR's yes).
+Parked: the agent's other 15 products; the extract call (no gain). Later: the LangGraph toy, Phases 7 and 8.
