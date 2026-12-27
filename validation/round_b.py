@@ -55,6 +55,7 @@ SHORT_TITLES = HERE / "products_short_titles.csv"
 CLEAN = HERE / "products_clean.csv"              # the clean test's products (Phase 6b): never seen before the test
 RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the provider's page text (--held, D124)
 OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first outcome, shared by the runs of a test
+EXTRACTED = DATA / "tavily_extracted.jsonl"      # --extracted: page text from the provider's extract call (test only, VR 2026-12-27)
 HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
 
 MAX_DOWNLOADS = 5          # --pages changes it (20: every result of the search we paid for)
@@ -320,6 +321,8 @@ def main():
                              "third_party_copy, test only, D124) and each address's first outcome, so every "
                              "run meets the same web")
     parser.add_argument("--pages", type=int, default=MAX_DOWNLOADS, help="fixed pipeline: pages opened per search")
+    parser.add_argument("--copies", type=int, default=3, help="third party's copies read per product")
+    parser.add_argument("--extracted", action="store_true", help="test only: copies from the provider's extract call first")
     parser.add_argument("--no-early-stop", action="store_true", help="a strong brand page does not end the look")
     parser.add_argument("--search-only", action="store_true",
                         help="make each product's first search and stop, so every later run starts from the same results")
@@ -426,6 +429,10 @@ def main():
                                   [p for p in passing if p is not best] if args.read == "all" else ())
             from enrichment import fixes
             if fixes.on("third_party_copy"):
+                if args.extracted:   # its fuller text takes the place of the saved copy where we have it
+                    text = {r["url"]: r["raw_content"] for r in map(json.loads, EXTRACTED.open())} if EXTRACTED.exists() else {}
+                    missed = [{**c, "held": steps.held_text({"raw_content": text.get(c["url"], "")}) or c.get("held")} for c in missed]
+                steps.COPY_PAGES = args.copies
                 out, copies = read_copies(row, page_text_out, out, read, missed, icecat, args.tag, page_info, ask)
                 if copies and best is None:
                     best, found_by = steps.best_page(copies), "copy"
