@@ -729,5 +729,35 @@ Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothi
 
 About 17 of the 23 are one question: is this page our exact product, and whom do we believe when pages disagree. No cause is tied to one category.
 
+# "Read all results" checked on the 85 earlier products (2026-12-27; saved searches, no credits, no copies)
+First half, the 45 newer products. The 40 older ones: see `docs/now.md` for the state of the run.
+
+| The 45 newer products | Up to 5 pages, early stop | All results |
+|---|---|---|
+| Coverage | 58% (159 of 276) | 63% (174) |
+| Accuracy | 87% | 82% |
+| Wrong values | 24 | 37 |
+| Usable pages per product | 1.4 | 4.7 |
+
+- **+5 points coverage, -5 points accuracy.** 20 values gained from blanks; 5 right values turned wrong; 8 new wrong values in fields that were blank. On the 40 clean-test products the gain was 15 points at the same accuracy.
+- **Why smaller here:** 36 missing values sit in products with no usable page (their sites refuse us; these searches carry no saved copies), and these products were already squeezed by the 6b fixes.
+- Guesses: VR over 10 points; Claude 5 to 10. This half: 5.
+- **So more pages need the question "which page and which value do we believe" answered**, or accuracy pays for the coverage.
+
+# Products with no usable page: 18 of 85 (2026-12-27)
+9 of the 40 clean-test products and 9 of the 45. Per product on average: about 25 links from the search, 17 pass our title filter, 6 to 9 open, 5 are usable.
+
+Top 5 search links of each of the 18, judged by their titles (approximate):
+
+| What the top 5 show | Products |
+|---|---|
+| The right page is there, and the site refuses us or the download failed | 9 (Sunspel, Pottery Barn, Mainstays at Walmart, Argos, West Elm, Loaf, Ameriwood, Cotswold, Vida) |
+| The right page is not in the top 5 at all | 7 (Reiss, ClosetMaid, Room Essentials, Linon, Baumhaus, Safco, Crate & Barrel) |
+| The right page is there, and our title filter dropped it | 2 (Panasonic's own spec page; Dunelm for the Vida bookcase) |
+
+- So for 7 products the search itself is weak (VR's suspicion); for 9 the block is; the filter costs 2.
+- **The title filter** (`matching.keep_result`: brand and half of our words in the title, address or snippet) is from the days of 5 pages per product. D135 kept it: "all 20" is really "every result that passes the filter", about 17 of 25. VR expected all 20. **Removing it is on hold (VR, 2026-12-27), to be decided in the next session.** Claude's proposal: remove it, keep only the Icecat exclusion and the skip of social and review pages, and replay free from saved searches to see products without a page, right values and wrong values.
+- Whether another search provider returns better links than Tavily has not been compared.
+
 # The list of what is left
 At the top of `docs/phase6b-plan.md`, "Where the phase stands".
