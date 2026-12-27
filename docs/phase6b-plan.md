@@ -3,26 +3,31 @@
 ## Where the phase stands (kept current; the one list)
 Goal: 90 to 95% coverage and accuracy, all categories together. Today: 75% coverage with saved copies (70% without), 87% accuracy, on products we have studied. Rule: work on the few big things first (80/20).
 
-**The big items: these carry most of the gap**
+**The big items: these carry most of the gap** (order set by VR, 2026-12-27)
 
-| # | Item | State |
-|---|---|---|
-| 1 | Check "read all 20 search results" on the 85 earlier products | **In progress** (2026-12-27), no credits |
-| 2 | Build what VR decided: review per value (D136) and the agreement rule (D137: 3 or more sites agree and none against is trusted; alone or disputed goes to a person; adopted if that group is at least 95% right on the 85). Behind about 17 of the 23 wrong values and the review load | **Decided 2026-12-27**; build waits for item 1 |
-| 2b | Whom to believe when pages disagree (7 wrong values; majority voting fixed 5 and broke 3) | Pending: VR decides after item 1 |
-| 3 | The 26 values that are simply not found (13 lost in reading or checks, 9 no usable page, 4 on no page we read). Size it first | Pending |
-| 4 | Confirm everything on new products, once, after item 2 is built | Pending; 100 more credits approved by VR |
+The gap on the 40 clean-test products: 49 of 199 values. 36 of them are on pages we already have (23 wrong, 13 lost), so fixing all of those would give about 93% coverage. That is an upper limit.
+
+| # | Item | Values | State |
+|---|---|---|---|
+| 1 | Check "read all 20 search results" on the 85 earlier products | | **In progress** (2026-12-27), no credits |
+| 2 | Pages for another product or another version (the largest single cause of wrong values) | 10 wrong | Pending: size and propose first |
+| 3 | The values that are not found: lost in reading or in our checks though a page states them (13), no usable page (9), on no page we read (4) | 26 | Pending: size first |
+| 4 | Whom to believe when pages disagree (majority voting fixed 5 and broke 3) | 7 wrong | Pending: VR decides after item 1 |
+| 5 | Build what VR decided: review per value (D136) and the agreement rule (D137, if the trusted group is at least 95% right on the 85). Handles review, not coverage | | **Decided**; build waits for item 1 |
+| 6 | Confirm everything on new products, once, after items 2 to 5 are built | | Pending; 100 more credits approved by VR |
+
+The phase stays open until these are done (VR, 2026-12-27). Phase 7 after that.
 
 **Smaller items**
 
 | # | Item | State |
 |---|---|---|
-| 5 | Spec counts for the five products: today's pages against all 20 | Pending (owed by Claude) |
-| 6 | Key specs per category plus open columns (VR's idea; spec names must be merged first) | Pending |
-| 7 | Terms for the provider's saved copies: a written answer before anything beyond testing | Pending |
-| 8 | The Phase 6 verdict: agent or fixed pipeline (now about a tie) | Pending: waits for items 1 and 2 |
-| 9 | Close the phase: the story, the learning log, VR's explain-backs | Pending |
-| 10 | Housekeeping: park the project-detail quiz items; push the local commits (needs VR's yes) | Pending |
+| 7 | Spec counts for the five products: today's pages against all 20 | Pending (owed by Claude) |
+| 8 | Key specs per category plus open columns (VR's idea; spec names must be merged first) | Pending |
+| 9 | Terms for the provider's saved copies: a written answer before anything beyond testing | Pending |
+| 10 | The Phase 6 verdict: agent or fixed pipeline (now about a tie) | Pending: waits for items 1 and 2 |
+| 11 | Close the phase: the story, the learning log, VR's explain-backs | Pending |
+| 12 | Housekeeping: park the project-detail quiz items; push the local commits (needs VR's yes) | Pending |
 
 **Done**
 
