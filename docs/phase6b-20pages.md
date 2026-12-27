@@ -730,7 +730,17 @@ Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothi
 About 17 of the 23 are one question: is this page our exact product, and whom do we believe when pages disagree. No cause is tied to one category.
 
 # "Read all results" checked on the 85 earlier products (2026-12-27; saved searches, no credits, no copies)
-First half, the 45 newer products. The 40 older ones: see `docs/now.md` for the state of the run.
+| | Up to 5 pages, early stop | All results |
+|---|---|---|
+| The 45 newer products: coverage, accuracy | 58% (159 of 276), 87% | 63% (174), 82% |
+| The 40 older products: coverage, accuracy | 81% (185 of 229), 96% | 88% (201), 96% |
+| All 85: coverage | 68% (344 of 505) | 74% (375) |
+
+The 40 older: tshirts 77% to 94%, monitors 78% to 87%, headphones 91% to 94%, bookcases 80% to 78%; wrong values 7 to 8. Guesses for the gain: VR over 10 points, Claude 5 to 10; it is 5 and 7, 6 on all 85.
+
+**The agreement rule on the 85 (D137's bar, set before the result): passed.** Values that 3 or more sites give and none disputes: 148 of 150 right (99%); the 2 misses are one bookcase's sizes, 1 cm off. That group is 43% of all filled values. One site alone and undisputed: 87% right; one site against others: 55%.
+
+The 45 newer products in detail:
 
 | The 45 newer products | Up to 5 pages, early stop | All results |
 |---|---|---|

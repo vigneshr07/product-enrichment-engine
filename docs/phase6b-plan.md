@@ -9,7 +9,7 @@ Findings behind the order: on the 40 clean-test products the gap is 49 of 199 va
 
 | # | Item | Size | State |
 |---|---|---|---|
-| 1 | Check "read all results" on the 85 earlier products | | **In progress**: the 45 newer done (58% to 63% coverage, 87% to 82% accuracy); the 40 older running, then score both and check D137's 95% bar |
+| 1 | Check "read all results" on the 85 earlier products | | **Done 2026-12-27:** coverage 68% to 74% on the 85 (newer 45: 58% to 63%, accuracy 87% to 82%; older 40: 81% to 88%, accuracy 96%). D137's bar passed: 148 of 150 trusted values right |
 | 2 | **Which page and which value to believe.** One free test on saved pages of three ways to decide: today's rule, agreement between sites, the agent as judge (VR's idea: it sees the values and where each came from). Covers pages for another product or version, and whom to believe when pages disagree | 23 wrong on the 40, 37 on the 45 | Pending: **to discuss with VR first** |
 | 3 | Build the winner of item 2, with review per value (D136) and the agreement rule (D137) | | D136 and D137 decided; build after items 1 and 2 |
 | 4 | **Products with no usable page** (18 of 85): 9 blocked, 7 where the search returned no right page in its top 5, 2 lost to our title filter. Ways in: remove the title filter (**on hold, VR decides**); saved copies (needs the terms answer); a second search in other words (the agent, a few credits); another search provider (not compared) | 36 values on the 45, 9 on the 40 | Pending |
