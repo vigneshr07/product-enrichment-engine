@@ -42,3 +42,8 @@ toys/promptfoo/results*
 data/sitemaps/
 data/library_4b/
 data/validation/
+
+# Answer keys stay on the local machine only: a public key lets a web-searching model find the answers
+validation/labels/answer_key_*
+validation/labels/clean_new30_key.csv
+validation/labels/clean_new30_second_pass.json
