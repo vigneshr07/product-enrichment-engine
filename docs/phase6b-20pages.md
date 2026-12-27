@@ -729,15 +729,5 @@ Platform Terms (May 4, 2026) and Acceptable Use Policy (October 21, 2026): nothi
 
 About 17 of the 23 are one question: is this page our exact product, and whom do we believe when pages disagree. No cause is tied to one category.
 
-# The list (VR, 2026-12-27), in order
-1. **Running:** the check of "read all 20" on the 85 earlier products.
-2. **Decide after it, together (VR):** the agreement rule (3 or more sites agree, none against: trusted; alone or disputed: to a person); whom to believe when pages disagree (7 wrong values); review per value instead of per product.
-3. **The 26 values that are simply not found** (added by VR, 2026-12-27; with copies: no usable page 9, on no page we read 4, lost in reading or checking 13). Bookcases at 48% are the clearest case. Size it first: which are on a page we could reach, and which need another source. One of the big items for the 90% goal, with 1, 2 and 6.
-4. Spec counts for the five products: today's pages against all 20 (owed).
-5. Key specs per category plus open columns (VR's idea; needs spec names merged).
-6. Confirm on new products. **VR approved 100 more search credits for this test (2026-12-27).** To run once, after the rules of item 2 are decided and built: new products can be used as a clean test only one time.
-7. Terms for saved copies: a written answer from the provider or a lawyer before anything beyond testing.
-8. The Phase 6 verdict (agent or fixed pipeline; now about a tie).
-9. Close Phase 6b: the story, the learning log, explain-backs (some due 2026-12-28 and 29).
-10. Housekeeping: park the project-detail quiz items; push the local commits (needs VR's yes).
-Parked: the agent's other 15 products; the extract call (no gain). Later: the LangGraph toy, Phases 7 and 8.
+# The list of what is left
+Moved to `docs/todo.md`.
