@@ -740,6 +740,8 @@ The 40 older: tshirts 77% to 94%, monitors 78% to 87%, headphones 91% to 94%, bo
 
 **The agreement rule on the 85 (D137's bar, set before the result): passed.** Values that 3 or more sites give and none disputes: 148 of 150 right (99%); the 2 misses are one bookcase's sizes, 1 cm off. That group is 43% of all filled values. One site alone and undisputed: 87% right; one site against others: 55%.
 
+Rechecked by a second, separate count in the next session (2026-12-27): all 349 values get the same site counts. The trusted group is 147 or 148 of 150 right, depending on one monitor's screen size (4 sites say 31.5, the key says 32: wrong by the strict rule the 10 test monitors are scored with, right by the half-inch rule). The bar is passed either way. Also seen: 3 or more sites for and someone against, 22 of 22 right; 2 sites and none against, 53 of 56; the trusted group is 49% of filled values on the 45 newer products and 38% on the 40 older.
+
 The 45 newer products in detail:
 
 | The 45 newer products | Up to 5 pages, early stop | All results |
