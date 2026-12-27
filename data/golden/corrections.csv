@@ -7,3 +7,6 @@ ic-79566321,dimensions,441.4 mm x 27.8 mm x 5.07 mm,441.4 mm x 277.8 mm x 50.7 m
 ic-3517391,dimensions,444 mm x 335 mm x 176.5 mm,,"Icecat value is the size WITH stand (depth 177 mm with stand); without-stand size unknown, so dropped from the key (hand-check 2026-12-02)"
 ic-33266265,ports,HDMI:1.4; DP:1.2; VGA:1; DVI:0,HDMI:1; DP:1; VGA:1; DVI:0,"Philips 241B7QPJEB spec sheet: VGA, DisplayPort 1.2, HDMI 1.4 inputs; Icecat put version numbers in the count field (hand-check 2026-12-02)"
 ic-14527716,color,Black,White,"Philips spec page for 229C4QHSW/69, checked by VR 2026-12-25: front bezel, rear cover and foot are all white; the maker's PDF datasheet says the same (front bezel: White)"
+ic-37882587,resolution,1920 x 1080 pixels,1920 x 1200 pixels,"Philips 245P2EB leaflet (documents.philips.com) says 1920 x 1200, 16:10; same as the Phase 4 hand check. Approved by VR 2026-12-27"
+ic-26615,dimensions,414 mm x 406 mm x 180 mm,,looks like the size with stand; the field is without stand; no maker document found. Not graded (VR 2026-12-27)
+ic-120589481,refresh_rate,310 Hz,,ASUS lists 310 Hz as maximum on the spec page and as overclocked on the product page; the rule excludes overclock. Not graded (VR 2026-12-27)

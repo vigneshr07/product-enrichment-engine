@@ -1,6 +1,6 @@
 product_id,field,value,source,notes
 ic-120589481,screen_size,24.5,Icecat (golden test set),
-ic-120589481,refresh_rate,310,Icecat (golden test set),
+ic-120589481,refresh_rate,unknown,Icecat (golden test set),"corrected 2026-12-27 (VR), see data/golden/corrections.csv"
 ic-120589481,resolution,1920x1080,Icecat (golden test set),
 ic-120589481,color,black,Icecat (golden test set),
 ic-120589481,panel_type,IPS,Icecat (golden test set),
@@ -40,7 +40,7 @@ ic-26615,resolution,1280x1024,Icecat (golden test set),
 ic-26615,color,unknown,Icecat (golden test set),
 ic-26615,panel_type,unknown,Icecat (golden test set),
 ic-26615,ports,unknown,Icecat (golden test set),
-ic-26615,dimensions,41.40 x 40.60 x 18.00,Icecat (golden test set),
+ic-26615,dimensions,unknown,Icecat (golden test set),"corrected 2026-12-27 (VR), see data/golden/corrections.csv"
 ic-31982624,screen_size,18.5,Icecat (golden test set),
 ic-31982624,refresh_rate,unknown,Icecat (golden test set),
 ic-31982624,resolution,1366x768,Icecat (golden test set),
@@ -50,7 +50,7 @@ ic-31982624,ports,VGA:1,Icecat (golden test set),
 ic-31982624,dimensions,44.10 x 27.80 x 4.50,Icecat (golden test set),
 ic-37882587,screen_size,24.0,Icecat (golden test set),
 ic-37882587,refresh_rate,unknown,Icecat (golden test set),
-ic-37882587,resolution,1920x1080,Icecat (golden test set),
+ic-37882587,resolution,1920x1200,Icecat (golden test set),"corrected 2026-12-27 (VR), see data/golden/corrections.csv"
 ic-37882587,color,black,Icecat (golden test set),
 ic-37882587,panel_type,unknown,Icecat (golden test set),
 ic-37882587,ports,USB-A:1; VGA:1; Audio:1,Icecat (golden test set),

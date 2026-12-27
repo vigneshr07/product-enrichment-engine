@@ -57,7 +57,8 @@ RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the 
 OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first outcome, shared by the runs of a test
 HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
 
-MAX_DOWNLOADS = 5
+MAX_DOWNLOADS = 5          # --pages changes it (20: every result of the search we paid for)
+EARLY_STOP = True          # --no-early-stop: a strong brand page no longer ends the look
 RESULTS = 20
 ANSWERS = DATA / "answer_cache.jsonl"   # model answers by prompt, so fix runs need no model call
 
@@ -262,7 +263,7 @@ def look(row, cands, pages, context, icecat, tag, query_type):
             passing.append(page)
             from enrichment import fixes
             rich = not fixes.on("rich_stop") or int(page.get("useful") or 0) >= steps.RICH_STOP
-            if page["kind"] == "brand site" and page["score"] >= steps.STRONG and rich:
+            if EARLY_STOP and page["kind"] == "brand site" and page["score"] >= steps.STRONG and rich:
                 break   # a clear brand-site match: no need to look further (6b: unless the page is thin)
     return passing, downloads, missed
 
@@ -308,6 +309,7 @@ def read_copies(row, text_out, out, read, missed, icecat, tag, run_info, ask):
 
 
 def main():
+    global HELD, MAX_DOWNLOADS, EARLY_STOP
     parser = argparse.ArgumentParser()
     parser.add_argument("--products", nargs="+", required=True)
     parser.add_argument("--titles", choices=["short", "long", "clean"], required=True,
@@ -317,6 +319,8 @@ def main():
                              "ones also carry the page text the provider holds, used only with the fix "
                              "third_party_copy, test only, D124) and each address's first outcome, so every "
                              "run meets the same web")
+    parser.add_argument("--pages", type=int, default=MAX_DOWNLOADS, help="fixed pipeline: pages opened per search")
+    parser.add_argument("--no-early-stop", action="store_true", help="a strong brand page does not end the look")
     parser.add_argument("--search-only", action="store_true",
                         help="make each product's first search and stop, so every later run starts from the same results")
     parser.add_argument("--tag", required=True, help="names the output, e.g. short or long")
@@ -335,8 +339,7 @@ def main():
         ra.PRODUCTS = SHORT_TITLES
     if args.titles == "clean":
         ra.PRODUCTS = CLEAN
-    global HELD
-    HELD = args.held
+    HELD, MAX_DOWNLOADS, EARLY_STOP = args.held, args.pages, not args.no_early_stop
     rows = ra.products(args.products)
     category = rows[0]["category"]
     ra.use_category(category)

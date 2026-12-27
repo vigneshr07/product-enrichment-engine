@@ -216,3 +216,25 @@ The first attempt (tags `cleanA` to `cleanG`) ran the monitors' four runs and th
 **First attempt's monitor numbers, for the record** (86 key values, runs not comparable): A 41 right, B 58, C 61, G 65.
 
 **The agent's run:** the credits do not cover the agent's own searches for all 40 products (it used 1.8 per product on monitors). It runs on as many products as the credits left allow, the same number per category in id order, fixed before it starts; the comparison of the agent with run C is then made on those products only.
+
+## The 20-page test (VR, 2026-12-27)
+**VR's idea:** one search credit buys 20 results, and the ranking sees only titles, snippets and addresses, never the page. So read them all instead of a few. Downloads cost no credits.
+
+**Found on the way:** the fixed pipeline stopped at the first strong brand page if it *mentioned* 3 of our fields, before anything was read (12 of 40 products). On the 40 products 650 results passed our filter and 382 were never opened. One-product try (CA3, Helly Hansen jacket): 0 of 5 right as it was, 4 of 5 with 5 pages, 4 of 5 with 20.
+
+| Run | What changes |
+|---|---|
+| clean2B | Today's rules, as scored |
+| P5 | No early stop: up to 5 pages |
+| P20 | No early stop: every result that passes the filter |
+| P20X | P20 plus the provider's page-extract call for pages we could not get (test only), as far as the 25 credits left allow; its effect on its own line |
+
+Same searches, reader, checks and combining rules in all. Also reported: **how many key values the pages state at all** (the ceiling of this route), next to how many we got.
+
+### What this test can show (rule 18)
+- **(a) The most it can gain.** clean2B has 109 of 201 right. Of the 92 missing, 27 have no usable page and 9 are on no page we read: 36 that more pages can reach directly (72% coverage). 13 are on a page but not read, 27 were rejected by our checks, 16 are wrong; another page may help some of them.
+- **(b) What differs:** only how many pages are opened. When pages disagree the brand's page still wins; how many pages agree is not used yet.
+- **(c) Already decided?** A gain is likely: the stop rule was found on these products. So this is not a clean score; the size, the wrong values and the ceiling are the open part.
+- **(d) What each result makes us do.** P20 clearly above P5: read all results. About equal: 5 pages without the early stop is enough. Wrong values up: use agreement between pages before reading more. Ceiling under about 85%: search results alone do not reach the goal, another source is needed.
+
+**Signed off by VR (2026-12-27), extract call included.** Guesses for P20 coverage (54% today): VR over 70%; Claude 60 to 65% (think so). Before scoring, three monitor key cells were settled with VR's yes (`data/golden/corrections.csv`): the Philips 245P2EB is 1920x1200; two cells are not graded.
