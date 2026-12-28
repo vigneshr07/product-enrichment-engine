@@ -3,7 +3,7 @@
 Read this first. Rewritten (never appended) at the end of every session; at most 15 lines.
 
 - **Phase 7 (D139 to D166).** The one list is at the top of `docs/phase7-plan.md`. No deadlines (D148). Goal: 90 to 95% coverage, at least 95% accuracy, a direction.
-- **Run E is final: confirmed on new products** (40 never-seen, VR's completed key, 219 values). As shipped: 67% coverage, 95% accuracy written; out with no person 35%, 96% (76 of 79). With copies (test only): 73%, 97%; 40%, 99% (88 of 89). It passes with no room as shipped.
+- **Run E is final: confirmed on new products** (40 never-seen, VR's completed key, 219 values). As shipped: 67% coverage, 94.8% accuracy written (147 of 155, just under the goal); out with no person 35%, 96% (76 of 79). With copies (test only): 73%, 97%; 40%, 99% (88 of 89). It passes with no room as shipped.
 - **Where the 33 points to full coverage sit:** about 12 behind sites that refuse us (accepted, D167); about 5 where the search missed the page; about 4 our own page reading; the rest judging and single cases. The named causes reach about 76% at most. 90 to 95% for all categories is out of reach by web reading alone.
 - **The grading review is in (2026-12-29): every count reproduces; written accuracy is 94.8%, printed as 95%.** Details in the plan. The code review is still open.
 - **Next: Phase 8.** Its plan is an early draft with the backlog on top; VR has not ordered the backlog and nothing in it is approved to build.
