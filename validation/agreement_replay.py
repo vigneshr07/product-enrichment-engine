@@ -51,10 +51,14 @@ def grades_for(category, tag, out_rows, fresh):
     return grades
 
 
-def replayed(category, tag):
+def replayed(category, tag, live=False):
     """The runs replayed from saved pages and saved model answers: (products, their finished rows,
     read_pages(row) -> [(page, what the reader took from it)], pages that no longer pass, the ask).
-    Sets the category, so one category per process."""
+    Sets the category, so one category per process.
+
+    The clean test's products also get every saved copy we hold that passes our page checks, not
+    only the 3 per product the run read (D146). live=True: the local model reads the copies that
+    have no saved answer yet (free; the answers are saved, so the next replay needs no model)."""
     import round_a as ra
     import round_b as rb
     out_rows = list(csv.DictReader(open(DATA / f"round_b_{tag}_{category}.csv")))
@@ -81,7 +85,7 @@ def replayed(category, tag):
     def not_saved(_):
         raise LLMError("not saved")
 
-    ask = rb.CachedAsk(not_saved, llm.model_id())
+    ask = rb.CachedAsk(llm.ask if live else not_saved, llm.model_id())
     same_set = set(ids) | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
                            if r["category"] == category and r["product_id"].startswith("N") == fresh}
     mt.use_corpus([x.get("title") or "" for raw in ((rb.RAW_HELD,) if clean else (rb.RAW_A, rb.RAW_LONG)) if raw.exists()
@@ -89,7 +93,10 @@ def replayed(category, tag):
                    if r["product_id"] in same_set and (not clean or r["query_type"] == "first")
                    for x in r["results"]])   # word rarity exactly as round_b.main builds it
     pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, rb.OUTCOMES if clean else None)
-    passed = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag and r["result"] == "pass"]
+    logged = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag]
+    passed = [r for r in logged if r["result"] == "pass"]
+    # D146: results we could not download ourselves; what the provider holds of them is judged below
+    not_had = [r for r in logged if r["query_type"] != "copy" and steps.could_not_get(r["result"])] if clean else []
     run_info = {"run_id": "agreement", "model": llm.model_id(), "prompt_version": PROMPT_VERSION + "-page"}
     dropped = []
 
@@ -112,6 +119,17 @@ def replayed(category, tag):
                 dropped.append(r["url"])
                 continue
             read.append((page, steps.read_values(row, page, ask, run_info)))
+        held = None
+        for r in not_had:
+            if r["product_id"] != row["product_id"] or r["url"] in seen:
+                continue
+            seen.add(r["url"])
+            if held is None:
+                held = {c["url"]: c for query_type in ("loose", "first") for c in steps.rank_results(
+                    row, rb.saved_results(rb.RAW_HELD, row["product_id"], query_type) or [])}
+            page = steps.check_copy(row, held[r["url"]], r["result"], icecat) if r["url"] in held else None
+            if page and page["result"] == "pass":
+                read.append((page, steps.read_values(row, page, ask, run_info)))
         return read, len(seen)
 
     return rows, {r["product_id"]: r for r in out_rows}, read_pages, dropped, ask, fresh
