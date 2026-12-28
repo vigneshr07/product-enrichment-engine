@@ -95,7 +95,7 @@ def decide_product(row, out, read, claims, fields, counts_fields, same_value, ho
         d = release.decide(ours, out.get(f"{field}_source", ""), found.get(field), claim, recount, field in counts_fields,
                            lambda a, b, field=field: same_value(field, a, b))
         shown = found.get(field) or {"sites_for": [], "against_values": []}
-        if d["value"] and claim and claim.get("url") and same_value(field, d["value"], claim.get("value") or ""):
+        if d["value"] and claim and claim.get("url") and claim.get("value") and same_value(field, d["value"], claim["value"]):
             shown = recount(d["value"])   # the evidence shown is the count the decision used
         lines.append({"field": field, "before": ours, **d,
                       "sites_for": ",".join(shown["sites_for"]), "against_values": ",".join(shown["against_values"]),

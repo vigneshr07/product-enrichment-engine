@@ -95,6 +95,15 @@ class DecideProduct(unittest.TestCase):
         got = self.decide({"weight": claim("accepted", "18", "https://brand.com/x", "brand site", exact=False)})
         self.assertEqual((got["weight"]["value"], got["weight"]["route"]), ("18", "review"))
 
+    def test_a_rejected_claim_with_a_page_and_no_value_does_not_break_the_evidence_columns(self):
+        # found live in run E: the judge named a page, the claim failed our checks, so its value is empty
+        strict = lambda field, a, b: float(a) == float(b)   # noqa: E731  (fails on "", as the real comparison does)
+        rejected = {**claim("rejected", "", "https://a.com/x"), "reason": "quote not on the page"}
+        got = by_field(phase7.decide_product({"product_id": "X"}, self.out, self.read, {"width": rejected, "depth": rejected},
+                                             ["width", "depth"], [], strict, host))
+        self.assertEqual((got["width"]["value"], got["width"]["route"]), ("70", "out"))
+        self.assertEqual(got["depth"]["route"], "blank")
+
     def test_cannot_tell_blanks_the_value_and_keeps_the_candidates_for_the_review_list(self):
         got = self.decide({"depth": claim("cannot tell", "", "")})
         self.assertEqual((got["depth"]["value"], got["depth"]["route"]), ("", "blank"))
