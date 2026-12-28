@@ -149,7 +149,7 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 - With copies
 - Everything written - 78 to 82% coverage, 96 to 98% accuracy
 - Out with no person - 40 to 45% of values, 95 % or better
-- How sure: not given yet (asked)
+- How sure: think so (VR, typed 2026-12-28: "I THINK SO is my confidence on the guess")
 - Signed by VR on: 2026-12-28 (the typed guess is the signature). The run still waits for VR's product list (D161) and a key for it.
 
 ## Done criteria (gate 3: ticked against the real output before "done")
