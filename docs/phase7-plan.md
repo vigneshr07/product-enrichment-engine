@@ -179,6 +179,8 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 
 **What makes the result weaker than it looks:** the lean towards readable shops described above; the products were picked by a model, not drawn from a real catalog; the key is drafted by a model and only partly hand-checked (the out values fully); 90 values out cannot tell 95% from 99%; one wrong value in 90 already makes it 99%, five make it 94%.
 
+**Approved by VR, 2026-12-28:** the run on the drawn 40 with a ceiling of 140 search credits (all that is left this month; about 72 expected) and about 5 dollars for the judge. The run happens while VR writes the key; no value is shown and nothing is graded until the key is in.
+
 **Costs:** about 72 search credits; about 5 dollars for the judge (spent so far 2.98 of 18); about 3 to 4 hours of local reading on the Mac; VR's check, about 2 to 3 hours.
 
 **VR's guess and signature** (typed by VR in the chat on 2026-12-28, copied word for word):
