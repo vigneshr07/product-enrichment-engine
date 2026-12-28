@@ -60,7 +60,13 @@ def replayed(category, tag):
     out_rows = list(csv.DictReader(open(DATA / f"round_b_{tag}_{category}.csv")))
     ids = [r["product_id"] for r in out_rows]
     fresh = ids[0].startswith("N")
-    if not fresh and category == "monitors":   # as the runs: only the old monitors used the short titles
+    # the clean test's 40 products have their own product file, searches and page outcomes, and
+    # their runs read the provider's saved copies (test only, D124, D144)
+    clean = set(ids) <= {r["product_id"] for r in csv.DictReader(rb.CLEAN.open())}
+    if clean:
+        ra.PRODUCTS = rb.CLEAN
+        os.environ["ENRICH_FIXES"] = "all,third_party_copy"   # read when the engine is first imported
+    elif not fresh and category == "monitors":   # as the runs: only the old monitors used the short titles
         ra.PRODUCTS = rb.SHORT_TITLES
     rows = ra.products(ids)
     ra.use_category(category)
@@ -78,10 +84,11 @@ def replayed(category, tag):
     ask = rb.CachedAsk(not_saved, llm.model_id())
     same_set = set(ids) | {r["product_id"] for r in csv.DictReader(ra.PRODUCTS.open())
                            if r["category"] == category and r["product_id"].startswith("N") == fresh}
-    mt.use_corpus([x.get("title") or "" for raw in (rb.RAW_A, rb.RAW_LONG) if raw.exists()
-                   for line in raw.open() for r in [json.loads(line)] if r["product_id"] in same_set
+    mt.use_corpus([x.get("title") or "" for raw in ((rb.RAW_HELD,) if clean else (rb.RAW_A, rb.RAW_LONG)) if raw.exists()
+                   for line in raw.open() for r in [json.loads(line)]
+                   if r["product_id"] in same_set and (not clean or r["query_type"] == "first")
                    for x in r["results"]])   # word rarity exactly as round_b.main builds it
-    pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, None)
+    pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, rb.OUTCOMES if clean else None)
     passed = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag and r["result"] == "pass"]
     run_info = {"run_id": "agreement", "model": llm.model_id(), "prompt_version": PROMPT_VERSION + "-page"}
     dropped = []
@@ -94,7 +101,13 @@ def replayed(category, tag):
             if r["product_id"] != row["product_id"] or r["url"] in seen:
                 continue
             seen.add(r["url"])
-            page = steps.check_page(row, {"url": r["url"], "kind": r["kind"]}, pages, None, icecat)
+            if r["query_type"] == "copy":   # what the search provider holds of a page we could not get
+                held = {c["url"]: c for query_type in ("loose", "first") for c in steps.rank_results(
+                    row, rb.saved_results(rb.RAW_HELD, row["product_id"], query_type) or [])}
+                page = steps.check_copy(row, held[r["url"]], r["http"], icecat) if r["url"] in held else None
+                page = page or {"result": "the copy is no longer held"}
+            else:
+                page = steps.check_page(row, {"url": r["url"], "kind": r["kind"]}, pages, None, icecat)
             if page["result"] != "pass":
                 dropped.append(r["url"])
                 continue
