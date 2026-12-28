@@ -215,6 +215,8 @@ Per category as shipped, everything written: monitors 93% and 97%, headphones 89
 **What limits the goal now: pages, not judging.** No usable page costs 21 points of coverage as shipped, almost all in furniture and bookcases.
 
 
+**The 29 products that had at least one usable page (VR's question, 2026-12-28; a view, not the result: the 11 were set aside after the result was known).** 167 key values. Everything written: 85% coverage (142), 95% accuracy (142 of 150). Out with no person: 46% (76), 96% (76 of 79). Sent to a person: 66 right of 71, 93%. Blank: 17 key values, 13 of them on no page we read. 15 of the 29 products have every key value right, 8 more are one value short. So when the tool finds a page, it covers about 85%; the fall to 67% is the 11 products with no page.
+
 **Why 11 products had no usable page (traced 2026-12-28 from the run's page log; read-only, nothing rerun).** 7 of the 8 bookcases, 3 of the 8 furniture products, 1 apparel product. Every one of the 11 had 20 or more search results; none had a single page pass.
 
 | Cause | Products | Key values | What the log shows |
