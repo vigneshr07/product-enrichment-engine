@@ -191,6 +191,27 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 **The run, 2026-12-28, 16:33 to 18:44 (nothing graded, no value opened; VR's key is not in yet).** Both rows ran for all 40 products: tag `E` as shipped, tag `EC` with copies. 63 search credits (77 left this month), 52 judge calls, 3.95 dollars (spent in all 6.96 of 18). Two stops, neither a result: the declared crash (above), and the local model server (Ollama) quitting at 18:25, restarted by Claude. Time: 2 h 11 min in all; the local model's reading 69 min (424 reads, median 9 s), downloads and page checks about 50 min, the judge 7 min, searches and the rest about 5 min.
 **A second change after the freeze, declared, by VR's yes ("Fix that product", 2026-12-28).** For one product (VM6, the HP monitor) the deciding step had not loaded 19 pages the run had read: 19 country versions of the brand's site, which blocked us later in the same run; the loader then treated every page of that site as not available. Fix (`validation/agreement_replay.py`, `forget_blocks`): a page the run logged as passed is loaded again from its saved file, whatever its site did later. Commit `31e4142`, 1 new test. Checked with saved answers only: the other 39 products come out identical in both rows (432 fields compared). Then VM6 was decided again with one paid call (0.20 dollars; its request is the same in both rows, so the second was reused): 5 of its 7 fields changed in each row. The output as it ran before this fix is kept in `data/validation/run_e_as_run_before_loader_fix/`. Nobody had seen a value or the key. Spent in all 7.16 of 18 dollars.
 
+**Run E: the result (2026-12-28; 40 never-seen products, 220 key values).** Report: `data/validation/run_e_report_2026-12-28.txt` (local).
+
+| Row | As shipped (no copies) | With copies (test only) | VR's guess, as shipped | Claude's estimate, as shipped |
+|---|---|---|---|---|
+| Our rule alone, before the judge and the release rule | 66% coverage, 88% accuracy | 74%, 84% | | |
+| 1. Everything the tool writes | **69% (151), 95% (151 of 159)** | **74% (163), 97% (163 of 168)** | 75 to 80%, 93 to 98% | 60 to 70%, 93 to 96% |
+| 2. Out with no person | **35% (76), 96% (76 of 79)** | **40% (88), 99% (88 of 89)** | 35 to 45%, 95% or better | 28 to 38%, 95% or better |
+| 3. After review, at best, from the key (not a result) | 70%, 98% | 80%, 99% | | |
+
+Products with every key value right: 15 of 40 as shipped, 18 with copies. Per category as shipped, everything written: monitors 94% and 97%, headphones 89% and 92%, apparel 68% and 92%, furniture 31% and 92%, bookcases 29% and 100%.
+
+**The key.** A draft by another model, given by VR. VR reviewed 13 products (73 cells). The other 27 products (143 cells) went to independent checkers who never saw the tool's output, with a second checker on every disagreement: 97 confirmed, 15 corrected by two checkers, 2 set to unknown, 1 unsettled, 28 could not be checked (5 products whose sites refuse automated reading; the draft value is kept and marked). 11 of VR's cells were written in VR's own words and are read into the allowed words by Claude, to be confirmed (`review/key_cells_for_vr.csv`). Final key: 194 known cells, 22 unknown (`validation/labels/answer_key_run_e.csv`, local only).
+
+**The verdict, in the words fixed before the run.** The bar was: out with no person 95% right or better on the checked key, with at least 60 values out. As shipped it is 96% on 79 values, with copies 99% on 89. So the bar is met on the key as it stands. Not yet met in full: D159 asked for VR's own hand check of every value that went out; VR has checked 18 of the 80, independent checkers 56, and 5 rest on an unchecked draft value. And it is at the bar, not clear of it: as shipped one more wrong value would make it 95%, two would make it 94%.
+
+**The three wrong values that went out as shipped:** a sofa's weight from the brand's own page (54 kg against the key's 64); a headphone's connection "wired" from 3 shops, where the product is wireless; a headphone's battery life of 30 hours from 5 sites, where the longest stated is 45. The last two are on sister models of earlier products. With copies only the battery life is left.
+
+**The 69 values not right as shipped, by the step that lost them:** 44 on products with no usable page (11 of the 40 products), 13 where the judge could not tell and no page we read gives the value, 3 wrong and out, 5 wrong on the review list (2 of them port counts), 2 the judge refused though a page gives it, 1 port type not read, 1 turned away by our own check. With copies, 57: 21 no page gives it, 15 no usable page (4 products), 10 the judge refused though a page gives it, 5 turned away by our own check, 4 wrong on the review list, 1 wrong and out, 1 port type not read.
+
+**What it says.** Accuracy holds on new products. Coverage does not: 69% as shipped against 81% on the clean 40 with copies, and the cause is access. 11 of 40 products gave no usable page at all, which is 20 points of coverage; copies bring 7 of them back. The four sister products were not easier: 3 of their 19 values were written wrong, against 5 of 201 on the new ones.
+
 **VR's guess and signature** (typed by VR in the chat on 2026-12-28, copied word for word):
 - Everything written - 75 to 80% coverage, 93 to 98% accuracy
 - Out with no person - 35 to 45% of values, 95 % or better
