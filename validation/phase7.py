@@ -248,7 +248,7 @@ def graded(tag, category, lines, key_path):
     elif fresh:
         scorer, key = score_fresh, score_fresh.load_key()
     elif category == "monitors":
-        return None   # the 10 test monitors use the Phase 4 scorer: not graded here
+        return graded_test_monitors(lines)   # the 10 test monitors: the Phase 4 scorer and the Icecat key
     else:
         import score_round_b as scorer
         key = scorer.load_key()
@@ -264,6 +264,41 @@ def graded(tag, category, lines, key_path):
                            "now": scorer.grade(r["field"], now, exp) if now else "",
                            "before": scorer.grade(r["field"], before, exp) if before else "",
                            "candidate_right": any(scorer.grade(r["field"], c, exp) == "right" for c in cands)})
+    return pieces
+
+
+def graded_test_monitors(lines):
+    """The 10 test monitors, graded as in Phase 4 (enrichment/score.py: the Icecat key with our
+    corrections, screen size to one decimal). The same pieces as graded() gives."""
+    from enrichment.score import compare, extracted_only, load_answers, parse_output, score
+    ids = {r["product_id"] for r in lines}
+    answers = {pid: a for pid, a in load_answers("test").items() if pid in ids}
+    by_field = {(r["product_id"], r["field"]): r for r in lines}
+
+    def outcomes(column):
+        rows = collections.defaultdict(dict)
+        for r in lines:
+            rows[r["product_id"]].update({"product_id": r["product_id"], f"{r['field']}_value": r[column],
+                                          f"{r['field']}_status": "found" if r[column] else "not_found"})
+        return {(d["product_id"], d["field"]): d for d in extracted_only(score(list(rows.values()), answers))}
+
+    def word(detail):
+        return detail["outcome"] if detail["outcome"] in ("right", "wrong") else ""
+
+    now, before, pieces = outcomes("value"), outcomes("before"), []
+    for (pid, unit), d in now.items():
+        r = by_field.get((pid, unit.split(":")[0]))
+        if r is None:
+            continue
+        right_candidate = False
+        if not unit.startswith("ports:"):
+            for c in (c.split("=", 1)[1] for c in r["candidates"].split(",") if "=" in c):
+                try:
+                    right_candidate |= compare(unit, parse_output(unit, c), d["expected"])[0] == "right"
+                except (ValueError, TypeError):
+                    pass
+        pieces.append({"product_id": pid, "category": "monitors", "unit": unit, "route": r["route"],
+                       "now": word(d), "before": word(before[pid, unit]), "candidate_right": right_candidate})
     return pieces
 
 
@@ -315,9 +350,6 @@ def report(tags, flags):
                 routes[r["route"]] += 1
                 rules[r["route"], r["rule"]] += 1
             pieces = graded(tag, category, lines, key_path)
-            if pieces is None:
-                print(f"\n== {tag} {category}: not graded here (the Phase 4 scorer)")
-                continue
             print_rows(f"{tag} {category}", pieces)
             everything += pieces
     if everything:

@@ -143,7 +143,14 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 
 **Costs:** about 72 search credits; about 5 dollars for the judge (spent so far 2.98 of 18); about 3 to 4 hours of local reading on the Mac; VR's check, about 2 to 3 hours.
 
-**VR's guess and signature:** not yet.
+**VR's guess and signature** (typed by VR in the chat on 2026-12-28, copied word for word):
+- Everything written - 75 to 80% coverage, 93 to 98% accuracy
+- Out with no person - 35 to 45% of values, 95 % or better
+- With copies
+- Everything written - 78 to 82% coverage, 96 to 98% accuracy
+- Out with no person - 40 to 45% of values, 95 % or better
+- How sure: not given yet (asked)
+- Signed by VR on: 2026-12-28 (the typed guess is the signature). The run still waits for VR's product list (D161) and a key for it.
 
 ## Done criteria (gate 3: ticked against the real output before "done")
 1. One command takes a product file and a field list and writes a filled file, a review list per value and a run report.
