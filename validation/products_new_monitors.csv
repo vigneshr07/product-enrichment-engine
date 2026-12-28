@@ -1,0 +1,9 @@
+product_id,category,name,brand,model_number,description,gtin
+EM1,monitors,"AOC Agon CQ27G4Z2 27"" QHD (2560x1440) Fast VA Dual Mode 260Hz/400Hz Curved Widescreen Gaming Monitor",AOC,CQ27G4Z2,,
+EM2,monitors,"LG UltraGear GX9 5K2K 45GX950A-B 45"" WOLED 5120x2160 165Hz 0.03ms FreeSync G-Sync Compatible USB-C HDMI 2.1 DP 2.1 800R Curved Ultrawide Gaming Monitor",LG,45GX950A-B,,
+EM3,monitors,"MSI MAG 271QP QD-OLED X28 27"" 2560x1440 (WQHD) QD-OLED 280Hz 0.03ms Adaptive Sync HDMI 2.1 Widescreen Gaming Monitor",MSI,MAG 271QP QD-OLED X28,,
+EM4,monitors,"BenQ GW2491P 24"" FHD (1920x1080) IPS 120Hz 1ms Eye-Care Widescreen Office Monitor",BenQ,GW2491P,,
+EM5,monitors,"electriQ 27"" IPS QHD 180Hz 1ms Gaming Monitor",electriQ,,,
+EM6,monitors,"piXL PX27UDH4K computer monitor 68.6 cm (27"") 3840 x 2160 pixels 4K Ultra HD LCD Black",piXL,PX27UDH4K,,
+EM7,monitors,"Deco Gear 49"" Curved Ultrawide DQHD Gaming Monitor, 32:9, 165 Hz, 1500R, 65W USB-C",Deco Gear,,,
+EM8,monitors,"HKC 32"" Curved QHD Gaming Monitor, 275Hz, 1ms, FreeSync, HDR10, Ambient Lighting - CG321QKS",HKC,CG321QKS,,
