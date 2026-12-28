@@ -5,7 +5,7 @@
 Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
 
 ## Backlog moved from Phase 7 (VR, 2026-12-28: "move everything to phase 8")
-The live list from now on; nothing was dropped. Details and numbers for each stay in the "Parked or not tried" table of `docs/phase7-plan.md`. Order: Claude's suggestion, by size; VR has not ordered it yet. Nothing here is started or approved to build.
+The live list from now on; nothing was dropped. Details and numbers for each stay in the "Parked or not tried" table of `docs/phase7-plan.md`. Items 6 and 6b are the two causes on our own side. Order: Claude's suggestion, by size; VR has not ordered it yet. Nothing here is started or approved to build.
 
 | # | Item | From | What is known | First step |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@ The live list from now on; nothing was dropped. Details and numbers for each sta
 | 4 | Marks for mandatory fields per category | VR | The old tool worked this way | With item 2 |
 | 5 | Speed | VR | 40 products took 2 h 11 min: local reading 69 min, downloads and checks about 50 | Discuss the three options; several downloads at once is the cheap one |
 | 6 | Text inside a page's scripts, as a fallback only | Claude | Worked on one product (4 of 5 values); 0 to 4 points of coverage | Build with tests, check on products not used up |
+| 6b | Downloads that fail on a certificate check | The grading review, 2026-12-29 | 33 in run E, on brand sites that do not refuse us (Ashley, Ralph Lauren, Philips Evnia). Never by switching the check off | Find the cause on ONE site |
 | 7 | A second search steered by the hosted model; the model writing the first search | VR, Claude | Gain on run E likely near zero: the pages missed sit on sites that refuse us | ONE product, 1 to 2 search credits |
 | 8 | Another search provider for products with no right page | Phase 6b | Not tried | After item 7 |
 | 9 | Values a page states that our reading or checks lose | Phase 6b | Run E as shipped: 2 the judge refused, 1 turned away by our check | Size it again on new products |
