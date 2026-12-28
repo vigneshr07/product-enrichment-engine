@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 7, the route to the goal (D139 to D161), started 2026-12-27. Run D done 2026-12-28 on the clean 40 (studied products, with copies): everything written 81% coverage and 96% accuracy, out with no person 45% and 99%; reached on studied products. Run E done 2026-12-28 on 40 never-seen products, on VR's completed key: confirmed on new products; as shipped 67% and 94.8% written, out with no person 35% and 96% (76 of 79); with copies 73% and 97%, 40% and 99%. Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
+**Current:** Phase 7, the route to the goal (D139 to D168), started 2026-12-27. Run D done 2026-12-28 on the clean 40 (studied products, with copies): everything written 81% coverage and 96% accuracy, out with no person 45% and 99%; reached on studied products. Run E done 2026-12-28 on 40 never-seen products, on VR's completed key: confirmed on new products; as shipped 67% and 94.8% written, out with no person 35% and 96% (76 of 79); with copies 73% and 97%, 40% and 99%. Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
 
 ## Phases
 
@@ -17,6 +17,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 | 5 | Validation: 5 other categories, page matcher, 16 fixes | 2026-12-16 | 45 fresh products: accuracy 85%, coverage 50% (target 95%) | `phase5-results.md` |
 | 6 | Agent version against the fixed pipeline | closed 2026-12-27 (D140) | a tie (VR, 2026-12-27) on the same 25 products (pipeline 84 right, 14 wrong; agent 80 right, 17 wrong); the fixed pipeline stays the default | `phase6-results.md` |
 | 6b | Retrieval and reading fixes; read all search results; the clean test | closed 2026-12-27 (D140) | clean 40: coverage 55% to 70% (75% with saved copies), accuracy 87% | `phase6b-results.md`, `phase6b-20pages.md`, `review-and-route-2026-12-27.md` |
+| 7 | The route to the goal: agreement between sites, a hosted judge, a release rule, one command | closing (code review open) | 40 never-seen products: coverage 67%, accuracy 94.8%; out with no person 35% at 96%. Coverage is held down by access: 11 of 40 products had no usable page, 6 of them on sites that refuse us | `phase7-results.md` |
 
 ## Carry-overs (open items)
 - **Weight with or without the cable (2026-12-25):** a shop page gave 345 g for the DT 770 Pro and did not say it includes the cable (key: 270 g without); it went out unseen. Fix 14 only catches pages that say "with cable".

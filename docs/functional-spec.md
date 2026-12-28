@@ -1,5 +1,7 @@
 # Functional spec: how the tool behaves today
 
+**Out of date since Phase 6 (noted 2026-12-29).** It describes the tool after Phase 5. For today's flow and numbers see `docs/phase7-results.md` and "How one product flows" in `docs/phase7-plan.md`; the rewrite belongs to Phase 8.
+
 Short version, rewritten 2026-12-16 after Phase 5. Describes what is built, not what is planned. The long Phase 3 version is in git history at commit `b9291d0`. What the tool must do: `docs/requirements.md`.
 
 ## 1. How a run works today
