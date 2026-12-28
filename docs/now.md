@@ -12,4 +12,4 @@ Read this first. Rewritten (never appended) at the end of every session; at most
 - **VR's parked ideas, to be put back to VR (D151):** remove the title filter ("all 20 pages"); marks for mandatory fields per category; key specs per category. They are on the parked list in the phase plan.
 - **Owed to VR:** the Phase 6b 2-minute story; the multi-agent walk-through (how the review was run; on the private revisit list); explain-backs due 2026-12-28 to 30; the daily quiz at the next working day's first session.
 - **Rules that changed today:** four gates, not three (the phase-end gate is new); "Keep the big picture" in VR's global instructions.
-- **Git:** the repo is public; each push needs VR's yes. Pushed up to `404f7c3` on 2026-12-27; later commits are local. The answer keys are local only. Tests: 465 pass.
+- **Git:** the repo is public; each push needs VR's yes. Pushed up to `12522b9` on 2026-12-27; nothing is waiting locally. The answer keys are local only. Tests: 465 pass.
