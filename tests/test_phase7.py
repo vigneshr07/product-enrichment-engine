@@ -115,3 +115,40 @@ class Report(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RunSet(unittest.TestCase):
+    """The one command: which steps it runs, in which order."""
+
+    def steps(self, **changes):
+        import run_set
+        options = {"titles": "new", "tag": "E", "category": "monitors", "ids": ["EM1", "EM2"], "copies": False,
+                   "judge": "paid", "yes": True, "credits_left": 5, **changes}
+        return [" ".join(words[1:]) for words in run_set.steps_for(**options)]
+
+    def test_search_first_then_the_pipeline_then_the_judge_and_the_rule(self):
+        steps = self.steps()
+        self.assertEqual(len(steps), 3)
+        self.assertIn("--search-only", steps[0])
+        self.assertIn("--fixes all --read all", steps[1])
+        self.assertEqual(steps[2], "validation/phase7.py run monitors E --judge=paid --yes")
+
+    def test_copies_are_off_unless_asked_for_and_then_every_held_copy_is_read(self):
+        self.assertFalse(any("third_party_copy" in s or "read_held_copies" in s for s in self.steps()))
+        steps = self.steps(copies=True)
+        self.assertIn("--fixes all,third_party_copy", steps[1])
+        self.assertEqual(steps[2], "validation/read_held_copies.py monitors E")
+
+    def test_no_step_reads_an_answer_key(self):
+        self.assertFalse(any("--key" in s or "report" in s for s in self.steps(copies=True)))
+
+
+class HeldSets(unittest.TestCase):
+    def test_a_set_is_found_by_its_product_file_and_the_earlier_products_by_none(self):
+        import agreement_replay as replay
+        with tempfile.TemporaryDirectory() as folder:
+            new = Path(folder) / "products_new.csv"
+            new.write_text("product_id,category\nEM1,monitors\nEM2,monitors\n")
+            missing = Path(folder) / "not_made_yet.csv"
+            self.assertEqual(replay.held_set(["EM1", "EM2"], (missing, new)), new)
+            self.assertIsNone(replay.held_set(["EM1", "NF1"], (missing, new)))

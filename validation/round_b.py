@@ -53,6 +53,7 @@ STATUS_A = ra.STATUS
 STATUS_B = DATA / "round_b_status.csv"
 SHORT_TITLES = HERE / "products_short_titles.csv"
 CLEAN = HERE / "products_clean.csv"              # the clean test's products (Phase 6b): never seen before the test
+NEW = HERE / "products_new.csv"                  # the never-seen test's products (Phase 7, run E, D149)
 RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the provider's page text (--held, D124)
 OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first outcome, shared by the runs of a test
 EXTRACTED = DATA / "tavily_extracted.jsonl"      # --extracted: page text from the provider's extract call (test only, VR 2026-12-27)
@@ -313,8 +314,9 @@ def main():
     global HELD, MAX_DOWNLOADS, EARLY_STOP
     parser = argparse.ArgumentParser()
     parser.add_argument("--products", nargs="+", required=True)
-    parser.add_argument("--titles", choices=["short", "long", "clean"], required=True,
-                        help="clean: the clean test's products (validation/products_clean.csv)")
+    parser.add_argument("--titles", choices=["short", "long", "clean", "new"], required=True,
+                        help="clean: the clean test's products (validation/products_clean.csv); "
+                             "new: the never-seen test's products (validation/products_new.csv)")
     parser.add_argument("--held", action="store_true",
                         help="6b, the clean test: the runs of one test share their searches (their own file; new "
                              "ones also carry the page text the provider holds, used only with the fix "
@@ -343,6 +345,8 @@ def main():
         ra.PRODUCTS = SHORT_TITLES
     if args.titles == "clean":
         ra.PRODUCTS = CLEAN
+    if args.titles == "new":
+        ra.PRODUCTS = NEW
     HELD, MAX_DOWNLOADS, EARLY_STOP = args.held, args.pages, args.early_stop and not args.no_early_stop
     rows = ra.products(args.products)
     category = rows[0]["category"]

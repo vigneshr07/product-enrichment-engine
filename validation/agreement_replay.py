@@ -51,6 +51,15 @@ def grades_for(category, tag, out_rows, fresh):
     return grades
 
 
+def held_set(ids, files):
+    """The product file of a test whose runs share their searches (the clean test, the never-seen
+    test) that holds all these products; None for the earlier 85."""
+    for path in files:
+        if path.exists() and set(ids) <= {r["product_id"] for r in csv.DictReader(path.open())}:
+            return path
+    return None
+
+
 def replayed(category, tag, live=False):
     """The runs replayed from saved pages and saved model answers: (products, their finished rows,
     read_pages(row) -> [(page, what the reader took from it)], pages that no longer pass, the ask).
@@ -66,10 +75,14 @@ def replayed(category, tag, live=False):
     fresh = ids[0].startswith("N")
     # the clean test's 40 products have their own product file, searches and page outcomes, and
     # their runs read the provider's saved copies (test only, D124, D144)
-    clean = set(ids) <= {r["product_id"] for r in csv.DictReader(rb.CLEAN.open())}
+    # (also the never-seen test's products, run E: the same mechanics, their own product file)
+    held_file = held_set(ids, (rb.CLEAN, rb.NEW))
+    clean = held_file is not None
+    logged = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag]
+    copies = clean and any(r["query_type"] == "copy" for r in logged)   # was the run made with copies?
     if clean:
-        ra.PRODUCTS = rb.CLEAN
-        os.environ["ENRICH_FIXES"] = "all,third_party_copy"   # read when the engine is first imported
+        ra.PRODUCTS = held_file
+        os.environ["ENRICH_FIXES"] = "all,third_party_copy" if copies else "all"   # read when the engine is first imported
     elif not fresh and category == "monitors":   # as the runs: only the old monitors used the short titles
         ra.PRODUCTS = rb.SHORT_TITLES
     rows = ra.products(ids)
@@ -93,10 +106,10 @@ def replayed(category, tag, live=False):
                    if r["product_id"] in same_set and (not clean or r["query_type"] == "first")
                    for x in r["results"]])   # word rarity exactly as round_b.main builds it
     pages = steps.Pages(rb.PAGES, [rb.STATUS_A, rb.STATUS_B], rb.STATUS_B, True, rb.OUTCOMES if clean else None)
-    logged = [r for r in csv.DictReader(open(rb.PAGES_LOG)) if r["tag"] == tag]
     passed = [r for r in logged if r["result"] == "pass"]
-    # D146: results we could not download ourselves; what the provider holds of them is judged below
-    not_had = [r for r in logged if r["query_type"] != "copy" and steps.could_not_get(r["result"])] if clean else []
+    # D146: results we could not download ourselves; what the provider holds of them is judged below.
+    # Only for a run made with copies: the tool as shipped has none (D144).
+    not_had = [r for r in logged if r["query_type"] != "copy" and steps.could_not_get(r["result"])] if copies else []
     run_info = {"run_id": "agreement", "model": llm.model_id(), "prompt_version": PROMPT_VERSION + "-page"}
     dropped = []
 
