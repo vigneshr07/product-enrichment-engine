@@ -16,7 +16,8 @@ Per product (docs/phase7-plan.md, "How one product flows"):
             takes the answer of an earlier one-product try (judge_try.py) into the saved answers,
             only if the request is word for word the same
   report  .venv/bin/python validation/phase7.py report <tag> [<tag> ...] [--key=<answer key file>]
-            the three rows and the product count. Only this step reads the answer key.
+            the three rows, the product count, and how often each confidence level and each
+            route was right. Only this step reads the answer key.
 
 The run never reads the answer key. A judge answer is saved by its request, so a rerun pays nothing.
 Output (local only), per tag and category under data/validation/:
@@ -349,6 +350,35 @@ def print_rows(name, pieces, not_gradable=0):
         print(f"  products, {label:<19} ready {ready:>2}   one value short {short:>2}   not ready {not_ready:>2}")
 
 
+def levels_of(tag, category):
+    """The confidence level the pipeline gave each field before the judge: {(product, field): level}.
+    Empty when the run's own output file is not there."""
+    path = DATA / f"round_b_{tag}_{category}.csv"
+    if not path.exists():
+        return {}
+    return {(r["product_id"], k[:-len("_confidence")]): v for r in csv.DictReader(path.open())
+            for k, v in r.items() if k.endswith("_confidence") and v}
+
+
+def confidence_lines(pieces):
+    """How sure the tool was against how often it was right (the standard report's calibration).
+    Two views: the level the pipeline gave the value before the judge, and where the final value
+    went. Every piece needs "level"; a piece with no level counts under "no level"."""
+    def line(name, some, column):
+        graded = [p for p in some if p[column]]
+        right = sum(p[column] == "right" for p in graded)
+        return f"    {name:<40} {right:>4} of {len(graded):<4} {right / len(graded):>4.0%}" if graded else None
+
+    rows = [line(f"before the judge, level {level or 'no level'}", [p for p in pieces if p.get("level", "") == level], "before")
+            for level in ("high", "medium", "low", "")]
+    rows += [line("final value, out with no person", [p for p in pieces if p["route"] == "out"], "now"),
+             line("final value, sent to a person", [p for p in pieces if p["route"] == "review"], "now"),
+             line("final value, sent to a person and low", [p for p in pieces if p["route"] == "review"
+                                                            and p.get("level") == "low"], "now")]
+    return ["  how sure the tool was, against how often it was right (right of graded):"] + [r for r in rows if r] + \
+        ["    (the level is the pipeline's, given before the judge; it is not recomputed when the judge changes a value)"]
+
+
 def report(tags, flags):
     key_path = flags.get("--key") if isinstance(flags.get("--key"), str) else None
     rules = collections.Counter()
@@ -368,10 +398,14 @@ def report(tags, flags):
             for r in lines:
                 rules[tag, r["route"], r["rule"]] += 1
             pieces, not_gradable = graded(tag, category, lines, key_path, all_lines)
+            levels = levels_of(tag, category)
+            for p in pieces:
+                p["level"] = levels.get((p["product_id"], p["unit"].split(":")[0]), "")
             print_rows(f"{tag} {category}", pieces, not_gradable)
             everything += pieces
             ungraded += not_gradable
         print_rows(f"ALL TOGETHER, {tag}", everything, ungraded)
+        print("\n".join(confidence_lines(everything)))
     print("\nwhere each field went, and by which rule (all fields, graded or not):")
     for (tag, route, rule), n in sorted(rules.items(), key=lambda x: (x[0][0], x[0][1], -x[1])):
         print(f"  {tag:<9} {route:<7} {n:>4}  {rule}")

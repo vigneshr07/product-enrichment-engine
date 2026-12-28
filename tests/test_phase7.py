@@ -229,6 +229,32 @@ class ReportCounting(unittest.TestCase):
                                "depth": ("right", "", True)})
         self.assertEqual(not_gradable, 1)   # shelves went out and the key has no value for it
 
+    def test_each_confidence_level_and_each_route_is_counted_apart(self):
+        pieces = [{"level": level, "before": before, "now": now, "route": route} for level, before, now, route in
+                  [("high", "right", "right", "out"), ("high", "wrong", "wrong", "out"),
+                   ("low", "right", "right", "review"), ("low", "wrong", "", "blank"),   # blanked: not a final value
+                   ("low", "", "wrong", "review"),                                      # the judge's value: no level counted
+                   ("", "right", "right", "review")]]
+        text = [" ".join(line.split()) for line in phase7.confidence_lines(pieces)]
+        self.assertIn("before the judge, level high 1 of 2 50%", text)
+        self.assertIn("before the judge, level low 1 of 2 50%", text)
+        self.assertIn("before the judge, level no level 1 of 1 100%", text)
+        self.assertFalse(any("level medium" in line for line in text))   # a level with no value prints no line
+        self.assertIn("final value, out with no person 1 of 2 50%", text)
+        self.assertIn("final value, sent to a person 2 of 3 67%", text)
+        self.assertIn("final value, sent to a person and low 1 of 2 50%", text)
+
+    def test_the_level_is_read_from_the_runs_own_file_and_missing_files_give_none(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "round_b_T_bookcases.csv").write_text(
+                "product_id,width_value,width_confidence,height_confidence\nNX1,80,high,\n")
+            data, phase7.DATA = phase7.DATA, Path(folder)
+            try:
+                self.assertEqual(phase7.levels_of("T", "bookcases"), {("NX1", "width"): "high"})
+                self.assertEqual(phase7.levels_of("T", "monitors"), {})
+            finally:
+                phase7.DATA = data
+
     def test_a_product_the_key_knows_and_the_run_lacks_stops_the_report(self):
         with tempfile.TemporaryDirectory() as folder:
             key = self.key_file(folder, [("NX1", "width", "80"), ("NX2", "width", "90")])

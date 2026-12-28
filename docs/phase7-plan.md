@@ -275,7 +275,7 @@ Products with every key value right: 15 of 40 as shipped, 18 with copies. Per ca
 
 ## Done criteria (gate 3: ticked against the real output before "done")
 1. One command takes a product file and a field list and writes a filled file, a review list per value and a run report.
-2. The report prints the three rows together and the product count per category and in total. It also prints how often each confidence level and each route was right (added 2026-12-28: run E's report left it out and VR had to ask; not yet in the code).
+2. The report prints the three rows together and the product count per category and in total. It also prints how often each confidence level and each route was right (added 2026-12-28: run E's report left it out and VR had to ask. In the code since 2026-12-28: `phase7.py report` prints it for every tag, 2 tests.)
 3. Spending is stopped in code at 18 dollars, and the spend is printed after every run.
 4. Runs A to D are done as signed, D once, on a frozen commit.
 5. The result is stated in the allowed words only, with the key as it is and the checked key.
