@@ -12,4 +12,4 @@ Read this first. Rewritten (never appended) at the end of every session; at most
 - **Test hygiene:** the clean 40 and run E's 40 are used up: no rerun, no tuning on them. Never rerun `phase7.py run <category> pages20C` (it would overwrite run D's files; copy in `data/validation/run_d_2026-12-28_cce2f52/`). Unused: 37 of VR's listed products, the helpers' 40 and their sealed key.
 - **Spent:** 7.16 of 18 dollars on the judge. About 77 search credits left this month.
 - **Owed to VR:** the Phase 6b 2-minute story; the multi-agent walk-through; a second idempotency example (a payment retried after a timeout). Quizzes: from what was new that day; a concept answered right drops off.
-- **Git:** public repo, each push needs VR's yes. Pushed up to `461c6d6` on 2026-12-28 (VR's yes); later commits are local. Answer keys and `review/` are local only.
+- **Git:** public repo, each push needs VR's yes. Pushed up to `9f602db` on 2026-12-29 (VR's yes); later commits are local. Answer keys and `review/` are local only.
