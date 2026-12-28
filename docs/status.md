@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 7, the route to the goal (D139 to D149), started 2026-12-27. Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
+**Current:** Phase 7, the route to the goal (D139 to D161), started 2026-12-27. Run D done 2026-12-28 on the clean 40 (studied products, with copies): everything written 81% coverage and 96% accuracy, out with no person 45% and 99%; reached on studied products, not yet confirmed. Run E (never-seen products) is on hold for VR's product list (D161). Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
 
 ## Phases
 
