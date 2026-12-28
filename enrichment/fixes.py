@@ -49,10 +49,11 @@ ALL = {
     "agent_sees_more",   # 6b: the agent sees each result's whole title and what the page says, and is told
                          #     what our checks turn away
     "size_range",        # D154 (VR): "27.5 to 28.3 inches" for a width, height or depth is its top value
+    "all_results",       # VR's idea, TRY ONLY until decided: no title filter, every search result is opened
     "third_party_copy",  # 6b, TEST ONLY (D124): a page we could not download is read from what the search
                          #     provider holds of it (the passages it matched and the start of its page text)
 }
-TEST_ONLY = {"third_party_copy"}   # "all" never turns these on: name them too, "all,third_party_copy"
+TEST_ONLY = {"third_party_copy", "all_results"}   # "all" never turns these on: name them too, "all,third_party_copy"
 
 _raw = os.environ.get("ENRICH_FIXES", "").strip()
 _names = {n.strip() for n in _raw.split(",") if n.strip()}

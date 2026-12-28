@@ -176,6 +176,47 @@ class JudgeChecks(unittest.TestCase):
         got = self.check(claim(quote="Dell UltraSharp U2717D", value="quite large"))
         self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
 
+    def test_a_number_the_quote_does_not_state_is_not_kept_for_a_person(self):
+        got = self.check(claim(quote="Dell UltraSharp U2717D", value="27 inch"))
+        self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
+
+    def test_a_measure_without_a_unit_is_not_kept_for_a_person(self):
+        pages = [{**PAGES[0], "text": "Dell UltraSharp U2717D. The screen is twenty-seven across."}]
+        got = hj.check_claims(claim(quote="The screen is twenty-seven across", value="27"), ROW, pages)["screen_size"]
+        self.assertEqual(got["status"], hj.REJECTED)
+
+    def test_our_converter_taking_another_number_than_the_judge_named_rejects_the_claim(self):
+        # the reader's check can pull a different number out of a size string than the one the judge meant
+        with patch.object(hj, "_checked_value", return_value=("32.0", "")):
+            got = self.check(claim())
+        self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
+        self.assertIn("32.0", got["reason"])
+
+    def test_a_quote_cut_out_of_a_longer_number_is_rejected(self):
+        pages = [{**PAGES[0], "text": "Dell UltraSharp U2717D. The wall is 127 inch wide."}]
+        got = hj.check_claims(claim(quote="27 inch", value="27 inch"), ROW, pages)["screen_size"]
+        self.assertEqual((got["status"], got["reason"]), (hj.REJECTED, "the quote is cut out of a longer number on the page"))
+
+    def test_a_quote_that_also_stands_alone_on_the_page_is_not_cut_out_of_a_number(self):
+        pages = [{**PAGES[0], "text": "Dell UltraSharp U2717D. The wall is 127 inch wide. Diagonal: 27 inch."}]
+        got = hj.check_claims(claim(quote="27 inch", value="27 inch"), ROW, pages)["screen_size"]
+        self.assertEqual(got["status"], hj.ACCEPTED)
+
+    def test_proof_that_says_nothing_about_our_product_keeps_the_value_for_a_person(self):
+        for proof in (".", "Also sold as"):
+            got = self.check(claim(proof=proof))
+            self.assertEqual((got["status"], got["value"]), (hj.UNPROVEN, "27.0"), proof)
+
+    def test_a_field_answered_twice_is_cannot_tell(self):
+        answer = {"fields": claim()["fields"] + claim(quote="a diagonal of 24 inch", value="24 inch")["fields"]}
+        got = hj.check_claims(answer, ROW, PAGES)["screen_size"]
+        self.assertEqual((got["status"], got["reason"]), (hj.CANNOT_TELL, "the judge answered this field twice"))
+
+    def test_the_claim_carries_our_own_exact_product_check_of_its_page(self):
+        self.assertFalse(self.check(claim())["exact"])
+        pages = [{**PAGES[0], "exact": True}]
+        self.assertTrue(hj.check_claims(claim(), ROW, pages)["screen_size"]["exact"])
+
     def test_a_page_we_do_not_hold_is_rejected(self):
         got = self.check(claim(page="P9"))
         self.assertEqual((got["status"], got["reason"]), (hj.REJECTED, "names a page we do not hold"))

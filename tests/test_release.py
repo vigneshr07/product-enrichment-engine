@@ -13,9 +13,9 @@ def agree(sites_for=1, sites_against=0, brand_against=False):
             "tier": agreement.tier(sites_for, sites_against, brand_against)}
 
 
-def claim(status, value="70", kind="other", copy=False, reason=""):
+def claim(status, value="70", kind="other", copy=False, reason="", exact=True):
     return {"status": status, "value": value if status in ("accepted", "unproven") else "", "kind": kind,
-            "copy": copy, "reason": reason}
+            "copy": copy, "reason": reason, "exact": exact}
 
 
 def never(_):
@@ -36,6 +36,16 @@ class Trusted(unittest.TestCase):
         got = release.decide("70", "page", agree(3, 1, brand_against=True), None, never)
         self.assertEqual(got["route"], REVIEW)
 
+    def test_three_sites_are_held_back_when_the_judge_reads_another_value_on_the_brands_page(self):
+        got = release.decide("70", "page", agree(3), claim("accepted", "65.5", kind=agreement.BRAND), never)
+        self.assertEqual((got["value"], got["route"]), ("70", REVIEW))
+        self.assertIn("65.5", got["note"])
+
+    def test_the_same_value_written_another_way_is_no_dispute(self):
+        same = lambda a, b: float(a) == float(b)   # noqa: E731
+        got = release.decide("70", "page", agree(3), claim("accepted", "70.0", kind=agreement.BRAND), never, same=same)
+        self.assertEqual((got["route"], got["note"]), (OUT, ""))
+
     def test_a_trusted_field_is_not_open(self):
         self.assertFalse(release.is_open("70", agree(3)))
         self.assertTrue(release.is_open("70", agree(2)))
@@ -55,6 +65,10 @@ class Judge(unittest.TestCase):
     def test_the_brands_own_page_goes_out_when_no_page_is_against(self):
         got = release.decide("", "", None, claim("accepted", "70", kind=agreement.BRAND), lambda v: agree(1, 0))
         self.assertEqual((got["value"], got["route"]), ("70", OUT))
+
+    def test_a_brand_page_our_own_check_does_not_call_the_exact_product_never_goes_out_alone(self):
+        got = release.decide("", "", None, claim("accepted", "70", kind=agreement.BRAND, exact=False), lambda v: agree(1, 0))
+        self.assertEqual((got["value"], got["route"]), ("70", REVIEW))
 
     def test_the_brands_own_page_with_a_page_against_goes_to_a_person(self):
         got = release.decide("", "", None, claim("accepted", "70", kind=agreement.BRAND), lambda v: agree(1, 1))

@@ -32,9 +32,9 @@ def host(url):
     return url.split("/")[2]
 
 
-def claim(status, value, url, kind="other", copy=False):
-    return {"status": status, "value": value, "url": url, "kind": kind, "copy": copy, "quote": "q", "proof": "p",
-            "why": "w", "reason": ""}
+def claim(status, value, url, kind="other", copy=False, exact=True):
+    return {"status": status, "value": value, "url": url, "kind": kind, "copy": copy, "exact": exact, "quote": "q",
+            "proof": "p", "why": "w", "reason": ""}
 
 
 def by_field(lines):
@@ -74,12 +74,26 @@ class DecideProduct(unittest.TestCase):
         got = self.decide({"weight": claim("accepted", "18", "https://brand.com/x", "brand site")})
         self.assertEqual((got["weight"]["value"], got["weight"]["route"]), ("18", "out"))
 
-    def test_the_judges_page_counts_for_its_value_in_place_of_what_our_reader_took(self):
-        # the judge reads 41 on a.com, where our reader took 40: now a.com and b.com both give 41
+    def test_a_page_our_reader_read_differently_counts_both_for_and_against_the_judges_value(self):
+        # the judge reads 41 on a.com, where our reader took 40: a.com speaks both ways
         got = self.decide({"depth": claim("accepted", "41", "https://a.com/x")})
         self.assertEqual((got["depth"]["value"], got["depth"]["route"]), ("41", "review"))
         self.assertEqual(got["depth"]["sites_for"], "a,b")
-        self.assertEqual(got["depth"]["against_values"], "")
+        self.assertEqual(got["depth"]["against_values"], "a.com=40")
+
+    def test_three_shops_do_not_release_a_value_the_brands_page_was_also_read_against(self):
+        # three shops and the judge's reading of the brand page say 70; our own reader took 65 from that brand page
+        read = self.read[:3] + [(page("https://brand.com/x", "brand site"), {"width_value": "65", "depth_value": ""})]
+        out = {**self.out, "width_value": "", "width_source": ""}
+        got = by_field(phase7.decide_product({"product_id": "X"}, out, read,
+                                             {"width": claim("accepted", "70", "https://brand.com/x", "brand site")},
+                                             self.fields, ["ports"], same, host))
+        self.assertEqual((got["width"]["value"], got["width"]["route"]), ("70", "review"))
+        self.assertIn("brand.com=65", got["width"]["against_values"])
+
+    def test_a_brand_page_that_is_not_surely_our_product_does_not_release(self):
+        got = self.decide({"weight": claim("accepted", "18", "https://brand.com/x", "brand site", exact=False)})
+        self.assertEqual((got["weight"]["value"], got["weight"]["route"]), ("18", "review"))
 
     def test_cannot_tell_blanks_the_value_and_keeps_the_candidates_for_the_review_list(self):
         got = self.decide({"depth": claim("cannot tell", "", "")})
@@ -152,3 +166,62 @@ class HeldSets(unittest.TestCase):
             missing = Path(folder) / "not_made_yet.csv"
             self.assertEqual(replay.held_set(["EM1", "EM2"], (missing, new)), new)
             self.assertIsNone(replay.held_set(["EM1", "NF1"], (missing, new)))
+
+
+class RunSetOptions(unittest.TestCase):
+    def test_a_value_is_read_with_an_equals_sign_or_as_the_next_word(self):
+        import run_set
+        self.assertEqual(run_set.option(["new", "E", "--max-credits=80"], "--max-credits"), "80")
+        self.assertEqual(run_set.option(["new", "E", "--max-credits", "80"], "--max-credits"), "80")
+        self.assertEqual(run_set.option(["new", "E"], "--max-credits", "0"), "0")
+        with self.assertRaises(SystemExit):
+            run_set.option(["new", "E", "--judge", "--yes"], "--judge")
+
+    def test_a_wrong_judge_word_or_an_unknown_option_stops_before_anything_runs(self):
+        import run_set
+        for argv in (["clean", "X", "--judge=payed", "--dry"], ["clean", "X", "--credits=5", "--dry"],
+                     ["clean", "X", "--judge=paid", "--dry"]):
+            with self.assertRaises(SystemExit):
+                run_set.main(argv)
+
+    def test_products_with_a_saved_first_search_are_known(self):
+        import run_set
+        with tempfile.TemporaryDirectory() as folder:
+            held = Path(folder) / "held.jsonl"
+            held.write_text('{"product_id": "EM1", "query_type": "first"}\n{"product_id": "EM2", "query_type": "loose"}\n')
+            self.assertEqual(run_set.searched(held), {"EM1"})
+            self.assertEqual(run_set.searched(Path(folder) / "none.jsonl"), set())
+
+
+class ReportCounting(unittest.TestCase):
+    """The report's arithmetic, with a made-up key (no real answer key is read)."""
+
+    def lines(self, rows):
+        return [{"tag": "T", "category": "bookcases", "product_id": pid, "name": pid, "field": field, "before": before,
+                 "value": value, "route": route, "candidates": candidates}
+                for pid, field, before, value, route, candidates in rows]
+
+    def key_file(self, folder, rows):
+        path = Path(folder) / "key.csv"
+        path.write_text("product_id,field,value,source,notes\n" + "".join(f"{p},{f},{v},,\n" for p, f, v in rows))
+        return str(path)
+
+    def test_right_wrong_blank_and_a_right_candidate_are_told_apart(self):
+        with tempfile.TemporaryDirectory() as folder:
+            key = self.key_file(folder, [("NX1", "width", "80"), ("NX1", "height", "200"), ("NX1", "depth", "30"),
+                                         ("NX1", "shelves", "unknown")])
+            lines = self.lines([("NX1", "width", "80", "80", "out", "a.com=80"),
+                                ("NX1", "height", "150", "150", "review", "a.com=150"),
+                                ("NX1", "depth", "30", "", "blank", "a.com=30"),
+                                ("NX1", "shelves", "5", "5", "out", "")])
+            pieces, not_gradable = phase7.graded("T", "bookcases", lines, key)
+        got = {p["unit"]: (p["before"], p["now"], p["candidate_right"]) for p in pieces}
+        self.assertEqual(got, {"width": ("right", "right", True), "height": ("wrong", "wrong", False),
+                               "depth": ("right", "", True)})
+        self.assertEqual(not_gradable, 1)   # shelves went out and the key has no value for it
+
+    def test_a_product_the_key_knows_and_the_run_lacks_stops_the_report(self):
+        with tempfile.TemporaryDirectory() as folder:
+            key = self.key_file(folder, [("NX1", "width", "80"), ("NX2", "width", "90")])
+            with self.assertRaises(SystemExit):
+                phase7.graded("T", "bookcases", self.lines([("NX1", "width", "80", "80", "out", "")]), key)

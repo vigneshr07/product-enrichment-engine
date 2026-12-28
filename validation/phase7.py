@@ -86,15 +86,17 @@ def decide_product(row, out, read, claims, fields, counts_fields, same_value, ho
                        for page, page_out in read if page_out.get(f"{field}_value")]
 
         def recount(value, field=field, claim=claim, page_values=page_values):
-            # the judge read its page again: that page now gives the judge's value, whatever our reader took
-            values = [(v, h, k) for v, h, k, url in page_values if url != claim["url"]]
+            # the judge's page gives the judge's value. What our own reader took from that page stays:
+            # if it is another value, the page speaks both ways and counts against as well
+            values = [(v, h, k) for v, h, k, _ in page_values]
             values.append((value, host(claim["url"]), claim["kind"]))
             return agreement.count(value, values, lambda a, b: same_value(field, a, b))
 
-        d = release.decide(ours, out.get(f"{field}_source", ""), found.get(field), claim, recount, field in counts_fields)
+        d = release.decide(ours, out.get(f"{field}_source", ""), found.get(field), claim, recount, field in counts_fields,
+                           lambda a, b, field=field: same_value(field, a, b))
         shown = found.get(field) or {"sites_for": [], "against_values": []}
-        if d["value"] and d["value"] != ours and claim:
-            shown = recount(d["value"])
+        if d["value"] and claim and claim.get("url") and same_value(field, d["value"], claim.get("value") or ""):
+            shown = recount(d["value"])   # the evidence shown is the count the decision used
         lines.append({"field": field, "before": ours, **d,
                       "sites_for": ",".join(shown["sites_for"]), "against_values": ",".join(shown["against_values"]),
                       "candidates": ",".join(sorted({f"{h}={v}" for v, h, _, _ in page_values})),
@@ -239,8 +241,10 @@ def units(field, expected, value, scorer_ports):
     return [(field, expected, value)]
 
 
-def graded(tag, category, lines, key_path):
-    """Each line's pieces with a grade for the value before, the value now and the best candidate."""
+def graded(tag, category, lines, key_path, all_lines=None):
+    """(each line's pieces with a grade for the value before, the value now and the best candidate;
+    how many values went out that the key cannot grade). all_lines: every line of the tag, all
+    categories, to check that no product of the key is missing from the run."""
     import score_fresh
     fresh = lines[0]["product_id"].startswith("N")
     if key_path:
@@ -248,14 +252,20 @@ def graded(tag, category, lines, key_path):
     elif fresh:
         scorer, key = score_fresh, score_fresh.load_key()
     elif category == "monitors":
-        return graded_test_monitors(lines)   # the 10 test monitors: the Phase 4 scorer and the Icecat key
+        return graded_test_monitors(lines), 0   # the 10 test monitors: the Phase 4 scorer and the Icecat key
     else:
         import score_round_b as scorer
         key = scorer.load_key()
-    pieces = []
+    if key_path:   # a product the key knows and the run does not hold must not vanish from the report
+        missing = sorted(set(key) - {r["product_id"] for r in all_lines or lines})
+        if missing:
+            raise SystemExit(f"the key has {len(missing)} products this run does not hold: {', '.join(missing[:10])}"
+                             f"{' ...' if len(missing) > 10 else ''}. Nothing reported.")
+    pieces, not_gradable = [], 0
     for r in lines:
         expected = key.get(r["product_id"], {}).get(r["field"])
         if expected is None or expected.lower() == "unknown":
+            not_gradable += r["route"] == "out"   # it went out, and the key cannot say whether it is right
             continue
         cands = [c.split("=", 1)[1] for c in r["candidates"].split(",") if "=" in c] if r["field"] != "ports" else []
         for (unit, exp, now), (_, _, before) in zip(units(r["field"], expected, r["value"], score_fresh.ports),
@@ -264,7 +274,7 @@ def graded(tag, category, lines, key_path):
                            "now": scorer.grade(r["field"], now, exp) if now else "",
                            "before": scorer.grade(r["field"], before, exp) if before else "",
                            "candidate_right": any(scorer.grade(r["field"], c, exp) == "right" for c in cands)})
-    return pieces
+    return pieces, not_gradable
 
 
 def graded_test_monitors(lines):
@@ -317,7 +327,7 @@ def product_count(pieces, right_of):
             sum(n > 1 for n in missing.values()))
 
 
-def print_rows(name, pieces):
+def print_rows(name, pieces, not_gradable=0):
     k = len(pieces)
     is_right = lambda p, col="now": p[col] == "right"   # noqa: E731
     out = [p for p in pieces if p["route"] == "out"]
@@ -332,6 +342,8 @@ def print_rows(name, pieces):
     print(row_line("1. everything the tool writes", sum(map(is_right, written)), sum(not is_right(p) for p in written), k))
     print(row_line("2. out with no person (the promise: 95%)", sum(map(is_right, out)), sum(not is_right(p) for p in out if p["now"]), k))
     print(row_line("3. after review, AT BEST (from the key)", after_right, after_wrong, k))
+    if not_gradable:
+        print(f"  also out with no person, but not gradable (the key has no value for them): {not_gradable}")
     for label, fn in (("everything written", is_right), ("out with no person", lambda p: p["route"] == "out" and is_right(p))):
         ready, short, not_ready = product_count(pieces, fn)
         print(f"  products, {label:<19} ready {ready:>2}   one value short {short:>2}   not ready {not_ready:>2}")
@@ -339,24 +351,30 @@ def print_rows(name, pieces):
 
 def report(tags, flags):
     key_path = flags.get("--key") if isinstance(flags.get("--key"), str) else None
-    everything, routes, rules = [], collections.Counter(), collections.Counter()
-    for tag in tags:
-        for path in sorted(DATA.glob(f"phase7_{tag}_*.csv")):
-            if path.stem.endswith(("_filled", "_review")):
-                continue
+    rules = collections.Counter()
+    for tag in tags:   # one tag at a time: two tags on the same products are two results, never one pool
+        files = [p for p in sorted(DATA.glob(f"phase7_{tag}_*.csv")) if not p.stem.endswith(("_filled", "_review"))]
+        by_category = {}
+        for path in files:
             lines = list(csv.DictReader(path.open()))
-            category = lines[0]["category"]
+            if lines and lines[0]["tag"] == tag:   # "E" must not pick up the files of "EC"
+                by_category[lines[0]["category"]] = lines
+        all_lines = [r for lines in by_category.values() for r in lines]
+        if not all_lines:
+            print(f"\n== {tag}: no run found")
+            continue
+        everything, ungraded = [], 0
+        for category, lines in by_category.items():
             for r in lines:
-                routes[r["route"]] += 1
-                rules[r["route"], r["rule"]] += 1
-            pieces = graded(tag, category, lines, key_path)
-            print_rows(f"{tag} {category}", pieces)
+                rules[tag, r["route"], r["rule"]] += 1
+            pieces, not_gradable = graded(tag, category, lines, key_path, all_lines)
+            print_rows(f"{tag} {category}", pieces, not_gradable)
             everything += pieces
-    if everything:
-        print_rows("ALL TOGETHER", everything)
+            ungraded += not_gradable
+        print_rows(f"ALL TOGETHER, {tag}", everything, ungraded)
     print("\nwhere each field went, and by which rule (all fields, graded or not):")
-    for (route, rule), n in sorted(rules.items(), key=lambda x: (x[0][0], -x[1])):
-        print(f"  {route:<7} {n:>4}  {rule}")
+    for (tag, route, rule), n in sorted(rules.items(), key=lambda x: (x[0][0], x[0][1], -x[1])):
+        print(f"  {tag:<9} {route:<7} {n:>4}  {rule}")
     print("\nRow 3 is what a perfect review could reach, counted from the answer key. It is not a result:")
     print("the real row 3 comes after a person has worked the review list.")
     from enrichment import hosted

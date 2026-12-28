@@ -176,6 +176,28 @@ def brand_is_known(raw):
     return _text(raw).lower() in CATEGORY.brands
 
 
+_NUM = r"(\d+(?:\.\d+)?)"
+RANGE_SPREAD = 3   # VR: safe to change. The two ends of a real size range are at most this far apart
+
+
+def _size_range(spec, text):
+    """The top of a range such as "27.5 to 28.3 inches" or '27.5"–28.3"', in our unit; None if the
+    text holds no range. Both ends must be in the SAME unit (the first may leave it out):
+    "71.9 cm - 28.3 in" is one size written twice, not a range. Ends more than RANGE_SPREAD times
+    apart are no range either ("Model 4521-60 in", "EKET 2023 - 35 cm")."""
+    for unit in spec["units"]:
+        if not unit["pattern"].startswith(_NUM):
+            continue
+        suffix = unit["pattern"][len(_NUM):]   # what follows the number in this unit's own pattern
+        span = re.search(rf"(?<![\w.]){_NUM}(?:{suffix})?\s*(?:to|-|–|—)\s*{_NUM}{suffix}", text, re.I)
+        if not span:
+            continue
+        low, high = sorted((float(span.group(1)), float(span.group(2))))
+        if low > 0 and high / low <= RANGE_SPREAD:
+            return _rounded(_scale(high, unit), spec["decimals"])
+    return None
+
+
 # ---------- number: a number with a unit ----------
 
 def number(spec, raw):
@@ -197,11 +219,10 @@ def number(spec, raw):
             return sized if sized != "" else None
     if fixes.on("size_range") and spec.get("name") in LETTER:
         # D154 (VR): a width, height or depth given as a range is its top value ('27.5"–28.3"', "553–629 mm")
-        for unit in spec["units"]:
-            span = re.search(r"(\d+(?:\.\d+)?)\s*(?:cm|mm|inches|inch|in\.?|\"|”|″)?\s*(?:to|-|–|—)\s*" + unit["pattern"], text, re.I)
-            if span:
-                USED.add("size range")
-                return _rounded(_scale(max(float(span.group(1)), float(span.group(2))), unit), spec["decimals"])
+        top = _size_range(spec, text)
+        if top is not None:
+            USED.add("size range")
+            return top
     if spec.get("range"):
         span = re.search(spec["range"], text, re.I)
         if span:

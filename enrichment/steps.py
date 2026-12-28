@@ -106,6 +106,10 @@ def rank_results(row, results):
             continue
         seen.add(url)
         kept, why = mt.keep_result(row, r)
+        if not kept and fixes.on("all_results"):
+            # VR's idea (try only): the title filter judges a page by its search title alone; open
+            # every result and let the page checks decide after the download
+            kept, why = True, f"no title filter ({why})"
         kind = mt.kind_of_source(url, row["brand"])
         if kept and fixes.on("skip_hopeless") and pc.never_a_product_page(r.get("title") or "", url, kind):
             continue   # 6b: check_page would reject it after the download anyway, so the download is saved

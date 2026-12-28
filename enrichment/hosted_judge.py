@@ -12,13 +12,22 @@ Nothing the model says is believed. Code checks every claim (check_claims):
        our code can read no value from the quote, or a field rule stopped it, and the judge's own
        value is in a form we can store                -> "unread": kept for a person, never out
        ("ten hours", a size with its unit in a column heading, another language)
-  4. the proof words are on that page, word for word -> else "unproven": kept for a person, never out
-A declined request or an answer that does not fit the shape leaves every field "cannot tell".
+     and never when our converter takes ANOTHER number out of the quote than the judge named, or
+     the quote is cut out of a longer number ("40 cm" in "140 cm")
+  4. the proof words are on that page, word for word, and share a word with our product's name
+                                                      -> else "unproven": kept for a person, never out
+     (the proof is a weak check; what releases a brand-page value is our own exact-product check
+     of the page, carried as "exact", see enrichment/release.py)
+A field the judge answers twice is "cannot tell".
+A declined request or an answer that does not fit the shape is no judge answer: our own values
+stay and go to a person (they are not blanked), and the call is tried again on the next run.
 
 The judge releases nothing: what goes out with no person is decided by the release rule in code.
 Port counts (fields of type "counts") are not judged here; they go to a person (D139).
 Import this module only after the category is set, like steps.py.
 """
+
+import re
 
 from enrichment import matching as mt
 from enrichment.category import CATEGORY
@@ -65,7 +74,8 @@ def schema():
 def pages_for(read, host):
     """[(page, what our reader took from it)] -> the pages as the judge sees them, with ids P1, P2 ..."""
     return [{"id": f"P{i}", "url": page["url"], "site": host(page["url"]), "kind": page.get("kind", ""),
-             "copy": bool(page.get("copy")), "text": mt.spec_window(page["text"]), "read": page_out}
+             "copy": bool(page.get("copy")), "exact": bool(page.get("exact")),
+             "text": mt.spec_window(page["text"]), "read": page_out}
             for i, (page, page_out) in enumerate(read, 1)]
 
 
@@ -118,13 +128,80 @@ def _plain(field, text):
     return size3d_to_text(value) if CATEGORY.type_of(field) == "size3d" else str(value)
 
 
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+_WORDS = {w: n for n, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+    "sixteen seventeen eighteen nineteen twenty".split())}
+_WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+               "hundred": 100})
+_MEASURE_UNIT = re.compile(r"(mm|cm|inches|inch|in\b|\"|”|″)", re.I)
+
+
+def _numbers(text):
+    """The numbers a text states, as digits or as English number words ("ten hours" states 10)."""
+    found = {float(n.replace(",", ".")) for n in _NUMBER.findall(text or "")}
+    words = re.findall(r"[a-z]+", (text or "").lower())
+    for i, w in enumerate(words):
+        if w in _WORDS:
+            found.add(float(_WORDS[w]))
+            if _WORDS[w] >= 20 and i + 1 < len(words) and _WORDS.get(words[i + 1], 99) < 10:
+                found.add(float(_WORDS[w] + _WORDS[words[i + 1]]))   # "twenty seven" (the hyphen is no letter)
+    return found
+
+
+def _has_unit(field, text):
+    """Does a measure carry a unit our converter knows? Without one a size in mm is read as cm."""
+    spec = CATEGORY.fields[field]
+    if spec["type"] == "number":
+        return any(re.search(unit["pattern"], text, re.I) for unit in spec["units"])
+    if spec["type"] == "size3d":
+        return bool(_MEASURE_UNIT.search(text))
+    return True
+
+
 def _unread_value(field, quote, value):
-    """The judge's own value, when the quote does not contradict it: our code reads no value from
-    the quote, or the same one. "" when the quote says something else or the value cannot be stored."""
+    """The judge's own value, kept for a person, when our code could not re-read it from the quote
+    and nothing speaks against it. All of these must hold, else "":
+      - the value alone converts to our form, and a measure carries a unit we know
+      - our code reads no OTHER value from the quote
+      - every number in the value is stated in the quote, as digits or as number words
+      - the quote is more than a stray word
+    """
     theirs, in_quote = _plain(field, value), _plain(field, quote)
-    if not theirs or (in_quote and not same_value(field, in_quote, theirs)):
+    if not theirs or not _has_unit(field, value) or len((quote or "").strip()) < 4:
+        return ""
+    if in_quote and not same_value(field, in_quote, theirs):
+        return ""
+    if not _numbers(value) <= _numbers(quote):
         return ""
     return theirs
+
+
+def _inside_a_number(quote, page_text):
+    """True when the quote is found on the page only as part of a longer number: "40 cm" in "140 cm".
+    Checked on plain text; a quote our looser finder matched some other way is left alone."""
+    flat = lambda t: re.sub(r"\s+", " ", (t or "").lower())   # noqa: E731
+    q, text = flat(quote).strip(), flat(page_text)
+    if not q or not (q[0].isdigit() or q[-1].isdigit()):
+        return False
+    spots = [m.start() for m in re.finditer(re.escape(q), text)]
+    if not spots:
+        return False
+
+    def clean(at):
+        before, after = text[at - 1] if at else " ", text[at + len(q): at + len(q) + 2].ljust(2)
+        head = not q[0].isdigit() or not (before.isdigit() or (before in ".," and at > 1 and text[at - 2].isdigit()))
+        tail = not q[-1].isdigit() or not (after[0].isdigit() or (after[0] in ".," and after[1].isdigit()))
+        return head and tail
+
+    return not any(clean(at) for at in spots)
+
+
+def _proof_is_about_us(proof, row):
+    """The proof must be more than a stray word and share a word with our product's name."""
+    words = lambda t: {w for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if len(w) >= 3}   # noqa: E731
+    ours = words(row.get("name", "")) | words(row.get("model_number", ""))
+    return len((proof or "").strip()) >= 6 and bool(words(proof) & ours)
 
 
 def check_claims(answer, row, pages):
@@ -133,14 +210,19 @@ def check_claims(answer, row, pages):
     answer: the model's parsed answer, or None (declined, cut off, wrong shape).
     """
     by_id = {p["id"]: p for p in pages}
-    claims = {c["field"]: c for c in (answer or {}).get("fields", []) if isinstance(c, dict) and c.get("field") in fields()}
+    given = [c for c in (answer or {}).get("fields", []) if isinstance(c, dict) and c.get("field") in fields()]
+    claims = {c["field"]: c for c in given}
+    twice = {c["field"] for c in given if sum(o["field"] == c["field"] for o in given) > 1}
     result = {}
     for field in fields():
         claim = claims.get(field)
-        base = {"status": CANNOT_TELL, "value": "", "page": "", "url": "", "kind": "", "copy": False, "quote": "", "proof": "",
-                "why": (claim or {}).get("why", ""), "reason": ""}
+        base = {"status": CANNOT_TELL, "value": "", "page": "", "url": "", "kind": "", "copy": False, "exact": False,
+                "quote": "", "proof": "", "why": (claim or {}).get("why", ""), "reason": ""}
         if claim is None:
             result[field] = {**base, "reason": "no answer for this field"}
+            continue
+        if field in twice:   # two answers for one field: neither is believed
+            result[field] = {**base, "reason": "the judge answered this field twice"}
             continue
         if claim.get("verdict") != "value":
             result[field] = base
@@ -150,9 +232,12 @@ def check_claims(answer, row, pages):
         if page is None:
             result[field] = {**base, "status": REJECTED, "reason": "names a page we do not hold"}
             continue
-        base.update(url=page["url"], kind=page["kind"], copy=page["copy"])
+        base.update(url=page["url"], kind=page["kind"], copy=page["copy"], exact=bool(page.get("exact")))
         if not evidence_found(claim.get("quote", ""), page["text"]):
             result[field] = {**base, "status": REJECTED, "reason": "quote not on the page"}
+            continue
+        if _inside_a_number(claim["quote"], page["text"]):
+            result[field] = {**base, "status": REJECTED, "reason": "the quote is cut out of a longer number on the page"}
             continue
         value, reason = _checked_value(row, field, page["text"], claim["quote"], claim.get("value", ""))
         if not value:
@@ -163,8 +248,16 @@ def check_claims(answer, row, pages):
             else:
                 result[field] = {**base, "status": REJECTED, "reason": reason}
             continue
+        theirs = _plain(field, claim.get("value", ""))
+        if theirs and not same_value(field, value, theirs):
+            # our converter took another number out of the quote than the judge named (a width out of
+            # "87 W x 37 D x 37 H" when the judge said the height): the judge's value is not confirmed
+            result[field] = {**base, "status": REJECTED,
+                             "reason": f"our reading of the quote ({value}) is not the judge's value ({theirs})"}
+            continue
         base["value"] = value
-        if not (claim.get("proof") or "").strip() or not evidence_found(claim["proof"], page["text"]):
+        proof = claim.get("proof") or ""
+        if not proof.strip() or not evidence_found(proof, page["text"]) or not _proof_is_about_us(proof, row):
             result[field] = {**base, "status": UNPROVEN, "reason": "proof of the exact product is not on the page"}
             continue
         result[field] = {**base, "status": ACCEPTED}

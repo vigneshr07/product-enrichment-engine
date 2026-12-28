@@ -4,7 +4,9 @@ Code decides, value by value (D136). The hosted judge releases nothing: its chec
 input here. A value goes OUT with no person only when
   1. three or more sites give it and the brand's own site is not against (the trusted tier), or
   2. the judge's accepted value sits on the brand's own page, downloaded by us (not a saved copy),
-     and no page we read gives another value.
+     our own page check says the page is the exact product, and no page we read gives another value
+     (that page included: if our reader took another value from it, a person decides).
+A trusted value is held back when the judge reads another value on the brand's own page.
 Everything else that has a value goes to REVIEW, also a judge's value whose quote is on the page
 but which our code could not re-read from it. A field the judge could not settle is BLANK, and
 its candidate values go on the review list. Port counts (type "counts") always go to a person.
@@ -29,7 +31,7 @@ def _result(value, route, rule, judge="", note=""):
     return {"value": value, "route": route, "rule": rule, "judge": judge, "note": note}
 
 
-def decide(ours, source, agree, claim, recount, counts=False):
+def decide(ours, source, agree, claim, recount, counts=False, same=None):
     """One field of one product.
 
     ours: the value our own rule picked ("" when none). source: where it came from ("page", "name" ...).
@@ -38,23 +40,29 @@ def decide(ours, source, agree, claim, recount, counts=False):
            (no call made, a declined or broken answer, the spending stop).
     recount(value): agreement.count(...) for another value, with the judge's page counted as for it.
     counts: a port-count field.
+    same(a, b): are two values the same for this field (default: equal as text).
     Returns {"value", "route", "rule", "judge", "note"}.
     """
+    same = same or (lambda a, b: a == b)
     if counts:
         return _result(ours, REVIEW if ours else BLANK, "port counts go to a person")
     status = claim["status"] if claim else ""
     if ours and agree and agree["tier"] == agreement.TRUSTED:
-        differs = status == ACCEPTED and claim["value"] != ours
-        return _result(ours, OUT, "3 or more sites", status,
-                       f"the judge gives {claim['value']}" if differs else "")
+        differs = status in (ACCEPTED, UNPROVEN, UNREAD) and same and not same(claim["value"], ours)
+        if differs and claim.get("kind") == agreement.BRAND:
+            # the judge read another value on the brand's own page: the brand is against (D139)
+            return _result(ours, REVIEW, "3 or more sites, but the judge reads another value on the brand's page",
+                           status, f"the judge gives {claim['value']}")
+        return _result(ours, OUT, "3 or more sites", status, f"the judge gives {claim['value']}" if differs else "")
     if claim is None:
         return _result(ours, REVIEW if ours else BLANK, "no judge answer")
     if status == ACCEPTED:
         value, found = claim["value"], recount(claim["value"])
         if found["tier"] == agreement.TRUSTED:
             return _result(value, OUT, "3 or more sites, the judge's value", status)
-        if claim.get("kind") == agreement.BRAND and not claim.get("copy") and not found["sites_against"]:
-            return _result(value, OUT, "the brand's own page, no page against", status)
+        if claim.get("kind") == agreement.BRAND and not claim.get("copy") and claim.get("exact") \
+                and not found["sites_against"]:
+            return _result(value, OUT, "the brand's own page for the exact product, no page against", status)
         return _result(value, REVIEW, "the judge's value, proof found", status)
     if status == UNPROVEN:
         return _result(claim["value"], REVIEW, "the judge's value, no proof of the exact product", status)
