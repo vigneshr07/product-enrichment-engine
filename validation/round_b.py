@@ -58,6 +58,8 @@ RAW_HELD = DATA / "tavily_results_held.jsonl"    # searches that also carry the 
 OUTCOMES = DATA / "clean_outcomes.csv"           # --held: each address's first outcome, shared by the runs of a test
 EXTRACTED = DATA / "tavily_extracted.jsonl"      # --extracted: page text from the provider's extract call (test only, VR 2026-12-27)
 HELD = False                                     # set by --held: searches are read from and saved to RAW_HELD
+CREDITS_NEEDED = {"first": 3, "loose": 2}        # the most one search can take: the open search, the brand's
+#                                                  site looked up, the search on that site (loose: no lookup)
 
 MAX_DOWNLOADS = 20         # D135 (VR): every result of the search we paid for. Before 2026-12-27: 5 (--pages 5)
 EARLY_STOP = False         # D135: a strong brand page no longer ends the look. Before: True (--early-stop)
@@ -224,6 +226,12 @@ def results_for(row, query_type, mode, credits, key, context):
         return saved, 0
     if mode == "short":
         return [], 0   # never pay for a search on the old titles
+    if HELD and credits.cap - credits.used < CREDITS_NEEDED[query_type]:
+        # a test set: never write a product down with a search half made or not made. Stop instead;
+        # nothing is saved for this product, and the same command goes on from here with more credits
+        raise SystemExit(f"stopped before the {query_type} search of {pid}: it can take {CREDITS_NEEDED[query_type]} "
+                         f"credits and {credits.cap - credits.used} are left of the {credits.cap} allowed. "
+                         f"Nothing is written for this product.")
     if credits.used >= credits.cap:
         print(f"  credit cap {credits.cap} reached: {query_type} search not made")
         return [], 0

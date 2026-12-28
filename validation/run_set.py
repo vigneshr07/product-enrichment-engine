@@ -8,7 +8,7 @@ one after another (the engine holds one category per process):
   4. agreement, the hosted judge (--judge), the release rule: the filled file and the review list
 The report against an answer key is a separate step on purpose: this command never reads a key.
 
-  .venv/bin/python validation/run_set.py new E --max-credits 160 --judge=paid --yes
+  .venv/bin/python validation/run_set.py new E --max-credits 140 --judge=paid --yes
   .venv/bin/python validation/run_set.py new EC --copies --max-credits 0 --judge=paid --yes
   .venv/bin/python validation/run_set.py new E --dry          shows the steps, runs nothing
   .venv/bin/python validation/run_set.py new DEV --products EB3 --max-credits 4 --judge=paid --yes   one product
@@ -75,8 +75,10 @@ def searched(path=None):
     return {r["product_id"] for r in map(json.loads, path.open()) if r["query_type"] == "first"}
 
 
-CREDITS_A_PRODUCT = 4   # the most one product can take: the open search, the brand's site looked up,
-#                         the search on that site, and the loose search. The clean 40 took under 2 each.
+CREDITS_A_PRODUCT = 3   # the most a product's first search can take: the open search, the brand's site
+#                         looked up, the search on that site. A second, looser search (only when no page
+#                         passed) can take 2 more. The clean 40 took under 2 a product in all. If the
+#                         credits run out, the run stops before that product: nothing is written for it.
 
 
 def main(argv):
@@ -115,8 +117,8 @@ def main(argv):
           f"products not searched yet {len(todo)}")
     if cap < CREDITS_A_PRODUCT * len(todo) and not dry:
         # a product whose search is not made would be written down as "no page" and never searched again
-        raise SystemExit(f"stopped before anything ran: {len(todo)} products are not searched yet and each can take up to "
-                         f"{CREDITS_A_PRODUCT} credits, so allow at least {CREDITS_A_PRODUCT * len(todo)} "
+        raise SystemExit(f"stopped before anything ran: {len(todo)} products are not searched yet and a first search can "
+                         f"take up to {CREDITS_A_PRODUCT} credits, so allow at least {CREDITS_A_PRODUCT * len(todo)} "
                          f"(--max-credits). That is a ceiling; the clean 40 took 71 in all.")
     for category in categories:
         for words in steps_for(titles, tag, category, products[category], copies, judge, yes, 0):
