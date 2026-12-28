@@ -25,7 +25,7 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 - **Confidence levels:** the order holds on both Phase 7 tests (run E: high 94%, medium 90%, low 82%), which it did not on the fresh 45 (2026-12-16). High alone is under the 95% promise; the release rule decides what goes out. The level is not recomputed when the judge changes a value.
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
-- **Backup:** pushed to GitHub main up to `9f602db` on 2026-12-29 (VR). Answer keys, `review/` and the private docs exist only on this Mac. No Time Machine disk.
+- **Backup:** everything up to the end of 2026-12-28's work is pushed to GitHub main (2026-12-29, VR). Answer keys, `review/` and the private docs exist only on this Mac. No Time Machine disk.
 - **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 8.
 - **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 8.
 - **Monitor dev misses (D77):** color 4.1% and refresh rate 3.5% wrong, above the 3% cap.

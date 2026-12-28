@@ -11,4 +11,4 @@ Read this first. Rewritten (never appended) at the end of every session; at most
 - **Money and credits:** 7.16 of 18 dollars spent on the judge; about 77 search credits left in December.
 - **Waiting for VR:** the explain-back on confidence (why "the levels are in the right order" is not "high is accurate enough to publish"); whether to erase the old answer keys from the public history; deleting `data/validation/review_run_d.html`, a file VR did not ask for.
 - **Owed to VR:** the Phase 6b 2-minute story; the multi-agent walk-through; a second idempotency example (a payment retried after a timeout). Weekly review due 2027-01-02.
-- **Git:** public repo, each push needs VR's yes. Pushed up to `9f602db` on 2026-12-29; later commits are local. Answer keys and `review/` are local only.
+- **Git:** public repo, each push needs VR's yes. Everything up to the end-of-day note of 2026-12-29 is pushed; later commits are local. Answer keys and `review/` are local only.
