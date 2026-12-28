@@ -108,7 +108,7 @@ def check_claims(answer, row, pages):
     result = {}
     for field in fields():
         claim = claims.get(field)
-        base = {"status": CANNOT_TELL, "value": "", "page": "", "url": "", "kind": "", "quote": "", "proof": "",
+        base = {"status": CANNOT_TELL, "value": "", "page": "", "url": "", "kind": "", "copy": False, "quote": "", "proof": "",
                 "why": (claim or {}).get("why", ""), "reason": ""}
         if claim is None:
             result[field] = {**base, "reason": "no answer for this field"}
@@ -121,7 +121,7 @@ def check_claims(answer, row, pages):
         if page is None:
             result[field] = {**base, "status": REJECTED, "reason": "names a page we do not hold"}
             continue
-        base.update(url=page["url"], kind=page["kind"])
+        base.update(url=page["url"], kind=page["kind"], copy=page["copy"])
         if not evidence_found(claim.get("quote", ""), page["text"]):
             result[field] = {**base, "status": REJECTED, "reason": "quote not on the page"}
             continue
