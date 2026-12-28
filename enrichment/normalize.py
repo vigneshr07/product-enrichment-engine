@@ -195,6 +195,13 @@ def number(spec, raw):
         if sized is not None:
             USED.add("size string")
             return sized if sized != "" else None
+    if fixes.on("size_range") and spec.get("name") in LETTER:
+        # D154 (VR): a width, height or depth given as a range is its top value ('27.5"–28.3"', "553–629 mm")
+        for unit in spec["units"]:
+            span = re.search(r"(\d+(?:\.\d+)?)\s*(?:cm|mm|inches|inch|in\.?|\"|”|″)?\s*(?:to|-|–|—)\s*" + unit["pattern"], text, re.I)
+            if span:
+                USED.add("size range")
+                return _rounded(_scale(max(float(span.group(1)), float(span.group(2))), unit), spec["decimals"])
     if spec.get("range"):
         span = re.search(spec["range"], text, re.I)
         if span:
