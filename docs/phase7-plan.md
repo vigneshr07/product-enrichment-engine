@@ -63,7 +63,7 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 - **The key is wrong or thin in places:** a chair depth where the page and the tool say 39 cm and the key 50 (the tool was marked wrong); a monitor whose page gives DisplayPort 1 and DVI 1 where the key says DisplayPort 2 and VGA 1; a key port list that lacks the upstream USB. And of 5 written values the key could not grade, VR calls 3 wrong: values with no key are not safer than the rest.
 - Port counts: 3 of VR's 5 "cannot tell" are port rows. They are hard for a person too.
 
-**Decided by VR, 2026-12-28 (D164), not built: which fields are single values and which are descriptive.** VR: single values are fine where the page gives one word or one number; material, care and the fabric shares should be what the page gives; a size given as a range stays a range; a weight must be exact. The split VR accepted:
+**PARKED by VR the same day (D165), not built: which fields are single values and which are descriptive (D164).** In its place, after run E: VR's all-specifications idea, on one product first. Kept here for the record. VR: single values are fine where the page gives one word or one number; material, care and the fabric shares should be what the page gives; a size given as a range stays a range; a weight must be exact. The split VR accepted:
 
 | Kind | What the tool writes | Fields |
 |---|---|---|
@@ -86,7 +86,9 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 |---|---|---|
 | Remove the title filter, so all 20 search results are read ("all 20 pages") | VR | **Tried and closed 2026-12-28 (D163):** 0 pages gained on the 10 no-page products of the 85; the filter stays |
 | Marks for mandatory fields per category | VR (the old tool worked this way) | After the first result (D141) |
-| Key specs per category plus open columns | VR | Spec names must be merged first |
+| **All specifications of the chosen page as a second layer** (name and value in the page's words; "key specs per category plus open columns") | VR, Phase 6b; raised again 2026-12-28 | **Next after run E (D165): ONE product first.** Limits to test: one page, so no agreement count; names differ between sites; a model must lift the pairs, since our page text has no line breaks |
+| The field-by-field split (D164): page's words for five fields, every fabric with its share, ranges kept | VR's review, Claude's table | Parked by D165: narrow, does not scale to 20 fields. The check before building is recorded above |
+| "27 kg 200 g" read as 27.0; a "skinny" fit; a network port type | VR's review | Parked with D164: single cases; the weight one is a plain converter error, rare (0 of 78 weights on the 85) |
 | Compare other providers (Gemini, OpenAI) as the judge, price and terms | VR | Not chosen at D142; open if the first product disappoints or costs too much |
 | A written answer on the terms for saved page copies | Claude | Needed before copies are on in the tool (D144) |
 | A second source for missing values: a supplier or brand feed | Review | The real way past the page ceiling; outside this phase |
