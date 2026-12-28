@@ -60,6 +60,15 @@ def held_set(ids, files):
     return None
 
 
+def forget_blocks(pages):
+    """A page the run logged as passed is loaded again from its saved file, whatever its site did
+    later. Without this a site that let us read 19 pages and then blocked us, in the same run, lost
+    all 19 on the way to the deciding step (run E, one product; found 2026-12-28)."""
+    pages.skip.clear()
+    pages.slow.clear()
+    pages.walled.clear()
+
+
 def replayed(category, tag, live=False):
     """The runs replayed from saved pages and saved model answers: (products, their finished rows,
     read_pages(row) -> [(page, what the reader took from it)], pages that no longer pass, the ask).
@@ -127,6 +136,7 @@ def replayed(category, tag, live=False):
                 page = steps.check_copy(row, held[r["url"]], r["http"], icecat) if r["url"] in held else None
                 page = page or {"result": "the copy is no longer held"}
             else:
+                forget_blocks(pages)
                 page = steps.check_page(row, {"url": r["url"], "kind": r["kind"]}, pages, None, icecat)
             if page["result"] != "pass":
                 dropped.append(r["url"])

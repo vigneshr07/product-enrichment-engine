@@ -234,3 +234,22 @@ class ReportCounting(unittest.TestCase):
             key = self.key_file(folder, [("NX1", "width", "80"), ("NX2", "width", "90")])
             with self.assertRaises(SystemExit):
                 phase7.graded("T", "bookcases", self.lines([("NX1", "width", "80", "80", "out", "")]), key)
+
+
+class PagesReadBeforeABlock(unittest.TestCase):
+    def test_a_page_the_run_read_is_loaded_again_though_its_site_blocked_us_later(self):
+        import agreement_replay as replay
+        from enrichment import steps
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "page1.html").write_bytes(b"<html>the page we read</html>")
+            shared = folder / "outcomes.csv"
+            shared.write_text("product_id,url,file,http,result\nX,https://brand.com/a,page1.html,200,page\n")
+            status = folder / "status.csv"   # later in the same run the site refused another page
+            status.write_text("product_id,url,file,http,result\nX,https://brand.com/b,,403,blocked: 403\n")
+            pages = steps.Pages(folder, [status], status, True, shared)
+            self.assertEqual(pages.get("X", "https://brand.com/a", None), (None, "skipped: site blocked earlier"))
+            replay.forget_blocks(pages)
+            body, http = pages.get("X", "https://brand.com/a", None)
+            self.assertEqual((body, http), (b"<html>the page we read</html>", "200"))
+            self.assertEqual(pages.get("X", "https://brand.com/b", None)[0], None)   # a page never saved stays out
