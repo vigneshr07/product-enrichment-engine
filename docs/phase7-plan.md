@@ -194,6 +194,8 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 
 **Run E: the result (2026-12-28; 40 never-seen products, 220 key values).** Report: `data/validation/run_e_report_2026-12-28.txt` (local).
 
+**What this key cannot see (VR, 2026-12-28; assumption 69).** The key holds what the maker's own page states, one page a product; the tool reads up to 20 pages. Where the key says "unknown" nothing is graded, so the score is narrower than it looks: no credit and no penalty for values the tool found elsewhere. At the rescore on VR's completed key: count the ungraded cells the tool filled, split by out and review, and spot-check the ones that went out.
+
 | Row | As shipped (no copies) | With copies (test only) | VR's guess, as shipped | Claude's estimate, as shipped |
 |---|---|---|---|---|
 | Our rule alone, before the judge and the release rule | 66% coverage, 88% accuracy | 74%, 84% | | |
