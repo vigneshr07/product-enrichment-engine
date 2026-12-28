@@ -16,7 +16,7 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
 | 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **The sheet is ready (2026-12-28):** `review/review_run_d.xlsx` (local only; it holds key values). Tab 1: the 91 review values with the page, the quote and the judge's reason, no key shown. Tab 2: the 220 key cells; priority A the 7 where tool and key disagree, B a random 20 of the values that went out, C the rest. VR fills the yellow columns, whenever there is time (D148). **VR, 2026-12-28: best effort.** VR does as much of this review as time allows; it does not block Claude's work, and run E's key check is the one that counts. Whatever VR returns is counted as it is, with the number of rows done |
 | 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
-| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157), picked by a separate helper by a written rule (D158). **Ready on Claude's side (2026-12-28):** one command from a product file to the filled file and review list (`validation/run_set.py`, dry mode shown, 7 tests); the helper's brief (`validation/new_set_brief.md`). The five helpers were started 2026-12-28 with VR's yes (on another model than the judge, so key and tool are less likely to share a misreading). The key check is decided (D159). Open: copies; then VR's guess and signature |
+| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157), picked by a separate helper by a written rule (D158). **Ready on Claude's side (2026-12-28):** one command from a product file to the filled file and review list (`validation/run_set.py`, dry mode shown, 7 tests); the helper's brief (`validation/new_set_brief.md`). The five helpers were started 2026-12-28 with VR's yes (on another model than the judge, so key and tool are less likely to share a misreading). The key check is decided (D159); both rows, as shipped and with copies (D160). The test section ("Run E" below) waits for VR's guess and signature |
 | 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
 
 **Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
@@ -111,36 +111,31 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 - How sure: think so
 - Signed by VR on: 2026-12-27 (the typed guess is the signature)
 
-## Run E: the test on never-seen products (D149). DRAFT of 2026-12-28, NOT signed
+## Run E: the test on never-seen products (D149, D157 to D160). Gate 2: to be signed by VR before the run
 
-**Why:** run D is "reached on studied products, not yet confirmed". Only products the tool, Claude and VR have never looked at can confirm it.
+**Why:** run D is "reached on studied products, not yet confirmed". Only products that the tool, Claude and VR have never looked at can confirm it.
 
-**What would make it pointless:** products picked because they are easy (famous brands with clean spec pages). That is selection bias, and the result would look better than a real catalog. So the picking rule is written down before anyone picks.
+**What would make it pointless:** products picked because they are easy. So the picking rule was written before anyone picked (D158), and half the products come from store brands or small makers.
 
-**The ceiling:** this run cannot raise any number. It can only confirm run D or show that it does not hold. Coverage is expected lower than run D's 81%: the shipped tool has no saved copies, and 4 in 10 of run D's pages were copies.
+**The ceiling:** this run cannot raise any number. It can only confirm run D or show that it does not hold.
 
-**Open choices for VR (one at a time)**
+**The setup, all decided by VR on 2026-12-28**
+- 40 products, 8 in each of the five categories (D157). About 72 search credits.
+- Picked by separate helpers by the written rule; the key drafted by the same helpers from the makers' own pages and sealed (D158). The helpers run on another model than the judge.
+- Two rows from one set of searches: the tool as shipped (no copies) and with copies, test only (D160). About 5 dollars for the judge.
+- VR checks by hand, in one merged pass: every value that went out with no person, every cell where tool and key disagree, 20 random others (D159).
 
-1. **How many products.** A search costs about 1.8 credits a product (the clean 40 took 71). D147 allows 30 credits for the phase; about 280 are left this month.
+| Run | What it can show | What it cannot show | What we do with the result |
+|---|---|---|---|
+| E. The frozen tool, once, on 40 never-seen products; as shipped and with copies | Whether "at least 95% right on what goes out with no person" holds on new products, on a hand-checked key. The coverage of the tool as shipped. What copies are worth | A rate for a real catalog of 100,000 products: 40 products, five categories, picked by a model. The after-review row: only part of the review list is checked. Anything about other categories | Out with no person 95% or better on the checked key, with at least 80 values out: "confirmed on new products". Otherwise: the numbers as they come, and "not confirmed". Nothing is fixed on these products afterwards |
 
-| Option | Products | Search credits | Judge, about | Values out with no person, about | What "0 wrong" would prove |
-|---|---|---|---|---|---|
-| A | 15 (3 a category) | 27 (inside D147) | 1 dollar | 34 | the true error rate is under 9% |
-| B | 20 (4 a category) | 36 | 1.30 dollars | 45 | under 7% |
-| C | 40 (8 a category) | 72 | 2.50 dollars | 90 | under 3.3% |
+**Order:** one development product through the new command first (not one of the 40; about 2 search credits and a few cents; VR's yes). Then the freeze commit (D154, D155, D156 included), written here: ______. Then the run, once: `validation/run_set.py new E` and `new EC --copies`. Then the report on the key as it is, VR's check, the report on the checked key.
 
-   **Decided by VR, 2026-12-28 (D157): option C, 40 products.**
+**Claude's estimate (before the run):** as shipped, everything written 60 to 70% coverage and 93 to 96% accuracy; out with no person 28 to 38% of key values, 95% right or better. With copies, 68 to 78% coverage; out with no person 35 to 45%. Lower than run D because half the products are store brands or small makers, which have fewer pages. Estimates, not measurements.
 
-   The last column is the "rule of three": with 0 wrong in n values, the true error rate is, 19 times out of 20, below 3 divided by n. The promise is "at most 5% wrong", so only C can support it, and only if 0 or 1 value is wrong. Claude's pick: C.
-2. **Who picks, and how.** **Decided by VR, 2026-12-28 (D158):** a separate helper that never sees our code, runs or pages, as for the clean 30. Rule: 8 a category in the same five categories; no brand or product from the 85 or the clean 40; half from brands with their own product pages, half store brands or small makers; products on sale now; the seller's title only.
-3. **The key.** **Decided by VR, 2026-12-28 (D159): the out values, every disagreement and 20 random others, in one merged pass.** Drafted by the same helper from the makers' own pages, sealed (the run never reads it; Claude does not open it before the run). Then VR checks by hand, in a sheet like run D's: every value that went out with no person, every cell where tool and key disagree, and a random sample of the rest.
-4. **Copies.** Two rows from one search: the tool as shipped (no copies, D144) and with copies (test only).
+**What makes the result weaker than it looks:** the products were picked by a model, not drawn from a real catalog; the key is drafted by a model and only partly hand-checked (the out values fully); 90 values out cannot tell 95% from 99%; one wrong value in 90 already makes it 99%, five make it 94%.
 
-**Order:** freeze the code in a commit (D154, D155, D156 included), the helper picks and seals the key, the run (searches, our own downloads, the local reader, the paid judge), the report on the key as it is, VR's check, the report on the checked key. Run once. Nothing is fixed on these products afterwards.
-
-**What we will say, fixed before the run:** "confirmed on new products" only if out with no person is 95% right or better on the checked key with at least 80 values out. Otherwise the numbers as they come, and "not confirmed".
-
-**Costs:** search credits as in the table; about 3 hours of local reading on the Mac; the judge as in the table; VR's time for the key check, about 2 to 3 hours for option C.
+**Costs:** about 72 search credits; about 5 dollars for the judge (spent so far 2.98 of 18); about 3 to 4 hours of local reading on the Mac; VR's check, about 2 to 3 hours.
 
 **VR's guess and signature:** not yet.
 
