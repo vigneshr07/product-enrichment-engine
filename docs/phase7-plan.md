@@ -57,6 +57,12 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 
 **The one command, tried live (2026-12-28):** one development product (a helper-picked bookcase), 1 search credit, 72 seconds, 4 cents: 20 results, 5 downloads, 3 pages, 4 values out and 1 to a person. Run again: nothing searched, nothing paid. With copies: runs, but this product had no copy, so that path is not proven by it.
 
+**VR's review of run D, in progress: 22 of 91 rows (2026-12-28, `review/review_run_d/`).** Verdicts: 9 right, 7 wrong, 5 cannot tell, 1 filled (that one holds port text in a dimensions row, so it is not counted). VR wrote the page's own words in the "right value" column.
+- **The main finding is about what a value should be, not about reading.** On 5 rows VR asks for the exact words of the page, the full composition, the range as written, or the unrounded figure ("Full exact words to be displayed", "This cannot be a single text", "We cannot just give numbers here", "Can we not give same as the range?", "Why is it rounded?"). On 3 of VR's 7 "wrong" rows the tool's value is right by the field's definition (and by the key) and too thin for VR: main material `mdf` for "laminated MDF, particleboard and tempered glass"; care `machine wash` for five lines of care text; `95` for "95% recycled nylon, 5% elastane". The tool already holds the page's words for every value (the quote). Open decision for VR: write those words out next to each value.
+- **Real misses VR found, general ones:** a weight of "27 kg 200 g" stored as 27.0 (the converter drops the second unit); a battery life of 10 taken from "charge 10 minutes for 10 hours" where the playtime is 9.5; a closure `zip` for a partial zipper; port types not read (DisplayPort, the upstream USB, audio); no port type for a network socket (RJ45); no fit choice for "skinny".
+- **The key is wrong or thin in places:** a chair depth where the page and the tool say 39 cm and the key 50 (the tool was marked wrong); a monitor whose page gives DisplayPort 1 and DVI 1 where the key says DisplayPort 2 and VGA 1; a key port list that lacks the upstream USB. And of 5 written values the key could not grade, VR calls 3 wrong: values with no key are not safer than the rest.
+- Port counts: 3 of VR's 5 "cannot tell" are port rows. They are hard for a person too.
+
 **Parked or not tried (re-read at the phase end; D151)**
 
 | Idea | From | Why parked |
