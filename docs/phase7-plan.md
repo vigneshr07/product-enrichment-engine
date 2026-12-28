@@ -187,6 +187,9 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 
 **Costs:** about 72 search credits; about 5 dollars for the judge (spent so far 2.98 of 18); about 3 to 4 hours of local reading on the Mac; VR's check, about 2 to 3 hours.
 
+**The run, 2026-12-28, 16:33 to 18:44 (nothing graded, no value opened; VR's key is not in yet).** Both rows ran for all 40 products: tag `E` as shipped, tag `EC` with copies. 63 search credits (77 left this month), 52 judge calls, 3.95 dollars (spent in all 6.96 of 18). Two stops, neither a result: the declared crash (above), and the local model server (Ollama) quitting at 18:25, restarted by Claude. Time: 2 h 11 min in all; the local model's reading 69 min (424 reads, median 9 s), downloads and page checks about 50 min, the judge 7 min, searches and the rest about 5 min.
+**A defect found after the run, not fixed, VR to decide:** for one product (VM6, the HP monitor) the deciding step did not load 19 pages that the run had read. They are 19 country versions of the brand's site; the site blocked us later in the same run, and the loader then treats every page of that site as not available. So for that one product the agreement count and the judge saw no page of the brand, in both rows. It can only make that product's result worse, not better. Fixing it means a change after the freeze that alters one product's output (and two new judge calls, about 20 cents).
+
 **VR's guess and signature** (typed by VR in the chat on 2026-12-28, copied word for word):
 - Everything written - 75 to 80% coverage, 93 to 98% accuracy
 - Out with no person - 35 to 45% of values, 95 % or better
