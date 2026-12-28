@@ -215,6 +215,18 @@ Per category as shipped, everything written: monitors 93% and 97%, headphones 89
 **What limits the goal now: pages, not judging.** No usable page costs 21 points of coverage as shipped, almost all in furniture and bookcases.
 
 
+**Confidence against accuracy (run E, final key; added 2026-12-28 after VR asked: the Phase 7 report did not print it, a miss against the standard report).**
+
+| How sure the tool was | As shipped: right of graded | With copies |
+|---|---|---|
+| Before the judge, level high | 33 of 35, 94% | 33 of 35, 94% |
+| Before the judge, level medium | 61 of 68, 90% | 60 of 67, 90% |
+| Before the judge, level low | 47 of 57, 82% | 67 of 88, 76% |
+| Final: out with no person | 76 of 79, 96% | 88 of 89, 99% |
+| Final: sent to a person | 71 of 76, 93% | 71 of 75, 95% |
+
+The levels are in the right order (high above medium above low), so they carry information. But "high" alone is 94%, under the 95% promise, on only 35 values. The release rule does better than the levels: 96% out as shipped. The weakest group is "low and sent to a person": 39 of 44, 89%; every wrong value on the review list is in it. Sending values to a person is costly for what it catches: 71 of 76 were right already. Caution: the level is the one the pipeline gave before the judge; where the judge changed the value the level was not recomputed.
+
 **The 29 products that had at least one usable page (VR's question, 2026-12-28; a view, not the result: the 11 were set aside after the result was known).** 167 key values. Everything written: 85% coverage (142), 95% accuracy (142 of 150). Out with no person: 46% (76), 96% (76 of 79). Sent to a person: 66 right of 71, 93%. Blank: 17 key values, 13 of them on no page we read. 15 of the 29 products have every key value right, 8 more are one value short. So when the tool finds a page, it covers about 85%; the fall to 67% is the 11 products with no page.
 
 **Why 11 products had no usable page (traced 2026-12-28 from the run's page log; read-only, nothing rerun).** 7 of the 8 bookcases, 3 of the 8 furniture products, 1 apparel product. Every one of the 11 had 20 or more search results; none had a single page pass.
@@ -263,7 +275,7 @@ Products with every key value right: 15 of 40 as shipped, 18 with copies. Per ca
 
 ## Done criteria (gate 3: ticked against the real output before "done")
 1. One command takes a product file and a field list and writes a filled file, a review list per value and a run report.
-2. The report prints the three rows together and the product count per category and in total.
+2. The report prints the three rows together and the product count per category and in total. It also prints how often each confidence level and each route was right (added 2026-12-28: run E's report left it out and VR had to ask; not yet in the code).
 3. Spending is stopped in code at 18 dollars, and the spend is printed after every run.
 4. Runs A to D are done as signed, D once, on a frozen commit.
 5. The result is stated in the allowed words only, with the key as it is and the checked key.
