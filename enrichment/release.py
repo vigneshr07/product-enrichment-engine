@@ -19,7 +19,7 @@ ACCEPTED, UNPROVEN, REJECTED, CANNOT_TELL = "accepted", "unproven", "rejected", 
 TITLE_SOURCES = ("name", "description")   # the value came from the seller's own text, not from a page
 
 # What happens to a value that only the seller's title states when the judge cannot tell.
-# True: it stays and goes to a person. False: it is blanked like any other. VR decides (open).
+# True: it stays and goes to a person (D155, VR 2026-12-28). False: it is blanked like any other.
 KEEP_TITLE_VALUE = True
 
 
