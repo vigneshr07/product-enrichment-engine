@@ -16,7 +16,7 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
 | 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **The sheet is ready (2026-12-28):** `review/review_run_d.xlsx` (local only; it holds key values). Tab 1: the 91 review values with the page, the quote and the judge's reason, no key shown. Tab 2: the 220 key cells; priority A the 7 where tool and key disagree, B a random 20 of the values that went out, C the rest. VR fills the yellow columns, whenever there is time (D148). **VR, 2026-12-28: best effort.** VR does as much of this review as time allows; it does not block Claude's work, and run E's key check is the one that counts. Whatever VR returns is counted as it is, with the number of rows done |
 | 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
-| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157), picked by a separate helper by a written rule (D158). **Ready on Claude's side (2026-12-28):** one command from a product file to the filled file and review list (`validation/run_set.py`, dry mode shown, 7 tests); the helper's brief (`validation/new_set_brief.md`). The five helpers were started 2026-12-28 with VR's yes (on another model than the judge, so key and tool are less likely to share a misreading). The key check is decided (D159); both rows, as shipped and with copies (D160). The test section ("Run E" below) waits for VR's guess and signature |
+| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157), picked by a separate helper by a written rule (D158). **Ready on Claude's side (2026-12-28):** one command from a product file to the filled file and review list (`validation/run_set.py`, dry mode shown, 7 tests); the helper's brief (`validation/new_set_brief.md`). The five helpers were started 2026-12-28 with VR's yes (on another model than the judge, so key and tool are less likely to share a misreading). The key check is decided (D159); both rows, as shipped and with copies (D160). **On hold (D161):** VR gives a fresh product list; the helpers' 40 are not used |
 | 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
 
 **Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
@@ -112,6 +112,8 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 - Signed by VR on: 2026-12-27 (the typed guess is the signature)
 
 ## Run E: the test on never-seen products (D149, D157 to D160). Gate 2: to be signed by VR before the run
+
+**ON HOLD (VR, 2026-12-28, D161):** the helpers' 40 products are not used. VR looks at them (`review/never_seen_products_picked_by_helpers.csv`) and gives a fresh list. Open then: who drafts the key for VR's list. Nothing below runs until VR's list, guess and signature are in.
 
 **Why:** run D is "reached on studied products, not yet confirmed". Only products that the tool, Claude and VR have never looked at can confirm it.
 
