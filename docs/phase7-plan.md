@@ -3,7 +3,7 @@
 Decisions: D139 to D151. Background, the month's review and the evidence: `docs/review-and-route-2026-12-27.md`.
 
 ## Where the phase stands (kept current; the one list)
-Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. Today, on the clean 40 (studied products, saved copies, run D of 2026-12-28): everything the tool writes 81% coverage and 96% accuracy; out with no person 45% and 99%. Before Phase 7: 75% and 87%. Product view: 22 of 40 products have every key value right (19 before). Accuracy: reached on studied products, not yet confirmed. Coverage: 9 points short; the page ceiling is about 90%.
+Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. **Today (run E, 40 never-seen products, VR's completed key, the tool as shipped):** everything the tool writes 67% coverage and 95% accuracy; out with no person 35% and 96% (76 of 79): confirmed on new products. On studied products with copies (run D): 81% and 96%; out 45% and 99%. Before Phase 7: 75% and 87% on the clean 40. **Where the limit sits:** about 13 of the 33 points to full coverage are behind sites that refuse us, accepted as the limit (D167); best case without touching blocks about 80%. Monitors (93%) and headphones (89%) are at the goal; furniture (31%) and bookcases (26%) are not. **Open in this phase (checked 2026-12-28):** item 7 (waits for January search credits, or moves to Phase 8: VR to say) and item 9 (the close).
 
 **The big items, in order**
 
@@ -14,10 +14,10 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 3 | The rest of the build: the judge's claims into our checks, the release rule, review per value, one command, the three-row report with the product count | The tool | **Built 2026-12-28, not yet used with new paid calls.** `enrichment/release.py` (the rule, 15 tests), `validation/phase7.py` (`run`, `seed`, `report`; 9 tests). Checked free on the 85 earlier products with the two saved judge answers: 150 values go out by the 3-site rule, the same 150 as item 1; 120 of 120 right where graded (the 10 old monitors use another scorer). Judge answers are saved by request, so a rerun pays nothing. The run never reads the answer key; only `report` does. **Decided and built 2026-12-28 (D154):** a size range is its top value; the Aeron's saved answer now checks out 5 of 5 right. A saved judge answer belongs to its exact request: the change altered one reader line of the Aeron's request, so that answer no longer applies and item 4 pays for it again (about 10 cents). D155 (VR): a value only the seller's title states goes to a person. **Not built:** search and download inside this command (it starts from a run of `validation/round_b.py`); grading of the 10 old monitors |
 | 4 | Development run on 8 of the 85 earlier products, one break on purpose, then the freeze (a local commit) | Proof it runs end to end before the scored run | **Run C done 2026-12-28 (signed), passed.** 8 products (NF1, NF2, NB9, NB4, NA10, NM5, NH3, T1), 7 paid calls, 0.38 dollars (about 5 cents a product); spent in all 0.51 of 18. **Wrong values out with no person: 0** (11 out, 11 right; the pass rule allows 1). Everything written: 27 right and 8 wrong (77%), from 26 right and 17 wrong (60%) before. The judge made 4 wrong values right, blanked 5 wrong ones, and blanked 3 right ones on one monitor whose only page is the 4K sister model (correct by the rule: not our exact product). 7 wrong values stay, all on the review list, each from one shop or one second-hand listing. The headphones that should not change did not, and 3 more of its values went out by the brand-page rule. **The break on purpose:** the first 4 run again in paid mode paid nothing and wrote identical files. No score to quote: these products shaped the rules. **Loading the clean 40 works (2026-12-28, no key, no judge, nothing graded):** all 277 saved pages of the run `pages20C` load (207 our own, 70 copies). Offline estimate for run D: 35 judge calls, likely about 2.20 dollars, at most about 7. **The 72 held copies the saved run skipped were read by the local model** (free, no failures): 349 pages now, 142 copies. **Frozen at `cce2f52`.** Next: VR's yes for run D |
 | 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
-| 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **The sheet is ready (2026-12-28):** `review/review_run_d.xlsx` (local only; it holds key values). Tab 1: the 91 review values with the page, the quote and the judge's reason, no key shown. Tab 2: the 220 key cells; priority A the 7 where tool and key disagree, B a random 20 of the values that went out, C the rest. VR fills the yellow columns, whenever there is time (D148). **VR, 2026-12-28: best effort.** VR does as much of this review as time allows; it does not block Claude's work, and run E's key check is the one that counts. Whatever VR returns is counted as it is, with the number of rows done |
-| 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
+| 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **Closed 2026-12-28 at 22 of 91 review rows (D165; VR: "that's okay").** So run D's row 3 stays an estimate counted from the key, and run D's key was not checked by a person beyond those rows (on 2 of the 22 the key was wrong). The key a person has checked is run E's: VR completed all 216 cells. Findings from the 22 rows are below |
+| 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | **Not done. Waits for January search credits** (about 77 left this month, kept). What run E says about its size: on 3 of the 11 products with no usable page the search did not return the product's page, about 6 points of coverage at best. VR to say: try it in January inside this phase, or move it to Phase 8 |
 | 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Done 2026-12-28 (run E), graded on VR's completed key: confirmed on new products.** As shipped 67% coverage and 95% accuracy written; out with no person 35% and 96% (76 of 79). With copies 73%, 97%; 40%, 99%. Details in "Run E: the final result" |
-| 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
+| 9 | Close the phase: the result, the story, the phase-end gate (D151) | | **Open.** Left: the parked list re-read with VR; the 2-minute story; the done criteria ticked (state on 2026-12-28 under "Done criteria"); a fresh reviewer on run E's grading and conclusions, if VR wants one (the cold review of 2026-12-28 covered the build and run D, before run E) |
 
 **Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
 
@@ -150,7 +150,7 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 - How sure: think so
 - Signed by VR on: 2026-12-27 (the typed guess is the signature)
 
-## Run E: the test on never-seen products (D149, D157 to D160). Gate 2: to be signed by VR before the run
+## Run E: the test on never-seen products (D149, D157 to D160). Gate 2: signed by VR 2026-12-28, run and graded
 
 **How the 40 are drawn from VR's list (written down 2026-12-28, before the list exists):** VR gives about 20 products a category. The 8 a category are drawn by code, not chosen: the products of a category in the order VR gave them, Python's `random.Random(20261228).sample(products, 8)`. Claude does not pick, and neither does VR. A drawn product that turns out not to exist is replaced by the next draw from the same seed. The products not drawn stay unused and unsearched, for a later test. The tool sees the category, the seller's title, the brand and a model number if the title has one; VR's source URLs are kept apart in `review/` and no code reads them. The key is written only for the drawn 40, and before anyone opens the tool's output.
 
@@ -281,3 +281,15 @@ Products with every key value right: 15 of 40 as shipped, 18 with copies. Per ca
 5. The result is stated in the allowed words only, with the key as it is and the checked key.
 6. The phase-end gate is done: a cold review, the parked list re-read with VR, where the limit sits with each miss labelled by step.
 7. The 2-minute story, and the learning log, decisions, assumptions and session note are current.
+
+**State of the done criteria, checked 2026-12-28 (not yet "done"):**
+
+| # | State |
+|---|---|
+| 1 | Met. `validation/run_set.py` takes a product file; the fields come from the category's settings. Used live on one product and for run E's 40 |
+| 2 | Met since 2026-12-28 (the confidence table was missing until VR asked) |
+| 3 | Met. Spent 7.16 of 18 dollars |
+| 4 | Met. Runs A to D as signed, D once on `cce2f52`; run E once on `3de44af` with two declared changes |
+| 5 | Met for run E (a key VR completed). Run D only "with the key as it is": no person checked its key |
+| 6 | Partly. Misses labelled by step for runs D and E; cold review done before run E. Open: the parked list re-read with VR |
+| 7 | Open: the 2-minute story. The decisions, assumptions, learning log and session note are current |
