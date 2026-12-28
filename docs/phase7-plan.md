@@ -3,7 +3,7 @@
 Decisions: D139 to D151. Background, the month's review and the evidence: `docs/review-and-route-2026-12-27.md`.
 
 ## Where the phase stands (kept current; the one list)
-Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. Today, on the clean 40 (studied products): 70% coverage, 75% with saved copies, 87% accuracy. Product view: 17 of 40 products have every key value right (19 with copies).
+Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. Today, on the clean 40 (studied products, saved copies, run D of 2026-12-28): everything the tool writes 81% coverage and 96% accuracy; out with no person 45% and 99%. Before Phase 7: 75% and 87%. Product view: 22 of 40 products have every key value right (19 before). Accuracy: reached on studied products, not yet confirmed. Coverage: 9 points short; the page ceiling is about 90%.
 
 **The big items, in order**
 
@@ -13,11 +13,38 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 2 | The hosted judge on ONE product (the Aeron), then a second product of the main wrong-value kind. Judge: the mid model for all products (D153) | Does the paid judge help at all, and what does a product cost | **First product done 2026-12-27 (run B, signed):** 0.10 dollars, 16 seconds, 9 pages. 4 of 5 right and 1 near miss, against 2 of 5 before; all five quotes and proofs found by code. The go rule (at least 3 of 5 right with a findable quote, cost fits) is met. The near miss: the page gives depth as a range (27.5 to 28.3 inches), our converter takes the first number, the key the last. **Second product done 2026-12-27** (a bookcase whose only 2 pages are second-hand listings of other furniture; 0.03 dollars): the judge answered "cannot tell" on all 5 fields and named why (the sizes belong to a TV unit and a sideboard). Before: 4 wrong values. After: 0 wrong, 0 right. Spent in all: 0.13 dollars. VR's go for item 3: 2026-12-28 |
 | 3 | The rest of the build: the judge's claims into our checks, the release rule, review per value, one command, the three-row report with the product count | The tool | **Built 2026-12-28, not yet used with new paid calls.** `enrichment/release.py` (the rule, 15 tests), `validation/phase7.py` (`run`, `seed`, `report`; 9 tests). Checked free on the 85 earlier products with the two saved judge answers: 150 values go out by the 3-site rule, the same 150 as item 1; 120 of 120 right where graded (the 10 old monitors use another scorer). Judge answers are saved by request, so a rerun pays nothing. The run never reads the answer key; only `report` does. **Decided and built 2026-12-28 (D154):** a size range is its top value; the Aeron's saved answer now checks out 5 of 5 right. A saved judge answer belongs to its exact request: the change altered one reader line of the Aeron's request, so that answer no longer applies and item 4 pays for it again (about 10 cents). D155 (VR): a value only the seller's title states goes to a person. **Not built:** search and download inside this command (it starts from a run of `validation/round_b.py`); grading of the 10 old monitors |
 | 4 | Development run on 8 of the 85 earlier products, one break on purpose, then the freeze (a local commit) | Proof it runs end to end before the scored run | **Run C done 2026-12-28 (signed), passed.** 8 products (NF1, NF2, NB9, NB4, NA10, NM5, NH3, T1), 7 paid calls, 0.38 dollars (about 5 cents a product); spent in all 0.51 of 18. **Wrong values out with no person: 0** (11 out, 11 right; the pass rule allows 1). Everything written: 27 right and 8 wrong (77%), from 26 right and 17 wrong (60%) before. The judge made 4 wrong values right, blanked 5 wrong ones, and blanked 3 right ones on one monitor whose only page is the 4K sister model (correct by the rule: not our exact product). 7 wrong values stay, all on the review list, each from one shop or one second-hand listing. The headphones that should not change did not, and 3 more of its values went out by the brand-page rule. **The break on purpose:** the first 4 run again in paid mode paid nothing and wrote identical files. No score to quote: these products shaped the rules. **Loading the clean 40 works (2026-12-28, no key, no judge, nothing graded):** all 277 saved pages of the run `pages20C` load (207 our own, 70 copies). Offline estimate for run D: 35 judge calls, likely about 2.20 dollars, at most about 7. **The 72 held copies the saved run skipped were read by the local model** (free, no failures): 349 pages now, 142 copies. **Frozen at `cce2f52`.** Next: VR's yes for run D |
-| 5 | The scored run, once, on the clean 40 | The result | Pending |
+| 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
 | 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | Pending |
 | 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
 | 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | After item 5 |
 | 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
+
+**Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
+
+| Row | Coverage | Accuracy | VR's guess | Claude's estimate |
+|---|---|---|---|---|
+| Before: our rule alone, the saved run | 75% (150) | 87% (150 of 173) | | |
+| 1. Everything the tool writes | 81% (161) | 96% (161 of 168) | 70 to 79%, 85 to 88% | 83%, 94% |
+| 2. Out with no person (the promise: 95%) | 45% (89) | 99% (89 of 90) | 30 to 38%, above 95% | 35 to 55%, 95% or more |
+| 3. After review, at best, counted from the key (not a result) | 85% (169) | 99% | 85 to 90%, 90 to 92% | 86%, 97% |
+
+Products with every key value right: 22 of 40 on everything written (9 one value short, 9 not ready); 9 of 40 on what goes out with no person. Per category, everything written: monitors 86% and 96%, apparel 84% and 97%, headphones 82% and 100%, furniture 75% and 91%, bookcases 67% and 95%. Report: `data/validation/run_d_report_2026-12-28.txt` (local).
+
+What the judge and the rule moved: 10 wrong made right, 5 blanks filled right, 7 wrong blanked, 3 right blanked, 1 right made wrong, 6 wrong stay wrong.
+
+**The 38 values not right, by the step that lost them (the new list, largest first)**
+
+| Values | Step that lost it |
+|---|---|
+| 9 | The judge gave a value with a quote, our own check turned it away (words for numbers, a size with no unit beside it, another language, "without stand" not seen). By eye about 7 of the 9 were right |
+| 9 | The product has no usable page (3 products) |
+| 8 | The judge could not tell, and no page we read gives the right value |
+| 6 | Port counts: 3 wrong on the review list, 3 port types not read |
+| 3 | The judge believed a wrong value; all 3 on the review list |
+| 2 | The judge refused, though a page gives the right value (pages about the newer version of the product) |
+| 1 | Wrong and out with no person: a closure that 4 shops call "buttons", the key says zip |
+
+The review list for VR (item 6): 97 values.
 
 **Parked or not tried (re-read at the phase end; D151)**
 
