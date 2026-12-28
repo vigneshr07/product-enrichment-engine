@@ -16,7 +16,7 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
 | 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **The sheet is ready (2026-12-28):** `review/review_run_d.xlsx` (local only; it holds key values). Tab 1: the 91 review values with the page, the quote and the judge's reason, no key shown. Tab 2: the 220 key cells; priority A the 7 where tool and key disagree, B a random 20 of the values that went out, C the rest. VR fills the yellow columns, whenever there is time (D148). **VR, 2026-12-28: best effort.** VR does as much of this review as time allows; it does not block Claude's work, and run E's key check is the one that counts. Whatever VR returns is counted as it is, with the number of rows done |
 | 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
-| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157), picked by a separate helper by a written rule (D158). **Ready on Claude's side (2026-12-28):** one command from a product file to the filled file and review list (`validation/run_set.py`, dry mode shown, 7 tests); the helper's brief (`validation/new_set_brief.md`). The five helpers were started 2026-12-28 with VR's yes (on another model than the judge, so key and tool are less likely to share a misreading). The key check is decided (D159); both rows, as shipped and with copies (D160). **On hold (D161):** VR gives a fresh product list; the helpers' 40 are not used |
+| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Done 2026-12-28 (run E), graded on VR's completed key: confirmed on new products.** As shipped 67% coverage and 95% accuracy written; out with no person 35% and 96% (76 of 79). With copies 73%, 97%; 40%, 99%. Details in "Run E: the final result" |
 | 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
 
 **Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
@@ -192,7 +192,29 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 **The run, 2026-12-28, 16:33 to 18:44 (nothing graded, no value opened; VR's key is not in yet).** Both rows ran for all 40 products: tag `E` as shipped, tag `EC` with copies. 63 search credits (77 left this month), 52 judge calls, 3.95 dollars (spent in all 6.96 of 18). Two stops, neither a result: the declared crash (above), and the local model server (Ollama) quitting at 18:25, restarted by Claude. Time: 2 h 11 min in all; the local model's reading 69 min (424 reads, median 9 s), downloads and page checks about 50 min, the judge 7 min, searches and the rest about 5 min.
 **A second change after the freeze, declared, by VR's yes ("Fix that product", 2026-12-28).** For one product (VM6, the HP monitor) the deciding step had not loaded 19 pages the run had read: 19 country versions of the brand's site, which blocked us later in the same run; the loader then treated every page of that site as not available. Fix (`validation/agreement_replay.py`, `forget_blocks`): a page the run logged as passed is loaded again from its saved file, whatever its site did later. Commit `31e4142`, 1 new test. Checked with saved answers only: the other 39 products come out identical in both rows (432 fields compared). Then VM6 was decided again with one paid call (0.20 dollars; its request is the same in both rows, so the second was reused): 5 of its 7 fields changed in each row. The output as it ran before this fix is kept in `data/validation/run_e_as_run_before_loader_fix/`. Nobody had seen a value or the key. Spent in all 7.16 of 18 dollars.
 
-**Run E: the result (2026-12-28; 40 never-seen products, 220 key values).** Report: `data/validation/run_e_report_2026-12-28.txt` (local).
+**Run E: the final result, on VR's completed key (2026-12-28; 40 never-seen products, 219 graded values).** Report: `data/validation/run_e_report_final_key_2026-12-28.txt` (local). The provisional grade is kept below for the record.
+
+| Row | As shipped: provisional | **As shipped: final** | With copies: provisional | **With copies: final** |
+|---|---|---|---|---|
+| Our rule alone, before the judge and the release rule | 66%, 88% | 64%, 88% | 74%, 84% | 73%, 84% |
+| 1. Everything the tool writes (coverage, accuracy) | 69%, 95% | **67% (147), 95% (147 of 155)** | 74%, 97% | **73% (159), 97% (159 of 164)** |
+| 2. Out with no person | 35%, 96% | **35% (76), 96% (76 of 79)** | 40%, 99% | **40% (88), 99% (88 of 89)** |
+| 3. After review, at best, from the key (not a result) | 70%, 98% | 69%, 98% | 80%, 99% | 80%, 99% |
+
+Per category as shipped, everything written: monitors 93% and 97%, headphones 89% and 92%, apparel 67% and 92%, furniture 31% and 92%, bookcases 26% and 100%. Products with every key value right: 15 of 40, 18 with copies.
+
+**Verdict, in the words fixed before the run: confirmed on new products.** Out with no person is 95% or better with at least 60 values out, on a key VR completed. The bound: 3 wrong in 79 means the true error rate could be as high as about 10% (95% confidence); with copies 1 in 89, up to about 5%. As shipped it passes with no room: one more wrong value makes it 95%, two make it 94%.
+
+**The final key** (`validation/labels/answer_key_run_e_final.csv`, local): VR filled all 216 cells from the product pages; 193 known, 23 unknown. 13 cells differ from the provisional key. Three were Claude's mistake: one bookcase's inches were graded as centimetres. On 5 cells VR's value and the written rule disagreed and VR chose the rule (D166). Weak spots: VR had been told the 3 wrong out values before finishing, so the key is not blind on them; one of the three (battery life 30 or 45) rests on reading "longest playtime" as noise cancelling off, and if 30 were right the row would be 77 of 79; 10 cells on 2 products have no page noted, none of them an out value.
+
+**Misses by step.** As shipped, 72: 47 no usable page (11 products), 13 the judge could not tell and no page gives it, 5 wrong on review (2 port counts), 3 wrong and out, 2 the judge refused though a page gives it, 1 port type not read, 1 turned away by our own check. With copies, 60: 20 no page gives it, 16 no usable page, 13 the judge refused though a page gives it, 5 our own check, 4 wrong on review, 1 wrong and out, 1 port type.
+
+**Cells the key could not grade: 23.** The tool filled 10: 1 went out, 9 went to a person (the same counts in both rows). The one that went out, a monitor's colour "black", is supported by its quote, "Bezel Color Raven Black", with the maker's site among the sites that agree.
+
+**What limits the goal now: pages, not judging.** No usable page costs 21 points of coverage as shipped, almost all in furniture and bookcases.
+
+
+**Run E: the provisional result, before VR completed the key (2026-12-28; 40 never-seen products, 220 key values).** Report: `data/validation/run_e_report_2026-12-28.txt` (local).
 
 **What this key cannot see (VR, 2026-12-28; assumption 69).** The key holds what the maker's own page states, one page a product; the tool reads up to 20 pages. Where the key says "unknown" nothing is graded, so the score is narrower than it looks: no credit and no penalty for values the tool found elsewhere. At the rescore on VR's completed key: count the ungraded cells the tool filled, split by out and review, and spot-check the ones that went out.
 
