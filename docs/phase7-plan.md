@@ -36,7 +36,7 @@ What the judge and the rule moved: 10 wrong made right, 5 blanks filled right, 7
 
 | Values | Step that lost it |
 |---|---|
-| 9 | The judge gave a value with a quote, our own check turned it away (words for numbers, a size with no unit beside it, another language, "without stand" not seen). By eye about 7 of the 9 were right |
+| 9 | The judge gave a value with a quote, our own check turned it away (words for numbers, a size with no unit beside it, another language, "without stand" not seen). By eye about 7 of the 9 were right. **Fixed in general on 2026-12-28 (D156):** such a value now goes to a person. Not rerun on the clean 40; the gain must show on never-seen products |
 | 9 | The product has no usable page (3 products) |
 | 8 | The judge could not tell, and no page we read gives the right value |
 | 6 | Port counts: 3 wrong on the review list, 3 port types not read |

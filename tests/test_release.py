@@ -68,6 +68,12 @@ class Judge(unittest.TestCase):
         got = release.decide("", "", None, claim("unproven", "70", kind=agreement.BRAND), never)
         self.assertEqual((got["value"], got["route"]), ("70", REVIEW))
 
+    def test_a_value_our_code_could_not_re_read_goes_to_a_person_never_out(self):
+        unread = {"status": "unread", "value": "10", "kind": agreement.BRAND, "copy": False, "reason": "value not supported by quote"}
+        got = release.decide("9", "page", agree(1, 1), unread, never)
+        self.assertEqual((got["value"], got["route"]), ("10", REVIEW))
+        self.assertIn("not supported", got["note"])
+
     def test_cannot_tell_blanks_our_value(self):
         got = release.decide("120", "page", agree(1, 1), claim("cannot tell"), never)
         self.assertEqual((got["value"], got["route"]), ("", BLANK))

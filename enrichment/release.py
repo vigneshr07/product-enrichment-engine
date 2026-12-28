@@ -5,7 +5,8 @@ input here. A value goes OUT with no person only when
   1. three or more sites give it and the brand's own site is not against (the trusted tier), or
   2. the judge's accepted value sits on the brand's own page, downloaded by us (not a saved copy),
      and no page we read gives another value.
-Everything else that has a value goes to REVIEW. A field the judge could not settle is BLANK, and
+Everything else that has a value goes to REVIEW, also a judge's value whose quote is on the page
+but which our code could not re-read from it. A field the judge could not settle is BLANK, and
 its candidate values go on the review list. Port counts (type "counts") always go to a person.
 
 Pure functions: no model, no network, no category import. The judge's status words are the ones
@@ -16,6 +17,7 @@ from enrichment import agreement
 
 OUT, REVIEW, BLANK = "out", "review", "blank"
 ACCEPTED, UNPROVEN, REJECTED, CANNOT_TELL = "accepted", "unproven", "rejected", "cannot tell"
+UNREAD = "unread"
 TITLE_SOURCES = ("name", "description")   # the value came from the seller's own text, not from a page
 
 # What happens to a value that only the seller's title states when the judge cannot tell.
@@ -56,6 +58,9 @@ def decide(ours, source, agree, claim, recount, counts=False):
         return _result(value, REVIEW, "the judge's value, proof found", status)
     if status == UNPROVEN:
         return _result(claim["value"], REVIEW, "the judge's value, no proof of the exact product", status)
+    if status == UNREAD:   # the quote is on the page, our code could not re-read the value: a person decides
+        return _result(claim["value"], REVIEW, "the judge's value, our code could not re-read it from the quote",
+                       status, claim.get("reason", ""))
     # cannot tell, or a claim that failed our checks
     tried = f"the judge tried a value that failed: {claim.get('reason', '')}" if status == REJECTED else ""
     if ours and source in TITLE_SOURCES and KEEP_TITLE_VALUE:

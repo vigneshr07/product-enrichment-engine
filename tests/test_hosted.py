@@ -161,6 +161,21 @@ class JudgeChecks(unittest.TestCase):
         got = self.check(claim(quote="Diagonal: 27 inch", value="24 inch"))
         self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
 
+    def test_a_number_written_in_words_is_kept_for_a_person(self):
+        pages = [{**PAGES[0], "text": "Dell UltraSharp U2717D. The screen is twenty-seven inches across."}]
+        answer = claim(quote="The screen is twenty-seven inches across", value="27 inch")
+        got = hj.check_claims(answer, ROW, pages)["screen_size"]
+        self.assertEqual((got["status"], got["value"]), (hj.UNREAD, "27.0"))
+        self.assertTrue(got["reason"])
+
+    def test_a_quote_that_states_another_value_still_rejects_the_claim(self):
+        got = self.check(claim(quote="a diagonal of 24 inch", value="27 inch"))
+        self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
+
+    def test_a_value_we_cannot_store_is_rejected_even_when_its_quote_is_on_the_page(self):
+        got = self.check(claim(quote="Dell UltraSharp U2717D", value="quite large"))
+        self.assertEqual((got["status"], got["value"]), (hj.REJECTED, ""))
+
     def test_a_page_we_do_not_hold_is_rejected(self):
         got = self.check(claim(page="P9"))
         self.assertEqual((got["status"], got["reason"]), (hj.REJECTED, "names a page we do not hold"))

@@ -7,7 +7,11 @@ that state it and the exact words that show the page means our exact product; or
 Nothing the model says is believed. Code checks every claim (check_claims):
   1. the page is one we hold                         -> else rejected
   2. the quote is on that page, word for word        -> else rejected
-  3. the value follows from the quote                -> else rejected (the reader's own checks, reused)
+  3. the value follows from the quote                -> the reader's own checks, reused. If they fail:
+       our code reads ANOTHER value from the quote   -> rejected (the quote contradicts the value)
+       our code can read no value from the quote, or a field rule stopped it, and the judge's own
+       value is in a form we can store                -> "unread": kept for a person, never out
+       ("ten hours", a size with its unit in a column heading, another language)
   4. the proof words are on that page, word for word -> else "unproven": kept for a person, never out
 A declined request or an answer that does not fit the shape leaves every field "cannot tell".
 
@@ -19,10 +23,13 @@ Import this module only after the category is set, like steps.py.
 from enrichment import matching as mt
 from enrichment.category import CATEGORY
 from enrichment.evidence import evidence_found
+from enrichment.compare import same_value
 from enrichment.extract import COUNT_FIELDS, TEXT_FIELDS, process_row
+from enrichment.normalize import normalize, not_a_value, size3d_to_text
 
 VERSION = "judge-v1"
 ACCEPTED, UNPROVEN, REJECTED, CANNOT_TELL = "accepted", "unproven", "rejected", "cannot tell"
+UNREAD = "unread"   # the quote is on the page, but our code could not re-read the value from it
 
 SYSTEM = """You judge product data for a catalog team.
 
@@ -98,6 +105,28 @@ def _checked_value(row, field, page_text, quote, value):
     return got.get(f"{field}_value") or "", got.get(f"{field}_reason") or got.get("error") or ""
 
 
+def _plain(field, text):
+    """What our converter alone makes of a piece of text, in our own words; "" when nothing."""
+    if not (text or "").strip() or not_a_value(field, text):
+        return ""
+    try:
+        value = normalize(field, text)
+    except (ValueError, TypeError):
+        return ""
+    if value in (None, ""):
+        return ""
+    return size3d_to_text(value) if CATEGORY.type_of(field) == "size3d" else str(value)
+
+
+def _unread_value(field, quote, value):
+    """The judge's own value, when the quote does not contradict it: our code reads no value from
+    the quote, or the same one. "" when the quote says something else or the value cannot be stored."""
+    theirs, in_quote = _plain(field, value), _plain(field, quote)
+    if not theirs or (in_quote and not same_value(field, in_quote, theirs)):
+        return ""
+    return theirs
+
+
 def check_claims(answer, row, pages):
     """{field: {"status", "value", "page", "url", "kind", "quote", "proof", "why", "reason"}} for every field.
 
@@ -127,7 +156,12 @@ def check_claims(answer, row, pages):
             continue
         value, reason = _checked_value(row, field, page["text"], claim["quote"], claim.get("value", ""))
         if not value:
-            result[field] = {**base, "status": REJECTED, "reason": reason or "value does not follow from the quote"}
+            reason = reason or "value does not follow from the quote"
+            unread = _unread_value(field, claim["quote"], claim.get("value", ""))
+            if unread:   # D139: a value with a checked quote goes to a person; it is never thrown away
+                result[field] = {**base, "status": UNREAD, "value": unread, "reason": reason}
+            else:
+                result[field] = {**base, "status": REJECTED, "reason": reason}
             continue
         base["value"] = value
         if not (claim.get("proof") or "").strip() or not evidence_found(claim["proof"], page["text"]):
