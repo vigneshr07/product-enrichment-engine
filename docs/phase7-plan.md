@@ -72,6 +72,12 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 | As the page gives it | The full list, or the range | apparel: every fabric with its share ("95% nylon, 5% elastane") in place of one number; widths, heights and depths: a range when the page gives a range (this would replace D154), one number otherwise |
 | A list (as today) | Each type with its count | monitors: ports, plus a network socket type |
 
+**Checked before building (VR's question, 2026-12-28; the 85 earlier products, saved pages only, free):**
+- **The page's full words cannot be cut out by code.** Our saved page text has no line breaks: the "line" that holds a quote is thousands of characters long. And the reader's quotes are the shortest phrase that proves the value (median 23 to 57 characters: "Machine Wash", "Button"). On one jacket the reader quoted "Machine Wash" from one page and "Machine Wash Do Not Bleach Tumble Dry Do Not Iron" from another. So the full statement has to be asked from the reader and the judge (a prompt change), not found afterwards.
+- **Fabric shares:** of 97 pages with a fabric value, the quote gives shares that add up to 100 on 46; on 42 it names fabrics with no share ("Cotton, nylon, elastane"); on 9 the shares are partial. So the field must also accept fabrics without shares.
+- **Ranges:** 11 of 222 size values come from a range, all on furniture (adjustable chairs). About 1 size in 20.
+- **Two units in one weight ("27 kg 200 g"):** 0 of 78 weight values. Rare; a small fix.
+
 What it changes: the output file, the key's forms and the grading (a descriptive text cannot be graded by a rule, so the short value is graded and a person judges the words), the judge's and the reader's quotes for descriptive fields (the full statement, not a short one), and run E's key. Also to fix whatever is decided: "27 kg 200 g" read as 27.0; a "skinny" fit.
 
 **Parked or not tried (re-read at the phase end; D151)**
