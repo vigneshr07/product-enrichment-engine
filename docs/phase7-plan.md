@@ -82,6 +82,8 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 
 **Parked or not tried (re-read at the phase end; D151)**
 
+**Moved to Phase 8 on 2026-12-28 (VR: "move everything to phase 8").** The live list is now at the top of `docs/phase8-plan.md`; this table stays as the record.
+
 | Idea | From | Why parked |
 |---|---|---|
 | Remove the title filter, so all 20 search results are read ("all 20 pages") | VR | **Tried and closed 2026-12-28 (D163):** 0 pages gained on the 10 no-page products of the 85; the filter stays |

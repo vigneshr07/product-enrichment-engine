@@ -4,6 +4,27 @@
 
 Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
 
+## Backlog moved from Phase 7 (VR, 2026-12-28: "move everything to phase 8")
+The live list from now on; nothing was dropped. Details and numbers for each stay in the "Parked or not tried" table of `docs/phase7-plan.md`. Order: Claude's suggestion, by size; VR has not ordered it yet. Nothing here is started or approved to build.
+
+| # | Item | From | What is known | First step |
+|---|---|---|---|---|
+| 1 | Send fewer right values to a person | Claude | 71 of 76 values sent to a person in run E were right. VR doubts letting "medium" out, with reason: medium as a whole was 90% right. A pattern seen on two used-up sets, not a rule | A signed test on products nobody has seen |
+| 2 | All specifications of the chosen page as a second layer | VR | One page, so no agreement count; names differ between sites | ONE product whose page we hold |
+| 3 | Pick list or free text, by kind of field; finer value lists; the page's own words (D164) | VR | "metal" hides aluminum and steel. One general rule, not field by field | VR decides with item 2 in view |
+| 4 | Marks for mandatory fields per category | VR | The old tool worked this way | With item 2 |
+| 5 | Speed | VR | 40 products took 2 h 11 min: local reading 69 min, downloads and checks about 50 | Discuss the three options; several downloads at once is the cheap one |
+| 6 | Text inside a page's scripts, as a fallback only | Claude | Worked on one product (4 of 5 values); 0 to 4 points of coverage | Build with tests, check on products not used up |
+| 7 | A second search steered by the hosted model; the model writing the first search | VR, Claude | Gain on run E likely near zero: the pages missed sit on sites that refuse us | ONE product, 1 to 2 search credits |
+| 8 | Another search provider for products with no right page | Phase 6b | Not tried | After item 7 |
+| 9 | Values a page states that our reading or checks lose | Phase 6b | Run E as shipped: 2 the judge refused, 1 turned away by our check | Size it again on new products |
+| 10 | A network port type | VR's review | A single case | With item 3 |
+| 11 | Other providers as the judge (price, terms) | VR | The present judge cost 7.16 dollars in all | Only if cost or quality becomes a problem |
+| 12 | The terms for saved page copies | Claude | Copies are test only (D144); needed only before they are ever switched on | Read the terms |
+| 13 | A supplier's bulk feed as a second source | Review | Pages fed by hand are ruled out (D167); a bulk feed is a different matter | Only if it comes up |
+| 14 | Erase the answer keys from the public git history; an Icecat licence notice | Claude | The keys are out of the current version, still in old commits. Erasing rewrites public history and cannot be undone | VR decides |
+| 15 | Owed to VR: the 2-minute stories (Phase 6b and 7), explain-backs, the multi-agent walk-through, a second idempotency example | Claude, VR | The Phase 7 story is set for the next session | |
+
 ## Goal
 Make the pipeline safe to run unattended on a messy feed: a run can fail, repeat or meet bad rows without losing products, duplicating them or hiding a failure. Accuracy and coverage are **not** the target of this phase; they must stay the same, except where a carry-over fix is measured on purpose (long pages).
 
