@@ -4,6 +4,22 @@
 
 Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
 
+## Before any new run: the defects the code review found (2026-12-29)
+Four independent reviewers read the code changed after the first cold review; a second reader tried to disprove each finding and confirmed all 32 (a few were found twice). **None of the five that can let a wrong value out occurs in a value run E sent out**, so its result stands. They are not fixed: the fixes change what the tool decides, so they come first in Phase 8, each with a test that fails without it and a free replay on the 85 earlier products.
+
+| Group | What is wrong | Where |
+|---|---|---|
+| **A wrong value can go out (5)** | A quote cut out of a longer number passes when the page uses a curly inch mark, a space, a bar or a thousands space (127” read as 27") | `enrichment/hosted_judge.py:187` |
+| | When the judge gives a number with no unit, our "same number?" check is skipped: a sofa's width can go out as its height | `hosted_judge.py:252` |
+| | A proof counts as "about our product" when it shares any one word with the title, such as "inch" or the brand | `hosted_judge.py:204` |
+| | "27 kg" taken from "27 kg 600 g", or the low end of a range, is accepted because it stands in the quote | `enrichment/checks.py:65` |
+| | A light weight written twice is added up: "0.25 kg 250 g" becomes 0.5 kg | `enrichment/normalize.py:96` |
+| **A right value is lost (5)** | A quote with a second, larger number; a size whose unit stands in the label; units in other languages; the light weight again; a first search that failed half way is taken as complete on a restart | `hosted_judge.py:171, 251, 255`, `normalize.py:88`, `validation/run_set.py:75` |
+| **Money (2)** | The search-credit ceiling starts from zero at every restart; `--products` does not limit the paid judging step. The 18 dollar stop is not affected | `run_set.py:114, 54` |
+| **Report (5)** | A crash when a category has no gradable value; missing products or key cells vanish without a word on some paths | `validation/phase7.py:256, 260, 267, 319` |
+| **Tests (10)** | Ten fixes have a test that still passes with the fix removed, or no test, the report's own counting among them | `tests/` |
+| **Minor (5)** | Real proofs turned away; a doubled answer blanked; a loose search counted as 2 credits when it can take 3 | `hosted_judge.py`, `validation/round_b.py:61` |
+
 ## Backlog moved from Phase 7 (VR, 2026-12-28: "move everything to phase 8")
 The live list from now on; nothing was dropped. Details and numbers for each stay in the "Parked or not tried" table of `docs/phase7-plan.md`. Items 6 and 6b are the two causes on our own side. Order: Claude's suggestion, by size; VR has not ordered it yet. Nothing here is started or approved to build.
 

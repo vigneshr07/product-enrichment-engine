@@ -86,5 +86,9 @@ The order holds, but "high" alone would not keep the promise; the release rule d
 - **Speed:** 2 h 11 min for 40 products.
 - Run D's key was not checked by a person beyond 22 of its 91 review rows.
 
-## State of the close
-Open: the independent review of the code changed after the first cold review. Moved to the next session by VR: the 2-minute story. The backlog is in `docs/phase8-plan.md`.
+## The two reviews at the close (2026-12-29)
+- **The grading:** every count reproduces; "95%" corrected to 94.8%.
+- **The code changed after the first cold review:** 32 findings, all confirmed by a second reader. Five could let a wrong value out in a future run; none occurs in a value this test sent out, so the result stands. Ten are fixes whose test would not notice the fix being removed. Not fixed yet: first in `docs/phase8-plan.md`, before any new run.
+
+## State
+**Closed 2026-12-29 (VR),** without the 2-minute story, which VR moved to the next session.

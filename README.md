@@ -61,7 +61,7 @@ Details: [Phase 1](docs/phase1-baseline.md), [2](docs/phase2-results.md), [3](do
 | 4b | Web search for pages, page checks | Search APIs, identity checks | done |
 | 5 | Validation on 5 other categories | Does it hold beyond monitors? | done 2026-12-16 |
 | 6 | Agent version: a model decides the searches and pages, measured against the pipeline | Agent loop, tool calling, agent vs workflow tradeoffs | done 2026-12-27: a tie |
-| 7 | Agreement between sites counted in code, one hosted-model call that judges the pages, a rule that decides what goes out | Abstaining, independent evidence, hosted model cost, test hygiene | closing |
+| 7 | Agreement between sites counted in code, one hosted-model call that judges the pages, a rule that decides what goes out | Abstaining, independent evidence, hosted model cost, test hygiene | done 2026-12-29 |
 | 8 | One path from any product file to a filled file, then hardening | Retries, idempotency, bad feeds, monitoring, SQL | next |
 | 9 | Upload page, REST API, write-up | Orchestration, model serving | planned |
 
