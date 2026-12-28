@@ -16,7 +16,7 @@ Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a dire
 | 5 | The scored run, once, on the clean 40 | The result | **Run D done 2026-12-28, once, on the frozen commit `cce2f52`.** 34 judge calls, none failed, 2.47 dollars (spent in all 2.98 of 18). Result below ("Run D: the result"). Reached on studied products, not yet confirmed |
 | 6 | VR works the review list and checks the key (D148) | Row 3, and a key a person has checked | **The sheet is ready (2026-12-28):** `review/review_run_d.xlsx` (local only; it holds key values). Tab 1: the 91 review values with the page, the quote and the judge's reason, no key shown. Tab 2: the 220 key cells; priority A the 7 where tool and key disagree, B a random 20 of the values that went out, C the rest. VR fills the yellow columns, whenever there is time (D148). Then Claude counts the real row 3 and the result on the checked key |
 | 7 | Stage 3: the hosted model steers our own search (D143). ONE product first | Fields still open | Only if the one-product try shows a gain |
-| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. Open: how many products (search credits beyond D147's 30), who picks, how the key is checked, copies |
+| 8 | The test on never-seen products with a hand-checked key (D149) | Confirms the result | **Drafted 2026-12-28** ("Run E" below), not signed. 40 products (D157). Open: who picks, how the key is checked, copies; then VR's guess and signature |
 | 9 | Close the phase: the result, the story, the phase-end gate (D151) | | Pending |
 
 **Run D: the result (clean 40, 199 key values, the key as it is; no person has checked the key yet)**
@@ -128,6 +128,8 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 | A | 15 (3 a category) | 27 (inside D147) | 1 dollar | 34 | the true error rate is under 9% |
 | B | 20 (4 a category) | 36 | 1.30 dollars | 45 | under 7% |
 | C | 40 (8 a category) | 72 | 2.50 dollars | 90 | under 3.3% |
+
+   **Decided by VR, 2026-12-28 (D157): option C, 40 products.**
 
    The last column is the "rule of three": with 0 wrong in n values, the true error rate is, 19 times out of 20, below 3 divided by n. The promise is "at most 5% wrong", so only C can support it, and only if 0 or 1 value is wrong. Claude's pick: C.
 2. **Who picks, and how.** Claude's pick: a separate helper that never sees our code, runs or pages, as for the clean 30. Rule: 8 a category in the same five categories; no brand or product from the 85 or the clean 40; half from brands with their own product pages, half store brands or small makers; products on sale now; the seller's title only.
