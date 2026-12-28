@@ -63,6 +63,17 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 - **The key is wrong or thin in places:** a chair depth where the page and the tool say 39 cm and the key 50 (the tool was marked wrong); a monitor whose page gives DisplayPort 1 and DVI 1 where the key says DisplayPort 2 and VGA 1; a key port list that lacks the upstream USB. And of 5 written values the key could not grade, VR calls 3 wrong: values with no key are not safer than the rest.
 - Port counts: 3 of VR's 5 "cannot tell" are port rows. They are hard for a person too.
 
+**Open decision for VR, from the review (2026-12-28): which fields are single values and which are descriptive.** VR: single values are fine where the page gives one word or one number; material, care and the fabric shares should be what the page gives; a size given as a range stays a range; a weight must be exact. Claude's proposal, not decided and not built:
+
+| Kind | What the tool writes | Fields |
+|---|---|---|
+| Single value (as today) | One short value | monitors: screen size, refresh rate, resolution, colour, panel type, dimensions; headphones: wearing style, connection, noise cancelling, weight; bookcases: shelves; apparel: fit; furniture: weight |
+| Value plus the page's words | The short value (needed to count agreement between sites and for filters) and, beside it, the full statement from the page | bookcases: material; furniture: frame material; apparel: care, closure; headphones: battery life |
+| As the page gives it | The full list, or the range | apparel: every fabric with its share ("95% nylon, 5% elastane") in place of one number; widths, heights and depths: a range when the page gives a range (this would replace D154), one number otherwise |
+| A list (as today) | Each type with its count | monitors: ports, plus a network socket type |
+
+What it changes: the output file, the key's forms and the grading (a descriptive text cannot be graded by a rule, so the short value is graded and a person judges the words), the judge's and the reader's quotes for descriptive fields (the full statement, not a short one), and run E's key. Also to fix whatever is decided: "27 kg 200 g" read as 27.0; a "skinny" fit.
+
 **Parked or not tried (re-read at the phase end; D151)**
 
 | Idea | From | Why parked |
