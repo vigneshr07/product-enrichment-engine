@@ -67,6 +67,7 @@ Toy (plain Python and SQLite, no project code), `toys/retry_toy.py`:
 6. Reconciliation queries return 0 differences on a clean run and find each planted difference.
 7. Dev replay through the new store: accuracy and coverage unchanged (0 differences). The long-page fix is measured separately on dev, with a prediction first. Test is not scored in this phase unless VR decides otherwise.
 8. Phase story told (rule 13); explain-backs on B, C, D done (rule 12).
+9. A results doc `docs/phase8-results.md`: what was reached per category, confidence against accuracy, why the goal numbers stopped where they did with each miss by cause, what would raise them; the README and `docs/status.md` lines updated with it. (Missing from Phase 7's list, so nobody checked for it; VR had to ask.)
 
 ## Open decisions (one at a time)
 - Scope and time-box above.

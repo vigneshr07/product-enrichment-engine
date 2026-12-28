@@ -306,4 +306,5 @@ Products with every key value right: 15 of 40 as shipped, 18 with copies. Per ca
 | 4 | Met. Runs A to D as signed, D once on `cce2f52`; run E once on `3de44af` with two declared changes |
 | 5 | Met for run E (a key VR completed; grading independently reviewed 2026-12-29). Run D only "with the key as it is": no person checked its key |
 | 6 | Partly. Misses labelled by step for runs D and E; cold review done before run E. Open: the parked list re-read with VR |
+| 8 (added 2026-12-29) | Met: `docs/phase7-results.md`, README and status updated. It was not on this list, and VR had to ask for it more than once |
 | 7 | Open: the 2-minute story. The decisions, assumptions, learning log and session note are current |
