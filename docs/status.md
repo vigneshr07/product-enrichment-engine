@@ -2,7 +2,7 @@
 
 Where the project stands. The next step is in `docs/now.md`; why things were decided is in `docs/decisions.md`. Short version, rewritten 2026-12-16; the long one is in git history at `b9291d0`.
 
-**Current:** Phase 7, the route to the goal (D139 to D169), ran from 2026-12-27 and closed 2026-12-29; Phase 8 is next. Run D done 2026-12-28 on the clean 40 (studied products, with copies): everything written 81% coverage and 96% accuracy, out with no person 45% and 99%; reached on studied products. Run E done 2026-12-28 on 40 never-seen products, on VR's completed key: confirmed on new products; as shipped 67% and 94.8% written, out with no person 35% and 96% (76 of 79); with copies 73% and 97%, 40% and 99%. Phase 6 and 6b are closed (D140). Then Phase 8 (hardening) and Phase 9 (upload page, API, write-up).
+**Current:** Phase 7, the route to the goal (D139 to D169), ran from 2026-12-27 and closed on 2026-12-29. Final test, 40 never-seen products, the tool as shipped: everything written 67% coverage and 94.8% accuracy; out with no person 35% and 96% (76 of 79). With saved copies (test only): 73% and 97%; 40% and 99%. On the clean 40 (studied, with copies): 81% and 96%; 45% and 99%. **Next: Phase 8** (one path from any product file to a filled file, then hardening), then Phase 9 (upload page, API, write-up).
 
 ## Phases
 
@@ -22,21 +22,24 @@ Where the project stands. The next step is in `docs/now.md`; why things were dec
 ## Carry-overs (open items)
 - **Weight with or without the cable (2026-12-25):** a shop page gave 345 g for the DT 770 Pro and did not say it includes the cable (key: 270 g without); it went out unseen. Fix 14 only catches pages that say "with cable".
 - **A size-less value passes as the asked size (2026-12-25, toy):** the agent took a shop's width with no size named as Size B's. The quote check can't see it. Same family as the wrong-variant reads (D100). Rule decided (D108: hold it, keep looking, else review); built in the toy only.
-- **Confidence on new categories (2026-12-16):** high 91%, medium 82%, low 93% on the fresh 45; order does not hold; high trusts the brand page even when it reads the wrong variant. A fix belongs with the variant check (Phase 6 agent or Phase 7).
+- **Confidence levels:** the order holds on both Phase 7 tests (run E: high 94%, medium 90%, low 82%), which it did not on the fresh 45 (2026-12-16). High alone is under the 95% promise; the release rule decides what goes out. The level is not recomputed when the judge changes a value.
 - **Not rerun with the offline fix (D96):** the D92 before/after and the D93 model comparison.
 - **Canary set (proposed 2026-12-16):** a few products from another category, run at every phase end, so monitor-only (or any one-category) habits show up early.
-- **Backup:** all commits up to `f6c4d8b` pushed to GitHub main on 2026-12-16 (VR). No Time Machine disk.
-- **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 7.
-- **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 7.
+- **Backup:** pushed to GitHub main up to `9f602db` on 2026-12-29 (VR). Answer keys, `review/` and the private docs exist only on this Mac. No Time Machine disk.
+- **Long pages in the monitor path:** the page tier still fails on pages over 8,192 tokens; the Phase 5 runner cuts to 16,384. Phase 8.
+- **Rejection counts per reason** in a run report; dimensions are rejected for about 45% of monitors. Phase 8.
 - **Monitor dev misses (D77):** color 4.1% and refresh rate 3.5% wrong, above the 3% cap.
 - **Open definitions:** DisplayPort and HDMI outputs as their own type (D57, parked); USB-C direction (#50); quotes from non-English pages (#3).
-- **Answer key:** hand-check the other 70 dev monitors before Phase 8.
+- **Answer key:** hand-check the other 70 dev monitors before Phase 8: **still open, due now; VR to say whether it is still worth it** (Phase 8 does not aim at accuracy).
 - **4b page audit as a script;** the "replayed:" marker repeats (cosmetic).
-- **CLAUDE.md tune-up** at the Phase 5 end (drop lines that repeat the global file, update models and setup).
+- **CLAUDE.md tune-up** (drop lines that repeat the global file); the hosted judge was added to its model list on 2026-12-29.
+- **`docs/functional-spec.md` describes the tool after Phase 5;** marked out of date, the rewrite belongs to Phase 8.
+- **The one command reads only the project's two test files** (`validation/run_set.py`, `new` and `clean`); any product file is Phase 8.
 - **Housekeeping:** remove the unused `qwen3:4b` Thinking model (2.5 GB)?
 
 ## Tools in use
+- Hosted judge: Claude Sonnet 5.6 through the Anthropic API, one call a product (D142, D153); 7.16 of 18 dollars spent, the code stops at 18. Key in `.env`.
 - Ollama (local): `qwen3:4b-instruct-2507-q4_K_M` (pipeline), `qwen3:8b-q4_K_M` and `gemma3:12b` (benchmarks), `nomic-embed-text` (embeddings). Start Ollama before runs.
-- Tavily web search, free tier (1,000 credits a month; about 860 used in December: 140 left on 2026-12-28 by VR's dashboard). Key in `.env`, never printed.
+- Tavily web search, free tier (1,000 credits a month; about 77 left in December after run E, counted from VR's dashboard figure of 140). Key in `.env`, never printed.
 - Python with uv; numpy, pypdf. Tests: `uv run python -m unittest discover -s tests -q`.
-- Repo: GitHub (`vigneshr07/product-enrichment-engine`), **public** (checked 2026-12-25; this file said private until then); last push 2026-12-25. Nothing private in docs.
+- Repo: GitHub (`vigneshr07/product-enrichment-engine`), **public** (checked 2026-12-25; this file said private until then). Nothing private in docs.

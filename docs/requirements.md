@@ -44,4 +44,4 @@ One row per product. For each field: the value, the raw text, a status (`found`,
 - Gaps under about 3 points are a tie at this size (D51). Test sets are scored once; a set used for tuning no longer counts as a test.
 
 ## 7. Not in scope now
-The PIM and storefront connections and the accept screen (later phases); non-English input (not detected yet); reading images; writing descriptions; more than one product at a time; paid models.
+The PIM and storefront connections and the accept screen (later phases); non-English input (not detected yet); reading images; writing descriptions; more than one product at a time. (Paid models were out of scope until Phase 7; one hosted judge is in use since D142, with a spending stop in code.)

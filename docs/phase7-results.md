@@ -1,6 +1,6 @@
 # Phase 7 results: the route to the goal (2026-12-27 to 2026-12-29)
 
-Plan, signed test sections, guesses and every detail: `docs/phase7-plan.md`. Decisions: D139 to D168.
+Plan, signed test sections, guesses and every detail: `docs/phase7-plan.md`. Decisions: D139 to D169.
 
 ## What we reached
 On 40 products that the tool, Claude and VR had never looked at (8 in each of 5 categories, 219 graded values, the tool as shipped):

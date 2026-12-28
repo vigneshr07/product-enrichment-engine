@@ -92,7 +92,14 @@ uv run python -m enrichment.run data/golden/dev_input.csv --run-id my-run
 uv run python -m enrichment.score data/runs/my-run.csv --split dev
 ```
 
-Other categories (Phase 5 test code, needs `TAVILY_API_KEY` in `.env`): field lists in `validation/fields.py`, products in `validation/products.csv`, then `validation/round_b.py --products <ids> --titles long --tag <name> --fixes all`.
+Other categories, one command per product set (needs `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` in `.env`; the judge is paid): products in `validation/products_new.csv`, field lists in `validation/categories/` (monitors: `enrichment/categories/`). The first line only shows the steps:
+
+```bash
+uv run python validation/run_set.py new my-run --dry
+uv run python validation/run_set.py new my-run --max-credits 30 --judge=paid --yes
+```
+
+Taking any product file from any place is Phase 8.
 
 ## Data and sources
 - Product data and the monitor answer key come from the [Open Icecat](https://icecat.biz) catalog, under its own terms. None of its content is committed here.

@@ -2,7 +2,7 @@
 
 **Moved from Phase 7 to Phase 8 on 2026-12-27 (D140): the route to the goal is Phase 7 now. Where the text below says "Phase 7", read "Phase 8".**
 
-Status: written 2026-12-15 as the Phase 5 hardening draft, moved to Phase 6 the same day (D79), then to Phase 7 on 2026-12-16 when the agent version went first (D99). It waits for the Phase 5 validation result and will be rewritten then: first one path from any product file to a filled file, then the hardening parts below that still make sense.
+Status: the two tables below are current (2026-12-29). **Everything from "Goal" on is the draft of 2026-12-15**, written before Phases 6 and 7, and is to be rewritten with VR when Phase 8 opens: first one path from any product file to a filled file, then the hardening parts that still make sense. The backlog and this draft together are more than one phase of work.
 
 ## Before any new run: the defects the code review found (2026-12-29)
 Four independent reviewers read the code changed after the first cold review; a second reader tried to disprove each finding and confirmed all 32 (a few were found twice). **None of the five that can let a wrong value out occurs in a value run E sent out**, so its result stands. They are not fixed: the fixes change what the tool decides, so they come first in Phase 8, each with a test that fails without it and a free replay on the 85 earlier products.
@@ -34,7 +34,7 @@ The live list from now on; nothing was dropped. Details and numbers for each sta
 | 6b | Downloads that fail on a certificate check | The grading review, 2026-12-29 | 33 in run E, on brand sites that do not refuse us (Ashley, Ralph Lauren, Philips Evnia). Never by switching the check off | Find the cause on ONE site |
 | 7 | A second search steered by the hosted model; the model writing the first search | VR, Claude | Gain on run E likely near zero: the pages missed sit on sites that refuse us | ONE product, 1 to 2 search credits |
 | 8 | Another search provider for products with no right page | Phase 6b | Not tried | After item 7 |
-| 9 | Values a page states that our reading or checks lose | Phase 6b | Run E as shipped: 2 the judge refused, 1 turned away by our check | Size it again on new products |
+| 9 | Values a page states that our reading or checks lose | Phase 6b | Run E as shipped: 1 or 2 the judge refused (the grading review counts 1), 1 turned away by our check | Size it again on new products |
 | 10 | A network port type | VR's review | A single case | With item 3 |
 | 11 | Other providers as the judge (price, terms) | VR | The present judge cost 7.16 dollars in all | Only if cost or quality becomes a problem |
 | 12 | The terms for saved page copies | Claude | Copies are test only (D144); needed only before they are ever switched on | Read the terms |

@@ -1,6 +1,6 @@
 # Phase 7 plan: the route to the goal
 
-**Results in short: `docs/phase7-results.md`.** Decisions: D139 to D168. Background, the month's review and the evidence: `docs/review-and-route-2026-12-27.md`.
+**Results in short: `docs/phase7-results.md`.** Decisions: D139 to D169. Background, the month's review and the evidence: `docs/review-and-route-2026-12-27.md`.
 
 ## Where the phase stands (kept current; the one list)
 Goal: coverage 90 to 95%, accuracy at least 95%, all categories together; a direction, not a pass mark. **Today (run E, 40 never-seen products, VR's completed key, the tool as shipped):** everything the tool writes 67% coverage and 94.8% accuracy (147 of 155); out with no person 35% and 96% (76 of 79): confirmed on new products. On studied products with copies (run D): 81% and 96%; out 45% and 99%. Before Phase 7: 75% and 87% on the clean 40. **Where the limit sits:** about 12 of the 33 points to full coverage are behind sites that refuse us, accepted as the limit (D167); the search and our own page reading add at most about 9 more, so about 76% (an earlier "about 80%" had no derivation). Monitors are at the goal (93%, 97%), headphones close (89%, 92%); furniture (31%) and bookcases (26%) are not. **Phase closed 2026-12-29.** Item 7 went to the backlog (VR).
