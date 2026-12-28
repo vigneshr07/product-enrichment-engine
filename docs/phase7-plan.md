@@ -214,6 +214,18 @@ Per category as shipped, everything written: monitors 93% and 97%, headphones 89
 **What limits the goal now: pages, not judging.** No usable page costs 21 points of coverage as shipped, almost all in furniture and bookcases.
 
 
+**Why 11 products had no usable page (traced 2026-12-28 from the run's page log; read-only, nothing rerun).** 7 of the 8 bookcases, 3 of the 8 furniture products, 1 apparel product. Every one of the 11 had 20 or more search results; none had a single page pass.
+
+| Cause | Products | Key values | What the log shows |
+|---|---|---|---|
+| The site refuses our download (403, 429, a wall) | 6 (VB1, VB5, VB7, VF3, VF7, VA2) | about 29 | Pottery Barn Kids, West Elm, AllModern and Wayfair, Maiden Home, Zara, Amazon, Walmart. The refusal came on the first request to the site, so it is not our pace. With copies 5 of the 6 get pages |
+| The search did not return the product's page | 3 (VB4, VB6, VB8) | about 13 | Marketplace-style titles with no model number; the results are other products of the brand or search pages. For one of them the maker's site refuses us as well |
+| The page's text sits inside scripts | 1 (VF4) | 5 | 19 pages of the maker downloaded, the exact product, and "not useful": 1.6 MB of file, 3,400 characters of visible text. In all of run E, 112 of 396 downloaded pages are built this way; most still pass, 26 do not |
+| Our name check read the site's menu as the product name | 1 (VB2) | 5 | The maker's page for the right product line was downloaded and scored low: its name piece carries "category account cart help membership" |
+
+So of the 21 points of coverage lost here: about 13 sit behind sites that refuse us (not ours to get around, D30 and D123; copies are test only, D144), about 6 behind the search, about 4 behind our own page reading. Three more products passed with a single page (VF2, VF5, VF8).
+
+
 **Run E: the provisional result, before VR completed the key (2026-12-28; 40 never-seen products, 220 key values).** Report: `data/validation/run_e_report_2026-12-28.txt` (local).
 
 **What this key cannot see (VR, 2026-12-28; assumption 69).** The key holds what the maker's own page states, one page a product; the tool reads up to 20 pages. Where the key says "unknown" nothing is graded, so the score is narrower than it looks: no credit and no penalty for values the tool found elsewhere. At the rescore on VR's completed key: count the ungraded cells the tool filled, split by out and review, and spot-check the ones that went out.
