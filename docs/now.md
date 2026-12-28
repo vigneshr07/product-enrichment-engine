@@ -14,4 +14,4 @@ Read this first. Rewritten (never appended) at the end of every session; at most
 - **Spent:** 3.01 of 18 dollars on the judge. Search credits today: 1. About 280 left this month.
 - **Parked, to put to VR (D151):** mandatory fields per category; key specs per category. 
 - **Owed to VR:** the Phase 6b 2-minute story; the multi-agent walk-through; a second idempotency example (a payment retried after a timeout). Quizzes: questions from what was new that day; a concept answered right drops off (VR, 2026-12-28).
-- **Git:** the repo is public; each push needs VR's yes. Pushed up to `755a33e` on 2026-12-28 (VR's yes); later commits are local. Answer keys and the `review/` folder are local only.
+- **Git:** the repo is public; each push needs VR's yes. Pushed up to `83b519f` on 2026-12-28 (VR's yes); later commits are local. Answer keys and the `review/` folder are local only.
