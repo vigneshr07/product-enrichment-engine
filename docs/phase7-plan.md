@@ -149,6 +149,8 @@ What it changes: the output file, the key's forms and the grading (a descriptive
 
 ## Run E: the test on never-seen products (D149, D157 to D160). Gate 2: to be signed by VR before the run
 
+**How the 40 are drawn from VR's list (written down 2026-12-28, before the list exists):** VR gives about 20 products a category. The 8 a category are drawn by code, not chosen: the products of a category in the order VR gave them, Python's `random.Random(20261228).sample(products, 8)`. Claude does not pick, and neither does VR. A drawn product that turns out not to exist is replaced by the next draw from the same seed. The products not drawn stay unused and unsearched, for a later test. The tool sees the category, the seller's title, the brand and a model number if the title has one; VR's source URLs are kept apart in `review/` and no code reads them. The key is written only for the drawn 40, and before anyone opens the tool's output.
+
 **ON HOLD (VR, 2026-12-28, D161):** the helpers' 40 products are not used. VR looks at them (`review/never_seen_products_picked_by_helpers.csv`) and gives a fresh list. Open then: who drafts the key for VR's list. Nothing below runs until VR's list, guess and signature are in.
 
 **Why:** run D is "reached on studied products, not yet confirmed". Only products that the tool, Claude and VR have never looked at can confirm it.
