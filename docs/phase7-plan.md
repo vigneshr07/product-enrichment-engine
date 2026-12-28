@@ -53,7 +53,7 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 
 **The cold review (one fresh reviewer, told to break it; 2026-12-28).** Found no miscount in run D's 89 of 90. Found 17 defects, 10 that matter; all fixed before any freeze (D162), each with a test (523 tests): the converter overriding the judge's value; two ways round "the brand's site is not against"; a proof that proves nothing, and our own exact-product check not used; the size-range rule reading "71.9 cm - 28.3 in" as a range; a quote matching inside a longer number; the one command reading `--max-credits=80` as 0 and then writing products down as empty; a report of two tags counting every value twice; products missing from a run vanishing from the report; ungradable out values not counted; unread values (D156) with numbers the quote does not state. Left as they are: site families such as `a.ne.jp` and `b.ne.jp` counted as one, two domains of one company counted as two (assumption #62).
 
-**VR's idea, read all 20 results (the title filter), tried 2026-12-28.** On the 10 earlier products with no usable page: 197 more results opened (403 against 206), 116 downloads, **0 pages that pass**. What the filter drops is turned away after the download anyway (not our product), sits on sites that refuse us (the largest group), or is empty. A product that should not change did not. So the filter is not why these products have no page; access is. The switch (`all_results`) is off by default. VR to decide: keep the filter and remove the switch (Claude's pick), or keep the switch.
+**VR's idea, read all 20 results (the title filter), tried 2026-12-28.** On the 10 earlier products with no usable page: 197 more results opened (403 against 206), 116 downloads, **0 pages that pass**. What the filter drops is turned away after the download anyway (not our product), sits on sites that refuse us (the largest group), or is empty. A product that should not change did not. So the filter is not why these products have no page; access is. **Decided by VR (D163): the filter stays, the switch is removed.** Not tested: products that already have pages (one tried).
 
 **The one command, tried live (2026-12-28):** one development product (a helper-picked bookcase), 1 search credit, 72 seconds, 4 cents: 20 results, 5 downloads, 3 pages, 4 values out and 1 to a person. Run again: nothing searched, nothing paid. With copies: runs, but this product had no copy, so that path is not proven by it.
 
@@ -61,7 +61,7 @@ The review list for VR (item 6): 91 values (70 with a value to confirm, 21 blank
 
 | Idea | From | Why parked |
 |---|---|---|
-| Remove the title filter, so all 20 search results are read ("all 20 pages") | VR | **Tried 2026-12-28:** 0 pages gained on the 10 no-page products of the 85 (see above). VR to decide |
+| Remove the title filter, so all 20 search results are read ("all 20 pages") | VR | **Tried and closed 2026-12-28 (D163):** 0 pages gained on the 10 no-page products of the 85; the filter stays |
 | Marks for mandatory fields per category | VR (the old tool worked this way) | After the first result (D141) |
 | Key specs per category plus open columns | VR | Spec names must be merged first |
 | Compare other providers (Gemini, OpenAI) as the judge, price and terms | VR | Not chosen at D142; open if the first product disappoints or costs too much |
