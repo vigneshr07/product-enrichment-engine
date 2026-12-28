@@ -48,6 +48,7 @@ ALL = {
     "rich_stop",         # 6b: a strong brand page that mentions under 3 of our fields does not end the search
     "agent_sees_more",   # 6b: the agent sees each result's whole title and what the page says, and is told
                          #     what our checks turn away
+    "two_units",         # VR's review: "27 kg 200 g" is 27.2 kg and "5 lb 4 oz" is 5.25 lb, not 27 and 5
     "size_range",        # D154 (VR): "27.5 to 28.3 inches" for a width, height or depth is its top value
     "third_party_copy",  # 6b, TEST ONLY (D124): a page we could not download is read from what the search
                          #     provider holds of it (the passages it matched and the start of its page text)

@@ -85,7 +85,22 @@ def _number_text(n):
     return f"{n:.3f}".rstrip("0").rstrip(".")
 
 
+_KG_G = re.compile(r"(\d+(?:\.\d+)?)\s*(?:kg|kilograms?)\.?\s*(?:and\s*)?(\d{1,3})\s*(?:g|grams?)\b", re.I)
+_LB_OZ = re.compile(r"(\d+(?:\.\d+)?)\s*(?:lbs?|pounds?)\.?\s*(?:and\s*)?(\d{1,2}(?:\.\d+)?)\s*(?:oz|ounces?)\b", re.I)
+
+
+def _two_units(text):
+    """A weight written in two units becomes one number in the larger unit: "27 kg 200 g" is
+    "27.2 kg", "5 lb 4 oz" is "5.25 lb". Only when the second part is less than one of the first
+    unit, so "27 kg 59.5 lb" (one weight written twice) is left alone."""
+    text = _KG_G.sub(lambda m: f"{_number_text(float(m.group(1)) + int(m.group(2)) / 1000)} kg", text)
+    return _LB_OZ.sub(lambda m: f"{_number_text(float(m.group(1)) + float(m.group(2)) / 16)} lb"
+                      if float(m.group(2)) < 16 else m.group(0), text)
+
+
 def _clean(spec_type, text):
+    if spec_type == "number" and fixes.on("two_units"):
+        text = _two_units(text)
     if fixes.on("unit_words"):
         for pattern, word in UNIT_WORDS + COLOR_WORDS:
             text = re.sub(pattern, word, text, flags=re.I)
@@ -357,6 +372,6 @@ def normalize(field, raw):
     spec = CATEGORY.fields[field]
     if spec["type"] == "brand":
         return brand(raw)
-    if raw and (fixes.ON & {"unit_words", "inch_fractions", "other_languages", "more_wording"}):
+    if raw and (fixes.ON & {"unit_words", "inch_fractions", "other_languages", "more_wording", "two_units"}):
         raw = _clean(spec["type"], raw)
     return TYPES[spec["type"]](spec, raw)

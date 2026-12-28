@@ -59,7 +59,7 @@ For every product, every field of its category (below). One row per field.
 | bookcases | shelves | number of shelves or tiers, e.g. `5` |
 | apparel | material | the fabric with the highest share: `cotton`, `polyester`, `wool`, `linen`, `nylon`, `viscose` or `elastane` (a waxed or coated fabric: the base fabric) |
 | apparel | material_percent | share of that fabric in percent, e.g. `100` |
-| apparel | fit | `regular` (also classic, standard), `slim`, `relaxed` (also loose) or `oversized` |
+| apparel | fit | `regular` (also classic, standard), `slim`, `skinny`, `relaxed` (also loose) or `oversized` |
 | apparel | closure | how the front closes: `zip`, `buttons`, `elastic` (or drawstring) or `pullover` (no opening). A zip plus a button counts as `zip` |
 | apparel | care | the main instruction: `machine wash`, `hand wash`, `dry clean` or `wipe clean` |
 | furniture | frame_material | what holds the product up (frame or base, not cover, cushions, seat or top): `wood`, `metal` or `plastic` |

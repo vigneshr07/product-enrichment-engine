@@ -33,6 +33,7 @@ pick = "first_in_list"
 values = [
   { value = "oversized", pattern = '''\b(?:oversized|boxy)\b''' },
   { value = "relaxed", pattern = '''\b(?:relaxed|loose)\b''' },
+  { value = "skinny", pattern = '''\b(?:skinny)\b''' },
   { value = "slim", pattern = '''\b(?:slim|fitted)\b''' },
   { value = "regular", pattern = '''\b(?:regular|classic[\s-]*fit|standard[\s-]*fit)\b''' },
 ]
